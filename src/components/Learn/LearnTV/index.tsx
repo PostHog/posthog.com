@@ -22,9 +22,9 @@ export default function LearnTV({ video }: { video: LearnVideo }): JSX.Element {
         watch.current = newVideoWatch()
     }, [video.slug])
 
-    const trackPosition = (seconds: number, duration: number) => {
+    const trackPosition = (seconds: number, duration: number, playing: boolean) => {
         setCurrentTime(seconds)
-        for (const percent of addVideoPosition(watch.current, seconds, duration)) {
+        for (const percent of addVideoPosition(watch.current, seconds, duration, playing)) {
             posthog?.capture('learn_video_progress', { resource: 'video', option: video.slug, percent })
         }
     }

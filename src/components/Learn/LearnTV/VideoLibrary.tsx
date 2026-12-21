@@ -84,6 +84,7 @@ function PreviewCard({ id, tape, onPlay }: { id: string; tape: VhsTape; onPlay: 
                 {video && (
                     <div className="mt-2.5 flex gap-2">
                         <OSButton
+                            asLink
                             variant="primary"
                             size="md"
                             to={learnVideoUrl(video)}
@@ -146,8 +147,12 @@ function TapeShelf({ series }: { series: TapeSeries }): JSX.Element {
             <div
                 className="mt-3 w-fit max-w-full"
                 onMouseEnter={() => clearTimeout(closeTimer.current)}
-                onMouseLeave={() => {
-                    closeTimer.current = setTimeout(() => setActive(null), CLOSE_DELAY_MS)
+                onMouseLeave={(e) => {
+                    const shelf = e.currentTarget
+                    // Keep the card open while the keyboard focus is in it. A closed card is inert and would drop it.
+                    closeTimer.current = setTimeout(() => {
+                        if (!shelf.contains(document.activeElement)) setActive(null)
+                    }, CLOSE_DELAY_MS)
                 }}
                 onBlur={(e) => {
                     if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setActive(null)
