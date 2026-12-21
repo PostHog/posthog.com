@@ -7853,6 +7853,11 @@
             "destination": "/product-engineer/what-is-a-product-engineer"
         },
         {
+            "source": "/blog/semantic-layer:ext(\\.md)?",
+            "destination": "/blog/what-is-a-semantic-layer:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/blog/how-we-turned-clickhouse-into-our-eventmansion:ext(\\.md)?",
             "destination": "/docs/how-posthog-works:ext?",
             "statusCode": 301
