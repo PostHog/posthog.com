@@ -9,7 +9,7 @@ pocketGuideOrder: 2
 
 # Follow it to the inbox
 
-When we left Edgar's email, it was in PostHog's queue. It still has three stops to go: the email provider, Edgar's mail server, and his mailbox.
+When we left Edgar's confirmation, it was in PostHog's queue. The email provider takes it from there and tries to deliver it to Edgar's mail server.
 
 PostHog can follow it as far as Edgar's mail server. Send it, and watch the status change on the way:
 
@@ -17,19 +17,19 @@ PostHog can follow it as far as Edgar's mail server. Send it, and watch the stat
 
 `queued` means it's waiting, `sent` means the email provider has it, and `delivered` means Edgar's mail server took it.
 
-Twig's engineers can look up every email they send in the [Transactional Log](/docs/workflows/transactional#see-each-send). It shows when each of these happened:
+Twig's engineers can look up every email they send in the [Transactional Log](/docs/workflows/transactional#see-each-send). It shows when each email was sent and when it was delivered:
 
 <ScreenshotFigure
     n={1}
-    src="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/pp_recipient_activity_light_bb68d5b296.png"
-    srcDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/pp_recipient_activity_dark_361ef81199.png"
-    alt="One email in the Transactional Log, with its steps from sent to clicked and the person's events around it"
-    caption="One email in the Log. This one is a password reset from Hedgebox, another of our example companies."
+    src="https://res.cloudinary.com/dmukukwp6/image/upload/c_crop,x_0,y_0,w_1345,h_232/pp_recipient_activity_light_bb68d5b296.png"
+    srcDark="https://res.cloudinary.com/dmukukwp6/image/upload/c_crop,x_0,y_0,w_1345,h_232/pp_recipient_activity_dark_361ef81199.png"
+    alt="The first two steps of an email in the Transactional Log: sent at 13:06:00 and delivered 3 seconds later"
+    caption="The first two steps of an email in the Log. This one is a password reset from Hedgebox, another of our example companies."
 />
 
 ## When it's delivered and nobody can find it
 
-Edgar's email says `delivered`, but he writes to Twig that he can't find it.
+Edgar writes to Twig because he still can't find the cabin address. The engineers look up his confirmation in the Log. It says `delivered`.
 
 His mail server took the email, and that's the last thing it tells anyone. It doesn't say which folder it picked. The engineers ask Edgar to check his spam, and there it is.
 
@@ -41,7 +41,7 @@ Then Ana writes in. She booked a stay, too, and her confirmation isn't in spam e
 
 <EmailDeliveryFigure guest="ana" />
 
-Ana has typed her address with one "n" too many. There's no such mailbox, so the mail server refuses the email, and its status is `bounced`. The reason is `hard`, which means that trying again won't help. PostHog won't send to that address anymore.
+Ana has typed her address with one "n" too many. There's no such mailbox, so the mail server refuses the email, and its status is `bounced`. Every <Term name="bounce" /> has a reason. This one is `hard`, which means that trying again won't help. PostHog won't send to that address anymore.
 
 The engineers ask Ana for the right address and send her a new confirmation.
 
@@ -49,7 +49,7 @@ A bounce can also be `soft`, for example when a mailbox is full. That address ma
 
 ## Put it on Edgar's timeline
 
-The Log knows Edgar's address, but it doesn't know that this is the same Edgar who booked the cabin. The engineers add one line to the call, with the ID that Twig already uses for him in PostHog:
+Twig sent the confirmation to Edgar's email address and recorded the booking under his PostHog <Term name="distinct id">distinct ID</Term>. To bring both onto the same timeline, the engineers pass that ID in the send call:
 
 ```js
 const { data, error } = await posthog.emails.send({
@@ -63,8 +63,17 @@ const { data, error } = await posthog.emails.send({
 
 Now his confirmation is on the same timeline as his bookings and everything else he does on Twig. The next time he writes in, the engineers can see both in one place.
 
+<ScreenshotFigure
+    n={2}
+    src="https://res.cloudinary.com/dmukukwp6/image/upload/c_crop,x_16,y_770,w_1100,h_780/pp_recipient_activity_light_bb68d5b296.png"
+    srcDark="https://res.cloudinary.com/dmukukwp6/image/upload/c_crop,x_16,y_770,w_1100,h_780/pp_recipient_activity_dark_361ef81199.png"
+    alt="A timeline in the Transactional Log: a failed login, the password reset email, and then the person changes the password and logs in"
+    caption="The timeline around the password reset from Hedgebox. You can see why this person needed the email, and what they did after it."
+/>
+
+So far, every email had a message ID that the engineers could look up. Then Edgar books a second stay, the connection drops, and there's no ID at all.
+
 <LessonFooter
-    teaser="So far, every email had a message ID that the engineers could look up. Then Edgar books a second stay, the connection drops, and there's no ID at all."
     nextLabel="Send it again, safely"
     nextHref="/learn/workflows/pocket-guide/retries"
 >

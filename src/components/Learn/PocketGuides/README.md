@@ -92,7 +92,7 @@ Write code samples and tables as native Markdown. Use figures for teaching UI or
 | Product Analytics `*Figure` components | Interactive teaching examples used by the reference guide |
 | `Fig`, `ExampleFigure` | Figure frame and citation-compatible example wrapper |
 | `CTA` | Link styled as a call to action; used by the Product Analytics introduction |
-| `LessonFooter` | Next-lesson link and supporting resources; no `nextHref` produces a disabled button. `teaser` puts the question that the chapter leaves open above the button |
+| `LessonFooter` | Next-lesson link and supporting resources; no `nextHref` produces a disabled button |
 | `Action` | Optional action from `pocketGuideCta` frontmatter |
 | `Setup`, `Frontispiece`, `Eyebrow` | Optional setup command and title-page elements. Put `Eyebrow` inside the heading: `# <Eyebrow>A pocket guide to</Eyebrow> Product Analytics` |
 | `CoverWithChapters`, `PocketGuideCover`, `StartReading` | Introduction layout; see [Introductions](#introductions) |
