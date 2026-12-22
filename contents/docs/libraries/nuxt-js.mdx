@@ -176,6 +176,14 @@ export default defineEventHandler((event) => {
 
 On Workers, create a client per request instead of using `useServerPostHog()`. The shared client can stop sending events if a request ends while it's still sending.
 
+First, install `posthog-node`:
+
+import InstallNodePackageManagers from "../integrate/_snippets/install-node-package-managers.mdx"
+
+<InstallNodePackageManagers />
+
+Then create the client:
+
 ```typescript file=server/utils/posthog-worker.ts
 import type { H3Event } from 'h3'
 import { PostHog } from 'posthog-node'
@@ -191,7 +199,7 @@ export function createPostHogClient(event: H3Event) {
 }
 ```
 
-Then use it in your server routes:
+Use it in your server routes:
 
 ```typescript file=server/api/example.ts
 export default defineEventHandler((event) => {
