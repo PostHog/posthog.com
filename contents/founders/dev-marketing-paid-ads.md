@@ -14,7 +14,7 @@ crosspost:
   - Blog
 ---
 
-Since starting PostHog in 2020, we’ve learned a bunch about what does and doesn’t work when it comes to [marketing to engineers](/blog/dev-marketing-for-startups). Paid ads is a slightly scary area because it is _very_ easy to waste a bunch of money doing stuff that doesn't work. And a lot of it doesn't work. 
+Since starting PostHog in 2020, we’ve learned a bunch about what does and doesn’t work when it comes to [marketing to engineers](/founders/dev-marketing-for-startups). Paid ads is a slightly scary area because it is _very_ easy to waste a bunch of money doing stuff that doesn't work. And a lot of it doesn't work. 
 
 This article shares specific, actionable advice for early-stage startups building dev tools in particular. I'm assuming that you've already decided that running paid ads is something that makes sense for your company. 
 
@@ -148,7 +148,7 @@ Then you can branch out into other channels. For reference, at PostHog we got Go
 
 ## Moar reading
 
-- Make sure you're covering [all your marketing bases](/blog/dev-marketing-for-startups).
+- Make sure you're covering [all your marketing bases](/founders/dev-marketing-for-startups).
 - Read about [how our marketing team uses PostHog](/blog/posthog-marketing).
 - Check out [PostHog’s Marketing Handbook](/handbook/marketing) – and copy it if you want to!
 

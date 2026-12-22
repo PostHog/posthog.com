@@ -3649,6 +3649,10 @@ export const docsMenu = {
                             url: '/docs/api/scopes',
                         },
                         {
+                            name: 'Revoke leaked API keys',
+                            url: '/docs/api/leaked-api-keys',
+                        },
+                        {
                             name: 'Removing state-dependent requests',
                             url: '/docs/api/state-dependent-requests',
                         },

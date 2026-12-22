@@ -27,11 +27,11 @@ Outside of the skills listed in the job description, we are generally looking fo
 
 #### Culture interview
 
-This is our usual first round interview with a member of the <SmallTeam slug="people">People & Ops team</SmallTeam>. 
+This is our usual first round interview with a member of the <SmallTeam slug="talent">Talent team</SmallTeam>. 
 
 #### Technical Interview 
 
-The [technical interview](/handbook/people/hiring-process/interview-stages#2-technical-interview-with-the-hiring-manager) usually lasts between 45-60 minutes and you will probably meet a member of our <SmallTeam slug="people" /> as well as [Charles](/charles). For this round, you can expect questions about your background, together with scenario-based questions. 
+The [technical interview](/handbook/people/hiring-process/interview-stages#2-technical-interview-with-the-hiring-team-lead) usually lasts between 45-60 minutes and you will probably meet a member of our <SmallTeam slug="people" /> as well as [Charles](/charles). For this round, you can expect questions about your background, together with scenario-based questions. 
 
 #### Operations SuperDay
 

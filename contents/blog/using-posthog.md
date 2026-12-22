@@ -46,7 +46,7 @@ AARRR (Acquisition, Activation, Retention, Revenue, Referral) is a classic frame
 
 What metrics you choose will depend on the business and it's fine to have more than one metric for each category. What's vital, however, is that they're easy to understand, actionable and comparable.
 
-Read our complete guide to [building a pirate metrics funnel](/blog/aarrr-pirate-funnel) for more on this.
+Read our complete guide to [building a pirate metrics funnel](/product-engineers/aarrr-pirate-funnel) for more on this.
 
 ## 3. Discover who your power users are
 
@@ -82,7 +82,7 @@ To do so, go to 'Advanced Options' on any Trends insight and enter any custom fo
 
 For example, you could track your conversion rate by dividing `users signed up` by `website pageviews` and multiplying by 100, or new user activation by dividing `new users who completed key action` by `total number of new users` and multiplying by 100.
 
-Our guide to [B2B product metrics](/blog/b2b-saas-product-metrics) will give you some ideas for what to track.
+Our guide to [B2B product metrics](/product-engineers/b2b-saas-product-metrics) will give you some ideas for what to track.
 
 ## 6. Identify users who are at risk of churning
 
@@ -208,7 +208,7 @@ We ask everyone who books a PostHog demo this question using a free text box –
 
 Whether you want to understand how long it takes to onboard a new organization, or how long it takes for customers to complete a purchase, the [Event Sequence Timer](/apps/event-sequence-timer) lets you define a series of events in order and track the time to complete them all. 
 
-Once you're tracking this metric you can then make changes to improve the process and examine the difference, positive or negative. Improving processes like onboarding can have a big impact on customer satisfaction and other important downline metrics, like [new user activation](/blog/b2b-saas-product-metrics#new-user-activation).
+Once you're tracking this metric you can then make changes to improve the process and examine the difference, positive or negative. Improving processes like onboarding can have a big impact on customer satisfaction and other important downline metrics, like [new user activation](/product-engineers/b2b-saas-product-metrics#new-user-activation).
 
 ## 19. Organize your custom events in Notion
 

@@ -52,7 +52,7 @@ These two handle negative survey responses from accounts outside the onboarding 
 Use only `ae referral` for a [sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation). Both workflows are live, but the team isn't using the AM route. Neither emails the customer.
 
 - **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9c6-00fa-0000-bba6-29eaf141481d/workflow">Create AE referral lead in SFDC</PrivateLink>**: Runs when the `ae referral` tag is added to an account. Sends the account to the lead gateway as an onboarding referral for the AE team, and the gateway creates the lead in Salesforce.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9c2-d8fd-0000-ba47-4ffc27601682/workflow">Create AM referral lead in SFDC</PrivateLink>** runs on `am referral` and routes the lead to the TAM team.
+- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9c2-d8fd-0000-ba47-4ffc27601682/workflow">Create AM referral lead in SFDC</PrivateLink>**: Runs on `am referral` and routes the lead to the TAM team.
 
 ## Scouts that feed the workflows
 
