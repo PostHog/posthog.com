@@ -24,7 +24,7 @@ To keep up with what's shipped across the company, join <PrivateLink url="https:
 
 The channel is populated by agentic workflows that scan merged PRs and feature flag changes in the `posthog/posthog` repo and summarize them into it. PRs that are still behind a feature flag stay out, based on the *Release status* section of the `posthog/posthog` PR template. See [how to publish changelog](/handbook/wizard-and-docs/how-to-publish-changelog) for the full flow.
 
-> **Tip:** The [`@posthog` Slack app](/docs/slack-app) can also answer questions about our own product data. `@PostHog` it in any channel to pull metrics or PR something to the website.
+> **Tip:** The [`@posthog` Slack app](/docs/slack) can also answer questions about our own product data. `@PostHog` it in any channel to pull metrics or PR something to the website.
 
 ## Marketing values
 

@@ -59,7 +59,7 @@ We wanted to try selling to companies like this so we could complete the [open c
 
 So we decided to get [Five Reference Customers](../handbook/strategy/overview), despite having >100 subscribers (on top of thousands of open source deployments). 'Reference customers' are genuinely delighted, use PostHog meaningfully, and pay full price.
 
-From this exercise, we learned we had to level up our UX around funnels - so we [nailed funnels](/blog/new-vp-nailing-funnels). Next up, we're working on [nailing diagnoses](../handbook/strategy/roadmap). This is particularly cool as we're starting to see how our broad approach with analytics, session recording, and feature flags uniquely lets users visualize their funnels, understand _why_ funnel performance is bad, and release changes to safely improve it.
+From this exercise, we learned we had to level up our UX around funnels - so we [nailed funnels](/blog/new-vp-nailing-funnels). Next up, we're working on [nailing diagnoses](/roadmap). This is particularly cool as we're starting to see how our broad approach with analytics, session recording, and feature flags uniquely lets users visualize their funnels, understand _why_ funnel performance is bad, and release changes to safely improve it.
 
 ## A board meeting happened
 
