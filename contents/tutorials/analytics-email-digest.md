@@ -27,15 +27,15 @@ PostHog provides all three things you need to send one:
 
 This is done with [endpoints](/docs/endpoints) that turn a SQL query into an API that takes the customer's ID as a variable and [workflows](/docs/workflows/automations) that run every week for each customer, calls the endpoint, and sends the results in an email.
 
-In this tutorial, we use a form builder as the example. Each customer gets an email with last week's form views, submissions, the change from the week before, and their most viewed forms.
+In this tutorial we use a form builder as the example. Each customer gets an email with last week's form views, submissions, the change from the week before, and their most viewed forms.
 
-![The weekly stats email in an inbox, with views, submissions, the change from last week, and the top 3 forms](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_email_334a0c7b8f.png)
+![The weekly stats email in an inbox showing views, submissions, the change from last week, and the top 3 forms](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_email_334a0c7b8f.png)
 
 ## Capture events with the customer's ID
 
 The endpoint finds each customer's numbers with a property on their events so every event needs a customer ID which we call `account_id`.
 
-In our form builder, a visitor viewing or submitting a form captures an event with the form owner's account ID:
+In our form builder a visitor viewing or submitting a form captures an event with the form owner's account ID:
 
 ```js
 posthog.capture('form_viewed', {
@@ -51,7 +51,7 @@ posthog.capture('form_submitted', {
 })
 ```
 
-The workflow also needs to know which person to email and which account is theirs. When your customer logs in to your app, [identify](/docs/product-analytics/identify) them and set `account_id` and `email` as person properties:
+The workflow also needs to know which person to email and which account is theirs. [Identify](/docs/product-analytics/identify) your customer when they log in to your app and set `account_id` and `email` as person properties:
 
 ```js
 posthog.identify(user.id, {
@@ -61,11 +61,11 @@ posthog.identify(user.id, {
 })
 ```
 
-If you already capture events like these, use your own event and property names in the rest of this tutorial.
+Use your own event and property names in the rest of this tutorial if you already capture events like these.
 
 ## Create an endpoint for one customer's stats
 
-Next, write the query that returns one customer's numbers for the last week. Go to the [SQL editor](https://app.posthog.com/sql) and paste this query:
+Then write the query that returns one customer's numbers for the last week. Go to the [SQL editor](https://app.posthog.com/sql) and paste this query:
 
 ```sql
 SELECT
@@ -82,27 +82,27 @@ WHERE event IN ('form_viewed', 'form_submitted')
 This returns one row with four columns:
 
 - `views` and `submissions` for the last 7 days.
-- `views_last_week` for the 7 days before that, so the email can show the change.
-- `top_forms`, the customer's 3 most viewed forms this week.
+- `views_last_week` for the 7 days before that so the email can show the change.
+- `top_forms` for the customer's 3 most viewed forms this week.
 
-`{variables.account_id}` is a [variable](/docs/endpoints/variables). Before the query runs, add it: open **Variables**, create a variable named `account_id` with the type **String**, and give it the ID of a customer with data as its default value. Then click **Run** to check the results.
+`{variables.account_id}` is a [variable](/docs/endpoints/variables). Add it before you run the query: open **Variables**, create a variable named `account_id` with the type **String**, and give it the ID of a customer with data as its default value. Then click **Run** to check the results.
 
-Once it looks right, click **Save as endpoint** and name it `weekly_form_stats`.
+Once it looks right click **Save as endpoint** and name it `weekly_form_stats`.
 
-![The weekly_form_stats endpoint in PostHog, with its SQL query and one row of results](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_endpoint_3be9358795.png)
+![The weekly_form_stats endpoint in PostHog showing its SQL query and one row of results](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_endpoint_3be9358795.png)
 
 ### Materialize the endpoint
 
-On the endpoint's **Configuration** tab, turn on **Materialization**. Leave **Data freshness** at 1 day.
+Turn on **Materialization** in the endpoint's **Configuration** tab. Leave **Data freshness** at 1 day.
 
-A materialized endpoint runs the query once a day for every account, caches the results, and responds using this cache. This matters because the workflow calls the endpoint once for every customer, all at about the same time, and a materialized endpoint can take 1,200 requests a minute compared to the 240 a minute or 1,200 an hour of a [standard endpoint](/docs/endpoints/rate-limits).
+A materialized endpoint runs the query once a day for every account, caches the results, and responds using this cache. This matters because the workflow calls the endpoint once for every customer at about the same time, and a materialized endpoint can take 1,200 requests a minute compared to the 240 a minute or 1,200 an hour of a [standard endpoint](/docs/endpoints/rate-limits).
 
 Materialization only works when the variable is in the query's top-level `WHERE` clause (not the subquery).
 
 Two things change once the endpoint is materialized:
 
-1. **The numbers can be up to a day old.** The query runs when PostHog materializes it, not when the email sends. For a weekly email, this is fine.
-2. **A customer with no events in the last 14 days gets no row at all**, instead of a row of zeros. We use this to skip the email for quiet customers.
+1. **The numbers can be up to a day old.** The query runs when PostHog materializes it, not when the email sends. This is fine for a weekly email.
+2. **A customer with no events in the last 14 days gets no row at all** instead of a row of zeros. We use this to skip the email for quiet customers.
 
 ## Create a project secret API key
 
@@ -112,27 +112,27 @@ The workflow needs a key to call your endpoint.
 2. Give it the `endpoint:read` scope only.
 3. Copy the key. It starts with `phs_`, and you only see it once.
 
-A project secret API key belongs to the project, not to you, so the workflow keeps working if you leave the team. See [project secret API keys](/docs/api/project-secret-api-keys).
+A project secret API key belongs to the project rather than to you, so the workflow keeps working if you leave the team. See [project secret API keys](/docs/api/project-secret-api-keys).
 
 ## Create the workflow
 
 Go to [Workflows](https://app.posthog.com/workflows), create a new workflow, and name it "Weekly form stats".
 
-### Run it for every customer, every week
+### Run it for every customer every week
 
 Click the trigger step and set **Trigger type** to **Batch**. A batch trigger runs the workflow once for each person in an audience.
 
-Under **This batch will include**, click **Add condition** and pick the `account_id` person property with **is set**. Then, under **Schedule**, pick a start date and time, such as next Monday at 9am, and set it to repeat every week.
+Click **Add condition** under **This batch will include** and pick the `account_id` person property with **is set**. Then pick a start date and time under **Schedule** (such as next Monday at 9am) and set it to repeat every week.
 
 ![A workflow with a batch trigger whose audience is everyone with an account_id](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_batch_trigger_8545462541.png)
 
 ### Get the customer's stats
 
-Add a **Webhook** step after the trigger, and name it "Get weekly stats". Set it up like this:
+Add a **Webhook** step after the trigger and name it "Get weekly stats". Set it up like this:
 
-- **Webhook URL:** your endpoint's run URL. Copy the **Endpoint URL** from the endpoint's page, and put your PostHog host in front of it. For example: `https://us.posthog.com/api/projects/12345/endpoints/weekly_form_stats/run`.
+- **Webhook URL:** your endpoint's run URL. Copy the **Endpoint URL** from the endpoint's page and put your PostHog host in front of it. For example: `https://us.posthog.com/api/projects/12345/endpoints/weekly_form_stats/run`.
 - **Method:** `POST`.
-- **JSON Body:** the customer's account ID, from the person the workflow is running for:
+- **JSON Body:** the account ID of the person the workflow is running for:
 
   ```json
   {
@@ -142,9 +142,9 @@ Add a **Webhook** step after the trigger, and name it "Get weekly stats". Set it
   }
   ```
 
-- **Secret headers:** add an `Authorization` header with the value `Bearer phs_...`, using your project secret API key. Secret headers are encrypted, hidden after you save, and kept out of the logs.
+- **Secret headers:** add an `Authorization` header with your project secret API key as the value: `Bearer phs_...`. Secret headers are encrypted, hidden after you save, and kept out of the logs.
 
-![The Get weekly stats webhook step, calling the endpoint with the person's account_id and a secret Authorization header](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_webhook_step_749aab8a1c.png)
+![The Get weekly stats webhook step calling the endpoint with the person's account_id and a secret Authorization header](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_webhook_step_749aab8a1c.png)
 
 The endpoint answers with JSON like this:
 
@@ -155,7 +155,7 @@ The endpoint answers with JSON like this:
 }
 ```
 
-To use these numbers in the email, save them as [variables](/docs/workflows/automations/steps#use-results-in-later-steps). Open **Output variables** on the webhook step, and add one mapping for each column:
+Save these numbers as [variables](/docs/workflows/automations/steps#use-results-in-later-steps) to use them in the email. Open **Output variables** on the webhook step and add one mapping for each column:
 
 | Variable | Type | Result path |
 | --- | --- | --- |
@@ -164,20 +164,20 @@ To use these numbers in the email, save them as [variables](/docs/workflows/auto
 | `views_last_week` | Number | `body.results[0][2]` |
 | `top_forms` | String | `body.results[0][3]` |
 
-`results[0]` is the first row, and the second number is the column. `top_forms` is saved as a list, even though its type says **String**.
+`results[0]` is the first row, and the second number is the column. `top_forms` is saved as a list even though its type says **String**.
 
-![Output variables on the webhook step, saving views from body.results[0][0]](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_output_variables_77476a07cb.png)
+![Output variables on the webhook step saving views from body.results[0][0]](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_output_variables_77476a07cb.png)
 
 ### Send the email
 
 Add an **Email** step after the webhook step and name it "Weekly stats email".
 
-First, open **Conditions** on the step and add a condition that the `views` variable is set. For a customer with no events in the last 14 days, the endpoint returns no row, so `views` isn't set, and the workflow skips the email.
+First open **Conditions** on the step and add a condition that the `views` variable is set. The endpoint returns no row for a customer with no events in the last 14 days. This means `views` isn't set and the workflow skips the email.
 
-Next, set who the email goes to and who it's from:
+Next set who the email goes to and who it's from:
 
-- **To:** `{{ person.properties.email }}`, which is the default.
-- **From:** your own sender. If you haven't [set up your domain](/docs/workflows/domain) yet, pick **PostHog test sender**. It only sends to members of your PostHog organization, so it's enough to test with. See [test sender](/docs/workflows/email/test-sender).
+- **To:** `{{ person.properties.email }}` (the default).
+- **From:** your own sender. Pick **PostHog test sender** if you haven't [set up your domain](/docs/workflows/domain) yet. It only sends to members of your PostHog organization, so it's enough to test with. See [test sender](/docs/workflows/email/test-sender).
 - **Message category:** a weekly stats email is marketing, so people need to be able to unsubscribe. Create a marketing category called "Weekly stats" in [**Opt-outs**](https://app.posthog.com/workflows/opt-outs) and pick it here. See [opt-outs and categories](/docs/workflows/email/opt-outs).
 
 Set the subject to:
@@ -186,7 +186,7 @@ Set the subject to:
 Your forms got {{ variables.views }} views this week
 ```
 
-Then write the email. Variables from earlier steps use [Liquid](/docs/workflows/email/liquid), like `{{ variables.views }}`. Add a **Custom HTML** block with this:
+Then write the email. Variables from earlier steps use [Liquid](/docs/workflows/email/liquid) like `{{ variables.views }}`. Add a **Custom HTML** block with this:
 
 ```html
 <p>Hi {{ person.properties.name | default: 'there' }},</p>
@@ -221,25 +221,25 @@ Then write the email. Variables from earlier steps use [Liquid](/docs/workflows/
 
 A few notes on this email:
 
-- The change from last week is worked out in Liquid. `round` turns it into a whole number, because `divided_by` can return a long decimal, such as 35.42857142857143. It's skipped when there were no views the week before, so it never divides by zero.
-- `{% for %}` loops through `top_forms`, which can have fewer than 3 forms.
-- `{{ unsubscribe_url }}` links to the customer's [preferences page](/docs/workflows/email/unsubscribes), where they can turn off weekly stats and keep your other email.
+- The change from last week is worked out in Liquid. `round` turns it into a whole number because `divided_by` can return a long decimal like 35.42857142857143. It's skipped when there were no views the week before, so it never divides by zero.
+- `{% for %}` loops through `top_forms` and handles customers with fewer than 3 forms.
+- `{{ unsubscribe_url }}` links to the customer's [preferences page](/docs/workflows/email/unsubscribes) where they can turn off weekly stats and keep your other email.
 
 Change `https://app.example.com/analytics` to the page in your app where customers see their stats.
 
 ## Test the workflow
 
-Before you turn it on, test each step on a real customer:
+Test each step on a real customer before you turn it on:
 
-1. Click **Test**, and pick a person who has an `account_id` with recent events.
-2. Run the webhook step. In the logs, you should see `Stored action result in variable(s): views = 238, submissions = 42, ...`.
-3. Run the email step to send the email. With the test sender, use a person whose email belongs to a member of your organization.
+1. Click **Test** and pick a person who has an `account_id` with recent events.
+2. Run the webhook step. In the logs you should see `Stored action result in variable(s): views = 238, submissions = 42, ...`.
+3. Run the email step to send the email. If you're using the test sender, pick a person whose email belongs to a member of your organization.
 
 Also test a person whose account has no recent events. The webhook step stores no values, and the email step logs `Skipped due to filter conditions`.
 
-When the webhook step fails, turn on **Log responses** on the step to see what the endpoint sent back. A `401` or `403` means the key is wrong, or doesn't have the `endpoint:read` scope. Turn **Log responses** off again once it works.
+Turn on **Log responses** on the webhook step to see what the endpoint sent back if it fails. A `401` or `403` means the key is wrong or doesn't have the `endpoint:read` scope. Turn **Log responses** off again once it works.
 
-When you're happy with it, click **Enable**. The workflow runs on the schedule you set. To send it to everyone right away, click **Trigger**.
+Click **Enable** when you're happy with it. The workflow runs on the schedule you set. Click **Trigger** to send it to everyone right away.
 
 ## Further reading
 
