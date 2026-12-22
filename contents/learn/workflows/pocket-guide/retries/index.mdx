@@ -40,7 +40,7 @@ const { data, error } = await posthog.emails.send({
 
 The beach house is booking B18, so the name of its confirmation is `booking-confirmation-B18`.
 
-Imagine that Twig had sent it with that name. The connection drops, and the code gets the same error. But now it can send the same email again without knowing what happened the first time. If PostHog has seen the name before, it sends nothing and answers with the first message ID. If it hasn't, it sends the email. Edgar gets one confirmation either way.
+From now on, every confirmation goes out with a name like that. The connection can still drop, and the code still gets the same error. But now it can send the same email again without knowing what happened the first time. If PostHog has seen the name before, it sends nothing and answers with the first message ID. If it hasn't, it sends the email. The guest gets one confirmation either way.
 
 Try it. Lose the email again, then send it once more with the same key or with a new one:
 
@@ -50,7 +50,7 @@ Try it. Lose the email again, then send it once more with the same key or with a
 
 The name has to stay the same when Twig retries, and change when it's a different email. Here are three ways to build it:
 
-| The name ends with | When Twig retries | When Edgar books another stay |
+| The name ends with | When Twig retries after a lost answer | When Edgar books another stay |
 | --- | --- | --- |
 | The booking's ID | Same name, so he gets one copy | New name, so he gets a new email |
 | The time | New name, so he gets a second copy | New name, so he gets a new email |
@@ -64,7 +64,7 @@ In the [playground](/learn/workflows/live-playground), you can swap the key in t
 
 ## Know when to stop
 
-With a key in place, the PostHog SDK retries by itself, up to two times. If the connection is still down, Twig puts the email in a job queue and tries again later with the same content and the same key. PostHog remembers a key for 7 days.
+The PostHog SDK already retries by itself, up to two times. If the connection is still down after that, Twig puts the email in a job queue and tries again later with the same content and the same key. That's a new call, and only the key tells PostHog that it's the same email. PostHog remembers a key for 7 days.
 
 Some errors won't go away. When a guest's address ends in `.con`, PostHog refuses the email with `recipient_unreachable`, and it will refuse it tomorrow, too. The engineers don't retry those. They ask the guest for the right address. The docs list [which errors to retry](/docs/workflows/transactional/retries-and-errors#what-to-retry).
 

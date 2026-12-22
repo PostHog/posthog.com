@@ -53,7 +53,7 @@ Edgar's booking is saved, so his email goes out. Here's Twig's side of it:
 
 <EmailRequestFigure />
 
-PostHog checks the email, puts it in a queue, and answers with a message ID, `data.id`. If something goes wrong, the code gets an `error` instead. All of that takes a moment, so Edgar doesn't have to wait for his email to be sent before he sees "You're booked!"
+PostHog checks the email, puts it in a queue, and answers with a message ID, `data.id`. If something goes wrong, the code gets an `error` instead. PostHog answers before it sends the email, so Edgar sees "You're booked!" almost at once.
 
 The ID means that PostHog has the email. It doesn't mean that Edgar has it.
 
