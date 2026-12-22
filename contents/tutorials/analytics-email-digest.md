@@ -27,7 +27,7 @@ PostHog provides all three things you need to send one:
 
 This is done with [endpoints](/docs/endpoints) that turn a SQL query into an API that takes the customer's ID as a variable and [workflows](/docs/workflows/automations) that run every week for each customer, calls the endpoint, and sends the results in an email.
 
-In this tutorial we use a form builder as the example. Each customer gets an email with last week's form views, submissions, the change from the week before, and their most viewed forms.
+In this tutorial, we use a form builder as the example. Each customer gets an email with last week's form views, submissions, the change from the week before, and their most viewed forms.
 
 ![The weekly stats email in an inbox showing views, submissions, the change from last week, and the top 3 forms](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_email_334a0c7b8f.png)
 
@@ -35,7 +35,7 @@ In this tutorial we use a form builder as the example. Each customer gets an ema
 
 The endpoint finds each customer's numbers with a property on their events so every event needs a customer ID which we call `account_id`.
 
-In our form builder a visitor viewing or submitting a form captures an event with the form owner's account ID:
+In our form builder, a visitor viewing or submitting a form captures an event with the form owner's account ID:
 
 ```js
 posthog.capture('form_viewed', {
@@ -65,7 +65,7 @@ Use your own event and property names in the rest of this tutorial if you alread
 
 ## Create an endpoint for one customer's stats
 
-Then write the query that returns one customer's numbers for the last week. Go to the [SQL editor](https://app.posthog.com/sql) and paste this query:
+Next, write the query that returns one customer's numbers for the last week. Go to the [SQL editor](https://app.posthog.com/sql) and paste this query:
 
 ```sql
 SELECT
@@ -87,7 +87,7 @@ This returns one row with four columns:
 
 `{variables.account_id}` is a [variable](/docs/endpoints/variables). Add it before you run the query: open **Variables**, create a variable named `account_id` with the type **String**, and give it the ID of a customer with data as its default value. Then click **Run** to check the results.
 
-Once it looks right click **Save as endpoint** and name it `weekly_form_stats`.
+Once it looks right, click **Save as endpoint** and name it `weekly_form_stats`.
 
 ![The weekly_form_stats endpoint in PostHog showing its SQL query and one row of results](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_endpoint_3be9358795.png)
 
@@ -122,7 +122,7 @@ Go to [Workflows](https://app.posthog.com/workflows), create a new workflow, and
 
 Click the trigger step and set **Trigger type** to **Batch**. A batch trigger runs the workflow once for each person in an audience.
 
-Click **Add condition** under **This batch will include** and pick the `account_id` person property with **is set**. Then pick a start date and time under **Schedule** (such as next Monday at 9am) and set it to repeat every week.
+Click **Add condition** under **This batch will include** and pick the `account_id` person property with **is set**. Then, pick a start date and time under **Schedule** (such as next Monday at 9am) and set it to repeat every week.
 
 ![A workflow with a batch trigger whose audience is everyone with an account_id](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_batch_trigger_8545462541.png)
 
@@ -172,9 +172,9 @@ Save these numbers as [variables](/docs/workflows/automations/steps#use-results-
 
 Add an **Email** step after the webhook step and name it "Weekly stats email".
 
-First open **Conditions** on the step and add a condition that the `views` variable is set. The endpoint returns no row for a customer with no events in the last 14 days. This means `views` isn't set and the workflow skips the email.
+First, open **Conditions** on the step and add a condition that the `views` variable is set. The endpoint returns no row for a customer with no events in the last 14 days. This means `views` isn't set and the workflow skips the email.
 
-Next set who the email goes to and who it's from:
+Next, set who the email goes to and who it's from:
 
 - **To:** `{{ person.properties.email }}` (the default).
 - **From:** your own sender. Pick **PostHog test sender** if you haven't [set up your domain](/docs/workflows/domain) yet. It only sends to members of your PostHog organization, so it's enough to test with. See [test sender](/docs/workflows/email/test-sender).
@@ -232,7 +232,7 @@ Change `https://app.example.com/analytics` to the page in your app where custome
 Test each step on a real customer before you turn it on:
 
 1. Click **Test** and pick a person who has an `account_id` with recent events.
-2. Run the webhook step. In the logs you should see `Stored action result in variable(s): views = 238, submissions = 42, ...`.
+2. Run the webhook step. In the logs, you should see `Stored action result in variable(s): views = 238, submissions = 42, ...`.
 3. Run the email step to send the email. If you're using the test sender, pick a person whose email belongs to a member of your organization.
 
 Also test a person whose account has no recent events. The webhook step stores no values, and the email step logs `Skipped due to filter conditions`.
@@ -240,6 +240,20 @@ Also test a person whose account has no recent events. The webhook step stores n
 Turn on **Log responses** on the webhook step to see what the endpoint sent back if it fails. A `401` or `403` means the key is wrong or doesn't have the `endpoint:read` scope. Turn **Log responses** off again once it works.
 
 Click **Enable** when you're happy with it. The workflow runs on the schedule you set. Click **Trigger** to send it to everyone right away.
+
+## Send to a large audience
+
+The batch starts a run for every customer at once, and each run calls the endpoint. A materialized endpoint takes up to 1,200 requests a minute, 12,000 an hour, and 10 at the same time. Over these limits, the endpoint answers `429`.
+
+PostHog retries a `429` up to 3 times and waits as long as the endpoint's `Retry-After` header asks. If every retry fails, the step logs `Webhook failed with status 429`. `views` isn't set and that customer doesn't get an email that week.
+
+Up to about 1,000 customers fit in one run. For more, split them into groups:
+
+1. Give each customer a `digest_group` person property, such as a number from 1 to 5, when you identify them.
+2. Add a `digest_group` condition to the audience, so each workflow reaches one group.
+3. Make one workflow for each group. Schedule them at least 10 minutes apart.
+
+To find customers who missed their email, search the workflow's **Logs** for `Webhook failed`. They get next week's email as normal. To send this week's now, change the audience to their `account_id` values and click **Trigger**. Changing the audience pauses the schedule, so set the schedule again afterward.
 
 ## Further reading
 
