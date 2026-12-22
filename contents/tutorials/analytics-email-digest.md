@@ -232,7 +232,7 @@ Change `https://app.example.com/analytics` to the page in your app where custome
 Test each step on a real customer before you turn it on:
 
 1. Click **Test** and pick a person who has an `account_id` with recent events.
-2. Run the webhook step. In the logs, you should see `Stored action result in variable(s): views = 238, submissions = 42, ...`.
+2. Run the webhook step. The logs show the numbers it saved for each variable, such as 238 for `views` and 42 for `submissions`.
 3. Run the email step to send the email. If you're using the test sender, pick a person whose email belongs to a member of your organization.
 
 Also test a person whose account has no recent events. The webhook step stores no values, and the email step logs `Skipped due to filter conditions`.
