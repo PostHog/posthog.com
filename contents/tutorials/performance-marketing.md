@@ -149,13 +149,13 @@ With a source and a conversion goal set up, the **Paid ads** tab shows your tota
 
 ![Marketing Analytics dashboard](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_dashboard_433beb27aa.png)
 
-Below that, the campaign table shows cost, clicks, click-through rate (CTR), and your goal's conversions for each campaign and source. Reported conversions** are the conversions your ad platform reports itself. 
+Below that, the campaign table shows cost, clicks, click-through rate (CTR), and your goal's conversions for each campaign and source. Reported conversions are the conversions your ad platform reports itself. 
 
 This is where you compare what you pay for each signup. In our example, the Meta `holiday_sale` campaign brought in 32 signups for $424 (about $13 each), while the LinkedIn `holiday_sale` campaign cost about $1,000 for 17 signups (about $60 each).
 
 ![Campaign performance table](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_campaign_table_dc65e16ef3.png)
 
-Some rows have conversions but $0 cost. This means one of two things: you don't pay for that traffic (like the `december_digest` newsletter campaign in our example), or PostHog has no ad spend that matches the campaign's UTMs (like LinkedIn `brand_awareness`, which isn't in our ad spend file). If a paid campaign has $0 cost, check that its `utm_source` and `utm_campaign` match the `source` and `campaign` values in your ad data.
+Some rows have conversions but $0 cost. This means either you don't pay for that traffic (like the `december_digest` newsletter campaign in our example), or there's no ad spend matching the campaign's UTMs (like LinkedIn `brand_awareness` which isn't in our ad spend file). If a paid campaign has $0 cost, check that its `utm_source` and `utm_campaign` match the `source` and `campaign` values in your ad data.
 
 ## What are the benefits of measuring your performance marketing?
 
