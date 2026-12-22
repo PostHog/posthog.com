@@ -176,7 +176,7 @@ Click **Variables** above the query, then **New variable** > **String**. Name it
 
 Your endpoints need an API key, so call them from your server, never from the browser. Go to [project secret API keys](https://app.posthog.com/settings/project-secret-api-keys) in your project settings, and click **Create project secret API key**. Give it a label, set **Endpoint** to **Read** (the `endpoint:read` scope), and click **Create key**. Copy the key right away, because you can't see it again. Add it to `.env.local` with your project ID and app host. You can find your project ID in the URL of your PostHog instance.
 
-> Project secret API keys are rolling out gradually. If your project doesn't have them yet, use a [personal API key](https://app.posthog.com/settings/user-api-keys) with **Endpoint** set to **Read**, limited to this project.
+> Project secret API keys are rolling out gradually. If your project doesn't have them yet, use a [personal API key](https://app.posthog.com/settings/user-api-keys) with **Endpoint** set to **Read**, limited to this project. You can also use a [service account](/docs/api/service-accounts/overview) API key. Service accounts belong to your organization, not a person, and an organization admin or owner creates them.
 
 ```bash
 # .env.local
