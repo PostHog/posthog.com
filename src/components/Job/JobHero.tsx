@@ -1,12 +1,12 @@
 import React from 'react'
 import { WantedBoard } from 'components/Careers/CareersHero'
 import { Button } from 'components/UI/Button'
-import CowboyHogShadow from './CowboyHogShadow'
 
 const posterCrop = (area: string) =>
     `https://res.cloudinary.com/dmukukwp6/image/upload/a_-2/c_crop,${area}/q_auto,f_auto/poster_weird_and_wonderful_19838e72dc.png`
 const WANTED_LETTERING_URL = posterCrop('x_54,y_55,w_464,h_126')
 const REWARD_LETTERING_URL = posterCrop('x_72,y_630,w_430,h_96')
+const COWBOY_HOG_SHADOW_URL = 'https://res.cloudinary.com/dmukukwp6/image/upload/cowboy_hog_shadow_458618caa9.svg'
 
 const INK_WIDTH = 3
 
@@ -47,7 +47,14 @@ const NailHole = ({ className }: { className: string }) => (
 
 const Mugshot = () => (
     <div className="aspect-[4/3] w-full overflow-hidden rounded-[3px] border-2 border-current bg-[#C7B5A0]">
-        <CowboyHogShadow className="block size-full fill-black opacity-65" />
+        <img
+            src={COWBOY_HOG_SHADOW_URL}
+            alt=""
+            width={1000}
+            height={1040}
+            draggable={false}
+            className="pointer-events-none block size-full object-contain"
+        />
     </div>
 )
 
