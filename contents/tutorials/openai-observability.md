@@ -180,12 +180,12 @@ Once you generate a few responses, go to PostHog's [AI Observability tab](https:
   classes="rounded"
 />
 
-You can also go into more detail by clicking on the [generations tab](https://us.posthog.com/ai-observability/generations). This shows each generation as well as model, cost, token usage, latency, and more. You can even see the conversation input and output.
+You can also go into more detail by opening a trace from the [**Traces** tab](https://us.posthog.com/ai-observability/traces). Each generation in it shows its model, cost, token usage, latency, and more. You can even see the conversation input and output.
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_01_23_at_11_05_47_2x_31ac89084d.png" 
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_01_23_at_11_04_38_2x_4029e378cb.png"
-  alt="AI Observability dashboard"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/generation_light_845066f89a.png" 
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/generation_dark_84ceb23d21.png"
+  alt="A generation in a trace in PostHog AI Observability"
   classes="rounded"
 />
 
