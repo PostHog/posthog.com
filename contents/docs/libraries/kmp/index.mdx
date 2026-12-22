@@ -307,7 +307,7 @@ These `PostHogConfig` settings apply only to `captureAi`, and are ignored on Jav
 | `captureAiCompression` | `PostHogCompression.GZIP` | How `captureAi` request bodies are compressed. Other requests aren't affected. |
 | `captureAiMaxQueueSize` | `100` | Maximum number of AI events kept on disk before the oldest are dropped. The 50 MiB limit applies too. |
 | `captureAiTimeout` | `60` | Seconds an AI request can go without network activity before it times out. |
-| `captureAiMaxEventBytes` | Your project's AI event cap | Maximum size, in bytes, of an AI event's serialized `properties`, from 1 to 48,000,000. It can only lower the limit. See **Size limit** above. |
+| `captureAiMaxEventBytes` | Your project's AI event cap | Maximum size, in bytes, of an AI event's serialized `properties`, from 1 to 48,000,000. Until PostHog reports your project's cap, the SDK uses this value. After that, it uses the lower of this value and the cap. See **Size limit** above. |
 
 A value of `0` or less for a numeric setting uses its default.
 
@@ -823,7 +823,7 @@ Set these in the `PostHogConfig` block, such as `PostHogConfig("<ph_project_toke
 | `captureAiCompression` | `PostHogCompression?` | `null` (`GZIP`) | How [`captureAi`](#ai-events) request bodies are compressed (Android, iOS, macOS, and JVM). |
 | `captureAiMaxQueueSize` | `Int?` | `null` (`100`) | Maximum number of [`captureAi`](#ai-events) events kept in their own on-disk queue (Android, iOS, macOS, and JVM). |
 | `captureAiTimeout` | `Int?` | `null` (`60`) | Seconds a [`captureAi`](#ai-events) request can go without network activity before it times out (Android, iOS, macOS, and JVM). |
-| `captureAiMaxEventBytes` | `Int?` | `null` (your project's AI event cap) | Maximum size of a [`captureAi`](#ai-events) event's serialized `properties`. Can only be lowered (Android, iOS, macOS, and JVM). |
+| `captureAiMaxEventBytes` | `Int?` | `null` (your project's AI event cap) | Maximum size of a [`captureAi`](#ai-events) event's serialized `properties`. Once PostHog reports your project's cap, the lower of the two applies (Android, iOS, macOS, and JVM). |
 
 ### Error Tracking options
 
