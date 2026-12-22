@@ -9,34 +9,38 @@ pocketGuideOrder: 1
 
 # Send a transactional email
 
-Edgar has found a cabin for the weekend on [Twig](https://twig.com) and clicks **Book stay**. Now he wants an email with the address and the dates, so he knows the place is really his.
+Edgar has found a cabin for the weekend on [Twig](https://twig.com) and clicks **Book stay**. Now he needs an email with the address and the dates.
 
-He also unsubscribed from Twig's marketing last week, but that doesn't get in the way here. A booking confirmation is a <Term name="transactional email" />: Edgar gets it because of something he did, and he needs it even if he never wants to read a newsletter again. An email with "three more stays you might like" is marketing, and his unsubscribe covers that. Twig's engineers keep the two apart, so the confirmation doesn't recommend anything.
+He unsubscribed from Twig's marketing last week, but he still gets this one. A booking confirmation is a <Term name="transactional email" />: he needs it because of something he did, so a marketing opt-out doesn't block it. An email with "three more stays you might like" is marketing, and Edgar has opted out of that. Twig's engineers keep the two apart, so the confirmation doesn't recommend other stays.
 
 ## Send it after the booking is saved
 
-The easiest place to send the email from is the **Book stay** button, but a click only shows that someone tried to book. In this simulation, Edgar's booking goes through, and then another visitor's request fails:
+Twig could send the confirmation as soon as someone clicks **Book stay**, but a click doesn't mean that the booking worked. In this simulation, Edgar's booking goes through, and then another visitor's request fails:
 
 <BookingStepsFigure />
 
-If the click sent the email, the second visitor would get a confirmation for a stay they never booked. So the engineers send it from Twig's backend, right after the booking is saved in the database:
+If the click sent the email, the second visitor would get a confirmation for a stay they never booked. So the engineers send it from Twig's backend, right after the booking is saved.
+
+Twig already uses the PostHog SDK on its Node.js server. To send email, the engineers give it a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key) that's allowed to send transactional email. The key stays on the server and never reaches the browser. Then it takes one call:
 
 ```js
 const { data, error } = await posthog.emails.send({
     to: booking.guestEmail,
-    templateKey: "booking-confirmation",
     subject: "Your stay is confirmed",
     html: confirmationHtml,
+    templateKey: "booking-confirmation",
     distinctId: booking.guestId,
     idempotencyKey: `booking-confirmation-${booking.id}`,
 })
 ```
 
-The `distinctId` tells PostHog that this email belongs to Edgar. It shows up next to everything else he does on Twig, so the engineers can later see whether he opened it and what he did next.
+Twig builds the `html` in its own code. The `templateKey` is only a name that groups all of its booking confirmations in PostHog, so there's no template to create first.
 
-The `idempotencyKey` is a name for this one email. Edgar's booking has the ID B17, so his key is `booking-confirmation-B17`. While everything works, you won't notice it's there.
+The `distinctId` is the ID that Twig uses to identify Edgar in PostHog. It puts the confirmation on his timeline, next to everything else he does on Twig.
 
-Then, on Edgar's booking, something doesn't work. The booking is saved, but the request to PostHog times out before an answer comes back.
+The `idempotencyKey` is a name for this one email. Edgar's booking has the ID B17, so his key is `booking-confirmation-B17`.
+
+When the call works, `data.id` is the email's message ID. When it doesn't, `error.code` says why. Edgar's booking is saved, but the request for his email times out, and the code is `network_error`.
 
 <LessonFooter nextLabel="Retries and delivery" nextHref="/learn/workflows/pocket-guide/delivery">
 

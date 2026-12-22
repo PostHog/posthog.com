@@ -7,7 +7,7 @@ export default function WorkflowsLearn(): JSX.Element {
         <LearnPage
             productHandle="workflows_emails"
             title="Send email with PostHog Workflows – Learn – PostHog"
-            description="Learn to send transactional email from your own code, and marketing email that reacts to what people do in your product."
+            description="Learn to send email with PostHog: transactional email from your own code, and automations and broadcasts for marketing."
             landing={LearnLanding}
         />
     )

@@ -6,41 +6,45 @@ pocketGuideOrder: 4
 pocketGuideCta:
   kind: prompt
   label: Plan it with PostHog AI
-  prompt: Help me plan a holdout test for one of my marketing emails. Look at the events in this project and suggest one that should start the email and one that should count as success. Then describe the automation step by step, including the trigger, the wait, the random split, and the event to capture on both paths before the email. Tell me how many people would go through it each week, and whether that's enough to see a difference. Describe the funnel I'd use to compare the two groups. Don't create, turn on, or send anything.
+  prompt: Help me plan a holdout test for one of my marketing emails. Look at the events in this project and suggest one that should start the email and one that should count as success. Describe the automation step by step, including the trigger, how often one person can enter, the wait, the random split, and the event to capture on both paths before the email. Then ask me what the smallest improvement is that would make the email worth sending. Use that, my current conversion rate, and the number of people who would reach the split each week to estimate how long the test has to run, and tell me what you assumed. Don't create, turn on, or send anything.
 ---
 
 <RightPage>
 
 # Test a campaign with a holdout
 
-Twig's reminder has gone out to 100 guests. Forty of them opened it, and eight booked a stay within a week. For one automated email, that looks pretty good.
+Twig's reminder has gone out to 100 guests. PostHog recorded 40 opens, and eight of the guests booked a stay within a week. How many of those bookings happened because of the reminder?
 
-But everyone who got it had already saved a stay, and some of them were going to book anyway. It doesn't help to compare the guests who opened the email with the ones who ignored it, because people who are excited about a trip are more likely to open the email and to book. The engineers need to know what similar guests do without a reminder.
+These numbers can't tell you. Everyone who got the reminder had already saved a stay, and some of them were going to book anyway. It doesn't help to compare the guests who opened it with the ones who didn't, because people who are excited about a trip are more likely to open the email and to book. The engineers need to know what similar guests do without a reminder.
 
 ## Leave some guests out
 
-A group that doesn't get the email on purpose is called a **holdout**. After the wait, the engineers add a [cohort branch](/tutorials/workflows-ab-testing), a step that splits guests at random. Half of them get the reminder, and the other half get nothing. (This has nothing to do with the cohorts you save in PostHog to filter insights. It only splits people inside this automation.)
+A random group that doesn't get the email is called a **holdout**. Twig's test starts at the end of the two-day wait, with the guests who haven't booked by then. A [**Cohort branch**](/tutorials/workflows-ab-testing) step sends half of them down one path and half down the other, at random.
 
-Right after the split, a step on each path captures an event with the name of the guest's group. The engineers use that event to start a <Term name="funnel" /> that ends with `booking_completed` within seven days, and break it down by group. Here's how the next 200 guests do:
+On both paths, the next step captures an event called `reminder_test_assigned`. Its `group` property is `reminder` on one path and `holdout` on the other. The email comes after that step, and only on the reminder path.
+
+To compare the groups, the engineers build a <Term name="funnel" /> from `reminder_test_assigned` to `booking_completed`, give guests seven days to book, and break it down by `group`. Here's how the next 200 guests do:
 
 | Group | Guests | Booked within seven days |
 | --- | ---: | ---: |
 | Reminder | 100 | 8 |
-| No reminder | 100 | 8 |
+| Holdout | 100 | 8 |
 
-The guests without a reminder booked just as often. Without the holdout, those eight bookings would have looked like the reminder's work.
+The guests in the holdout booked just as often. Without them, the eight bookings in the other group would have looked like the reminder's work.
 
-So the engineers don't add a second reminder. They don't delete the first one yet either, because with 100 guests in each group, a difference of a few bookings can easily be chance. They let the test run until many more guests have gone through it, and watch how many people unsubscribe in the meantime. If the reminder still makes no difference by then, it goes.
+So the engineers don't add a second reminder. They don't turn off the first one yet either, because with 100 guests in each group, a difference of a few bookings can easily be chance. They decide that the reminder is worth sending if it gets 12 guests in 100 to book instead of 8. To spot a difference of that size, they need about 900 guests in each group, so they let the test run until then and keep an eye on unsubscribes. If the groups still look the same, they'll turn the reminder off.
 
-They'd never run this test on booking confirmations. Everyone who books needs one.
+They don't run tests like this on booking confirmations, because everyone who books needs one.
 
-## Plan a test for your own email
+## Pick your next step
 
-Pick a marketing email you already send, or one you've been meaning to. This prompt helps you plan the test with your own events, and it won't create or send anything.
+What to do next depends on what your product sends today:
+
+- If it sends receipts, invites, or password resets, [send one of them to yourself with PostHog](/docs/workflows/tutorials/first-transactional-email).
+- If people often start something and don't finish it, [build a reminder](/docs/workflows/automations/first-automation) that stops when they do.
+- If you already send a marketing email, plan a holdout for it. This prompt uses your own events, and it doesn't create or send anything:
 
 <Action />
-
-If you'd rather start with the campaign itself, [build your first automation](/docs/workflows/automations/first-automation) and add the holdout once it works.
 
 <LessonFooter>
 

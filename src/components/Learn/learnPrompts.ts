@@ -264,14 +264,14 @@ export const WORKFLOWS_PROMPTS: LearnPromptSet = {
     productHandle: 'workflows_emails',
     productName: 'Workflows',
     docsSlug: 'workflows',
-    focus: 'emails, like receipts, invites, and reminders, whichever tool sends them today',
+    focus: 'receipts, invites, reminders, and other emails, whichever tool sends them today',
     askFirst: true,
     chapterPrompts: [
         {
             title: 'Transactional email',
             prompt: `Teach me where to send a transactional email from in my own backend. Find one place where a customer expects an email from us, like a receipt or an invite, and show me two spots in the code where I could send it with PostHog. Have me work out which one would still send the email if the action itself failed.
 
-Then help me choose an idempotency key for that email. Test my choice against two cases: my code retries the same send, and the same customer does the same thing again tomorrow. If you can't see my code, make up a small booking app and use that.`,
+Then help me choose an idempotency key for that email. Test my choice against two cases: my code retries the same send, and the same customer does the same thing again tomorrow. If you can't see my code, make up a small booking app and use that. When I've got it, offer to add the send to my code and test it with an email to myself.`,
         },
         {
             title: 'Retries and delivery',
@@ -281,15 +281,17 @@ Then look at how my code sends email today. Show me what it does when a request 
         },
         {
             title: 'Marketing email',
-            prompt: `Teach me when to use a PostHog automation and when to use a broadcast, with a marketing email I'd like to send. An automation reacts to what each person does, and a broadcast goes to a whole audience once. Ask me what the email is for, and help me pick one.
+            prompt: `Teach me when to use a PostHog automation and when to use a broadcast, with a marketing email I'd like to send. An automation reacts to what each person does. A broadcast sends one email to a whole audience, either once or on a schedule. Ask me what the email is for, and help me pick one.
 
-If it's an automation, use my events to choose what starts it and what should stop it. Then walk three made-up people through a two-day wait: one who reaches the goal on the first day, one who unsubscribes, and one who does neither. Have me say who gets the email before you tell me, and explain which setting stops it for the others.`,
+If it's an automation, use my events to choose what starts it and what should stop it. Then walk four made-up people through a two-day wait: one who reaches the goal on the first day, one who unsubscribes, one who triggers it six times in an evening, and one who does nothing else. Have me say who gets an email, and how many, before you tell me which setting decides it.
+
+If it's a broadcast, help me describe the audience. Then give me three made-up customers and have me say who should get it. After that, walk me through what to check before it goes out: the audience size, the message category, the unsubscribe link, the send time, and a test email to myself.`,
         },
         {
             title: 'Holdouts',
             prompt: `Teach me how to find out whether a marketing email changes what people do. Start with a made-up campaign where many people open the email and some of them buy. Have me explain why that doesn't show that the email worked. Then show me how a holdout, a random group that doesn't get the email, answers the question.
 
-Then help me plan one for an email of mine: the random split, the event to capture on both paths, and the funnel that compares the groups. Use my event counts to tell me whether enough people would go through it to see a difference. Leave transactional email out of the test, because people need those.`,
+Then help me plan one for an email of mine: the random split, the event to capture on both paths, and the funnel that compares the groups. Ask me what the smallest improvement is that would make the email worth sending. Use that, my current conversion rate, and the number of people who would reach the split each week to estimate how long the test has to run, and tell me what you assumed. Leave transactional email out of the test, because people need those.`,
         },
     ],
 }

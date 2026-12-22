@@ -9,21 +9,21 @@ pocketGuideOrder: 2
 
 # Retries and delivery
 
-Twig's engineers can't tell what happened to Edgar's confirmation. Maybe PostHog never got the request. Or maybe it did, and only the answer got lost on the way back.
+A `network_error` means that Twig never got an answer. PostHog might not have received the request at all, or it might have queued the email before the connection dropped. Twig's engineers can't tell which.
 
-A wrong guess is annoying either way. If they send the email again and the first one did go out, Edgar gets two confirmations and wonders whether he paid twice. If they do nothing, he might drive to a cabin without knowing the address.
+If they send the email again and the first one did go out, Edgar gets two confirmations and wonders whether he paid twice. If they do nothing, he might not get one at all.
 
 ## Retry with the same key
 
-This is what the <Term name="idempotency key" /> is for. The engineers send the same request again with the same key, `booking-confirmation-B17`. If PostHog already has that email, it sends nothing new and returns the message ID of the first one. If the first request never arrived, the email goes out now. Edgar gets one confirmation either way, and nobody has to work out which of the two it was.
+This is what the <Term name="idempotency key" /> is for. The engineers send the same request again with the same key, `booking-confirmation-B17`. If PostHog already has that email, it sends nothing new and returns the message ID of the first one. If the first request never arrived, PostHog queues the email now. In both cases there's one confirmation, and the engineers get a message ID that they can follow.
 
-The PostHog SDKs do this for you. After a network error, they try again up to two times with the same key. If you also retry from your own code, like a job queue, finish within 7 days, because that's how long PostHog remembers a key.
+The PostHog SDKs already retry like this up to two times before they return an error. If you still get one, as Twig did, keep the booking and send the email again later from your own code, for example from a job queue. PostHog remembers a key for 7 days.
 
-It only works if the key belongs to the email. With a timestamp in the key, every retry looks like a new email, and Edgar gets all of them. With his account ID as the key, the first confirmation works, but when he books another stay the next day, PostHog sees a key it knows with different content and refuses the email with a `422` error. The booking ID avoids both problems.
+This only works if the key belongs to the email. With a timestamp in the key, every retry looks like a new email, and Edgar gets all of them. With his account ID as the key, the first confirmation works. But when he books another stay the next day, PostHog sees a key it knows with different content, and refuses the email with a `422` error. The booking ID avoids both problems.
 
 You can also look up an email by its key before you retry. Just don't read too much into a `404`. An email takes a few seconds to show up there, so a `404` doesn't prove that nothing was sent.
 
-To see what each choice does to Edgar's inbox, [play through the timeout yourself](/learn/workflows/live-playground).
+In the [email playground](/learn/workflows/live-playground), you can try each choice and see what Edgar gets.
 
 ## See where the email went
 
@@ -39,19 +39,23 @@ The retry worked, but Edgar still can't find his confirmation. The engineers ope
 
 | Status | What it means for Edgar's email |
 | --- | --- |
-| `queued` | PostHog has it and will send it. |
+| `queued` | It's waiting to go out. |
 | `sent` | PostHog handed it to the email provider. |
 | `delivered` | Edgar's mail server accepted it. |
+| `bounced` | His mail server refused it, for example because the address has a typo. |
+| `failed` | It wasn't sent, and the `reason` says why. |
 
-Edgar's email says `delivered`, and it's tempting to stop there and tell him it's in his inbox. But `delivered` only means that his mail server took it. It doesn't say which folder the email landed in, so the engineers ask him to check his spam, and there it is.
+Edgar's email says `delivered`, so it's tempting to tell him that it's in his inbox. But `delivered` only means that his mail server accepted the email. It doesn't say which folder it went to. The engineers ask him to check his spam, and there it is.
 
 ## Send one to yourself
 
-The quickest way to understand all this is to send an email to your own inbox. Until you verify a domain, PostHog sends from a test address that only reaches members of your organization, so you can't email a customer by accident.
-
-Once it arrives, send the same request again with the same key. You should get the same message ID back, and no second email.
+Until you verify a domain, PostHog sends from a test address that only reaches members of your organization, so you can't email a customer by accident. Send yourself an email, then run the same request again with the same key. You should get the same message ID back, and no second email.
 
 <CTA to="/docs/workflows/tutorials/first-transactional-email" external={false}>Send your first email</CTA>
+
+To email your customers, [verify your domain](/docs/workflows/domain). Your code stays the same.
+
+Edgar has his confirmation now. But other guests save a cabin and never book it, and Twig's engineers would like to remind them. They could write another background job for that, but PostHog already knows who saved a stay and who booked one.
 
 <LessonFooter nextLabel="Marketing email" nextHref="/learn/workflows/pocket-guide/reminders">
 
