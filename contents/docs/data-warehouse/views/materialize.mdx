@@ -203,4 +203,6 @@ A view that fails 5 times in a row is suspended and stops refreshing until you r
 
 - Views update on their cadence, not in real time. A dashboard that reads a view shows new data only after the view refreshes. See [how fresh is the data, really](/docs/data-warehouse/views/freshness#how-fresh-is-the-data-really).
 
+- You can send each row of a materialized view to a destination, like Slack or GitHub, every time the view refreshes. See [destinations triggered by a data warehouse table or view](/docs/data-pipelines/destinations/customizing-destinations#destinations-triggered-by-a-data-warehouse-table-or-view).
+
 - Materialization queries get more time than standard queries, but an inefficient query can still time out. A run's query stops after 10 minutes. PostHog tries a run up to 3 times before it marks the run as failed. A run that runs out of memory is not retried. See [a run timed out](/docs/data-warehouse/views/materialize-troubleshooting#a-run-timed-out).
