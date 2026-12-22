@@ -1,20 +1,67 @@
 import React from 'react'
-import { IconCheck, IconCode, IconLetter, IconSend, IconServer, IconShield, IconStack, IconX } from '@posthog/icons'
+import {
+    IconCheck,
+    IconCode,
+    IconLetter,
+    IconQuestion,
+    IconSend,
+    IconServer,
+    IconShield,
+    IconStack,
+    IconX,
+} from '@posthog/icons'
 import { MotionConfig, motion } from 'framer-motion'
+import { Popover } from 'components/UI/Popover'
 import { useId } from 'components/UI/utils'
 import Envelope from './Envelope'
 import { STOPS } from './simulation'
 import type { Frame, StopId, Tone } from './simulation'
 
-const STOP_DETAILS: Record<StopId, { name: string; note: string; Icon: React.ComponentType<{ className?: string }> }> =
-    {
-        twig: { name: "Twig's code", note: 'Asks for an email', Icon: IconCode },
-        checks: { name: 'Checks', note: 'Can it go out?', Icon: IconShield },
-        queue: { name: 'Queue', note: 'Waits its turn', Icon: IconStack },
-        provider: { name: 'Provider', note: 'Sends it on', Icon: IconSend },
-        server: { name: 'Mail server', note: 'Takes it, or not', Icon: IconServer },
-        inbox: { name: 'Mailbox', note: 'Inbox or spam', Icon: IconLetter },
-    }
+interface StopDetails {
+    name: string
+    note: string
+    help: string
+    Icon: React.ComponentType<{ className?: string }>
+}
+
+const STOP_DETAILS: Record<StopId, StopDetails> = {
+    twig: {
+        name: "Twig's code",
+        note: 'Asks for an email',
+        help: "Twig's server calls PostHog and gets a message ID or an error back. The connection can drop on the way there, or on the way back.",
+        Icon: IconCode,
+    },
+    checks: {
+        name: 'Checks',
+        note: 'Can it go out?',
+        help: "First, PostHog looks at the idempotency key, the name that Twig gives this email. If it knows the key, it sends nothing new. Then it checks if the address can get email, and if a mail server has refused it for good before. If something's wrong, Twig's code gets an error right away.",
+        Icon: IconShield,
+    },
+    queue: {
+        name: 'Queue',
+        note: 'Waits here',
+        help: "The email waits here until PostHog can hand it on. Twig's code already has its message ID. If the provider is busy, the email comes back here and PostHog tries again later.",
+        Icon: IconStack,
+    },
+    provider: {
+        name: 'Provider',
+        note: 'Sends it on',
+        help: 'PostHog sends its email through Amazon SES. SES takes the email and brings it to the guest\'s mail server. From here on, the status is "sent".',
+        Icon: IconSend,
+    },
+    server: {
+        name: 'Mail server',
+        note: 'Takes it, or not',
+        help: 'It receives the email for everyone at example.com. If it takes the email, the status is "delivered". If it refuses, the status is "bounced".',
+        Icon: IconServer,
+    },
+    inbox: {
+        name: 'Mailbox',
+        note: 'Inbox or spam',
+        help: 'This is where the guest looks for the email. It can also land in the spam folder. PostHog says "delivered" either way, because the mail server doesn\'t tell it which folder it picked.',
+        Icon: IconLetter,
+    },
+}
 
 const ENVELOPES: Record<Tone, { color: string; Icon: React.ComponentType<{ className?: string }> }> = {
     moving: { color: 'bg-orange text-black', Icon: Envelope },
@@ -66,14 +113,16 @@ function Stop({
     isLast,
     envelopeId,
     control,
+    showHelp,
 }: {
     id: StopId
     frame?: Frame
     isLast: boolean
     envelopeId: string
     control?: React.ReactNode
+    showHelp: boolean
 }): JSX.Element {
-    const { name, note, Icon } = STOP_DETAILS[id]
+    const { name, note, help, Icon } = STOP_DETAILS[id]
     const index = STOPS.indexOf(id)
     const heading = frame ? STOPS.indexOf(frame.at) : -1
     const reached = frame?.lostBefore ? heading - 1 : heading
@@ -84,7 +133,7 @@ function Stop({
     return (
         <li
             aria-current={envelope && !frame?.lostBefore ? 'step' : undefined}
-            className="relative m-0 flex min-w-0 flex-1 gap-3 py-2 @2xl:flex-col @2xl:items-center @2xl:gap-1.5 @2xl:pb-0 @2xl:pt-9 @2xl:text-center"
+            className="relative m-0 flex min-w-0 grow gap-3 py-2 @2xl:flex-col @2xl:items-center @2xl:gap-1.5 @2xl:pb-0 @2xl:pt-9 @2xl:text-center"
         >
             {index > 0 && <HalfRoad side="in" isTraveled={index <= reached} />}
             {!isLast && <HalfRoad side="out" isTraveled={index < reached} />}
@@ -109,7 +158,27 @@ function Stop({
             </div>
             <div className="min-w-0 flex-1 @2xl:w-full">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold leading-tight @2xl:justify-center">
-                    {name}
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                        {name}
+                        {showHelp && (
+                            <Popover
+                                openOnHover
+                                side="top"
+                                title={name}
+                                description={help}
+                                className="max-w-72"
+                                trigger={
+                                    <button
+                                        type="button"
+                                        aria-label={`About this step: ${name}`}
+                                        className="flex text-secondary hover:text-primary"
+                                    >
+                                        <IconQuestion className="size-4" />
+                                    </button>
+                                }
+                            />
+                        )}
+                    </span>
                     {envelope && frame?.label && <Chip tone={frame.tone}>{frame.label}</Chip>}
                     {answerLabel && (
                         <Chip tone={answer?.code ? 'bad' : 'good'} slideIn>
@@ -129,18 +198,20 @@ export default function EmailMap({
     endsAt = 'inbox',
     guest = 'Edgar',
     controls = {},
+    showHelp = false,
 }: {
     frame?: Frame
     endsAt?: 'queue' | 'inbox'
     guest?: string
     controls?: Partial<Record<StopId, React.ReactNode>>
+    showHelp?: boolean
 }): JSX.Element {
     const envelopeId = `email-${useId()}`
-    const zones: { name: string; width: number; stops: StopId[] }[] = [
-        { name: 'Twig', width: 1.25, stops: ['twig'] },
-        { name: 'PostHog', width: 1.8, stops: ['checks', 'queue'] },
-        { name: 'Amazon SES', width: 0.95, stops: ['provider'] },
-        { name: guest, width: 2.25, stops: ['server', 'inbox'] },
+    const zones: { name: string; size: string; stops: StopId[] }[] = [
+        { name: 'Twig', size: '@2xl:[flex:2_1_176px]', stops: ['twig'] },
+        { name: 'PostHog', size: '@2xl:[flex:2_1_176px]', stops: ['checks', 'queue'] },
+        { name: 'Amazon SES', size: '@2xl:[flex:1_1_104px]', stops: ['provider'] },
+        { name: guest, size: '@2xl:[flex:1_1_204px]', stops: ['server', 'inbox'] },
     ]
     const visibleZones = endsAt === 'queue' ? zones.slice(0, 2) : zones
 
@@ -148,11 +219,10 @@ export default function EmailMap({
         <MotionConfig reducedMotion="user" transition={{ type: 'spring', duration: 0.8, bounce: 0.15 }}>
             <motion.div layoutRoot className="@container relative">
                 <ol className="m-0 flex list-none flex-col gap-3 p-0 @2xl:flex-row @2xl:gap-2">
-                    {visibleZones.map(({ name, width, stops }) => (
+                    {visibleZones.map(({ name, size, stops }) => (
                         <li
                             key={name}
-                            className="relative m-0 min-w-0 rounded border border-primary bg-primary p-2 pt-1.5"
-                            style={{ flex: `${width} 1 0%` }}
+                            className={`relative m-0 min-w-0 rounded border border-primary bg-primary p-2 pt-1.5 ${size}`}
                         >
                             <div className="pl-12 text-xs font-bold text-secondary @2xl:pl-0">{name}</div>
                             <ol className="m-0 flex list-none flex-col p-0 @2xl:flex-row">
@@ -163,10 +233,14 @@ export default function EmailMap({
                                         frame={frame}
                                         isLast={id === endsAt}
                                         envelopeId={envelopeId}
-                                        control={controls[id]}
+                                        control={id === 'inbox' ? undefined : controls[id]}
+                                        showHelp={showHelp}
                                     />
                                 ))}
                             </ol>
+                            {stops.includes('inbox') && controls.inbox && (
+                                <div className="pl-12 @2xl:pl-0 @2xl:pt-2">{controls.inbox}</div>
+                            )}
                         </li>
                     ))}
                 </ol>

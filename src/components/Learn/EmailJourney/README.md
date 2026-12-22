@@ -7,7 +7,7 @@ A simulation of one `posthog.emails.send()` call. The reader follows a booking c
 | `simulation.ts` | `send()` takes what PostHog remembers, a request, and the state of the road. It returns one frame per step. It has no React code |
 | `tasks.ts` | The five playground tasks: their text, what was sent before each one, where it starts, the solution that **Show me** runs, and the check that it's solved |
 | `useJourney.ts` | Plays the frames one after the other, lets the reader step through them, and sends the analytics events |
-| `EmailMap.tsx` | The picture of the road with the envelope on it. `endsAt="queue"` shows only the part that Twig's code can see. `controls` puts a menu at a stop |
+| `EmailMap.tsx` | The picture of the road with the envelope on it. `endsAt="queue"` shows only the part that Twig's code can see. `controls` puts buttons at a stop, and `showHelp` adds a (?) that explains it |
 | `Panels.tsx` | What the code gets, what the Log says, what the guest has, and the text of the current step |
 | `figures.tsx` | The figures for the pocket guide chapters and the Workflows hub |
 | `EmailPlayground.tsx` | The `/learn/workflows/live-playground` page |

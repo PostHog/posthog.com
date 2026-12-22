@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { IconCheckCircle, IconPlay, IconRefresh } from '@posthog/icons'
+import { ToggleGroup } from 'components/RadixUI/ToggleGroup'
 import { Select } from 'components/UI/Select'
 import Figure from '../Figure'
 import EmailMap from './EmailMap'
@@ -28,7 +29,7 @@ const KEYS: Options<Code['key']> = [
     { value: 'time', label: '${Date.now()}' },
 ]
 const CONNECTIONS: Options<Road['connection']> = [
-    { value: 'works', label: 'Connected' },
+    { value: 'works', label: 'Online' },
     { value: 'request-lost', label: 'Request lost' },
     { value: 'answer-lost', label: 'Answer lost' },
 ]
@@ -71,15 +72,18 @@ function CodeMenu<T extends string>({
     )
 }
 
-function RoadMenu<T extends string>({ label, value, options, onChange }: MenuProps<T>): JSX.Element {
+function RoadToggle<T extends string>({ label, value, options, onChange }: MenuProps<T>): JSX.Element {
     return (
-        <Select<T>
-            aria-label={label}
+        <ToggleGroup
+            title={label}
+            hideTitle
             size="sm"
-            value={value}
             options={options}
-            onValueChange={(next) => next && onChange(next)}
-            className={`w-40 min-w-0 @2xl:w-full ${value === 'works' ? '' : '!border-red text-red'}`}
+            value={value}
+            onValueChange={(next) => onChange(next as T)}
+            className={`max-w-xs @2xl:max-w-none ${
+                value === 'works' ? '' : '!border-red [&_[data-state=on]]:text-red'
+            }`}
         />
     )
 }
@@ -254,13 +258,14 @@ export default function EmailPlayground(): JSX.Element {
                     </div>
                     <StepBar
                         journey={journey}
-                        idle="Run the code to send an email. The menus in the picture break things."
+                        idle="Run the code to send an email. The buttons in the picture break things."
                     />
                     <EmailMap
                         frame={frame}
+                        showHelp
                         controls={{
                             twig: (
-                                <RoadMenu
+                                <RoadToggle
                                     label="Connection to PostHog"
                                     value={road.connection}
                                     options={CONNECTIONS}
@@ -268,7 +273,7 @@ export default function EmailPlayground(): JSX.Element {
                                 />
                             ),
                             provider: (
-                                <RoadMenu
+                                <RoadToggle
                                     label="Email provider"
                                     value={road.provider}
                                     options={PROVIDERS}
@@ -276,7 +281,7 @@ export default function EmailPlayground(): JSX.Element {
                                 />
                             ),
                             inbox: (
-                                <RoadMenu
+                                <RoadToggle
                                     label="Edgar's mailbox"
                                     value={road.mailbox}
                                     options={MAILBOXES}
