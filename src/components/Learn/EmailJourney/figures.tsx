@@ -85,6 +85,7 @@ export function EmailLostFigure({ retry = false }: { retry?: boolean }): JSX.Ele
     const [connection, setConnection] = useState<keyof typeof LOST_ON_THE_WAY>(retry ? 'answer-lost' : 'request-lost')
     const [step, setStep] = useState<'send' | 'retry' | 'start-over'>('send')
 
+    const isBusy = journey.isPlaying || (step === 'retry' && !journey.isDone)
     const sendAgain = (key: string): void => {
         journey.run({ ...SECOND_STAY, key }, OPEN_ROAD)
         setStep('start-over')
@@ -134,7 +135,7 @@ export function EmailLostFigure({ retry = false }: { retry?: boolean }): JSX.Ele
                 <JourneyButton
                     variant={step === 'start-over' ? 'secondary' : 'primary'}
                     icon={step === 'send' ? <IconPlay /> : undefined}
-                    isBusy={step === 'retry' ? !journey.isDone : journey.isPlaying}
+                    isBusy={isBusy}
                     onClick={primary.onClick}
                 >
                     {primary.label}
@@ -142,7 +143,7 @@ export function EmailLostFigure({ retry = false }: { retry?: boolean }): JSX.Ele
                 {retry && step !== 'send' && (
                     <JourneyButton
                         variant="secondary"
-                        isBusy={step === 'start-over' || !journey.isDone}
+                        isBusy={isBusy || step === 'start-over'}
                         onClick={() => sendAgain(`${KEY}-2`)}
                     >
                         Try again with a new key
