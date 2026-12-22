@@ -192,6 +192,8 @@ These SDK versions read the cap from that header: `posthog-python` 8.18.0+, `pos
 - Sends an event that's over the limit without its content: `$ai_input`, `$ai_output`, `$ai_output_choices`, `$ai_input_state`, `$ai_output_state`, and `$ai_tools`. The event gets `$ai_content_removal_reason` set to `event_too_large`, and `$ai_event_bytes_before_removal` with its size before the content was removed. The SDK drops the event only if it's still over the limit without that content.
 - Sends an event once more without its content if PostHog refuses it for its size, with an `ai_event_too_big` result or a `413` response to a request that held only that event.
 
+Earlier versions of these SDKs drop an AI event over 8MB before sending it.
+
 To set your own limit, use `capture_ai_max_event_bytes` in Python and Rust, `CaptureAIMaxEventBytes` in Go, or `captureAiMaxEventBytes` in the other SDKs. It accepts 1 to 48,000,000. Until PostHog reports your project's cap, the SDK uses this value, even above 12,000,000. After that, the SDK uses the lower of this value and the cap, and warns you once if this value is higher.
 
 If you send AI events through a [reverse proxy](/docs/advanced/proxy), it has to pass the `PostHog-Max-Event-Bytes` header through and accept request bodies of at least 52,800,000 bytes on `/i/v1/ai/events`. See the [proxy reference](/docs/advanced/proxy/proxy-reference#checklist).
