@@ -348,6 +348,18 @@ export const TERMS = {
         description: 'Every event in PostHog has a distinct ID – a unique identifier that groups events together.',
         slug: '/docs/data/persons',
     },
+    'transactional email': {
+        title: 'Transactional email',
+        description:
+            'An email that one person expects because of something they did, like a receipt or a password reset. People can’t opt out of it.',
+        slug: '/docs/workflows/concepts/marketing-vs-transactional',
+    },
+    'idempotency key': {
+        title: 'Idempotency key',
+        description:
+            'A name you give to one email. If you send the same request again with the same key within 7 days, PostHog returns the first result and doesn’t send the email twice.',
+        slug: '/docs/workflows/transactional/retries-and-errors',
+    },
     'release condition': {
         title: 'Release conditions',
         description:

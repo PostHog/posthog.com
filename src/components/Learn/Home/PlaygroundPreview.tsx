@@ -1,6 +1,5 @@
 import React from 'react'
 import CloudinaryImage from 'components/CloudinaryImage'
-import Link from 'components/Link'
 import OSButton from 'components/OSButton'
 import usePostHog from 'hooks/usePostHog'
 import { TWIG_URL } from '../../../constants'
@@ -9,7 +8,7 @@ import { handOffToTwig } from '../learnTracking'
 const TWIG_PLAYGROUND_SCREENSHOT =
     'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/twig_playground_3cbc146b4b.jpg'
 
-/** The Playground section of the Learn home: what Twig is, one link to it, and a preview of Twig with its PostHog panel. */
+/** The Playground section of the Learn home: what Twig is, one link to it, a preview of Twig with its PostHog panel, and the Workflows email playground. */
 export default function PlaygroundPreview(): JSX.Element {
     const posthog = usePostHog()
     const exploreTwig = (event: React.MouseEvent) => {
@@ -36,13 +35,6 @@ export default function PlaygroundPreview(): JSX.Element {
                 >
                     Explore Twig
                 </OSButton>
-                <p className="mb-0 mt-4">
-                    A guest booked a stay, but the confirmation email is missing.{' '}
-                    <Link className="font-semibold underline" to="/learn/workflows/live-playground">
-                        Would you send it again? Try the Workflows email playground
-                    </Link>
-                    .
-                </p>
             </div>
             <figure className="m-0 mt-5 overflow-hidden rounded-md border border-primary bg-accent">
                 <div aria-hidden="true" className="flex items-center gap-2 border-b border-primary px-3 py-2">
@@ -66,6 +58,29 @@ export default function PlaygroundPreview(): JSX.Element {
                     />
                 </div>
             </figure>
+            <div className="mt-10 max-w-xl">
+                <h2 className="m-0 text-xl font-bold">Find a missing email</h2>
+                <p className="mb-0 mt-1 text-secondary">
+                    A guest on Twig booked a stay and never got the confirmation. Decide what to do next, and see what
+                    lands in his inbox. No real email gets sent.
+                </p>
+                <OSButton
+                    asLink
+                    to="/learn/workflows/live-playground"
+                    variant="primary"
+                    size="md"
+                    onClick={() =>
+                        posthog?.capture('learn_resource_selected', {
+                            resource: 'workflows_playground',
+                            option: 'open_playground',
+                            surface: 'learn_home',
+                        })
+                    }
+                    className="mt-4"
+                >
+                    Open the email playground
+                </OSButton>
+            </div>
         </section>
     )
 }

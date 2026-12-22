@@ -264,24 +264,32 @@ export const WORKFLOWS_PROMPTS: LearnPromptSet = {
     productHandle: 'workflows_emails',
     productName: 'Workflows',
     docsSlug: 'workflows',
-    focus: 'transactional emails, delivery problems, and marketing campaigns',
+    focus: 'emails, like receipts, invites, and reminders, whichever tool sends them today',
     askFirst: true,
     chapterPrompts: [
         {
-            title: 'Where should my app send a transactional email?',
-            prompt: `Find an action in my backend where someone expects an email, like a receipt or an invite. Show me two possible places to send it with PostHog. Ask me which one would still send if the action failed. Trace the successful path to a saved record and help me choose an idempotency key. Test my choice against a retry and a second purchase or invitation by the same person. Use a fictional booking if you can't see my code. Don't change files, show credentials, or send anything.`,
+            title: 'Transactional email',
+            prompt: `Teach me where to send a transactional email from in my own backend. Find one place where a customer expects an email from us, like a receipt or an invite, and show me two spots in the code where I could send it with PostHog. Have me work out which one would still send the email if the action itself failed.
+
+Then help me choose an idempotency key for that email. Test my choice against two cases: my code retries the same send, and the same customer does the same thing again tomorrow. If you can't see my code, make up a small booking app and use that.`,
         },
         {
-            title: 'Did my email get delivered?',
-            prompt: `Teach me to investigate a missing transactional email in PostHog. Simulate a timeout after my server asks PostHog to send a confirmation. Ask what I'd check before retrying. Reveal one clue at a time, including a status lookup that briefly returns 404, a queued message, and a delivery event. Ask what each proves. Show me where to check the Transactional Log myself. Use fictional messages only. Don't read recipient details, change anything, or send email.`,
+            title: 'Retries and delivery',
+            prompt: `Teach me how to find out what happened to a transactional email that a customer says never arrived. Make up the customer and the email, and start with a request to PostHog that timed out, so I don't know whether it was sent. Give me one clue at a time, including a lookup by idempotency key that returns 404 at first, an email that's queued, and one that's delivered. For each clue, have me say what it proves and what it doesn't.
+
+Then look at how my code sends email today. Show me what it does when a request times out, and whether a customer could get the same email twice. Last, show me where to find a real email in the Transactional Log, but don't read anyone's messages yourself.`,
         },
         {
-            title: 'Who should skip my marketing reminder?',
-            prompt: `Use my event names to pick a start event and a goal for a PostHog email automation. If you can't find a pair, use a guest saving a stay and then booking it. Walk three fictional people through a two-day wait. One reaches the goal early, one opts out, and one stays eligible. Ask me to predict each path. Explain what the goal exit, marketing category, and frequency cap each prevent. Keep this in chat. Don't create, enable, or send anything.`,
+            title: 'Marketing email',
+            prompt: `Teach me when to use a PostHog automation and when to use a broadcast, with a marketing email I'd like to send. An automation reacts to what each person does, and a broadcast goes to a whole audience once. Ask me what the email is for, and help me pick one.
+
+If it's an automation, use my events to choose what starts it and what should stop it. Then walk three made-up people through a two-day wait: one who reaches the goal on the first day, one who unsubscribes, and one who does neither. Have me say who gets the email before you tell me, and explain which setting stops it for the others.`,
         },
         {
-            title: 'Did my campaign change what people did?',
-            prompt: `Ask me about a marketing email I want to send. Help me decide between a one-off PostHog broadcast and an automation that reacts to each person's behavior. Ask me who should be excluded and which product event would count as success. For a reminder automation, use fictional data to show how to randomly hold back the reminder for some eligible people. Compare both groups over the same period and ask why comparing clickers with everyone else could mislead me. Never withhold a required transactional email. Don't create a campaign, change my project, or contact anyone.`,
+            title: 'Holdouts',
+            prompt: `Teach me how to find out whether a marketing email changes what people do. Start with a made-up campaign where many people open the email and some of them buy. Have me explain why that doesn't show that the email worked. Then show me how a holdout, a random group that doesn't get the email, answers the question.
+
+Then help me plan one for an email of mine: the random split, the event to capture on both paths, and the funnel that compares the groups. Use my event counts to tell me whether enough people would go through it to see a difference. Leave transactional email out of the test, because people need those.`,
         },
     ],
 }

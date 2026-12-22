@@ -156,7 +156,7 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
         id: 'workflows',
         title: 'Workflows',
         description:
-            'Send a booking confirmation from your backend, trace a missing email, and test whether a reminder brings guests back.',
+            'Send email with PostHog: a booking confirmation from your own backend, and a reminder that stops when the guest books.',
         token: 'teal',
         volume: 9,
         docsProduct: 'workflows',

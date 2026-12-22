@@ -1,40 +1,50 @@
 ---
-title: Did the reminder earn its place?
-shortTitle: Measuring impact
-subtitle: Compare bookings with and without a marketing reminder.
+title: Test a campaign with a holdout
+shortTitle: Holdouts
+subtitle: Find out whether a marketing email changes what people do.
 pocketGuideOrder: 4
+pocketGuideCta:
+  kind: prompt
+  label: Plan it with PostHog AI
+  prompt: Help me plan a holdout test for one of my marketing emails. Look at the events in this project and suggest one that should start the email and one that should count as success. Then describe the automation step by step, including the trigger, the wait, the random split, and the event to capture on both paths before the email. Tell me how many people would go through it each week, and whether that's enough to see a difference. Describe the funnel I'd use to compare the two groups. Don't create, turn on, or send anything.
 ---
 
 <RightPage>
 
-# Did the reminder earn its place?
+# Test a campaign with a holdout
 
-Twig sent 100 reminders. Forty guests opened the email. Eight of the 100 booked within a week. Would you keep the campaign?
+Twig's reminder has gone out to 100 guests. Forty of them opened it, and eight booked a stay within a week. For one automated email, that looks pretty good.
 
-Twig needs to know how many guests would have booked without a reminder. Comparing people who opened the email with people who ignored it won't tell us. The people most excited about a trip might be more likely to do both.
+But everyone who got it had already saved a stay, and some of them were going to book anyway. It doesn't help to compare the guests who opened the email with the ones who ignored it, because people who are excited about a trip are more likely to open the email and to book. The engineers need to know what similar guests do without a reminder.
 
-## Give the reminder a fair test
+## Leave some guests out
 
-At the end of the wait, Twig uses a [cohort branch](/tutorials/workflows-ab-testing) to split eligible guests at random. One group gets the reminder. The other gets no reminder. Both groups still get every booking confirmation.
+A group that doesn't get the email on purpose is called a **holdout**. After the wait, the engineers add a [cohort branch](/tutorials/workflows-ab-testing), a step that splits guests at random. Half of them get the reminder, and the other half get nothing. (This has nothing to do with the cohorts you save in PostHog to filter insights. It only splits people inside this automation.)
 
-Twig records the group assignment on both paths before the email step. In PostHog, the team builds a funnel from that assignment event to `booking_completed` within seven days, broken down by group.
+Right after the split, a step on each path captures an event with the name of the guest's group. The engineers use that event to start a <Term name="funnel" /> that ends with `booking_completed` within seven days, and break it down by group. Here's how the next 200 guests do:
 
-| Simulated group | Guests assigned | Guests who booked |
+| Group | Guests | Booked within seven days |
 | --- | ---: | ---: |
 | Reminder | 100 | 8 |
 | No reminder | 100 | 8 |
 
-Both groups booked at 8%. The observed difference is zero. With so few bookings, the team could still miss a useful improvement or a drop. They keep the test limited and watch unsubscribes alongside bookings before expanding it.
+The guests without a reminder booked just as often. Without the holdout, those eight bookings would have looked like the reminder's work.
 
-## Try this in your product
+So the engineers don't add a second reminder. They don't delete the first one yet either, because with 100 guests in each group, a difference of a few bookings can easily be chance. They let the test run until many more guests have gone through it, and watch how many people unsubscribe in the meantime. If the reminder still makes no difference by then, it goes.
 
-Pick one action that should end a campaign. [Build a draft automation](/docs/workflows/automations/first-automation), then trace the paths for someone who completes that action early, someone who opts out, and someone who still needs help. Only the last person should get a reminder.
+They'd never run this test on booking confirmations. Everyone who books needs one.
 
-[Ask your agent](/learn/workflows/agent-prompts-and-mcp) to walk through those cases with your own event names before you enable anything.
+## Plan a test for your own email
+
+Pick a marketing email you already send, or one you've been meaning to. This prompt helps you plan the test with your own events, and it won't create or send anything.
+
+<Action />
+
+If you'd rather start with the campaign itself, [build your first automation](/docs/workflows/automations/first-automation) and add the holdout once it works.
 
 <LessonFooter>
 
-<a href="/docs/workflows/metrics">Email results</a> · <a href="/docs/workflows/email/engagement-events">Email engagement events</a> · <a href="/docs/workflows/tutorials/first-broadcast">Test a broadcast draft</a>
+<a href="/docs/workflows/metrics">Email results</a> · <a href="/docs/workflows/email/engagement-events">Email engagement events</a> · <a href="/learn/workflows/agent-prompts-and-mcp">Prompts for your agent</a>
 
 </LessonFooter>
 

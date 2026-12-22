@@ -6,95 +6,96 @@ import { ToggleGroup } from 'components/RadixUI/ToggleGroup'
 
 const steps = [
     {
-        title: 'Two guests, one stay',
+        title: 'Pick the right moment',
         situation:
-            'Edgar and another guest both click “Book stay” on Twig for the same dates. Only Edgar gets the booking.',
+            'Edgar and another guest both click “Book stay” on Twig. Edgar’s booking goes through, and the other guest’s request fails.',
         question: 'When should Twig ask PostHog to send a confirmation?',
         options: [
             {
                 value: 'click',
                 label: 'On click',
                 explanation:
-                    'Both clicks would trigger an email. That’s two confirmations for one stay. Imagine meeting the other guest at the front door. Try the other trigger.',
+                    'Both guests would get a confirmation, but only Edgar has a booking. The other guest might pack a bag for a stay that doesn’t exist. Try the other option.',
             },
             {
                 value: 'saved',
                 label: 'After the booking is saved',
                 explanation:
-                    'Only Edgar has a confirmed booking. Twig can send the email from its backend as soon as it saves that booking.',
+                    'Only Edgar gets the email, because only his booking exists. Twig sends it from its backend as soon as the booking is saved.',
             },
         ],
         next: 'Send confirmation',
     },
     {
-        title: 'Booking B17',
+        title: 'Handle a timeout',
         situation:
-            'Twig tried to send Edgar’s confirmation, but the request timed out. The request included an idempotency key, booking-confirmation-B17, so PostHog can recognize a retry.',
+            'Twig asks PostHog to send Edgar’s confirmation, with the idempotency key booking-confirmation-B17. The request times out, so nobody knows whether PostHog got it.',
         question: 'Edgar’s inbox is empty. What would you do next?',
         options: [
             {
                 value: 'lookup',
                 label: 'Look up the key',
                 explanation:
-                    'One confirmation. The original request reached PostHog. Looking up the key finds the message ID. An early lookup can return 404 while the status is still updating.',
+                    'This time you find the message, so PostHog did get the request. It isn’t a safe test, though. In the first few seconds a lookup can return a 404 for an email that was sent. Retrying with the same key works either way.',
             },
             {
                 value: 'retry',
                 label: 'Retry with the same key',
                 explanation:
-                    'Same message ID. PostHog recognized the same key and identical email. For seven days after acceptance, that retry returns the original result.',
+                    'This is the one to pick. PostHog already has an email with this key, so it sends nothing new and returns the first message ID. If the first request had never arrived, this one would have sent the email.',
             },
             {
                 value: 'duplicate',
                 label: 'Retry with a new key',
                 explanation:
-                    'Two confirmations. PostHog had already queued the first email. The new key made the retry look like a different email. Edgar might think he booked twice.',
+                    'PostHog did get the first request, and the new key makes this one look like a different email. Edgar gets two confirmations and wonders whether he paid twice.',
             },
         ],
         next: 'Check delivery',
     },
     {
-        title: 'The Transactional Log',
-        situation: 'A minute later, Edgar still can’t find a confirmation. You check the message status in PostHog.',
+        title: 'Read the status',
+        situation:
+            'A minute later, Edgar still can’t find a confirmation, so you look at the Transactional Log in PostHog.',
         question: 'What can you tell Edgar about the email?',
         options: [
             {
                 value: 'inbox',
                 label: 'It reached the inbox',
-                explanation: 'The receiving server decides where the email goes. In this case, Edgar finds it in spam.',
+                explanation:
+                    'The status can’t tell you that. Edgar’s mail server accepted the email and then put it in his spam folder.',
             },
             {
                 value: 'server',
                 label: 'The mail server accepted it',
                 explanation:
-                    'Exactly. Delivery can’t tell you which folder the email landed in or whether Edgar read it. He finds it in spam.',
+                    'That’s all “delivered” means. It doesn’t say which folder the email went to, so you ask Edgar to check his spam, and there it is.',
             },
         ],
         next: 'Next booking',
     },
     {
-        title: 'Booking B18',
+        title: 'Send the next confirmation',
         situation:
-            'Tomorrow Edgar books a second stay. He’s unsubscribed from all marketing. Twig has a confirmation and an offer for his next trip.',
+            'The next day, Edgar books a second stay, B18. He’s unsubscribed from Twig’s marketing, and someone wants to add an offer to his confirmation.',
         question: 'Which request should Twig send?',
         options: [
             {
                 value: 'reuse',
                 label: 'Reuse the B17 key',
                 explanation:
-                    'Different booking, different email. The B17 key is still valid. PostHog returns a 422 error because the email changed.',
+                    'PostHog still knows the B17 key, and the email that comes with it is different now. It returns a 422 error and sends nothing.',
             },
             {
                 value: 'offer',
                 label: 'New key and an offer',
-                explanation:
-                    'The new key is right, but the offer is marketing. Leave it out. Edgar opted out of promotions.',
+                explanation: 'The new key is right, but the offer is marketing, and Edgar unsubscribed from that.',
             },
             {
                 value: 'confirmation',
                 label: 'New key, confirmation only',
                 explanation:
-                    'Use booking-confirmation-B18. Edgar still needs this transactional email. A marketing opt-out allows it, though a hard bounce would block it.',
+                    'A new booking gets a new key, booking-confirmation-B18. Edgar’s unsubscribe only covers marketing, so his confirmation still goes out.',
             },
         ],
     },
@@ -115,12 +116,15 @@ export default function WorkflowsPlayground(): JSX.Element {
     return (
         <LearnPage
             productHandle="workflows_emails"
-            title="Would you send it again? – Workflows playground – PostHog"
-            description="Try three ways to handle a timeout when sending a transactional email with PostHog."
+            title="Find a missing email – Workflows playground – PostHog"
+            description="Send a booking confirmation, lose the response, and decide what to do next. A simulation of transactional email with PostHog."
         >
             <div className="not-prose max-w-3xl">
-                <h1 className="mt-0 mb-2 text-2xl font-bold">Would you send it again?</h1>
-                <p>Simulate a booking confirmation with PostHog Workflows. No email leaves this page.</p>
+                <h1 className="mt-0 mb-2 text-2xl font-bold">Find a missing email</h1>
+                <p>
+                    Edgar booked a stay on Twig, and his confirmation never showed up. Decide what Twig’s engineers
+                    should do. No real email gets sent.
+                </p>
                 <div className="my-5 rounded-lg border border-primary bg-primary p-4 @lg/reader-content:p-6">
                     <div className="flex items-center justify-between gap-3">
                         <span className="text-sm text-secondary">
@@ -163,7 +167,7 @@ export default function WorkflowsPlayground(): JSX.Element {
                 </Link>
                 {' · '}
                 <Link className="font-semibold underline" to="/learn/workflows/pocket-guide/reminders">
-                    Try a marketing campaign
+                    Read about marketing email
                 </Link>
             </div>
         </LearnPage>

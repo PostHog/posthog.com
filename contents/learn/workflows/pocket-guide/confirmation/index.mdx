@@ -1,37 +1,46 @@
 ---
-title: When should Twig send a confirmation?
-shortTitle: Booking confirmations
-subtitle: Choose the moment your app can safely send a transactional email.
+title: Send a transactional email
+shortTitle: Transactional email
+subtitle: Send a booking confirmation from your backend, at the right moment.
 pocketGuideOrder: 1
 ---
 
 <RightPage>
 
-# When should Twig send a confirmation?
+# Send a transactional email
 
-Edgar turned off marketing emails from [Twig](https://twig.com) last week. Today he books a weekend away. He wants the address, the dates, and proof that the place is his. He doesn't want "Three more stays you might like."
+Edgar has found a cabin for the weekend on [Twig](https://twig.com) and clicks **Book stay**. Now he wants an email with the address and the dates, so he knows the place is really his.
 
-Which of those emails would he miss if it never came?
+He also unsubscribed from Twig's marketing last week, but that doesn't get in the way here. A booking confirmation is a <Term name="transactional email" />: Edgar gets it because of something he did, and he needs it even if he never wants to read a newsletter again. An email with "three more stays you might like" is marketing, and his unsubscribe covers that. Twig's engineers keep the two apart, so the confirmation doesn't recommend anything.
 
-The confirmation is a **transactional email**. Twig owes it to Edgar because he booked a stay. The recommendations are **marketing**. Twig leaves them out of the confirmation and respects his decision to unsubscribe.
+## Send it after the booking is saved
 
-## Two clicks, one booking
-
-Try **Book stay** in the simulation below. Compare Edgar's successful request with the next guest's failed request. When do you have enough evidence to send a confirmation?
+The easiest place to send the email from is the **Book stay** button, but a click only shows that someone tried to book. In this simulation, Edgar's booking goes through, and then another visitor's request fails:
 
 <BookingStepsFigure />
 
-Both guests clicked the same button. Only Edgar got a booking. If Twig sent the email on click, the second guest might turn up at a house someone else booked.
+If the click sent the email, the second visitor would get a confirmation for a stay they never booked. So the engineers send it from Twig's backend, right after the booking is saved in the database:
 
-Twig's backend saves the confirmed booking, then asks PostHog to [send the confirmation from code](/docs/workflows/transactional/send-from-code). The server keeps the secret key. It passes Edgar's `distinctId` so the email appears alongside his product activity in PostHog.
+```js
+const { data, error } = await posthog.emails.send({
+    to: booking.guestEmail,
+    templateKey: "booking-confirmation",
+    subject: "Your stay is confirmed",
+    html: confirmationHtml,
+    distinctId: booking.guestId,
+    idempotencyKey: `booking-confirmation-${booking.id}`,
+})
+```
 
-Twig also sends an `idempotencyKey`, a name for this particular email. For booking B17, that's `booking-confirmation-B17`.
+The `distinctId` tells PostHog that this email belongs to Edgar. It shows up next to everything else he does on Twig, so the engineers can later see whether he opened it and what he did next.
 
-Then the request times out. Edgar has a booking, Twig has no reply from PostHog, and his inbox is empty. Would you send it again?
+The `idempotencyKey` is a name for this one email. Edgar's booking has the ID B17, so his key is `booking-confirmation-B17`. While everything works, you won't notice it's there.
 
-<LessonFooter nextLabel="Find the missing email" nextHref="/learn/workflows/pocket-guide/delivery">
+Then, on Edgar's booking, something doesn't work. The booking is saved, but the request to PostHog times out before an answer comes back.
 
-<a href="/docs/workflows/concepts/marketing-vs-transactional">Marketing vs. transactional email</a> · <a href="/learn/product-analytics/pocket-guide/trends-and-funnels">Twig's booking funnel</a>
+<LessonFooter nextLabel="Retries and delivery" nextHref="/learn/workflows/pocket-guide/delivery">
+
+<a href="/docs/workflows/transactional/send-from-code">Send email from your code</a> · <a href="/docs/workflows/concepts/marketing-vs-transactional">Marketing vs. transactional email</a> · <a href="/learn/product-analytics/pocket-guide/trends-and-funnels">Twig's booking funnel</a>
 
 </LessonFooter>
 
