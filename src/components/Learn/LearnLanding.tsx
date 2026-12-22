@@ -50,7 +50,7 @@ interface LearnLandingPlayground {
     /** Place the figure below the introduction so both replay panels have room. */
     fullWidth?: boolean
     /** For a hub with its own playground: replaces the introduction to Twig and the link to it. */
-    ownPlayground?: { heading: string; text: string; to: string; label: string }
+    ownPlayground?: { heading: string; text: string; label: string }
 }
 
 /** Short Twig preview for the Learn overview. */
@@ -59,9 +59,11 @@ function LearnByDoingPreview({
     caption,
     fullWidth = false,
     ownPlayground,
+    learnUrl,
     onExploreTwig,
     onOpenPlayground,
 }: LearnLandingPlayground & {
+    learnUrl: string
     onExploreTwig: (event: React.MouseEvent) => void
     onOpenPlayground: () => void
 }): JSX.Element {
@@ -84,7 +86,13 @@ function LearnByDoingPreview({
                         'Twig is a real website with a live playground for learning PostHog and exploring real code.'}
                 </p>
                 {ownPlayground ? (
-                    <OSButton asLink to={ownPlayground.to} variant="primary" size="md" onClick={onOpenPlayground}>
+                    <OSButton
+                        asLink
+                        to={`${learnUrl}/live-playground`}
+                        variant="primary"
+                        size="md"
+                        onClick={onOpenPlayground}
+                    >
                         {ownPlayground.label}
                     </OSButton>
                 ) : (
@@ -278,6 +286,7 @@ export default function LearnLanding({
                 >
                     <LearnByDoingPreview
                         {...playground}
+                        learnUrl={learnUrl}
                         onOpenPlayground={() => selectResource('playground', 'open_playground')}
                         onExploreTwig={(event) => {
                             selectResource('twig', 'explore_twig')

@@ -12,7 +12,6 @@ const WorkflowsLearnLanding = (props: LearnLandingProps): JSX.Element => (
             ownPlayground: {
                 heading: 'Find a missing email.',
                 text: 'Edgar booked a stay on Twig, our example vacation rental site. Twig asked PostHog to send his confirmation, and the request timed out. PostHog may or may not have it. Each email has a key, which PostHog uses to recognize an email it already has.',
-                to: '/learn/workflows/live-playground',
                 label: 'Open the email playground',
             },
         }}

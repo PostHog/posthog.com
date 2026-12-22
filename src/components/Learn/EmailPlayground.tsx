@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { IconCheckCircle, IconLetter, IconPlay, IconWarning } from '@posthog/icons'
 import OSButton from 'components/OSButton'
+import { Choicebox } from 'components/UI/Choicebox'
 import { useId } from 'components/UI/utils'
 import Figure from './Figure'
 import { SectionIntro } from './LivePlaygroundPage'
@@ -152,29 +153,6 @@ function Result({
     )
 }
 
-function ChoiceButton({
-    isPressed,
-    onClick,
-    children,
-}: {
-    isPressed: boolean
-    onClick: () => void
-    children: React.ReactNode
-}): JSX.Element {
-    return (
-        <button
-            type="button"
-            aria-pressed={isPressed}
-            onClick={onClick}
-            className={`rounded border px-3 py-2 text-left text-sm font-semibold leading-snug text-primary hover:border-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange ${
-                isPressed ? 'border-orange bg-orange/10' : 'border-primary bg-primary'
-            }`}
-        >
-            {children}
-        </button>
-    )
-}
-
 /** Runs one choice in both situations, side by side. */
 function TwoSituations({
     exercise,
@@ -199,20 +177,15 @@ function TwoSituations({
             <p id={labelId} className="m-0 mb-2 font-semibold">
                 {label}
             </p>
-            <div role="group" aria-labelledby={labelId} className="grid gap-2 @xl:grid-cols-3">
-                {choices.map(({ id, label: choiceLabel }) => (
-                    <ChoiceButton
-                        key={id}
-                        isPressed={id === choiceId}
-                        onClick={() => {
-                            setChoiceId(id)
-                            captureChoice(exercise, id)
-                        }}
-                    >
-                        {choiceLabel}
-                    </ChoiceButton>
-                ))}
-            </div>
+            <Choicebox
+                aria-labelledby={labelId}
+                options={choices.map(({ id, label: choiceLabel }) => ({ value: id, label: choiceLabel }))}
+                onValueChange={(id: string) => {
+                    setChoiceId(id)
+                    captureChoice(exercise, id)
+                }}
+                className={() => '@sm:grid-cols-1 @xl:grid-cols-3'}
+            />
             <div aria-live="polite" className="mt-4 grid gap-3 @xl:grid-cols-2">
                 {situations.map((situation, index) => {
                     const outcome = choice?.outcomes[index]
@@ -278,12 +251,12 @@ export function TimeoutExercise(): JSX.Element {
 }
 
 const REPLIES = [
-    { id: 'spam', label: 'Ask about the spam folder' },
-    { id: 'address', label: 'Ask if the address is right' },
-    { id: 'resend', label: 'Send another copy to the same address' },
+    { value: 'spam', label: 'Ask about the spam folder' },
+    { value: 'address', label: 'Ask if the address is right' },
+    { value: 'resend', label: 'Send another copy to the same address' },
 ] as const
 
-type Reply = (typeof REPLIES)[number]['id']
+type Reply = (typeof REPLIES)[number]['value']
 
 const GUESTS: {
     name: string
@@ -342,20 +315,15 @@ function StatusExercise(): JSX.Element {
                                 </span>
                             </h3>
                             <p className="m-0 text-sm">{clue}</p>
-                            <div role="group" aria-label={`What to do for ${name}`} className="grid gap-2">
-                                {REPLIES.map(({ id, label }) => (
-                                    <ChoiceButton
-                                        key={id}
-                                        isPressed={id === reply}
-                                        onClick={() => {
-                                            setReplies({ ...replies, [name]: id })
-                                            captureChoice(`status_${status}`, id)
-                                        }}
-                                    >
-                                        {label}
-                                    </ChoiceButton>
-                                ))}
-                            </div>
+                            <Choicebox
+                                aria-label={`What to do for ${name}`}
+                                options={REPLIES}
+                                onValueChange={(id: string) => {
+                                    setReplies({ ...replies, [name]: id as Reply })
+                                    captureChoice(`status_${status}`, id)
+                                }}
+                                className={() => '@sm:grid-cols-1'}
+                            />
                             <div aria-live="polite">
                                 {reply && (
                                     <Result
