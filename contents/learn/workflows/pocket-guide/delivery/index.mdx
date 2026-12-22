@@ -19,11 +19,9 @@ The engineers send the same request again, with the same <Term name="idempotency
 
 After a network error, the PostHog SDKs already [retry](/docs/workflows/transactional/retries-and-errors#what-to-retry) up to two times with the same key. If you still get `network_error`, as Twig did, keep the booking and put the same request in a job queue, with the same key and the same content. PostHog remembers a key for 7 days. After that, a retry could send a second email.
 
-This only works if the key belongs to the email. With a timestamp in the key, every retry looks like a new email, and Edgar gets all of them. With his account ID as the key, the first confirmation works. But when he books another stay the next day, PostHog sees a key it knows with different content, and refuses the email with a `422` error. The booking ID avoids both problems.
+This only works if every email has its own key and keeps it on each retry. With a timestamp in the key, every retry looks like a new email, and Edgar gets all of them. With his account ID as the key, the first confirmation works. But when he books another stay the next day, PostHog sees a key it knows with different content, and refuses the email with a `422` error. The booking ID avoids both problems.
 
 You don't have to find out first whether the email went out. You can [look it up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key), but the lookup can miss an email for the first few seconds, so a `404` doesn't prove that nothing was sent.
-
-In the [email playground](/learn/workflows/live-playground), you can try each choice and see what Edgar gets.
 
 ## See where the email went
 
@@ -42,10 +40,10 @@ The retry worked, but Edgar still can't find his confirmation. The engineers ope
 | `queued` | It's waiting to go out. |
 | `sent` | PostHog handed it to the email provider. |
 | `delivered` | Edgar's mail server accepted it. |
-| `bounced` | His mail server refused it, for example because the address has a typo. |
+| `bounced` | His mail server refused it. A `hard` bounce is permanent, for example because the address has a typo. A `soft` one is temporary, for example because his mailbox is full. |
 | `failed` | It wasn't sent, and the `reason` says why. |
 
-Edgar's email says `delivered`, so it's tempting to tell him that it's in his inbox. But `delivered` only means that his mail server accepted the email. It doesn't say which folder it went to. The engineers ask him to check his spam, and there it is.
+Edgar's email says `delivered`, so it's tempting to tell him that it's in his inbox. But `delivered` only means that his mail server accepted the email. It doesn't say which folder it went to. The engineers ask him to check his spam, and there it is. If other guests found theirs in spam, too, the engineers would check the [DNS records](/docs/workflows/domain#the-dns-records) of Twig's domain next.
 
 ## Send one to yourself
 

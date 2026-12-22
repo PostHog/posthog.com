@@ -25,7 +25,13 @@ Twig's test starts at the end of the two-day wait, because guests who have booke
 
 On both paths, the next step captures an event called `reminder_test_assigned`. Its `group` property is `reminder` on one path and `holdout` on the other. The email comes after that step, and only on the reminder path. That way, both groups are counted at the same point, even if PostHog skips an email because the guest has unsubscribed.
 
-To compare the groups, the engineers build a <Term name="funnel" /> from `reminder_test_assigned` to `booking_completed`, give guests seven days to book, and break it down by `group`. Here's how the next 200 guests do:
+To compare the groups, the engineers build a <Term name="funnel" /> from `reminder_test_assigned` to `booking_completed`, give guests seven days to book, and break it down by `group`.
+
+Before the test starts, they also agree on what would make the reminder worth sending: at least four more bookings for every 100 guests. To tell 12 bookings in 100 apart from 8, they need about 900 guests in each group, according to a sample size calculator with the usual settings (80% power and a 5% significance level).
+
+## Read the first results
+
+Here's how the first 200 guests do:
 
 | Group | Guests | Booked within seven days |
 | --- | ---: | ---: |
@@ -34,9 +40,9 @@ To compare the groups, the engineers build a <Term name="funnel" /> from `remind
 
 The guests in the holdout booked just as often. Without them, the eight bookings in the other group would have looked like the reminder's work.
 
-That's no reason to add a second reminder. It isn't enough to turn off the first one either, because with 100 guests in each group, a few bookings more or less can easily be chance.
+That's no reason to add a second reminder. It isn't enough to turn off the first one either, because with 100 guests in each group, a few bookings more or less can easily be chance. So the test keeps running until each group has 900.
 
-The engineers decide that the reminder is worth sending if it gets 12 guests in 100 to book instead of 8. They put both numbers into a sample size calculator, and with the usual settings (80% power and a 5% significance level) it asks for about 900 guests in each group. So the test keeps running. Once the last of those guests has had seven days to book, the engineers will compare the groups again and check how many people unsubscribed. If the reminder still makes no difference, they'll turn it off.
+Once the last of those guests has had seven days to book, the engineers will compare the groups again and check how many people unsubscribed. If the reminder doesn't bring in the extra bookings, they'll turn it off.
 
 ## Pick your next step
 

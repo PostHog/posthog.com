@@ -41,7 +41,7 @@ The guest who books on Tuesday now leaves the automation that day. The one who s
 
 PostHog knows that a saved stay and a booking came from the same guest because Twig sends both events with the same guest ID. It can't check whether they're about the same stay. That's fine here, because someone who just booked a beach house doesn't need a nudge about a cabin.
 
-The reminder goes to the address in the guest's PostHog profile, which Twig [sets as a property](/docs/workflows/installation/quick-start#capture-events-from-your-app) called `email`. The engineers test the email step, and then they click **Enable**.
+The reminder goes to the address in the guest's PostHog profile, which Twig [sets as a property](/docs/workflows/installation/quick-start#capture-events-from-your-app) called `email`.
 
 ## Treat it as marketing
 
@@ -49,13 +49,15 @@ Saving a stay triggers the reminder, just as booking one triggers the confirmati
 
 In the email step, Twig picks a marketing category and adds an unsubscribe link. Before each send, PostHog checks [whether the guest has opted out](/docs/workflows/sending-rules) and, if you've set a frequency cap, how many marketing emails they've had recently. If someone saves a stay and unsubscribes the next morning, their reminder never goes out.
 
+With the category and the link in place, the engineers test the email step and click **Enable**.
+
 ## Use a broadcast for news
 
 Next month, Twig opens its first stays by the sea. The announcement should go out on a Thursday morning, no matter when each guest last used Twig. That's a job for a [broadcast](/docs/workflows/tutorials/first-broadcast), which sends one email to a whole audience, either once or on a schedule, like every Monday.
 
 The engineers pick the guests who signed up for destination news, and PostHog estimates how many that is. They choose a marketing category, write the email with an unsubscribe link, and send themselves a test to check it. Then they schedule it for Thursday, and PostHog checks the list again right before it sends.
 
-Broadcasts only go out from a domain you've verified. A new project's [daily limit](/docs/workflows/reference/limits#sending-tiers) can be as low as 100 emails, so look yours up in the **Reputation** tab before you plan a launch around one.
+Broadcasts only go out from a domain you've verified. New projects also start with a [daily sending limit](/docs/workflows/reference/limits#sending-tiers), which grows as you send, as long as few of your emails bounce or get reported as spam. Look it up before you plan a launch around a broadcast.
 
 <LessonFooter nextLabel="Holdouts" nextHref="/learn/workflows/pocket-guide/holdout">
 
