@@ -50,6 +50,9 @@ export const beforeSend = (event) => {
 
   event.properties = filterProperties(event.properties || {});
 
+  // Skip GeoIP location enrichment for this event
+  event.properties.$geoip_disable = true;
+
   // Person properties, only on events that set them
   if (event.$set) {
     event.$set = filterProperties(event.$set);
@@ -95,7 +98,7 @@ PostHog will use the client IP address found during an event capture request if 
 
 ![PostHog privacy settings showing the IP data capture configuration section with the Discard client IP data toggle](https://res.cloudinary.com/dmukukwp6/image/upload/web_redact_properties_discard_ip_72862087ab.png)
 
-PostHog still receives the IP with each request, so the [GeoIP transformation](/docs/data-pipelines/transformations/template-geoip) still adds location properties and the [bot detection transformation](/docs/data-pipelines/transformations/template-bot-detection) still uses it before the IP is dropped. To stop location enrichment, disable the GeoIP transformation in your project. To stop bot detection from checking the IP, disable the bot detection transformation too. See [IP data capture](/docs/privacy/data-collection#ip-data-capture) for details.
+PostHog still receives the IP with each request, so the [GeoIP transformation](/docs/data-pipelines/transformations/template-geoip) still adds location properties and the [bot detection transformation](/docs/data-pipelines/transformations/template-bot-detection) still uses it before the IP is dropped. The `beforeSend` function above sets `$geoip_disable` on every event, so GeoIP skips them. To stop location enrichment for events from other sources too, disable the GeoIP transformation in your project. To stop bot detection from checking the IP, disable the bot detection transformation. See [IP data capture](/docs/privacy/data-collection#ip-data-capture) for details.
 
 ## More privacy controls
 
