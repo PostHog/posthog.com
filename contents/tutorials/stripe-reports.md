@@ -84,7 +84,7 @@ To do this, we'll rely on the `stripe.invoice` table. Make sure to set `customer
 
 Next, we can copy that series to create another but modify it to aggregate by property value average of `amount_paid`. 
 
-Finally, we use formula mode to divide the amount by 100 and then multiply by the number of users with `(B/100)*A`. You can set the currency unit and likely want to change the graph to the last 180 days grouped by month.
+Finally, we use formula mode to divide the amount by 100 and then multiply by the number of users with `(B/100)*A`. You can set the currency unit and likely want to change the graph to the last 180 days grouped by month. As with gross revenue, add a breakdown by `currency` if you charge in more than one.
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/stripe_reports_invoiced_0116dbbad6.png"
@@ -136,6 +136,8 @@ ORDER BY current_mrr DESC
 
 This multiplies each price by its quantity, so a 10-seat plan counts 10 times, and converts daily, weekly, quarterly, and yearly prices to a monthly amount. It leaves out trials and metered prices, which don't have a fixed amount. It also doesn't subtract discounts, so it can be higher than what Stripe shows. Each currency gets its own row and dividing by 100 converts cents to dollars (skip this for zero-decimal currencies like JPY).
 
+If you pause payment collection on some subscriptions, like test accounts, add `AND pause_collection IS NULL` after the `status` filter to leave them out.
+
 > **Why can't we get a rolling MRR?** The `stripe.subscription` table only holds the current state of each subscription. It shows when a subscription started (`start_date`) and ended (`ended_at`), but not how its price or quantity changed in between. If a customer upgraded in September, the table only shows the new plan. To estimate MRR over time, count each subscription as active from `start_date` to `ended_at` at its current price. To see what customers actually paid each month, use the [monthly invoiced revenue](#monthly-invoiced-revenue) insight above.
 
 ### Revenue churn
@@ -147,7 +149,7 @@ To do this, we write SQL to query both the `stripe.invoice` and `stripe.subscrip
 ```sql
 with 
     recent_invoices as (
-        select customer_id, amount_paid, created_at 
+        select customer_id, currency, amount_paid, created_at 
         from stripe.invoice 
         where created_at >= now() - INTERVAL 30 day
         and status = 'paid'
@@ -157,10 +159,13 @@ with
         from stripe.subscription
         where status in ('active', 'trialing', 'past_due')
     )
-select sum(recent_invoices.amount_paid)/100
+select
+    recent_invoices.currency as currency,
+    sum(recent_invoices.amount_paid) / 100 as churned_revenue
 from recent_invoices
 LEFT JOIN subscribed_customers on subscribed_customers.customer_id = recent_invoices.customer_id
 where subscribed_customers.customer_id IS NULL
+group by currency
 ```
 
 ### Revenue growth rate
@@ -202,6 +207,8 @@ FROM mrr_with_growth
 WHERE previous_mrr_avg > 0
 ORDER BY month
 ```
+
+This adds all currencies together. If you charge in more than one, add `AND currency = 'usd'` (or your main currency) to the first `WHERE`.
 
 The nice part about this is that we can still visualize the query data as a graph by choosing the line chart option below the query and then choosing month as the X-axis and MRR growth as the Y-axis.
 
