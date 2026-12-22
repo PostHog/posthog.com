@@ -26,7 +26,7 @@ const cleanTitle = (html: string) =>
 
 const isCompanySection = (title: string) => COMPANY_SECTION_TITLES.includes(title.toLowerCase())
 
-export const parseJobDescription = (html = ''): JobDescriptionSection[] => {
+export const parseJobDescription = (html: string): JobDescriptionSection[] => {
     const sections = Array.from(html.matchAll(SECTION)).map(([, heading, body]) => ({
         title: cleanTitle(heading),
         html: cleanHtml(body),

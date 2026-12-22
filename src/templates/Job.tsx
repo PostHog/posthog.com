@@ -354,7 +354,7 @@ export default function Job({
                 location={`Remote${locations?.length > 0 ? ` (${locations.join(', ')})` : ''}`}
                 timezone={timezone}
                 salaryRole={sfBenchmark[salaryRole] ? salaryRole : undefined}
-                sections={parseJobDescription(html)}
+                sections={parseJobDescription(html ?? '')}
                 gitHubIssues={gitHubIssues}
                 mission={mission?.body}
                 objectives={!multipleTeams && showObjectives ? objectives?.body : undefined}

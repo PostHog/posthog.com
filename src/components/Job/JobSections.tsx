@@ -181,8 +181,8 @@ export const TeamObjectives = ({ mission, objectives }: { mission?: string; obje
 
 export const AccommodationNote = () => (
     <p>
-        If you have a disability, please let us know if there's any way we can make the interview process better for
-        you. We're happy to accommodate!
+        If you have a disability, or need any accommodations or adjustments, please let us know how we can make the
+        interview process better for you. We're happy to help!
     </p>
 )
 
