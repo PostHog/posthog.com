@@ -597,6 +597,11 @@
             "statusCode": 301
         },
         {
+            "source": "/learn/workflows/live-playground",
+            "destination": "/learn/workflows/live-playground/twig",
+            "statusCode": 301
+        },
+        {
             "source": "/pocket-guides/ai-observability/prompts-and-offline-evaluations",
             "destination": "/learn/ai-observability/pocket-guide/offline-evaluations",
             "permanent": true

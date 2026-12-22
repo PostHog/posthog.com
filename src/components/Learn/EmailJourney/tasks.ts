@@ -22,73 +22,94 @@ const CONFIRMED: Setup = { code: FIRST_CODE, road: OPEN_ROAD }
 const ANSWER_LOST: Setup = { code: SECOND_STAY, road: { ...OPEN_ROAD, connection: 'answer-lost' } }
 const SENT_TWICE: Setup = { code: TIME_KEY, road: OPEN_ROAD }
 
-interface Task {
-    title: string
-    hint: string
-    learned: string
+export type Control = keyof Code | keyof Road
+
+export interface Step {
+    name: string
+    context: string
+    goal: string
+    controls: Control[]
     sent: Setup[]
     start: Setup
+}
+
+interface Task extends Step {
+    learned: string
     solution: Setup
     isSolvedBy: (last: Frame) => boolean
 }
 
-const isAbout = ({ answer, world: { log } }: Frame, { booking }: Code): boolean =>
-    (log.find(({ id }) => id === answer?.id) ?? lastOf(log))?.booking === booking
-
 export const TASKS: Task[] = [
     {
-        title: 'Get Edgar his confirmation.',
-        hint: 'Everything works. Run the code and watch.',
+        name: 'Send it',
+        context: 'Edgar just booked a cabin.',
+        goal: "Run the code, and follow Edgar's confirmation to his inbox.",
         learned:
-            "Twig's code got its answer while the email was still in the queue. An ID means that PostHog has the email, not that Edgar does.",
+            "Twig's code got a message ID while the email was still in the queue. The ID means that PostHog has the email, not that Edgar does.",
+        controls: [],
         sent: [],
         start: CONFIRMED,
         solution: CONFIRMED,
         isSolvedBy: ({ at, answer }) => at === 'inbox' && Boolean(answer?.id),
     },
     {
-        title: 'Make the code fail while Edgar still gets his email.',
-        hint: "Edgar has booked a beach house, so the code now sends B18. The email has to get through, but Twig's code must not hear about it. Look at the buttons under Twig's code.",
+        name: 'Lose the answer',
+        context: 'Edgar booked a beach house, too, so the code now sends B18.',
+        goal: "Break the connection so that Edgar gets the email, but Twig's code gets an error.",
         learned:
-            "The code sees network_error, and PostHog sees a delivered email. From Twig's side, that looks the same as a request that never arrived.",
+            "If the request had been lost, Twig's code would see the same network_error. It can't tell if Edgar got his email.",
+        controls: ['connection'],
         sent: [CONFIRMED],
         start: { code: SECOND_STAY, road: OPEN_ROAD },
         solution: ANSWER_LOST,
-        isSolvedBy: (last) =>
-            last.at === 'inbox' && last.answer?.code === 'network_error' && isAbout(last, SECOND_STAY),
+        isSolvedBy: ({ at, answer }) => at === 'inbox' && answer?.code === 'network_error',
     },
     {
-        title: 'Fix the connection and send that email again. Edgar should still have only one copy.',
-        hint: "Leave the code as it is. The first try used this same key, booking-confirmation-B18, so PostHog can tell that it's the same email.",
+        name: 'Try again',
+        context: "Twig can't tell if Edgar got that email, so it sends it again with the same key.",
+        goal: 'Fix the connection and run the code. Edgar should still have only one copy.',
         learned:
-            "That's why Twig puts a key on the first try. If PostHog has the email, a retry does nothing. If it doesn't, the email goes out now.",
+            "PostHog knew the key, so it sent nothing new. If the first try hadn't arrived, the email would have gone out now.",
+        controls: ['connection'],
         sent: [CONFIRMED, ANSWER_LOST],
         start: ANSWER_LOST,
         solution: { code: SECOND_STAY, road: OPEN_ROAD },
-        isSolvedBy: (last) => Boolean(last.answer?.replayed) && isAbout(last, SECOND_STAY),
+        isSolvedBy: ({ answer }) => Boolean(answer?.replayed),
     },
     {
-        title: 'Now send him that same email a second time.',
-        hint: 'What in the code would make a retry look like a new email?',
+        name: 'Change the key',
+        context: 'With the same key, a retry sends nothing new.',
+        goal: 'Change the key so that Edgar gets a second copy.',
         learned:
-            "You changed the key, so PostHog saw a new email. A key with the time in it does that on every retry. A key with the guest's ID never changes, so PostHog would refuse Edgar's next stay. Build it from the booking's ID.",
+            "To PostHog, a new key is a new email. That's why Twig builds the key from the booking's ID, which is the same on every retry.",
+        controls: ['key'],
         sent: [CONFIRMED, ANSWER_LOST],
         start: { code: SECOND_STAY, road: OPEN_ROAD },
         solution: SENT_TWICE,
-        isSolvedBy: (last) => last.at === 'inbox' && isAbout(last, SECOND_STAY),
+        isSolvedBy: ({ at }) => at === 'inbox',
     },
     {
-        title: 'Get an ID back for an email that Edgar never receives.',
-        hint: "Edgar has booked a lake house, B19. PostHog has to accept the email, and Edgar's side has to refuse it.",
+        name: 'Bounce it',
+        context: 'Edgar booked a lake house, so the code now sends B19.',
+        goal: 'Get a message ID for an email that Edgar never receives.',
         learned:
-            "Twig's code can't see the bounce, because it happens after the answer. Look in PostHog's Log, or ask for the status with posthog.emails.get(id).",
+            "The email bounced after PostHog had answered, so Twig's code doesn't know about it. PostHog's Log does.",
+        controls: ['to', 'mailbox'],
         sent: [CONFIRMED, ANSWER_LOST, SENT_TWICE],
         start: { code: THIRD_STAY, road: OPEN_ROAD },
         solution: { code: { ...THIRD_STAY, to: 'edgra@example.com' }, road: OPEN_ROAD },
-        isSolvedBy: (last) =>
-            last.at === 'server' && last.tone === 'bad' && Boolean(last.answer?.id) && isAbout(last, THIRD_STAY),
+        isSolvedBy: ({ at, tone, answer }) => at === 'server' && tone === 'bad' && Boolean(answer?.id),
     },
 ]
+
+export const FREE_PLAY: Step = {
+    name: 'Free play',
+    context: 'Now you can change everything, and PostHog remembers what you sent.',
+    goal: 'Break something, and see who notices.',
+    controls: ['booking', 'to', 'key', 'connection', 'provider', 'mailbox'],
+    sent: [],
+    start: CONFIRMED,
+}
 
 const FIRST_SECOND = 1767000000
 
@@ -97,7 +118,7 @@ export function requestFor({ booking, to, key }: Code, { log }: World): SendRequ
     return { to, booking, key: `booking-confirmation-${suffix}` }
 }
 
-export function worldBefore({ sent }: Task): World {
+export function worldBefore({ sent }: Step): World {
     return sent.reduce(
         (world, { code, road }) => lastOf(send(world, requestFor(code, world), road))?.world ?? world,
         EMPTY_WORLD

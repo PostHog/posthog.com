@@ -1,15 +1,17 @@
 import React, { useEffect, useState } from 'react'
-import { IconCheckCircle, IconPlay, IconRefresh } from '@posthog/icons'
+import { IconArrowRight, IconCheck, IconCheckCircle, IconPlay, IconRefresh } from '@posthog/icons'
 import { ToggleGroup } from 'components/RadixUI/ToggleGroup'
 import { Select } from 'components/UI/Select'
 import Figure from '../Figure'
 import EmailMap from './EmailMap'
 import { CodeResult, JourneyButton, Log, Mailbox, Panel, StepBar } from './Panels'
 import { lastOf } from './simulation'
-import type { Road, World } from './simulation'
-import { TASKS, requestFor, worldBefore } from './tasks'
-import type { Code, Setup } from './tasks'
+import type { Road } from './simulation'
+import { FREE_PLAY, TASKS, requestFor, worldBefore } from './tasks'
+import type { Code, Control, Setup } from './tasks'
 import { useJourney } from './useJourney'
+
+const STEPS = [...TASKS, FREE_PLAY]
 
 type Options<T extends string> = { value: T; label: string }[]
 
@@ -55,18 +57,23 @@ function CodeMenu<T extends string>({
     value,
     options,
     onChange,
+    isFixed,
     after,
-}: MenuProps<T> & { after: string }): JSX.Element {
+}: MenuProps<T> & { isFixed: boolean; after: string }): JSX.Element {
     return (
         <span className="inline-flex min-w-0 items-center">
-            <Select<T>
-                aria-label={label}
-                size="sm"
-                value={value}
-                options={options}
-                onValueChange={(next) => next && onChange(next)}
-                className="min-w-0 border-dashed !border-orange font-code text-[13px]"
-            />
+            {isFixed ? (
+                options.find((option) => option.value === value)?.label
+            ) : (
+                <Select<T>
+                    aria-label={label}
+                    size="sm"
+                    value={value}
+                    options={options}
+                    onValueChange={(next) => next && onChange(next)}
+                    className="min-w-0 border-dashed !border-orange font-code text-[13px]"
+                />
+            )}
             {after}
         </span>
     )
@@ -96,103 +103,91 @@ function CodeLine({ indented, children }: { indented?: boolean; children: React.
     )
 }
 
-function TaskCard({
-    index,
+function StepList({
+    current,
     solved,
     onSelect,
-    onShow,
-    isBusy,
 }: {
-    index: number
+    current: number
     solved: number[]
     onSelect: (index: number) => void
-    onShow: () => void
-    isBusy: boolean
 }): JSX.Element {
-    const { title, hint, learned } = TASKS[index]
-    const isSolved = solved.includes(index)
-    const colorOf = (task: number): string => {
-        if (solved.includes(task)) return 'bg-green'
-        return task === index ? 'bg-orange' : 'bg-border'
+    const colorOf = (index: number): string => {
+        if (index === current) return 'border-orange bg-orange/10'
+        return solved.includes(index) ? 'border-green text-green' : 'border-primary'
     }
     return (
-        <section className="mt-6 rounded border border-primary bg-primary p-4" aria-label="Task">
-            <div className="mb-1 flex items-center gap-2">
-                {TASKS.map((task, i) => (
-                    <button
-                        key={task.title}
-                        type="button"
-                        aria-label={`Task ${i + 1} of ${TASKS.length}${solved.includes(i) ? ', solved' : ''}`}
-                        aria-current={i === index}
-                        onClick={() => onSelect(i)}
-                        className="py-1.5"
-                    >
-                        <span className={`block h-1.5 w-8 rounded-full ${colorOf(i)}`} />
-                    </button>
-                ))}
-            </div>
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0 flex-1 basis-72" aria-live="polite">
-                    <h2 className="m-0 text-lg font-bold leading-snug">
-                        {isSolved && <IconCheckCircle className="mr-1.5 inline size-5 text-green" />}
-                        {title}
-                    </h2>
-                    <p className="m-0 mt-1 text-[15px] leading-relaxed">{isSolved ? learned : hint}</p>
-                </div>
-                {(!isSolved || index < TASKS.length - 1) && (
-                    <JourneyButton
-                        variant={isSolved ? 'primary' : 'secondary'}
-                        isBusy={isBusy}
-                        onClick={isSolved ? () => onSelect(index + 1) : onShow}
-                    >
-                        {isSolved ? 'Next' : 'Show me'}
-                    </JourneyButton>
-                )}
-            </div>
-        </section>
+        <ol className="m-0 flex list-none items-center gap-1.5 border-b border-primary p-0 pb-3" aria-label="Steps">
+            {STEPS.map(({ name }, index) => (
+                <React.Fragment key={name}>
+                    {index > 0 && <li aria-hidden="true" className="m-0 h-px min-w-1 flex-1 bg-border" />}
+                    <li className="m-0">
+                        <button
+                            type="button"
+                            aria-label={`Step ${index + 1} of ${STEPS.length}: ${name}${
+                                solved.includes(index) ? ', solved' : ''
+                            }`}
+                            aria-current={index === current ? 'step' : undefined}
+                            onClick={() => onSelect(index)}
+                            className={`flex items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold hover:text-primary ${
+                                index === current ? 'text-primary' : 'text-secondary'
+                            }`}
+                        >
+                            <span
+                                className={`flex size-6 shrink-0 items-center justify-center rounded-md border border-b-4 text-sm font-bold ${colorOf(
+                                    index
+                                )}`}
+                            >
+                                {solved.includes(index) ? <IconCheck className="size-4" /> : index + 1}
+                            </span>
+                            <span className={index === current ? 'hidden @md:inline' : 'hidden @2xl:inline'}>
+                                {name}
+                            </span>
+                        </button>
+                    </li>
+                </React.Fragment>
+            ))}
+        </ol>
     )
 }
 
 export default function EmailPlayground(): JSX.Element {
     const [code, setCode] = useState<Code>(TASKS[0].start.code)
     const [road, setRoad] = useState<Road>(TASKS[0].start.road)
-    const [task, setTask] = useState(0)
+    const [current, setCurrent] = useState(0)
     const [solved, setSolved] = useState<number[]>([])
     const journey = useJourney('playground')
     const { frames, frame, isDone, isPlaying } = journey
-    const worldAtStart = worldBefore(TASKS[task])
+    const step = STEPS[current]
+    const task = TASKS[current]
+    const isSolved = solved.includes(current)
+    const worldAtStart = worldBefore(step)
     const world = frame?.world ?? worldAtStart
+    const isFixed = (control: Control): boolean => !step.controls.includes(control)
 
     useEffect(() => {
         const last = lastOf(frames)
-        if (!isDone || !last || solved.includes(task) || !TASKS[task].isSolvedBy(last)) return
-        setSolved([...solved, task])
-        window.posthog?.capture('learn_playground_interaction', { action: 'email_task_solved', task: task + 1 })
+        if (!isDone || !last || isSolved || !task?.isSolvedBy(last)) return
+        setSolved([...solved, current])
+        window.posthog?.capture('learn_playground_interaction', { action: 'email_task_solved', task: current + 1 })
     }, [isDone, frames])
 
     const setUp = ({ code, road }: Setup): void => {
         setCode(code)
         setRoad(road)
     }
-    const openTask = (index: number): void => {
-        setTask(index)
-        setUp(TASKS[index].start)
+    const openStep = (index: number): void => {
+        setCurrent(index)
+        setUp(STEPS[index].start)
         journey.clear()
     }
-    const startOver = (): void => {
-        setSolved(solved.filter((index) => index !== task))
-        openTask(task)
-    }
-    const run = ({ code, road }: Setup, before: World): void => {
+    const run = ({ code, road }: Setup): void => {
+        const before = (!task && lastOf(frames)?.world) || worldAtStart
         journey.run(requestFor(code, before), road, { before })
     }
-    const runCode = (): void => {
-        const lastWorld = solved.includes(task) ? lastOf(frames)?.world : undefined
-        run({ code, road }, lastWorld ?? worldAtStart)
-    }
     const showSolution = (): void => {
-        setUp(TASKS[task].solution)
-        run(TASKS[task].solution, worldAtStart)
+        setUp(task.solution)
+        run(task.solution)
     }
 
     return (
@@ -202,12 +197,34 @@ export default function EmailPlayground(): JSX.Element {
                 <h1 className="m-0 text-2xl font-bold">Follow an email</h1>
             </div>
             <p className="m-0 leading-relaxed">
-                This is the road from Twig's code to Edgar's inbox. Send an email down it, break something, and see who
-                notices. No real email gets sent, and every try at a task starts fresh.
+                Edgar books his stays on Twig, our example vacation rental site, and Twig's code emails him each
+                confirmation through PostHog. Follow one to his inbox. Then break things on the way, and see who
+                notices. It's a simulation, so no real email gets sent.
             </p>
-            <TaskCard index={task} solved={solved} onSelect={openTask} onShow={showSolution} isBusy={isPlaying} />
             <Figure>
                 <div className="flex flex-col gap-4">
+                    <StepList current={current} solved={solved} onSelect={openStep} />
+                    <div className="flex min-h-20 flex-wrap items-center justify-between gap-3">
+                        <div className="min-w-0 flex-1 basis-72" aria-live="polite">
+                            {!isSolved && <p className="m-0 text-[15px] leading-relaxed">{step.context}</p>}
+                            <h2 className="m-0 text-lg font-bold leading-snug">
+                                {isSolved && <IconCheckCircle className="mr-1.5 inline size-5 text-green" />}
+                                {step.goal}
+                            </h2>
+                            {isSolved && <p className="m-0 mt-1 text-[15px] leading-relaxed">{task.learned}</p>}
+                        </div>
+                        {isSolved && (
+                            <JourneyButton
+                                variant="primary"
+                                icon={<IconArrowRight />}
+                                iconPosition="right"
+                                isBusy={isPlaying}
+                                onClick={() => openStep(current + 1)}
+                            >
+                                Next step
+                            </JourneyButton>
+                        )}
+                    </div>
                     <div className="rounded border border-primary bg-primary p-3 font-code text-[13px]">
                         <CodeLine>
                             {'const booking = { id: '}
@@ -215,6 +232,7 @@ export default function EmailPlayground(): JSX.Element {
                                 label="Booking"
                                 value={code.booking}
                                 options={BOOKINGS}
+                                isFixed={isFixed('booking')}
                                 onChange={(booking) => setCode({ ...code, booking })}
                                 after=","
                             />
@@ -227,6 +245,7 @@ export default function EmailPlayground(): JSX.Element {
                                 label="Address"
                                 value={code.to}
                                 options={ADDRESSES}
+                                isFixed={isFixed('to')}
                                 onChange={(to) => setCode({ ...code, to })}
                                 after=","
                             />
@@ -237,42 +256,52 @@ export default function EmailPlayground(): JSX.Element {
                                 label="End of the idempotency key"
                                 value={code.key}
                                 options={KEYS}
+                                isFixed={isFixed('key')}
                                 onChange={(key) => setCode({ ...code, key })}
                                 after="`,"
                             />
                         </CodeLine>
-                        <CodeLine indented>
-                            {'...confirmation, '}
-                            <span className="text-secondary">{'// subject, HTML, and template key'}</span>
-                        </CodeLine>
+                        <CodeLine indented>{'...confirmation,'}</CodeLine>
                         <CodeLine>{'})'}</CodeLine>
                         <div className="mt-2 flex flex-wrap items-center gap-2 font-sans">
-                            <JourneyButton variant="primary" icon={<IconPlay />} onClick={runCode} isBusy={isPlaying}>
+                            <JourneyButton
+                                variant={isSolved ? 'secondary' : 'primary'}
+                                icon={<IconPlay />}
+                                onClick={() => run({ code, road })}
+                                isBusy={isPlaying}
+                            >
                                 Run this code
                             </JourneyButton>
-                            <JourneyButton
-                                variant="secondary"
-                                icon={<IconRefresh />}
-                                onClick={startOver}
-                                isBusy={false}
-                            >
-                                Restart this task
-                            </JourneyButton>
+                            {task && !isSolved && step.controls.length > 0 && (
+                                <JourneyButton variant="secondary" onClick={showSolution} isBusy={isPlaying}>
+                                    Solve it for me
+                                </JourneyButton>
+                            )}
+                            {!task && (
+                                <JourneyButton
+                                    variant="secondary"
+                                    icon={<IconRefresh />}
+                                    onClick={() => openStep(current)}
+                                    isBusy={false}
+                                >
+                                    Start over
+                                </JourneyButton>
+                            )}
                         </div>
                     </div>
                     <StepBar
                         journey={journey}
                         idle={
-                            task
-                                ? 'The Log and the mailbox show what was sent before this task.'
-                                : 'Run the code to send an email. The buttons in the picture break things.'
+                            step.sent.length
+                                ? 'The Log and the mailbox show what was sent before.'
+                                : 'This is the road that the email takes.'
                         }
                     />
                     <EmailMap
                         frame={frame}
                         showHelp
                         controls={{
-                            twig: (
+                            twig: !isFixed('connection') && (
                                 <RoadToggle
                                     label="Connection to PostHog"
                                     value={road.connection}
@@ -280,7 +309,7 @@ export default function EmailPlayground(): JSX.Element {
                                     onChange={(connection) => setRoad({ ...road, connection })}
                                 />
                             ),
-                            provider: (
+                            provider: !isFixed('provider') && (
                                 <RoadToggle
                                     label="Email provider"
                                     value={road.provider}
@@ -288,7 +317,7 @@ export default function EmailPlayground(): JSX.Element {
                                     onChange={(provider) => setRoad({ ...road, provider })}
                                 />
                             ),
-                            inbox: (
+                            inbox: !isFixed('mailbox') && (
                                 <RoadToggle
                                     label="Edgar's mailbox"
                                     value={road.mailbox}

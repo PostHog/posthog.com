@@ -186,7 +186,7 @@ function Stop({
                         </Chip>
                     )}
                 </div>
-                <div className="mt-0.5 text-xs leading-tight text-secondary">{note}</div>
+                {!showHelp && <div className="mt-0.5 text-xs leading-tight text-secondary">{note}</div>}
                 {control && <div className="mt-2">{control}</div>}
             </div>
         </li>

@@ -3,7 +3,7 @@ import { describe, test } from 'node:test'
 import { EMPTY_WORLD, OPEN_ROAD, lastOf, send } from './simulation.ts'
 import type { Frame, Road, SendRequest, World } from './simulation.ts'
 import { TASKS, worldBefore, requestFor } from './tasks.ts'
-import type { Setup } from './tasks.ts'
+import type { Control, Setup } from './tasks.ts'
 
 const B17 = { to: 'edgar@example.com', key: 'booking-confirmation-B17', booking: 'B17' }
 
@@ -89,13 +89,13 @@ describe('the playground tasks', () => {
     const run = (world: World, { code, road }: Setup): Frame => outcome(world, requestFor(code, world), road)
 
     for (const task of TASKS) {
-        test(`"Show me" solves "${task.title}"`, () => {
+        test(`"Solve it for me" solves "${task.name}"`, () => {
             assert.ok(task.isSolvedBy(run(worldBefore(task), task.solution)))
         })
     }
 
     for (const task of TASKS.slice(1)) {
-        test(`"${task.title}" needs a change before the run`, () => {
+        test(`"${task.name}" needs a change before the run`, () => {
             assert.ok(!task.isSolvedBy(run(worldBefore(task), task.start)))
         })
     }
@@ -107,19 +107,21 @@ describe('the playground tasks', () => {
         )
     })
 
-    test('another booking does not solve a task about the beach house or the lake house', () => {
-        const others: [number, Partial<Setup['code']>][] = [
-            [1, { booking: 'B19' }],
-            [2, { booking: 'B17' }],
-            [3, { booking: 'B17' }],
-            [3, { booking: 'B17', key: 'guest' }],
-            [4, { booking: 'B18', key: 'time' }],
-        ]
-        for (const [index, change] of others) {
-            const task = TASKS[index]
-            const { code, road } = task.solution
-            const last = run(worldBefore(task), { code: { ...code, ...change }, road })
-            assert.ok(!task.isSolvedBy(last), `task ${index + 1} with ${JSON.stringify(change)}`)
+    test('every task offers the controls that its solution needs', () => {
+        for (const { name, start, solution, controls } of TASKS) {
+            const before = { ...start.code, ...start.road }
+            const after = { ...solution.code, ...solution.road }
+            for (const control of Object.keys(after) as Control[]) {
+                assert.ok(before[control] === after[control] || controls.includes(control), `${name}: ${control}`)
+            }
         }
+    })
+
+    test('losing the request, or a typo in the domain, does not solve a task', () => {
+        const [, lose, , , bounce] = TASKS
+        const requestLost = { ...lose.start, road: { ...lose.start.road, connection: 'request-lost' as const } }
+        assert.ok(!lose.isSolvedBy(run(worldBefore(lose), requestLost)))
+        const typo = { ...bounce.start, code: { ...bounce.start.code, to: 'edgar@example.con' } }
+        assert.ok(!bounce.isSolvedBy(run(worldBefore(bounce), typo)))
     })
 })
