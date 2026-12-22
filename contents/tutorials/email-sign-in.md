@@ -384,7 +384,7 @@ In PostHog, go to [**Transactional**](https://app.posthog.com/transactional). Yo
 
 ![The Transactional emails tab in PostHog, showing the sign-in-link email marked Code and Sensitive](https://res.cloudinary.com/dmukukwp6/image/upload/email_sign_in_transactional_list_6aaaa90157.png)
 
-Open the **Log** tab to see each send, its status, and why a send failed, such as `sandbox_recipient_not_member`. Because the email is sensitive, PostHog shows its timeline but not its content.
+Open the **Log** tab to see each send, its status, and why a send failed. For example, filter by **Failed** to find sends to people outside your organization, which have the reason **Not a verified member**. Because the email is sensitive, PostHog shows its timeline but not its content.
 
 ![The Log tab in PostHog, listing sign-in-link sends with Sent and Failed statuses](https://res.cloudinary.com/dmukukwp6/image/upload/email_sign_in_log_8f15cdcb8e.png)
 
