@@ -31,13 +31,20 @@ The **Comprehensive onboarding view** (<PrivateLink url="https://us.posthog.com/
 
 The three Scaled CS views are for a single account. Open an account and they appear as tabs across the top. If you don't see them, click **Configure tabs** and add them.
 
-- **Scaled CS: main view** shows the pipeline, conversations, notes, tasks, meetings, and Sales activity.
+- **Scaled CS: main view** shows onboarding quick info, the pipeline, conversations, notes, tasks, meetings, Sales info, users, billing limits, trial info, and automations.
 - **Scaled CS: product usage** shows events, libraries, and session replay settings for US accounts.
 - **Scaled CS: billing breakdown** shows spend and forecasts by product, past bills, credits, and refunds.
 
-The **Team Onboarding** sidebar includes **Onboarding Pipeline**, **Forecasted MRR**, and **Check-in status**. To restore the team's defaults, click the gear in **Properties** in the left sidebar.
+The **Team Onboarding** sidebar shows several properties by default. A property is in the defaults because the whole team uses it in day-to-day work. You can pin more properties to your own sidebar or stay with the team's defaults. To add properties to your sidebar, click the gear in **Properties** in the left sidebar.
 
-On any account, look for **Usage dashboard** in the account properties. It opens the full breakdown for US and EU accounts. Pin it in the left sidebar if you use it often. Don't click **Save filters** on the dashboard, or everyone will see that customer's filters.
+Example use cases for these properties:
+
+- **Preparing outreach:** Use **Forecasted MRR**, **Onboarding Next Bill At**, **Onboarding Pipeline**, and **Check-in status** to decide who to contact and when. Then open **Usage dashboard** to dive into usage metrics to include in your outreach.
+- **Answering billing questions:** Use **Billing deep dive (onboarding)** and **Usage dashboard** to identify spikes.
+- **Finding the right person to contact:** Copy **Admin emails** from **Onboarding quick info** on the main view to email all the admins on the account. If they don't reply, **Engagement metrics dashboard** shows who is most active.
+- **Judging where an account is in onboarding:** **Onboarding Pipeline** shows the stage, **Onboarding Eligibility** shows whether it's in the queue, **Onboarding Priority** shows how urgent it is, and **Paid invoice count** shows how many bills it has paid.
+
+On any account, open **Usage dashboard** from the sidebar. It opens the full breakdown for US and EU accounts. If you saved your own sidebar selection, pin it there. Don't click **Save filters** on the dashboard, or everyone will see that customer's filters.
 
 The view is automatically sorted by Onboarding Priority. The formula weights MRR, renewal date, when we last contacted the account, and more, so you mostly work from the top to the bottom of the queue. Since our role is focused on proactively providing users with value and setting them up for success, we’ve found it’s best to contact them ~14 days before their bill renews. This gives them enough time to see our email, schedule a call, and implement potential improvements in their setup.
 
