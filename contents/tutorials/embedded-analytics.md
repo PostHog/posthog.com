@@ -16,7 +16,7 @@ If you're building a B2B2C product, *your users* might want analytics about *the
 
 This tutorial shows you how to set up embedded analytics by creating a basic Next.js app with PostHog, querying analytics data with PostHog [Endpoints](/docs/endpoints), and then displaying it with Recharts. It uses one PostHog project and filters data by customer. To decide whether this setup is right for your use case, read [Project setup for embedded analytics](/docs/data/embedded-analytics-projects).
 
-> **Note:** Endpoints turn a SQL query into a named API route. They are PostHog's recommended way to build customer-facing analytics. Compared to the [query API](/docs/api/queries), they give you variables, caching, materialization, and usage logs for each endpoint. See [Endpoints vs the query API](/docs/endpoints/endpoints-vs-query-api) for more.
+> **Note:** Endpoints turn a SQL query into a named API route. They're our recommended way to build customer-facing analytics. Compared to the [query API](/docs/api/queries), they give you variables, caching, materialization, and usage logs for each endpoint. See [Endpoints vs the query API](/docs/endpoints/endpoints-vs-query-api) for more.
 
 ## Creating a Next.js app
 
