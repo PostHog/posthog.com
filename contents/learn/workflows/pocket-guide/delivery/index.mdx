@@ -11,9 +11,9 @@ pocketGuideOrder: 2
 
 When we left Edgar's email, it was in PostHog's queue. It still has three stops to go: the email provider, Edgar's mail server, and his mailbox.
 
-At each stop, PostHog gives the email a new status. `queued` means it's waiting, `sent` means the email provider has it, and `delivered` means Edgar's mail server took it.
+PostHog can follow it as far as Edgar's mail server, and gives it a new status on the way. `queued` means it's waiting, `sent` means the email provider has it, and `delivered` means Edgar's mail server took it.
 
-Twig's engineers can look up every email they send in the [Transactional Log](/docs/workflows/transactional#see-each-send). It shows the same stops, with the time for each one:
+Twig's engineers can look up every email they send in the [Transactional Log](/docs/workflows/transactional#see-each-send). It shows when each of these happened:
 
 <ScreenshotFigure
     n={1}
@@ -46,7 +46,7 @@ A bounce can also be `soft`, for example when a mailbox is full. That address ma
 The Log knows Edgar's address, but it doesn't know that this is the same Edgar who booked the cabin. The engineers add one line to the call, with the ID that Twig already uses for him in PostHog:
 
 ```js
-await posthog.emails.send({
+const { data, error } = await posthog.emails.send({
     to: booking.guestEmail,
     subject: "Your stay is confirmed",
     html: confirmationHtml,
