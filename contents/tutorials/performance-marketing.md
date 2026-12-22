@@ -4,10 +4,10 @@ sidebar: Docs
 showTitle: true
 author:
   - ian-vanagas
-date: 2026-12-18
+date: 2026-12-21
 seo:
   metaTitle: How to track performance marketing with UTMs in PostHog
-  metaDescription: Track ad campaigns with UTMs and click IDs in PostHog. Break down traffic and signups by source and campaign, and build a funnel to measure conversion.
+  metaDescription: Track ad campaigns with UTMs and click IDs in PostHog. Break down traffic and signups by campaign, build a conversion funnel, and compare signups against ad spend.
 tags:
   - funnels
   - insights
@@ -17,7 +17,7 @@ tags:
 
 Performance marketing is paying for ads, attention, and clicks to your site where you try to convert them into users and customers. Companies use channels like Google, Facebook, other social media, ad networks, and sponsorships to do this. 
 
-In this tutorial, we’ll cover how to track your performance marketing campaigns, channels, traffic, and conversion using PostHog's Product Analytics.
+In this tutorial, we’ll cover how to track your performance marketing campaigns, channels, traffic, and conversion using PostHog's Product Analytics, and how to compare that conversion against your ad spend with Marketing Analytics.
 
 ## Tracking performance marketing with UTMs
 
@@ -100,13 +100,58 @@ After creating this funnel, we can change this in a bunch of ways. First, we can
 
 Second, we can change the graph type to “Historical trends” to give us a better idea of how our conversion is doing over time.
 
-![Historical trends type funnel](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_funnel_type_955fb83182.png)
+![Historical trends type funnel](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_funnel_type_eb4c82d00b.png)
 
 On top of these, there are lots of settings to tweak your funnel such as “Conversion rate calculation,” “Conversion window limit,” and the date range to match your desired insights.
 
-> **💡 PostHog Tip:** To compare conversions against what you spend, use [Marketing Analytics](/docs/web-analytics/marketing-analytics) (in beta, turn it on in [feature previews](https://app.posthog.com/settings/user-feature-previews#marketing-analytics)). It imports campaign costs, clicks, and impressions from ad platforms like Google Ads, Meta Ads, and LinkedIn Ads, matches them to your conversion goals by `utm_source` and `utm_campaign`, and calculates metrics like cost per conversion.
-
 <MaxCTA question="Create a funnel showing my performance marketing conversion from pageview to signup" />
+
+## Tracking ad spend with Marketing Analytics
+
+UTMs tell you which campaigns bring in signups, but not what those signups cost. To find out, you need your ad spend next to your conversions. [Marketing Analytics](/docs/web-analytics/marketing-analytics) does this. It imports cost, clicks, and impressions from your ad platforms and joins them to your PostHog events by `utm_source` and `utm_campaign`.
+
+Marketing Analytics is in beta, so first turn it on in your [feature previews](https://app.posthog.com/settings/user-feature-previews#marketing-analytics). Then open [Marketing Analytics](https://app.posthog.com/marketing) in PostHog.
+
+### Connecting your ad platforms
+
+PostHog has native sources for most ad platforms, including [Meta Ads](/docs/data-pipelines/sources/meta-ads), [Google Ads](/docs/data-pipelines/sources/google-ads), [LinkedIn Ads](/docs/data-pipelines/sources/linkedin-ads), [TikTok Ads](/docs/data-pipelines/sources/tiktok-ads), [Reddit Ads](/docs/data-pipelines/sources/reddit-ads), and [Bing Ads](/docs/data-pipelines/sources/bing-ads) (see [the docs](/docs/web-analytics/marketing-analytics#native-sources) for the full list). PostHog scans your events for UTMs and click IDs, and suggests the platforms you already run ads on at the top of the **Paid ads** tab. Click **Connect** next to one and follow its setup guide. A native source syncs your campaign data automatically, and PostHog maps its columns for you.
+
+![Connect your ad platforms](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_connect_platforms_04460842f1.png)
+
+If a platform doesn't have a native source, or you want to try Marketing Analytics with data you already have, you can [upload a file](/docs/data-pipelines/sources/file-upload) instead. Export your ad spend as a CSV with one row per campaign per day:
+
+```csv
+date,source,campaign,cost,clicks,impressions,currency
+2026-12-08,meta,holiday_sale,28.24,28,2443,USD
+2026-12-08,google,brand_awareness,78.27,37,895,USD
+2026-12-08,linkedin,holiday_sale,62.45,10,1684,USD
+```
+
+Go to [Sources](https://app.posthog.com/data-management/sources), click **New source**, and choose **File upload**. Set **File format** to **CSV**, upload your file, enter a **Table name** like `ad_spend`, and click **Upload and create table**. Then go to the [Marketing Analytics settings](https://app.posthog.com/settings/project-marketing-analytics), click the **Map columns** (pencil) icon next to your table, and map your columns. **Campaign**, **Cost**, **Date**, **Id**, and **Source** are required. If you don't have a separate campaign ID, map your campaign column to **Id** too.
+
+![Map columns](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_map_columns_5dcc62d52d.png)
+
+Your `source` and `campaign` values need to match your UTMs, or your spend won't line up with your conversions. Use the platform name in the `source` column, like `meta`, `google`, or `linkedin`. Marketing Analytics groups `utm_source` values like `facebook` and `instagram` under `meta`, so a file that says `facebook` won't match them. For native sources, you can match other UTM names with [custom source mappings](/docs/web-analytics/marketing-analytics#custom-source-mappings) and [UTM campaign mappings](/docs/web-analytics/marketing-analytics#utm-campaign-manual-mappings).
+
+### Adding a conversion goal
+
+Next, tell Marketing Analytics what counts as a conversion. In the [Marketing Analytics settings](https://app.posthog.com/settings/project-marketing-analytics), under **Conversion goals**, name your goal (like "Signups"), select your signup event, and click **Add conversion goal**.
+
+![Conversion goal](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_conversion_goal_292cda0cf0.png)
+
+For an event goal, PostHog credits each conversion to a campaign using the `utm_campaign` and `utm_source` of the user's visits. You can change how far back it looks and how it splits credit between touchpoints (first touch, last touch, linear, and more) under **Attribution settings**.
+
+### Reading the dashboard
+
+With a source and a conversion goal set up, the **Paid ads** tab shows your total cost, clicks, impressions, conversions, and cost per conversion, along with cost over time by ad platform. The conversion metrics use your goal's name, like "Signups" and "Cost Per Signups".
+
+![Marketing Analytics dashboard](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_dashboard_433beb27aa.png)
+
+Below that, the campaign table shows cost, clicks, click-through rate (CTR), and your goal's conversions for each campaign and source. (**Reported conversions** are the conversions your ad platform reports itself.) This is where you compare what you pay for each signup. In our example, the Meta `holiday_sale` campaign brought in 32 signups for $424 (about $13 each), while the LinkedIn `holiday_sale` campaign cost about $1,000 for 17 signups (about $60 each).
+
+![Campaign performance table](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_campaign_table_dc65e16ef3.png)
+
+Rows with conversions but no cost are traffic you don't pay for, like a newsletter, or campaigns whose UTMs don't match any ad data, like LinkedIn `brand_awareness` in our example. If a paid campaign shows up with $0 cost, check that its `utm_source` and `utm_campaign` match the `source` and `campaign` values in your ad data.
 
 ## What are the benefits of measuring your performance marketing?
 
