@@ -128,6 +128,7 @@ export function EmailLostFigure({ retry = false }: { retry?: boolean }): JSX.Ele
             <div className="flex flex-wrap items-center gap-3">
                 <JourneyButton
                     variant={step === 'start-over' ? 'secondary' : 'primary'}
+                    icon={step === 'send' ? <IconPlay /> : undefined}
                     isBusy={journey.isPlaying}
                     onClick={primary.onClick}
                 >
