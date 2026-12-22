@@ -145,13 +145,12 @@ With PostHog installed and our action set up, we're ready to create our experime
 2. Keep the default `control` and `test` variants and click **Continue**.
 3. Click **Add primary metric** and choose **Single-use**. Keep **Funnel** as the metric type, change the step from **Pageview** to the "Clicked Main CTA" action, and click **Create**.
 4. Click **Save as draft**.
-5. On the experiment's page, click **Launch**.
 
 ![The first step of PostHog's new experiment wizard with the name Main CTA test and the feature flag key main-cta](https://res.cloudinary.com/dmukukwp6/image/upload/nextjs_ab_tests_new_experiment_136b791fbd.png)
 
 ![PostHog's Create experiment metric dialog with Funnel selected and the Clicked Main CTA action as the funnel step](https://res.cloudinary.com/dmukukwp6/image/upload/nextjs_ab_tests_metric_34c8c6679d.png)
 
-Once done, you're ready to go back to your app to start implementing it.
+Once done, you're ready to go back to your app to start implementing it. Keep the experiment as a draft for now. You launch it in step 7, after you check that both variants work.
 
 ## 5. Bootstrapping feature flags
 
@@ -276,19 +275,22 @@ export default async function Home() {
 }
 ```
 
-This shows your updated button text immediately on load. `getPostHog()` reads the same identity cookie as the client, so `getFlag()` returns the same variant the client has. `getFlag()` also sends the `$feature_flag_called` event, which PostHog copies into the `$experiment_exposure` event for the experiment. Don't use `getAllFlags()` to choose the variant, because it doesn't send this event, and users who only see the server-rendered variant won't show up in your results. Clicks on the button are still captured on the client.
+This shows your updated button text immediately on load. `getPostHog()` reads the same identity cookie as the client, so `getFlag()` returns the same variant the client has. `getFlag()` also sends the `$feature_flag_called` event, which PostHog copies into the `$experiment_exposure` event for the experiment. Don't use `getAllFlags()` to choose the variant, because it doesn't send this event and users who only see the server-rendered variant won't show up in your results. Clicks on the button are still captured on the client.
 
 > **Note:** The server sends the exposure event in the background. On Vercel, install `@vercel/functions` so `@posthog/next` can send it after the response. On other serverless hosts, pass your platform's `waitUntil` to `createPostHog({ options: { waitUntil } })`, or the event can be lost when the function stops.
 
-## 7. Testing the variants and viewing results
+## 7. Testing and launching the experiment
 
-Before you trust the results, check that both variants work. To force your own browser into a variant, add an override to the experiment's feature flag. The users in this app don't log in, so use the `utm_source` URL parameter to match yourself:
+Before you launch the experiment, check that both variants work. A draft experiment's feature flag is disabled, so every user sees the control text. To test, enable the flag and force your own browser into a variant with an override. The users in this app don't log in, so use the `utm_source` URL parameter to match yourself:
 
 1. On the experiment's page, click the link icon next to `main-cta` to open its feature flag.
-2. Add a condition set where the person property `utm_source` equals `test`, and set its rollout to 100%.
-3. Set the condition set's optional override to the `test` variant, and save the flag.
+2. Turn on **Enable feature flag**.
+3. Add a condition set where the person property `utm_source` equals `test`, and set its rollout to 100%.
+4. Set the condition set's optional override to the `test` variant, and save the flag.
 
-Then go to `http://localhost:3000/?utm_source=test` and reload the page. Your first visit records `utm_source` on your person profile, so the override applies from the second load, and the button shows "Click this button for free money." Remove the condition set when you're done testing. In a real experiment, test the variants before you launch it, because your own visits count toward the results.
+Then go to `http://localhost:3000/?utm_source=test` and reload the page. Your first visit records `utm_source` on your person profile, so the override applies from the second load, and the button shows "Click this button for free money." To check the control variant, change the override to `control` and reload.
+
+When both variants work, remove the condition set, save the flag, and click **Launch** on the experiment's page. The results only include users from after the launch, so your test visits don't count.
 
 As users visit your app, the experiment's page shows how many users saw each variant and the conversion rate of the "Clicked Main CTA" funnel for each. PostHog shows the delta and the chance that each variant wins once it has enough data. To get a summary of the results and a recommendation on what to do next, you can also [ask PostHog AI](/docs/experiments/analyze-experiments-ai).
 
