@@ -46,7 +46,7 @@ If your code calls `/api/projects/:project_id/query/`:
      -H "Authorization: Bearer $POSTHOG_API_KEY" \
      -H "Content-Type: application/json" \
      -d '{"variables": {"user_id": "user_123"}}' \
-     "<ph_app_host>/api/environments/{project_id}/endpoints/{endpoint_name}/run"
+     "<ph_app_host>/api/projects/{project_id}/endpoints/{endpoint_name}/run"
    ```
 
    To page through results from a SQL endpoint, pass `limit` and `offset` in the request body. Endpoints built from insights don't support pagination.
