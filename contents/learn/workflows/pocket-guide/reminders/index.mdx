@@ -41,7 +41,7 @@ The guest who books on Tuesday now leaves the automation that day. The one who s
 
 PostHog knows that a saved stay and a booking came from the same guest because Twig sends both events with the same guest ID. It can't check whether they're about the same stay. That's fine here, because someone who just booked a beach house doesn't need a nudge about a cabin.
 
-Twig also sets an [`email` property](/docs/workflows/installation/quick-start#capture-events-from-your-app) on each guest's profile in PostHog, and that's the address the reminder goes to. The engineers test the email step, and then they click **Enable**.
+The reminder goes to the address in the guest's PostHog profile, which Twig [sets as a property](/docs/workflows/installation/quick-start#capture-events-from-your-app) called `email`. The engineers test the email step, and then they click **Enable**.
 
 ## Treat it as marketing
 
