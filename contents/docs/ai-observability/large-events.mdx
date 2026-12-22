@@ -192,12 +192,13 @@ If you send spans with the `PostHogSpanProcessor` or `PostHogTraceExporter` from
 
 Each project has its own size limit for AI events. PostHog sends it in the `PostHog-Max-Event-Bytes` response header. The SDKs drop larger events before sending them, and log or report the drop instead.
 
-In posthog-node, `captureAi()` checks each event against your project's limit, in bytes of its `properties`. Until PostHog sends the limit, the SDK uses 12000000 bytes. When an event is over the limit:
+In posthog-node, `captureAi()` checks each event against your project's limit, in bytes of its `properties`. In posthog-go, `EnqueueAI` checks the whole event, so it allows 64 KiB more than your project's limit for the rest of the event. posthog-go also learns the limit from the `limit` that PostHog returns with an `ai_event_too_big` refusal. Until PostHog sends the limit, the SDK uses 12000000 bytes. When an event is over the limit:
 
 - **Its content is removed.** The SDK sends the event without `$ai_input`, `$ai_output`, `$ai_output_choices`, `$ai_input_state`, `$ai_output_state`, and `$ai_tools`. It sets `$ai_content_removal_reason` to `event_too_large` and `$ai_event_bytes_before_removal` to the size before removal.
 - **An event still too large is dropped.** If the event is still over the limit without its content, or has none of these properties, the SDK drops it.
 - **A refused event is sent once more.** If PostHog refuses an event as too large, the SDK sends it one more time without its content, if it then fits the limit.
+- **posthog-go also handles a 413 this way.** If PostHog rejects a request that holds one AI event with HTTP 413, posthog-go sends that event once more without its content, if it then fits the limit. The resend doesn't use a retry. `Callback.Success` reports an event sent without its content as delivered.
 
-To use a lower limit, set `captureAiMaxEventBytes`, in bytes of `properties`, from 1 to 48000000. The SDK uses the lower of this value and your project's limit, and logs one warning if your project's limit is lower. A value above 48000000 uses 48000000. A value below 1 uses the default.
+To use a lower limit, set `captureAiMaxEventBytes` in posthog-node or `CaptureAIMaxEventBytes` in posthog-go, in bytes of `properties`, from 1 to 48000000. The SDK uses the lower of this value and your project's limit, and logs one warning if your project's limit is lower. In posthog-node, a value above 48000000 uses 48000000, and a value below 1 uses the default. In posthog-go, `Validate` rejects a negative value or a value above 48000000, and 0 uses the default.
 
 Over [OpenTelemetry](#sending-over-opentelemetry), a lower **4MB** per-export cap also applies: an export over it is rejected with HTTP 413, while a span whose event exceeds your project's limit is dropped without an application error.
