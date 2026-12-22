@@ -50,6 +50,6 @@ The Reports API has no keyword dimension, so `keyword_report_daily` reports by m
 ## Troubleshooting
 
 - **Perform Media rejected the access token** – the token is wrong, expired, or revoked. Ask your Perform Media account manager for a new one, then reconnect the source.
-- **Perform Media rejected the report request** – contact PostHog support and include the name of the table that failed.
+- **A sync fails with `400 Client Error: Bad Request`** – Perform Media rejected the report request PostHog sent. Contact PostHog support and include the name of the table that failed.
 
 <TroubleshootingLink />
