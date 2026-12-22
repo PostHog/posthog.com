@@ -3,7 +3,7 @@ title: How to set up Stripe reports
 date: 2026-12-18
 seo:
   metaTitle: How to build Stripe revenue reports in PostHog
-  metaDescription: Sync Stripe to PostHog and build reports for customer count, gross revenue, MRR, revenue churn, growth rate, and usage by your top customers.
+  metaDescription: Sync Stripe to PostHog and build reports for revenue, MRR, churn, failed payments, trial conversion, and usage by your top customers.
 author:
  - ian-vanagas
 tags:
@@ -207,39 +207,118 @@ The nice part about this is that we can still visualize the query data as a grap
   classes="rounded"
 />
 
-### Usage by top customers
+### Failed payments
 
-The great part of syncing your Stripe data in PostHog is using it alongside your product data. An example of doing this is querying the usage of top customers. 
-
-To do this, we get the top customers from `stripe.invoice` and join their emails with their PostHog `distinct_id` to get a count of their events. 
+Failed payments are revenue you've earned but haven't collected. Gross revenue leaves them out, so track them separately. This query counts failed charges each week:
 
 ```sql
-with
-    top_customers as (
-        select customer_email, sum(amount_paid) / 100 as total_paid 
-        from stripe.invoice
-        where created_at >= now() - INTERVAL 30 day
-        group by customer_email
-    ),
-    big_events as (
-        select count(*) as event_count, distinct_id
-        from events
-        where timestamp >= now() - INTERVAL 30 day
-        group by distinct_id
-    )
-select customer_email, total_paid, event_count
-from top_customers
-left join big_events on big_events.distinct_id = top_customers.customer_email
-order by total_paid desc
+SELECT
+    toStartOfWeek(created_at) AS week,
+    currency,
+    count() AS failed_charges,
+    count(DISTINCT customer_id) AS customers,
+    sum(amount) / 100 AS failed_amount
+FROM stripe.charge
+WHERE status = 'failed'
+GROUP BY week, currency
+ORDER BY week DESC
 ```
 
-This joins on email, so it only matches customers you [identify](/docs/product-analytics/identify) with their email as the distinct ID. You can further break this down by filtering for specific events like `home_api_called`.
+Stripe retries a failed invoice payment several times, and each retry is a new charge. This means one unpaid invoice can show up as several failed charges and inflate `failed_amount`. The `customers` column counts each customer once.
+
+To see who to follow up with, list the customers with failed charges in the last 30 days, along with the reason for their latest failure:
+
+```sql
+SELECT
+    charge.customer_id AS customer_id,
+    any(customer.email) AS email,
+    count() AS failed_charges,
+    sum(charge.amount) / 100 AS failed_amount,
+    argMax(JSONExtractString(charge.outcome, 'reason'), charge.created_at) AS latest_reason,
+    max(charge.created_at) AS latest_failure
+FROM stripe.charge AS charge
+LEFT JOIN stripe.customer AS customer ON customer.id = charge.customer_id
+WHERE charge.status = 'failed'
+    AND charge.created_at >= now() - INTERVAL 30 DAY
+GROUP BY customer_id
+ORDER BY failed_amount DESC
+```
+
+The `latest_reason` comes from Stripe's charge outcome, for example `insufficient_funds` or `generic_decline`.
+
+### Trial conversion rate
+
+If you offer free trials, the share that convert to paid subscriptions is one of your most important numbers. This query groups subscriptions by the month their trial started and counts how many converted:
+
+```sql
+SELECT
+    toStartOfMonth(trial_start) AS trial_month,
+    count() AS ended_trials,
+    countIf(status IN ('active', 'past_due') OR ended_at > trial_end) AS converted,
+    round(converted / ended_trials * 100, 1) AS conversion_rate
+FROM stripe.subscription
+WHERE trial_start IS NOT NULL
+    AND status != 'trialing'
+GROUP BY trial_month
+ORDER BY trial_month DESC
+```
+
+It only counts trials that are over, because subscriptions still in their trial haven't converted or churned yet. A subscription counts as converted if it's active or past due, or if it ended after its trial did, which means the customer paid before canceling.
+
+### Usage by top customers
+
+The great part of syncing your Stripe data in PostHog is using it alongside your product data. An example of doing this is querying the usage of top customers.
+
+To do this, you need to know which PostHog person each Stripe customer is. The most reliable way is to add a `posthog_person_distinct_id` field to the customer's metadata when you create them in Stripe, as our [connect to customers](/docs/revenue-analytics/connect-to-customers) docs describe. With that set, this query gets the top customers from `stripe.invoice`, matches them to their PostHog person, and counts their events:
+
+```sql
+WITH
+    top_customers AS (
+        SELECT customer_id, sum(amount_paid) / 100 AS total_paid
+        FROM stripe.invoice
+        WHERE created_at >= now() - INTERVAL 30 DAY
+        GROUP BY customer_id
+    ),
+    customer_persons AS (
+        SELECT
+            customer.id AS customer_id,
+            customer.email AS email,
+            pdi.person_id AS person_id
+        FROM stripe.customer AS customer
+        LEFT JOIN person_distinct_ids AS pdi
+            ON pdi.distinct_id = JSONExtractString(customer.metadata, 'posthog_person_distinct_id')
+    ),
+    person_events AS (
+        SELECT person_id, count() AS event_count
+        FROM events
+        WHERE timestamp >= now() - INTERVAL 30 DAY
+        GROUP BY person_id
+    )
+SELECT
+    customer_persons.email AS email,
+    top_customers.total_paid AS total_paid,
+    person_events.event_count AS event_count
+FROM top_customers
+LEFT JOIN customer_persons ON customer_persons.customer_id = top_customers.customer_id
+LEFT JOIN person_events ON person_events.person_id = customer_persons.person_id
+ORDER BY total_paid DESC
+```
+
+Because it matches on person rather than distinct ID, it counts all of a person's events, including the ones from before they logged in. Customers without the metadata field on their customer object still show up, but with no event count. You can further break this down by filtering for specific events like `home_api_called`.
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/stripe_reports_top_0b2cc74a2a.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/stripe_reports_top_389150d9b5.png"
   alt="PostHog SQL editor showing top customers by amount paid with their event counts"
   classes="rounded"
 />
+
+## Using Stripe data in the rest of PostHog
+
+Reports aren't the only place your Stripe data helps. Once it's synced, you can also:
+
+- **Add Stripe data to persons and groups.** [Warehouse properties](/docs/data-warehouse/warehouse-properties) copy columns like plan, MRR, or renewal date onto person and group properties. You can then filter any insight by plan, build cohorts of paying customers, and target Feature Flags at them.
+- **Measure experiments with revenue.** [Experiments](/docs/experiments/data-warehouse) can use a Data Warehouse table as a metric, so you can see how a feature flag changes what customers pay, not just the events they send.
+- **Define MRR once.** [Semantic layer metrics](/docs/semantic-layer/metrics) save a calculation like the MRR query above as a named metric, so your team and AI agents all use the same definition.
 
 ## Further reading
 
