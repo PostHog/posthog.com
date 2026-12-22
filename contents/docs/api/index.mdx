@@ -166,12 +166,6 @@ You can then just call the `"next"` URL to get the next set of results.
 
 ## GitHub secret scanning
 
-PostHog partners with GitHub to automatically detect exposed API keys in public repositories. When GitHub detects a leaked key, we take immediate action:
+PostHog partners with GitHub to automatically detect exposed API keys in public repositories. When GitHub detects a leaked key, we revoke it and email its owner.
 
-- **Personal API keys** (`phx_`): The key is automatically rolled and the user is notified via email.
-- **Project secret API keys** (`phs_`): The key is automatically rolled and project admins and owners are notified via email.
-- **Feature flags secure API keys** (legacy, also `phs_`): Project admins and owners are notified via email. To revoke a leaked key, rotate it and then delete the backup key, since the backup stays active.
-- **OAuth access tokens** (`pha_`): The key and its associated refresh token are automatically revoked and the user is notified via email.
-- **OAuth refresh tokens** (`phr_`): The key and its associated access token are automatically revoked and the user is notified via email.
-
-This provides an automatic layer of protection, but you should still follow best practices: never commit API keys to version control, use environment variables, and rotate keys if you suspect exposure.
+You can also report a leaked key yourself, even without a PostHog account. See [revoke leaked API keys](/docs/api/leaked-api-keys).

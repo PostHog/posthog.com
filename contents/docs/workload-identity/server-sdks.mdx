@@ -13,8 +13,9 @@ With workload identity, the SDK uses a short-lived PostHog token instead. The SD
 | SDK | Version | Module |
 | --- | --- | --- |
 | Go | 2.19.0 and later | `github.com/posthog/posthog-go/v2` |
+| Python | 8.21.0 and later | `posthog` |
 
-Other server SDKs don't support workload identity yet. They use a [secret API key](/docs/feature-flags/local-evaluation#step-1-get-a-secret-api-key).
+Other server SDKs don't support workload identity yet. They use a [secret API key](/docs/feature-flags/local-evaluation#step-1-get-a-secret-api-key). In Python, only `Posthog` supports it. `AsyncPosthog` evaluates flags remotely and needs no secret.
 
 ## What the workload token does
 
@@ -161,17 +162,93 @@ func main() {
 
 Before you deploy, call the function with your exchange host as the audience and decode the token's payload. Check that `iss`, `sub`, `aud` and your required claims match the trust policy.
 
+## Configure the Python SDK
+
+Set `workload_identity` on the client. Don't set `secret_key` or `personal_api_key`.
+
+```python
+from posthog import Posthog, WorkloadExchangeEvent, WorkloadIdentity, file_subject_token
+
+
+def log_exchange(event: WorkloadExchangeEvent) -> None:
+    if event.error is not None:
+        print(
+            f"PostHog token exchange failed ({event.error.code}), "
+            f"next try at {event.next_retry}: {event.error.message}"
+        )
+
+
+posthog = Posthog(
+    "<ph_project_token>",
+    host="https://us.i.posthog.com",
+    workload_identity=WorkloadIdentity(
+        project_id=12345,
+        # A token file that the platform writes and rotates, such as a Kubernetes
+        # projected service account token. On Google Cloud, use gcp_subject_token().
+        subject_token=file_subject_token("/var/run/secrets/posthog/token"),
+        on_exchange=log_exchange,
+    ),
+)
+
+flags = posthog.evaluate_flags("distinct_id_of_the_user")
+print(flags.get_flag("flag-key"))
+posthog.shutdown()
+```
+
+| Field | Required | What it does |
+| --- | --- | --- |
+| `project_id` | Yes | The ID of the PostHog project. The token works only on this project. |
+| `subject_token` | Yes | Returns the platform's OIDC token. The SDK calls it on every exchange and never caches the result. |
+| `exchange_host` | No | The PostHog app host that exchanges tokens. See [Exchange host](#exchange-host). |
+| `on_exchange` | No | A function the SDK calls after every exchange, for logs and metrics. It must not block. |
+| `allow_http` | No | Allows an `http` exchange host for local development. The default is `False`. |
+
+The token sources are `file_subject_token(path)`, `gcp_subject_token()`, and your own function. They work as in the Go SDK.
+
+Your own function takes the audience and returns the token. It can be a normal function or an `async` function. The [rules for your own token source](#use-your-own-token-source) apply, with these differences:
+
+- It must return within 10 seconds. The SDK cancels an `async` function that takes longer.
+- To report that it has no token, raise an exception. The SDK reports only the type of the exception, because its message can contain the token.
+
+This example gets a token from an internal identity service:
+
+```python
+import requests
+
+from posthog import Posthog, WorkloadIdentity
+
+
+def identity_service_token(audience: str) -> str:
+    response = requests.get(
+        "https://identity.internal.example.com/token",
+        params={"audience": audience},
+        timeout=5,
+    )
+    response.raise_for_status()
+    return response.text
+
+
+posthog = Posthog(
+    "<ph_project_token>",
+    host="https://us.i.posthog.com",
+    workload_identity=WorkloadIdentity(
+        project_id=12345,
+        subject_token=identity_service_token,
+    ),
+)
+```
+
 ## Exchange host
 
 The SDK sends the exchange to the PostHog app host, not to the ingestion host. The token's audience is the same address. The SDK picks the first of these:
 
-1. `WorkloadIdentity.ExchangeHost`.
-2. `Config.AppHost`.
-3. The app host of a PostHog Cloud `Endpoint`. `https://us.i.posthog.com` maps to `https://us.posthog.com`, and `https://eu.i.posthog.com` maps to `https://eu.posthog.com`.
+1. `WorkloadIdentity.ExchangeHost` in Go, or `exchange_host` in Python.
+2. `Config.AppHost` in Go, or the client's `app_host` in Python.
+3. The app host of a PostHog Cloud `Endpoint` in Go, or `host` in Python. `https://us.i.posthog.com` maps to `https://us.posthog.com`, and `https://eu.i.posthog.com` maps to `https://eu.posthog.com`.
 
-If `Endpoint` is a reverse proxy or a self-hosted PostHog, set `ExchangeHost` or `AppHost`. The SDK never sends your platform's token to a proxy. Without an exchange host, `NewWithConfig` returns a configuration error.
+If `Endpoint` or `host` is a reverse proxy or a self-hosted PostHog, set the exchange host or the app host. The SDK never sends your platform's token to a proxy. Without an exchange host, `NewWithConfig` returns a configuration error in Go, and `Posthog(...)` raises a `ValueError` in Python.
 
-The exchange host must be an origin without a path, and must use `https`. For local development against `http://localhost:8010`, set `AllowInsecureAppHost`.
+The exchange host must be an origin without a path, and must use `https`. For local development against `http://localhost:8010`, set `AllowInsecureAppHost` in Go, or `allow_http=True` on `WorkloadIdentity` in Python.
 
 ## When the exchange fails
 
@@ -188,7 +265,7 @@ The SDK tries again on its next poll, after the retry time:
 | --- | --- |
 | PostHog refused the exchange, such as with no matching trust policy | After 5 minutes |
 | A `429` | After the `Retry-After` time, at most 1 hour |
-| A `5xx`, a network error, or no token from `SubjectToken` | After an exponential backoff, at most 5 minutes |
+| A `5xx`, a network error, or no token from your token source | After an exponential backoff, at most 5 minutes |
 
 When a definitions request gets a `401`, the SDK exchanges a new token and sends the request again. A `401` causes at most one exchange every 5 minutes.
 
@@ -198,14 +275,14 @@ The SDK refreshes the token when about a fifth of its life is left, at least 1 m
 
 ## Error codes
 
-`OnExchange` receives a `WorkloadExchangeEvent`. When the exchange failed, `Err.Code` holds the `error_code` that PostHog sent. See [error codes](/docs/workload-identity/token-exchange#errors). When PostHog sent no code, the SDK uses its own:
+`OnExchange` (Go) and `on_exchange` (Python) receive a `WorkloadExchangeEvent`. When the exchange failed, `Err.Code` (Go) or `error.code` (Python) holds the `error_code` that PostHog sent. See [error codes](/docs/workload-identity/token-exchange#errors). When PostHog sent no code, the SDK uses its own:
 
 | Code | Meaning |
 | --- | --- |
-| `subject_token_unavailable` | `SubjectToken` returned an error or an empty token, for example because the token file isn't mounted. |
+| `subject_token_unavailable` | The token source failed or returned an empty token, for example because the token file isn't mounted. |
 | `network_error` | The exchange got no response, for example because it timed out. |
 | `rate_limited` | PostHog answered `429`. |
 | `server_error` | PostHog answered with a `5xx` status, or with a token the SDK couldn't read. |
 | `exchange_rejected` | PostHog refused the exchange with another status. |
 
-`Err.Terminal` is true when retrying soon won't help until something changes, such as the trust policy. `Err.Details` holds the other fields of PostHog's error, such as the approval link of a pending trust policy request.
+`Err.Terminal` (Go) or `error.terminal` (Python) is true when retrying soon won't help until something changes, such as the trust policy. `Err.Details` or `error.details` holds the other fields of PostHog's error, such as the approval link of a pending trust policy request.
