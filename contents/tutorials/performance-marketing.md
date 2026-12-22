@@ -38,7 +38,7 @@ See our [UTM segmentation docs](/docs/data/utm-segmentation) for details, includ
 
 Events have these added as properties, and sessions have them as entry properties (like `$entry_utm_source`). Identified users also have them added as person properties (both latest and initial). Many channels allow you to customize your UTMs, and we recommend doing that to get the best data possible.
 
-> **💡 PostHog Tip:** For sponsorships, we create custom URLs like `posthog.com/sponsored` which redirect to URLs with UTMs. This gives us an easy to remember vanity URL and consistent UTM tracking without the need to create dedicated landing pages.
+> **Tip:** For sponsorships, we create custom URLs like `posthog.com/sponsored` which redirect to URLs with UTMs. This gives us an easy to remember vanity URL and consistent UTM tracking without the need to create dedicated landing pages.
 
 ## Tracking traffic from performance marketing
 
@@ -60,7 +60,7 @@ Even better, use the UTM campaign, content, medium, or check for a specific clic
 
 Doing a combination of these to fit the performance marketing you are doing helps you track the total traffic from individual campaigns.
 
-> **💡 PostHog Tip:** For a quick overview without building insights, the [web analytics dashboard](/docs/web-analytics/dashboard) breaks down visitors by [channel type](/docs/data/channel-type) (like Paid Search or Paid Social), referrer, and UTM.
+> **Tip:** For a quick overview without building insights, the [web analytics dashboard](/docs/web-analytics/dashboard) breaks down visitors by [channel type](/docs/data/channel-type) (like Paid Search or Paid Social), referrer, and UTM.
 
 <MaxCTA question="Which UTM campaigns are driving the most traffic this month?" />
 
@@ -82,7 +82,7 @@ In this example, we’ve chosen **Unique users** for the `user signed up` event,
 
 You can use other UTM filters from the prior section to get the signup numbers (or whatever your goal is) from your performance marketing.
 
-> **💡 PostHog Tip:** We include a “where did you hear about us” field in our signup flow, which is useful for tracking factors like word of mouth growth. This data is captured for analysis in PostHog. Read [this tutorial about setting up surveys in PostHog](/tutorials/survey) for more information.
+> **Tip:** We include a “where did you hear about us” field in our signup flow, which is useful for tracking factors like word of mouth growth. This data is captured for analysis in PostHog. Read [this tutorial about setting up surveys in PostHog](/tutorials/survey) for more information.
 
 ## Tracking conversion from traffic to signups
 
