@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import { IconCheckCircle, IconPlay, IconRefresh } from '@posthog/icons'
-import OSButton from 'components/OSButton'
 import { Select } from 'components/UI/Select'
 import Figure from '../Figure'
 import EmailMap from './EmailMap'
-import { CodeResult, Log, Mailbox, Panel, StepBar } from './Panels'
-import { OPEN_ROAD, lastOf } from './simulation'
+import { CodeResult, JourneyButton, Log, Mailbox, Panel, StepBar } from './Panels'
+import { EMPTY_WORLD, lastOf } from './simulation'
 import type { Road } from './simulation'
-import { FIRST_CODE, TASKS, requestFor, worldBefore } from './tasks'
-import type { Code } from './tasks'
+import { TASKS, framesBefore, requestFor } from './tasks'
+import type { Code, Setup } from './tasks'
 import { useJourney } from './useJourney'
 
 type Options<T extends string> = { value: T; label: string }[]
@@ -50,16 +49,25 @@ interface MenuProps<T extends string> {
     onChange: (value: T) => void
 }
 
-function CodeMenu<T extends string>({ label, value, options, onChange }: MenuProps<T>): JSX.Element {
+function CodeMenu<T extends string>({
+    label,
+    value,
+    options,
+    onChange,
+    after,
+}: MenuProps<T> & { after: string }): JSX.Element {
     return (
-        <Select<T>
-            aria-label={label}
-            size="sm"
-            value={value}
-            options={options}
-            onValueChange={(next) => next && onChange(next)}
-            className="min-w-0 border-dashed !border-orange font-code text-[13px]"
-        />
+        <span className="inline-flex min-w-0 items-center">
+            <Select<T>
+                aria-label={label}
+                size="sm"
+                value={value}
+                options={options}
+                onValueChange={(next) => next && onChange(next)}
+                className="min-w-0 border-dashed !border-orange font-code text-[13px]"
+            />
+            {after}
+        </span>
     )
 }
 
@@ -101,7 +109,7 @@ function TaskCard({
     const isSolved = solved.includes(index)
     const colorOf = (task: number): string => {
         if (solved.includes(task)) return 'bg-green'
-        return task === index ? 'bg-orange' : 'bg-black/15 dark:bg-white/20'
+        return task === index ? 'bg-orange' : 'bg-border'
     }
     return (
         <section className="mt-6 rounded border border-primary bg-primary p-4" aria-label="Task">
@@ -127,15 +135,14 @@ function TaskCard({
                     </h2>
                     <p className="m-0 mt-1 text-[15px] leading-relaxed">{isSolved ? learned : hint}</p>
                 </div>
-                {!isSolved && (
-                    <OSButton variant="secondary" size="md" onClick={onShow} disabled={isBusy}>
-                        Show me
-                    </OSButton>
-                )}
-                {isSolved && index < TASKS.length - 1 && (
-                    <OSButton variant="primary" size="md" onClick={() => onSelect(index + 1)}>
-                        Next
-                    </OSButton>
+                {(!isSolved || index < TASKS.length - 1) && (
+                    <JourneyButton
+                        variant={isSolved ? 'primary' : 'secondary'}
+                        isBusy={isBusy}
+                        onClick={isSolved ? () => onSelect(index + 1) : onShow}
+                    >
+                        {isSolved ? 'Next' : 'Show me'}
+                    </JourneyButton>
                 )}
             </div>
         </section>
@@ -143,9 +150,8 @@ function TaskCard({
 }
 
 export default function EmailPlayground(): JSX.Element {
-    const [code, setCode] = useState<Code>(FIRST_CODE)
-    const [road, setRoad] = useState<Road>(OPEN_ROAD)
-    const [sends, setSends] = useState(0)
+    const [code, setCode] = useState<Code>(TASKS[0].start.code)
+    const [road, setRoad] = useState<Road>(TASKS[0].start.road)
     const [task, setTask] = useState(0)
     const [solved, setSolved] = useState<number[]>([])
     const journey = useJourney('playground')
@@ -158,21 +164,27 @@ export default function EmailPlayground(): JSX.Element {
         window.posthog?.capture('learn_playground_interaction', { action: 'email_task_solved', task: task + 1 })
     }, [isDone, frames])
 
+    const setUp = ({ code, road }: Setup): void => {
+        setCode(code)
+        setRoad(road)
+    }
+    const openTask = (index: number): void => {
+        setTask(index)
+        setUp(TASKS[index].start)
+        journey.show(framesBefore(TASKS[index]))
+    }
+    const startOver = (): void => {
+        setSolved(solved.filter((index) => index !== task))
+        openTask(task)
+    }
     const run = (): void => {
-        journey.run(requestFor(code, sends), road)
-        setSends(sends + 1)
+        journey.run(requestFor(code, lastOf(frames)?.world ?? EMPTY_WORLD), road)
     }
     const showSolution = (): void => {
         const { solution } = TASKS[task]
-        setCode(solution.code)
-        setRoad(solution.road)
-        journey.run(requestFor(solution.code, sends + 1), solution.road, { before: worldBefore(solution, sends) })
-        setSends(sends + 2)
-    }
-    const startOver = (): void => {
-        journey.reset()
-        setCode(FIRST_CODE)
-        setRoad(OPEN_ROAD)
+        const before = lastOf(framesBefore(TASKS[task]))?.world ?? EMPTY_WORLD
+        setUp(solution)
+        journey.run(requestFor(solution.code, before), solution.road, { before })
     }
 
     return (
@@ -185,7 +197,7 @@ export default function EmailPlayground(): JSX.Element {
                 This is the road from Twig's code to Edgar's inbox. Send an email down it, break something, and see who
                 notices. No real email gets sent.
             </p>
-            <TaskCard index={task} solved={solved} onSelect={setTask} onShow={showSolution} isBusy={isPlaying} />
+            <TaskCard index={task} solved={solved} onSelect={openTask} onShow={showSolution} isBusy={isPlaying} />
             <Figure>
                 <div className="flex flex-col gap-4">
                     <div className="rounded border border-primary bg-primary p-3 font-code text-[13px]">
@@ -196,8 +208,9 @@ export default function EmailPlayground(): JSX.Element {
                                 value={code.booking}
                                 options={BOOKINGS}
                                 onChange={(booking) => setCode({ ...code, booking })}
+                                after=","
                             />
-                            {', guestId: "user_812" }'}
+                            {' guestId: "user_812" }'}
                         </CodeLine>
                         <CodeLine>{'const { data, error } = await posthog.emails.send({'}</CodeLine>
                         <CodeLine indented>
@@ -207,8 +220,8 @@ export default function EmailPlayground(): JSX.Element {
                                 value={code.to}
                                 options={ADDRESSES}
                                 onChange={(to) => setCode({ ...code, to })}
+                                after=","
                             />
-                            ,
                         </CodeLine>
                         <CodeLine indented>
                             {'idempotencyKey: `booking-confirmation-'}
@@ -217,8 +230,8 @@ export default function EmailPlayground(): JSX.Element {
                                 value={code.key}
                                 options={KEYS}
                                 onChange={(key) => setCode({ ...code, key })}
+                                after="`,"
                             />
-                            {'`,'}
                         </CodeLine>
                         <CodeLine indented>
                             {'...confirmation, '}
@@ -226,22 +239,23 @@ export default function EmailPlayground(): JSX.Element {
                         </CodeLine>
                         <CodeLine>{'})'}</CodeLine>
                         <div className="mt-2 flex flex-wrap items-center gap-2 font-sans">
-                            <OSButton
-                                variant="primary"
-                                size="md"
-                                icon={<IconPlay />}
-                                onClick={run}
-                                disabled={isPlaying}
+                            <JourneyButton variant="primary" icon={<IconPlay />} onClick={run} isBusy={isPlaying}>
+                                Run this code
+                            </JourneyButton>
+                            <JourneyButton
+                                variant="secondary"
+                                icon={<IconRefresh />}
+                                onClick={startOver}
+                                isBusy={!frames.length}
                             >
-                                {frames.length ? 'Run it again' : 'Run this code'}
-                            </OSButton>
-                            {frames.length > 0 && (
-                                <OSButton variant="secondary" size="md" icon={<IconRefresh />} onClick={startOver}>
-                                    Start over
-                                </OSButton>
-                            )}
+                                Restart this task
+                            </JourneyButton>
                         </div>
                     </div>
+                    <StepBar
+                        journey={journey}
+                        idle="Run the code to send an email. The menus in the picture break things."
+                    />
                     <EmailMap
                         frame={frame}
                         controls={{
@@ -270,10 +284,6 @@ export default function EmailPlayground(): JSX.Element {
                                 />
                             ),
                         }}
-                    />
-                    <StepBar
-                        journey={journey}
-                        idle="Run the code to send an email. The menus in the picture break things."
                     />
                     <div className="grid gap-3 @xl:grid-cols-3">
                         <Panel title="Twig's code gets">

@@ -5,7 +5,7 @@ A simulation of one `posthog.emails.send()` call. The reader follows a booking c
 | File | Contents |
 | --- | --- |
 | `simulation.ts` | `send()` takes what PostHog remembers, a request, and the state of the road. It returns one frame per step. It has no React code |
-| `tasks.ts` | The five playground tasks: their text, the solution that **Show me** runs, and the check that a task is solved |
+| `tasks.ts` | The five playground tasks: their text, what was sent before each one, where it starts, the solution that **Show me** runs, and the check that it's solved |
 | `useJourney.ts` | Plays the frames one after the other, lets the reader step through them, and sends the analytics events |
 | `EmailMap.tsx` | The picture of the road with the envelope on it. `endsAt="queue"` shows only the part that Twig's code can see. `controls` puts a menu at a stop |
 | `Panels.tsx` | What the code gets, what the Log says, what the guest has, and the text of the current step |
@@ -23,4 +23,4 @@ The rules in `simulation.ts` come from these pages. When one of them changes, ch
 
 The simulation knows one mailbox, `edgar@example.com`, and one domain that gets email, `example.com`. An unknown mailbox on that domain is a hard bounce. Any other domain is unreachable.
 
-`pnpm test:pocket-guides` checks these rules, and that **Show me** solves every task.
+`pnpm test:pocket-guides` checks these rules, and that every task starts unsolved and can be solved from there.

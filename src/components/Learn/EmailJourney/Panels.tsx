@@ -5,6 +5,22 @@ import Envelope from './Envelope'
 import type { Frame, LoggedEmail, World } from './simulation'
 import type { Journey } from './useJourney'
 
+export function JourneyButton({
+    isBusy,
+    onClick,
+    ...props
+}: React.ComponentProps<typeof OSButton> & { isBusy: boolean; onClick: () => void }): JSX.Element {
+    return (
+        <OSButton
+            size="md"
+            {...props}
+            aria-disabled={isBusy}
+            className={isBusy ? 'cursor-default opacity-50' : ''}
+            onClick={isBusy ? undefined : onClick}
+        />
+    )
+}
+
 export function Panel({ title, children }: { title: string; children: React.ReactNode }): JSX.Element {
     return (
         <div className="rounded border border-primary bg-primary p-3">
@@ -104,20 +120,18 @@ export function StepBar({ journey: { frames, index, goTo }, idle }: { journey: J
             </p>
             {frames.length > 0 && (
                 <div className="flex shrink-0 items-center gap-1.5">
-                    <OSButton
-                        size="md"
+                    <JourneyButton
                         icon={<IconArrowLeft />}
-                        disabled={index === 0}
+                        isBusy={index === 0}
                         onClick={() => goTo(index - 1)}
                         aria-label="Previous step"
                     />
                     <span className="w-9 text-center text-xs tabular-nums text-secondary">
                         {index + 1} / {frames.length}
                     </span>
-                    <OSButton
-                        size="md"
+                    <JourneyButton
                         icon={<IconArrowRight />}
-                        disabled={index === frames.length - 1}
+                        isBusy={index === frames.length - 1}
                         onClick={() => goTo(index + 1)}
                         aria-label="Next step"
                     />

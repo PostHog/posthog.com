@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 import { EMPTY_WORLD, OPEN_ROAD, lastOf, send } from './simulation.ts'
 import type { Frame, Road, World } from './simulation.ts'
-import { FIRST_CODE, TASKS, requestFor, worldBefore } from './tasks.ts'
+import { FIRST_CODE, TASKS, framesBefore, requestFor } from './tasks.ts'
+import type { Setup } from './tasks.ts'
 
 const B17 = { to: 'edgar@example.com', key: 'booking-confirmation-B17', booking: 'B17' }
 
@@ -53,6 +54,7 @@ describe('the email simulation', () => {
         })
 
         const soft = outcome(EMPTY_WORLD, B17, { mailbox: 'full' })
+        assert.equal(copiesFor(outcome(soft.world)), 0)
         assert.equal(copiesFor(outcome(soft.world, { ...B17, key: 'another' })), 1)
     })
 
@@ -62,18 +64,37 @@ describe('the email simulation', () => {
 })
 
 describe('the playground tasks', () => {
-    for (const { title, solution, isSolvedBy } of TASKS) {
-        test(`"Show me" solves "${title}"`, () => {
-            const last = outcome(worldBefore(solution, 0), requestFor(solution.code, 1), solution.road)
-            assert.ok(isSolvedBy(last))
+    const runAfter = (frames: Frame[], { code, road }: Setup): Frame => {
+        const world = lastOf(frames)?.world ?? EMPTY_WORLD
+        return outcome(world, requestFor(code, world), road)
+    }
+
+    for (const task of TASKS) {
+        test(`"${task.title}" starts unsolved, and "Show me" solves it`, () => {
+            const start = framesBefore(task)
+            const last = lastOf(start)
+            assert.ok(!last || !task.isSolvedBy(last))
+            assert.ok(task.isSolvedBy(runAfter(start, task.solution)))
         })
     }
 
-    test('running the first code again and again solves only the first task', () => {
-        const first = outcome(EMPTY_WORLD, requestFor(FIRST_CODE, 0))
-        assert.deepEqual(
-            TASKS.map(({ isSolvedBy }) => isSolvedBy(first)),
-            [true, false, false, false, false]
-        )
+    test('losing the answer is all it takes to solve the second task', () => {
+        const task = TASKS[1]
+        const { code, road } = task.start
+        assert.ok(task.isSolvedBy(runAfter(framesBefore(task), { code, road: { ...road, connection: 'answer-lost' } })))
+    })
+
+    test('a retry of a bounced email does not solve the third task', () => {
+        const setup: Setup = { code: FIRST_CODE, road: { ...OPEN_ROAD, mailbox: 'full' } }
+        const bounced = runAfter([], setup)
+        const retry = runAfter([bounced], { ...setup, road: OPEN_ROAD })
+        assert.equal(retry.answer?.replayed, true)
+        assert.ok(!TASKS[2].isSolvedBy(retry))
+    })
+
+    test('an old duplicate does not solve the fourth task for a new booking', () => {
+        const twice = framesBefore(TASKS[4])
+        const next = runAfter(twice, { code: { ...FIRST_CODE, booking: 'B19' }, road: OPEN_ROAD })
+        assert.ok(!TASKS[3].isSolvedBy(next))
     })
 })

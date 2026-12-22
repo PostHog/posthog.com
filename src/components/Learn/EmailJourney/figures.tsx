@@ -1,12 +1,11 @@
 import React, { useState } from 'react'
 import { IconPlay } from '@posthog/icons'
-import OSButton from 'components/OSButton'
 import { ToggleGroup } from 'components/RadixUI/ToggleGroup'
 import Figure from '../Figure'
 import EmailMap from './EmailMap'
-import { CodeResult, Mailbox, Panel, StepBar } from './Panels'
+import { CodeResult, JourneyButton, Mailbox, Panel, StepBar } from './Panels'
 import { EMPTY_WORLD, OPEN_ROAD } from './simulation'
-import type { Road, SendRequest } from './simulation'
+import type { SendRequest } from './simulation'
 import { useJourney } from './useJourney'
 
 const FIRST_STAY: SendRequest = { to: 'edgar@example.com', key: 'booking-confirmation-B17', booking: 'B17' }
@@ -20,11 +19,11 @@ function FigureLayout({ children }: { children: React.ReactNode }): JSX.Element 
     )
 }
 
-function SendButton({ onClick, disabled }: { onClick: () => void; disabled: boolean }): JSX.Element {
+function SendButton({ onClick, isBusy }: { onClick: () => void; isBusy: boolean }): JSX.Element {
     return (
-        <OSButton variant="primary" size="md" icon={<IconPlay />} disabled={disabled} onClick={onClick}>
+        <JourneyButton variant="primary" icon={<IconPlay />} isBusy={isBusy} onClick={onClick}>
             Send it
-        </OSButton>
+        </JourneyButton>
     )
 }
 
@@ -33,14 +32,18 @@ export function EmailRequestFigure(): JSX.Element {
     return (
         <FigureLayout>
             <EmailMap frame={journey.frame} endsAt="queue" />
-            <StepBar journey={journey} idle="Send Edgar's confirmation, and watch what comes back." />
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-primary bg-primary p-3">
-                <CodeResult frame={journey.frame} />
+            <div className="flex flex-wrap items-start gap-3">
+                <div className="min-w-0 flex-1 basis-72">
+                    <StepBar journey={journey} idle="Send Edgar's confirmation, and watch what comes back." />
+                </div>
                 <SendButton
-                    disabled={journey.isPlaying}
+                    isBusy={journey.isPlaying}
                     onClick={() => journey.run(FIRST_STAY, OPEN_ROAD, { until: 'queue', before: EMPTY_WORLD })}
                 />
             </div>
+            <Panel title="Twig's code gets">
+                <CodeResult frame={journey.frame} />
+            </Panel>
         </FigureLayout>
     )
 }
@@ -61,7 +64,7 @@ export function EmailDeliveryFigure({ guest = 'edgar' }: { guest?: keyof typeof 
                     <StepBar journey={journey} idle={idle} />
                 </div>
                 <SendButton
-                    disabled={journey.isPlaying}
+                    isBusy={journey.isPlaying}
                     onClick={() =>
                         journey.run({ ...FIRST_STAY, to }, OPEN_ROAD, { until: 'server', before: EMPTY_WORLD })
                     }
@@ -71,19 +74,35 @@ export function EmailDeliveryFigure({ guest = 'edgar' }: { guest?: keyof typeof 
     )
 }
 
+const LOST_ON_THE_WAY = {
+    'request-lost': 'It will get lost before it reaches PostHog.',
+    'answer-lost': "PostHog will get it, but the answer won't make it back.",
+}
+
 export function EmailLostFigure({ retry = false }: { retry?: boolean }): JSX.Element {
     const journey = useJourney(retry ? 'retry_figure' : 'lost_figure')
-    const [connection, setConnection] = useState<Road['connection']>('request-lost')
-    const [tries, setTries] = useState(0)
+    const [connection, setConnection] = useState<keyof typeof LOST_ON_THE_WAY>('request-lost')
+    const [step, setStep] = useState<'send' | 'retry' | 'start-over'>('send')
 
     const sendAgain = (key: string): void => {
         journey.run({ ...SECOND_STAY, key }, OPEN_ROAD)
-        setTries(tries + 1)
+        setStep('start-over')
     }
     const startOver = (): void => {
-        journey.reset()
-        setTries(0)
+        journey.show([])
+        setStep('send')
     }
+    const primary = {
+        send: {
+            label: 'Send it',
+            onClick: () => {
+                journey.run(SECOND_STAY, { ...OPEN_ROAD, connection }, { before: EMPTY_WORLD })
+                if (retry) setStep('retry')
+            },
+        },
+        retry: { label: 'Try again with the same key', onClick: () => sendAgain(SECOND_STAY.key) },
+        'start-over': { label: 'Start over', onClick: startOver },
+    }[step]
 
     return (
         <FigureLayout>
@@ -97,46 +116,31 @@ export function EmailLostFigure({ retry = false }: { retry?: boolean }): JSX.Ele
                 ]}
                 value={connection}
                 onValueChange={(value) => {
-                    setConnection(value as Road['connection'])
+                    setConnection(value as keyof typeof LOST_ON_THE_WAY)
                     startOver()
                 }}
             />
             <EmailMap frame={journey.frame} />
             <StepBar
                 journey={journey}
-                idle="Send the confirmation for the beach house. The connection will drop on the way."
+                idle={`Send the confirmation for the beach house. ${LOST_ON_THE_WAY[connection]}`}
             />
             <div className="flex flex-wrap items-center gap-3">
-                {retry && tries > 0 ? (
-                    <>
-                        <OSButton
-                            variant="primary"
-                            size="md"
-                            disabled={journey.isPlaying}
-                            onClick={() => sendAgain(SECOND_STAY.key)}
-                        >
-                            Try again with the same key
-                        </OSButton>
-                        <OSButton
-                            variant="secondary"
-                            size="md"
-                            disabled={journey.isPlaying}
-                            onClick={() => sendAgain(`${SECOND_STAY.key}-${tries + 1}`)}
-                        >
-                            Try again with a new key
-                        </OSButton>
-                        <OSButton variant="secondary" size="md" disabled={journey.isPlaying} onClick={startOver}>
-                            Start over
-                        </OSButton>
-                    </>
-                ) : (
-                    <SendButton
-                        disabled={journey.isPlaying}
-                        onClick={() => {
-                            journey.run(SECOND_STAY, { ...OPEN_ROAD, connection }, { before: EMPTY_WORLD })
-                            setTries(1)
-                        }}
-                    />
+                <JourneyButton
+                    variant={step === 'start-over' ? 'secondary' : 'primary'}
+                    isBusy={journey.isPlaying}
+                    onClick={primary.onClick}
+                >
+                    {primary.label}
+                </JourneyButton>
+                {step === 'retry' && (
+                    <JourneyButton
+                        variant="secondary"
+                        isBusy={journey.isPlaying}
+                        onClick={() => sendAgain(`${SECOND_STAY.key}-2`)}
+                    >
+                        Try again with a new key
+                    </JourneyButton>
                 )}
             </div>
             <div className="grid gap-3 @xl:grid-cols-2">

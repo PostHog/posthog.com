@@ -4,6 +4,7 @@ import type { Frame, Road, SendRequest, StopId, World } from './simulation'
 
 const FIRST_STEP_MS = 600
 const STEP_MS = 1500
+const READING_MS_PER_CHARACTER = 45
 
 export interface Journey {
     frames: Frame[]
@@ -14,7 +15,7 @@ export interface Journey {
     isDone: boolean
     run: (request: SendRequest, road: Road, options?: { until?: StopId; before?: World }) => void
     goTo: (index: number) => void
-    reset: () => void
+    show: (frames: Frame[]) => void
 }
 
 export function useJourney(source: string): Journey {
@@ -29,11 +30,12 @@ export function useJourney(source: string): Journey {
             setIsPlaying(false)
             return
         }
-        const timer = window.setTimeout(() => setIndex(index + 1), index === 0 ? FIRST_STEP_MS : STEP_MS)
+        const readingTime = Math.max(STEP_MS, frames[index].text.length * READING_MS_PER_CHARACTER)
+        const timer = window.setTimeout(() => setIndex(index + 1), index === 0 ? FIRST_STEP_MS : readingTime)
         return () => window.clearTimeout(timer)
     }, [isPlaying, index, lastIndex])
 
-    const show = (nextFrames: Frame[], nextIndex: number, play: boolean): void => {
+    const update = (nextFrames: Frame[], nextIndex: number, play: boolean): void => {
         setFrames(nextFrames)
         setIndex(nextIndex)
         setIsPlaying(play)
@@ -51,14 +53,14 @@ export function useJourney(source: string): Journey {
             const end = all.findIndex(({ at }) => at === until)
             const visible = end < 0 ? all : all.slice(0, end + 1)
             const last = lastOf(visible)
-            show(visible, 0, true)
+            update(visible, 0, true)
             window.posthog?.capture('learn_playground_interaction', {
                 action: 'email_run',
                 source,
                 outcome: last?.answer?.code ?? last?.label,
             })
         },
-        goTo: (nextIndex) => show(frames, nextIndex, false),
-        reset: () => show([], 0, false),
+        goTo: (nextIndex) => update(frames, nextIndex, false),
+        show: (nextFrames) => update(nextFrames, Math.max(0, nextFrames.length - 1), false),
     }
 }

@@ -63,7 +63,12 @@ export function send(before: World, request: SendRequest, road: Road): Frame[] {
     }
     const refuse = (code: string, text: string): Frame[] => {
         reply({ code })
-        step({ at: 'checks', label: 'refused', tone: 'bad', text })
+        step({
+            at: 'checks',
+            label: 'refused',
+            tone: 'bad',
+            text: isAnswerLost ? `${text} The answer gets lost, so Twig's code only sees network_error.` : text,
+        })
         return frames
     }
 
@@ -92,6 +97,16 @@ export function send(before: World, request: SendRequest, road: Road): Frame[] {
             'idempotency_key_reused',
             'PostHog knows this key from a different email, so it refuses this one.'
         )
+    }
+    if (earlier?.status === 'bounced') {
+        reply({ id: earlier.id, replayed: true })
+        step({
+            at: 'checks',
+            label: 'nothing sent',
+            tone: 'waiting',
+            text: 'PostHog knows this key, so it sends nothing new, even though that email bounced. To try again, use a new key.',
+        })
+        return frames
     }
     if (earlier) {
         reply({ id: earlier.id, replayed: true })
@@ -190,4 +205,4 @@ export function send(before: World, request: SendRequest, road: Road): Frame[] {
     return frames
 }
 
-export const lastOf = (frames: Frame[]): Frame | undefined => frames[frames.length - 1]
+export const lastOf = <T>(items: T[]): T | undefined => items[items.length - 1]
