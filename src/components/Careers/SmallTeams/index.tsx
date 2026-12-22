@@ -498,6 +498,8 @@ export const SmallTeams = () => {
                                 lastName
                                 companyRole
                                 location
+                                country
+                                color
                                 startDate
                                 avatar {
                                     data {

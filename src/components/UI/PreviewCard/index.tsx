@@ -6,7 +6,7 @@ import type { LinkTarget, PositionerPropName } from '../utils'
 
 const previewCardTrigger = `font-semibold text-red hover:underline data-[popup-open]:underline dark:text-yellow ${focusRing}`
 
-const previewCardPopup = contentPopup
+const previewCardPopup = `${contentPopup} data-[ending-style]:duration-0`
 
 export type PreviewCardPopupProps = BasePreviewCard.Popup.Props &
     Pick<BasePreviewCard.Positioner.Props, PositionerPropName> & {
@@ -39,12 +39,14 @@ export type PreviewCardTriggerProps = BasePreviewCard.Trigger.Props &
     }
 
 const Trigger = React.forwardRef<HTMLAnchorElement, PreviewCardTriggerProps>(function PreviewCardTrigger(
-    { appearance = 'link', className, to, newWindow, ...props },
+    { appearance = 'link', delay = 0, closeDelay = 0, className, to, newWindow, ...props },
     ref
 ) {
     return (
         <BasePreviewCard.Trigger
             ref={ref}
+            delay={delay}
+            closeDelay={closeDelay}
             className={appearance === 'link' ? mergeClassName(previewCardTrigger, className) : className}
             {...linkTargetProps(to, newWindow)}
             {...props}

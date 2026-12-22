@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef, useState } from 'react'
 import useSWR from 'swr'
 import qs from 'qs'
 import dayjs from 'dayjs'
@@ -8,7 +8,8 @@ import { useInView } from 'react-intersection-observer'
 import { IconCheck } from '@posthog/icons'
 import { Logo } from '@posthog/brand/logo'
 import Link from 'components/Link'
-import HoverCard from 'components/RadixUI/HoverCard'
+import { PersonLocation } from 'components/Careers/ProfilePreviews'
+import { PreviewCard } from 'components/UI/PreviewCard'
 import { forumPathForLegacyQuestionsPath } from 'components/Forum/LegacyQuestionsRedirect'
 import { commentCount, ProfileAvatar } from 'components/Forum/PostRow'
 import TopicIcon from 'components/Forum/TopicIcon'
@@ -39,6 +40,7 @@ type ProfilePreview = StrapiRecord<
         | 'companyRole'
         | 'company'
         | 'location'
+        | 'country'
         | 'reputation'
         | 'createdAt'
         | 'gravatarURL'
@@ -65,6 +67,7 @@ const profileQuery = qs.stringify(
             'companyRole',
             'company',
             'location',
+            'country',
             'reputation',
             'startDate',
             'createdAt',
@@ -164,8 +167,19 @@ export const ProfileCard = ({ profileId }: { profileId: number }) => {
     if (isLoading) return <CardSkeleton />
     if (!profile) return <p className="m-0 text-sm text-muted">This profile is not available.</p>
 
-    const { firstName, lastName, pronouns, companyRole, company, location, reputation, createdAt, color, startDate } =
-        profile.attributes
+    const {
+        firstName,
+        lastName,
+        pronouns,
+        companyRole,
+        company,
+        location,
+        country,
+        reputation,
+        createdAt,
+        color,
+        startDate,
+    } = profile.attributes
     const isTeamMember = !!startDate
     const role = [companyRole, isTeamMember ? 'PostHog' : company].filter(Boolean).join(' at ')
     const teamName = profile.attributes.teams?.data?.[0]?.attributes.name
@@ -189,7 +203,11 @@ export const ProfileCard = ({ profileId }: { profileId: number }) => {
                 {teamName && <p className="m-0 text-secondary">{teamName} Team</p>}
                 <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
                     <LevelBadge points={reputation} tooltip={false} />
-                    {location && <span>{location}</span>}
+                    {(location || country) && (
+                        <span>
+                            <PersonLocation location={location} country={country} />
+                        </span>
+                    )}
                     <span>Joined {dayjs(createdAt).format('MMM YYYY')}</span>
                 </div>
             </div>
@@ -234,6 +252,43 @@ const PostCard = ({ permalink }: { permalink: string }) => {
                 )}
             </div>
         </div>
+    )
+}
+
+const HoverCard = ({
+    trigger,
+    triggerClassName,
+    contentClassName,
+    children,
+}: {
+    trigger: React.ReactNode
+    triggerClassName?: string
+    contentClassName: string
+    children: React.ReactNode
+}) => {
+    const [open, setOpen] = useState(false)
+    const contextMenuOpen = useRef(false)
+
+    return (
+        <PreviewCard.Root open={open} onOpenChange={(next) => setOpen(next && !contextMenuOpen.current)}>
+            <PreviewCard.Trigger
+                appearance="none"
+                render={<span className={triggerClassName} />}
+                onContextMenu={() => {
+                    contextMenuOpen.current = true
+                    setOpen(false)
+                }}
+                onPointerEnter={() => {
+                    contextMenuOpen.current = false
+                }}
+            >
+                {trigger}
+            </PreviewCard.Trigger>
+            <PreviewCard.Popup className={contentClassName}>
+                <PreviewCard.Arrow />
+                {children}
+            </PreviewCard.Popup>
+        </PreviewCard.Root>
     )
 }
 
