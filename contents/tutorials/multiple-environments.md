@@ -32,7 +32,7 @@ To create a new project, in [PostHog](https://app.posthog.com/), click your proj
 
 The free plan includes one project, so you need a paid plan to create separate development and staging projects. Usage from every project in your organization counts toward one bill and one free allowance. To keep each app's projects together in the project switcher, add them to a [project group](/docs/settings/projects#grouping-projects).
 
-This takes you through the project setup flow again and gives you a new project token. You can keep your old token for production, and add the new one in the relevant environment. You'll likely need [environment variables](https://medium.com/chingu/an-introduction-to-environment-variables-and-how-to-use-them-f602f66d15fa) for this (like a `.env` file) if you haven't set those up. Initializing PostHog with a different project token in each environment connects them to a different project.
+Creating a new project takes you through the setup flow again and gives you a new project token. You can keep your old token for production, and add the new one in the relevant environment. You'll likely need [environment variables](https://medium.com/chingu/an-introduction-to-environment-variables-and-how-to-use-them-f602f66d15fa) for this (like a `.env` file) if you haven't set those up. Initializing PostHog with a different project token in each environment connects them to a different project.
 
 If you build something in one project that you want in another, you can copy it instead of recreating it. You can copy [dashboards](/docs/product-analytics/dashboards#copying-dashboards-and-templates-between-projects), [insights](/docs/product-analytics/insights#copying-insights-to-another-project), [experiments](/docs/experiments/managing-lifecycle#to-another-project), [feature flags](/docs/feature-flags/multi-project-feature-flags), [actions](/docs/data/actions#copying-an-action-to-another-project), [cohorts](/docs/data/cohorts#copying-a-cohort-to-another-project), [surveys](/docs/surveys/creating-surveys#copying-a-survey-to-another-project), and [early access features](/docs/feature-flags/early-access-feature-management#copying-a-feature-to-another-project) to another project in the same organization. Open the resource and click **Copy to another project**. Feature flags use the **Projects** tab instead, as described below.
 
@@ -74,13 +74,13 @@ posthog.init('<ph_project_token>', {
 })
 ```
 
-When `opt_out_capturing_by_default` is `true`, PostHog doesn't send events or session replays from the start. Feature flags still load, so you can test them in development.
+When `opt_out_capturing_by_default` is `true`, PostHog doesn't send events or session replays from the start. Feature flags still load, so you can test them in development. You can see the full list of config options in [our JavaScript docs](/docs/libraries/js/config).
 
 `NODE_ENV` is `development` when you run your dev server, and `production` in any build you deploy, including staging. To skip staging too, set your own environment variable in each environment and check it instead. Your bundler only includes variables with a set prefix in browser code, such as `NEXT_PUBLIC_` in Next.js or `VITE_` in Vite. For example, set `NEXT_PUBLIC_APP_ENV` to `staging` on your staging site, and set `opt_out_capturing_by_default` to `process.env.NEXT_PUBLIC_APP_ENV !== 'production'`.
 
 If you use [cookieless tracking](/docs/privacy/data-collection#cookieless-tracking) with `cookieless_mode: 'on_reject'`, don't set `opt_out_capturing_by_default` to `true`: PostHog then treats a visitor who hasn't made a choice as opted out and sends cookieless events right away.
 
-`opt_out_capturing_by_default` only applies when the browser has no saved choice. If you called `opt_in_capturing()` in that browser before, for example by accepting your own cookie banner, PostHog keeps capturing there. Call `posthog.clear_opt_in_out_capturing()` to reset it. You can see the full list of config options in [our JavaScript docs](/docs/libraries/js/config).
+`opt_out_capturing_by_default` only applies when the browser has no saved choice. If you called `opt_in_capturing()` in that browser before, for example by accepting your own cookie banner, PostHog keeps capturing there. Call `posthog.clear_opt_in_out_capturing()` to reset it.
 
 ### Opt out of capturing based on URL
 
