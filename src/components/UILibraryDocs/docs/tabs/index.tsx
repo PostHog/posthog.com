@@ -19,7 +19,7 @@ export const doc: ComponentDoc = {
             id: 'horizontal',
             title: 'Horizontal',
             description:
-                'Use this to switch between views of the same content. This is the default orientation. The panels show below the list.',
+                'Use this to switch between views of the same content. Tabs takes items. Each item has a label and the content of its panel. The first tab is selected at the start. The panels show below the list.',
             Component: Horizontal,
             source: horizontalSource,
         },
@@ -27,7 +27,7 @@ export const doc: ComponentDoc = {
             id: 'vertical',
             title: 'Vertical',
             description:
-                'Set orientation="vertical" on Root. The list shows to the left of the panels. A disabled tab shows the disabled button style, and the user cannot select it.',
+                'Set orientation="vertical". The list shows to the left of the panels. A disabled tab shows the disabled button style, and the user cannot select it.',
             Component: Vertical,
             source: verticalSource,
         },
@@ -35,7 +35,7 @@ export const doc: ComponentDoc = {
             id: 'appearances',
             title: 'Appearances',
             description:
-                'Use outline, the default, for tabs. Flat and raised are also available. The selected tab shows the pressed state. Set appearance and size on Root.',
+                'Use outline, the default, for tabs. Flat and raised are also available. The selected tab shows the pressed state. An item without content shows no panel.',
             Component: Appearances,
             source: appearancesSource,
         },
@@ -49,8 +49,21 @@ export const doc: ComponentDoc = {
     ],
     props: [
         {
-            component: 'Tabs.Root',
+            component: 'Tabs',
             rows: [
+                {
+                    name: 'items',
+                    type: '{ value: string; label: ReactNode; icon?: ReactNode; content?: ReactNode; disabled?: boolean }[]',
+                    description:
+                        'One entry for each tab. content fills the panel of the tab. An item without content shows no panel. Required.',
+                },
+                {
+                    name: 'defaultValue',
+                    type: 'string',
+                    defaultValue: 'The value of the first item',
+                    description: 'The tab that is selected at the start.',
+                },
+                { name: 'aria-label', type: 'string', description: 'The accessible name of the tab list.' },
                 {
                     name: 'appearance',
                     type: "'flat' | 'raised' | 'outline'",
@@ -62,6 +75,11 @@ export const doc: ComponentDoc = {
                     type: "'sm' | 'md' | 'lg'",
                     defaultValue: "'md'",
                     description: 'Sets the height, padding, and text size of the tabs.',
+                },
+                {
+                    name: '...props',
+                    type: 'Base UI Tabs.Root props',
+                    description: 'All other props, such as orientation, value, and onValueChange.',
                 },
             ],
         },

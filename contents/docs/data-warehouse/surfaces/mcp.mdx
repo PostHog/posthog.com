@@ -48,7 +48,7 @@ The MCP server also provides tools for managing [data warehouse views](/docs/dat
 | `view-materialize`   | Enable materialization for a view with a 24-hour refresh schedule.                                                                                                           |
 | `view-unmaterialize` | Revert a materialized view back to a virtual query.                                                                                                                          |
 | `view-run`           | Trigger a manual refresh of a materialized view. Set `direction` to `upstream` or `downstream` to include related views in dependency order.                                 |
-| `view-run-history`   | Get the last 5 materialization run statuses for a view.                                                                                                                      |
+| `view-run-history`   | Get the last 5 materialization run statuses for a view, with window progress for each run that uses windows.                                                                 |
 | `view-resume`        | Resume a suspended view whose materialization was paused after repeated failures. Set `engine` to `clickhouse` or `trino` to resume only that engine; omit it to resume all. |
 
 ## Source management tools

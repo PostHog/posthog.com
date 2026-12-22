@@ -1,6 +1,7 @@
 import React from 'react'
 import { ContextMenu as BaseContextMenu } from '@base-ui/react/context-menu'
 import { Menu } from '../Menu'
+import type { MenuEntry } from '../Menu'
 import { menuPopup, menuPopupScroll, positionerLayer } from '../styles'
 import { mergeClassName, positionerPropNames, splitProps } from '../utils'
 import type { PositionerPropName } from '../utils'
@@ -32,7 +33,23 @@ const Popup = React.forwardRef<HTMLDivElement, ContextMenuPopupProps>(function C
     )
 })
 
-export const ContextMenu = {
+export type ContextMenuProps = BaseContextMenu.Trigger.Props & { items: readonly MenuEntry[] }
+
+const ItemsContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(function ContextMenu(
+    { items, ...props },
+    ref
+) {
+    return (
+        <BaseContextMenu.Root>
+            <BaseContextMenu.Trigger ref={ref} {...props} />
+            <Popup>
+                <Menu.Items items={items} />
+            </Popup>
+        </BaseContextMenu.Root>
+    )
+})
+
+export const ContextMenu = Object.assign(ItemsContextMenu, {
     Root: BaseContextMenu.Root,
     Trigger: BaseContextMenu.Trigger,
     Popup,
@@ -46,4 +63,4 @@ export const ContextMenu = {
     Separator: Menu.Separator,
     SubmenuRoot: Menu.SubmenuRoot,
     SubmenuTrigger: Menu.SubmenuTrigger,
-}
+})

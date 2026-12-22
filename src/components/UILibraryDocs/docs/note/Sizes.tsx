@@ -7,13 +7,9 @@ export default function Sizes(): JSX.Element {
         <DemoColumns>
             {(['sm', 'md'] as const).map((size) => (
                 <DemoColumn key={size} label={size === 'md' ? 'md · default' : 'sm · dense UI'}>
-                    <Note.Root size={size}>
-                        <Note.Icon />
-                        <Note.Title>Check your plan</Note.Title>
-                        <Note.Content>
-                            <p>Session replay counts toward your monthly quota.</p>
-                        </Note.Content>
-                    </Note.Root>
+                    <Note size={size} title="Check your plan">
+                        <p>Session replay counts toward your monthly quota.</p>
+                    </Note>
                 </DemoColumn>
             ))}
         </DemoColumns>

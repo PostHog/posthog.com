@@ -18,4 +18,18 @@ const Footer = withClassName(
     `flex flex-wrap items-center justify-between gap-3 border-t pt-3 text-sm text-secondary ${surfaceDivider}`
 )
 
-export const Fieldset = { Root, Legend, Footer }
+export type FieldsetProps = BaseFieldset.Root.Props & { legend?: React.ReactNode }
+
+const LabeledFieldset = React.forwardRef<HTMLElement, FieldsetProps>(function Fieldset(
+    { legend, children, ...props },
+    ref
+) {
+    return (
+        <Root ref={ref} {...props}>
+            {legend && <Legend>{legend}</Legend>}
+            {children}
+        </Root>
+    )
+})
+
+export const Fieldset = Object.assign(LabeledFieldset, { Root, Legend, Footer })

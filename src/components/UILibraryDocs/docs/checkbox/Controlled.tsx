@@ -7,12 +7,7 @@ export default function ControlledCheckbox(): JSX.Element {
 
     return (
         <div className="flex flex-wrap items-center gap-4">
-            <label className="flex items-center gap-2 text-sm">
-                <Checkbox.Root checked={checked} onCheckedChange={setChecked}>
-                    <Checkbox.Indicator />
-                </Checkbox.Root>
-                Email me weekly reports
-            </label>
+            <Checkbox checked={checked} onCheckedChange={setChecked} label="Email me weekly reports" />
             <Button size="sm" appearance="flat" onClick={() => setChecked(!checked)}>
                 Turn {checked ? 'off' : 'on'} from outside
             </Button>

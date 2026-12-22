@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { IconArrowRight, IconArrowUpRight } from '@posthog/icons'
 import { IconDiscord } from 'components/OSIcons'
-import { ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Card } from 'components/UI/Card'
 import { RelativeTime } from 'components/UI/RelativeTime'
 import { Skeleton } from 'components/UI/Skeleton'
@@ -44,6 +44,11 @@ function FilterPill({
 /** The newest conversations from a few public channels in the Discord server. */
 export default function RecentDiscordConvos(): JSX.Element | null {
     const [channel, setChannel] = useState(ALL)
+    const filterBy = (name: string) => {
+        if (name === channel) return
+        setChannel(name)
+        window.posthog?.capture('learn_community_action', { action: 'discord_channel_filter', channel: name })
+    }
     const { feed, status } = useDiscordLive()
     const all = feed?.convos ?? []
     const channels = Array.from(new Set(all.map((convo) => convo.channelName)))
@@ -84,7 +89,7 @@ export default function RecentDiscordConvos(): JSX.Element | null {
                             label="All"
                             count={all.length}
                             isActive={channel === ALL}
-                            onClick={() => setChannel(ALL)}
+                            onClick={() => filterBy(ALL)}
                         />
                         {channels.map((name) => (
                             <FilterPill
@@ -92,7 +97,7 @@ export default function RecentDiscordConvos(): JSX.Element | null {
                                 label={`#${name}`}
                                 count={all.filter((convo) => convo.channelName === name).length}
                                 isActive={channel === name}
-                                onClick={() => setChannel(name)}
+                                onClick={() => filterBy(name)}
                             />
                         ))}
                     </div>
@@ -130,7 +135,7 @@ export default function RecentDiscordConvos(): JSX.Element | null {
                         </ul>
                         <Card.StatusBar className="justify-between gap-3 px-5 py-2.5">
                             <span>Getting massive FOMO yet?</span>
-                            <ButtonLink
+                            <Button
                                 external
                                 to={POSTHOG_DISCORD_INVITE_URL}
                                 variant="primary"
@@ -138,7 +143,7 @@ export default function RecentDiscordConvos(): JSX.Element | null {
                                 iconEnd={<IconArrowRight />}
                             >
                                 Join the server
-                            </ButtonLink>
+                            </Button>
                         </Card.StatusBar>
                     </Card.Root>
                 </>

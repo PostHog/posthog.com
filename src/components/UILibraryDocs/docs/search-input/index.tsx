@@ -21,6 +21,14 @@ export const doc: ComponentDoc = {
         'SearchInput accepts Input props except render. Its ref points to the input. className styles the outer field.',
     examples: [
         {
+            id: 'controlled',
+            title: 'Filter events',
+            description:
+                'Use this to filter a list as the user types. SearchInput shows the search icon and a clear button. onValueChange gets text changes and clear actions.',
+            Component: Controlled,
+            source: controlledSource,
+        },
+        {
             id: 'states',
             title: 'Loading, disabled, and read-only',
             description: 'The spinner replaces the search icon. Disabled and read-only fields cannot clear.',
@@ -34,13 +42,6 @@ export const doc: ComponentDoc = {
                 'Match the size of the buttons beside the field, and use lg only for a hero search bar. The sizes match the other fields.',
             Component: Sizes,
             source: sizesSource,
-        },
-        {
-            id: 'controlled',
-            title: 'Filter events',
-            description: 'Use onValueChange for text changes and clear actions.',
-            Component: Controlled,
-            source: controlledSource,
         },
         {
             id: 'appearances',
@@ -94,6 +95,15 @@ export const doc: ComponentDoc = {
                     description: 'Receives the text after typing or clearing.',
                 },
                 {
+                    name: 'validate',
+                    type: '(value, formValues) => string | string[] | null',
+                    description:
+                        'Returns an error message, or null when the text is valid. It can be async, but an async check does not stop a submit.',
+                },
+                { name: 'name', type: 'string', description: 'The key of the value in a submitted form.' },
+                { name: 'required', type: 'boolean', description: 'Makes a value necessary to submit the form.' },
+                { name: 'disabled', type: 'boolean', description: 'Blocks the input.' },
+                {
                     name: 'loading',
                     type: 'boolean',
                     defaultValue: 'false',
@@ -110,6 +120,7 @@ export const doc: ComponentDoc = {
                     type: 'readonly string[]',
                     description: 'Shows Kbd.Shortcut while the input is empty and unfocused.',
                 },
+                { name: 'className', type: 'string', description: 'Adds classes to the outer search control.' },
                 { name: 'inputClassName', type: 'string', description: 'Adds classes to the input element.' },
             ],
         },

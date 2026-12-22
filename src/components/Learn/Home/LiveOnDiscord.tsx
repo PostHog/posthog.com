@@ -1,7 +1,7 @@
 import { Video } from 'components/UI/Video'
 import React, { useEffect, useState } from 'react'
 import { IconCalendar, IconCoffee, IconMicrophone, IconRocket } from '@posthog/icons'
-import { Button, ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Card } from 'components/UI/Card'
 import { Menu } from 'components/UI/Menu'
 import { FALLBACK_COPY, POSTHOG_DISCORD_INVITE_URL, labelSessionTime, useDiscordSessions } from './useDiscordSessions'
@@ -182,12 +182,14 @@ function UpNext(): JSX.Element {
 }
 
 function subscribeToCalendar(): void {
+    window.posthog?.capture('learn_community_action', { action: 'calendar_subscribe', calendar: 'apple_outlook' })
     window.location.href = `webcal://${window.location.host}${CALENDAR_PATH}`
 }
 
 // Google Calendar on the web ignores webcal:// links, so it gets its own "add by URL" link.
 // Google fetches the feed from its servers, so this does not work on localhost.
 function subscribeInGoogleCalendar(): void {
+    window.posthog?.capture('learn_community_action', { action: 'calendar_subscribe', calendar: 'google' })
     const feed = encodeURIComponent(`webcal://${window.location.host}${CALENDAR_PATH}`)
     window.open(`https://calendar.google.com/calendar/render?cid=${feed}`, '_blank', 'noopener,noreferrer')
 }
@@ -217,7 +219,7 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4">
                         <span className="text-sm font-bold">Come hang with other builders</span>
-                        <ButtonLink
+                        <Button
                             external
                             to={POSTHOG_DISCORD_INVITE_URL}
                             variant="primary"
@@ -225,7 +227,7 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                             icon={<IconMicrophone />}
                         >
                             Pull up a chair
-                        </ButtonLink>
+                        </Button>
                     </div>
                 </div>
             )}
@@ -257,7 +259,16 @@ function Room({ hogs, channelName }: { hogs: number; channelName: string | null 
                     <Menu.Popup align="end">
                         <Menu.Item onClick={subscribeInGoogleCalendar}>Google Calendar</Menu.Item>
                         <Menu.Item onClick={subscribeToCalendar}>Apple or Outlook calendar</Menu.Item>
-                        <Menu.LinkItem href={CALENDAR_PATH} download="posthog-discord.ics">
+                        <Menu.LinkItem
+                            href={CALENDAR_PATH}
+                            download="posthog-discord.ics"
+                            onClick={() =>
+                                window.posthog?.capture('learn_community_action', {
+                                    action: 'calendar_subscribe',
+                                    calendar: 'ics_download',
+                                })
+                            }
+                        >
                             Download .ics file
                         </Menu.LinkItem>
                     </Menu.Popup>
@@ -287,9 +298,9 @@ function ServerCard(): JSX.Element {
                 <span>
                     <strong className="font-semibold text-primary">{SERVER.name}</strong> · Est. {SERVER.established}
                 </span>
-                <ButtonLink external to={POSTHOG_DISCORD_INVITE_URL} size="sm">
+                <Button external to={POSTHOG_DISCORD_INVITE_URL} size="sm">
                     Go to the server
-                </ButtonLink>
+                </Button>
             </Card.StatusBar>
         </Card.Root>
     )

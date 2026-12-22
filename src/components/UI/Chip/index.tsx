@@ -6,7 +6,7 @@ import { chipBase, chipIcon, chipImage, chipImageBorder, chipRemove } from '../s
 import { TagShell, tagSurface } from '../tag'
 import type { TagAppearance, TagColor, TagLabelProps, TagLinkProps } from '../tag'
 
-export type ChipSize = 'md' | 'inline'
+export type ChipSize = 'sm' | 'md' | 'inline'
 
 export type ChipAppearance = TagAppearance
 
@@ -23,7 +23,7 @@ type ChipLookProps = {
 }
 
 type ChipRemoveProps =
-    | { size?: 'md'; onRemove?: () => void; removeLabel?: string; preview?: never }
+    | { size?: 'sm' | 'md'; onRemove?: () => void; removeLabel?: string; preview?: never }
     | { size?: ChipSize; onRemove?: never; removeLabel?: never; preview?: React.ReactNode }
 
 type ChipLabelProps = ChipLookProps & TagLabelProps & ChipRemoveProps
@@ -57,6 +57,7 @@ export const Chip = React.forwardRef<HTMLSpanElement, ChipProps>(function Chip(
     ref
 ) {
     const isInline = size === 'inline'
+    const isSmall = size === 'sm'
     const tinted = color !== 'white'
     const label = typeof children === 'string' ? children : undefined
 
@@ -67,16 +68,30 @@ export const Chip = React.forwardRef<HTMLSpanElement, ChipProps>(function Chip(
             color={color}
             inline={isInline}
             className={cn(
-                isInline ? cn(inlineChipBase, image && inlineChipWithImage) : chipBase,
+                isInline
+                    ? cn(inlineChipBase, image && inlineChipWithImage)
+                    : cn(chipBase, isSmall && 'h-5 px-1.5 text-11'),
                 tagSurface(color, appearance),
                 className
             )}
         >
             {image ? (
-                <img src={image} alt="" loading="lazy" className={isInline ? inlineChipImage : chipImage} />
+                <img
+                    src={image}
+                    alt=""
+                    loading="lazy"
+                    className={isInline ? inlineChipImage : cn(chipImage, isSmall && '-ml-[5px] size-4')}
+                />
             ) : (
                 icon && (
-                    <span aria-hidden className={cn(isInline ? inlineChipIcon : chipIcon, tinted && 'text-current')}>
+                    <span
+                        aria-hidden
+                        className={cn(
+                            isInline ? inlineChipIcon : chipIcon,
+                            isSmall && 'size-3',
+                            tinted && 'text-current'
+                        )}
+                    >
                         {icon}
                     </span>
                 )
@@ -87,7 +102,7 @@ export const Chip = React.forwardRef<HTMLSpanElement, ChipProps>(function Chip(
                     type="button"
                     aria-label={removeLabel ?? (label ? `Remove ${label}` : 'Remove')}
                     onClick={onRemove}
-                    className={cn(chipRemove, tinted && 'text-current hover:text-current')}
+                    className={cn(chipRemove, isSmall && 'size-4', tinted && 'text-current hover:text-current')}
                 >
                     <IconX className="size-3" />
                 </button>

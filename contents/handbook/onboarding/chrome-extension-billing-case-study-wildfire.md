@@ -40,13 +40,13 @@ The Wildfire team applied the correct approach:
 5. **Used PostHog dashboard to monitor**
    The "My PostHog Billable Usage" dashboard showed real-time data to verify that fixes worked.
 
-### How to spot this in metabase
+### How to spot this in Metabase
 
 If a customer is using a Chrome Extension without proper initialization, you will often see the following patterns in the usage dashboard:
 
 #### 1. Extremely high `identify` event counts
 - `identify` makes up more than 70 to 90 percent of all events
-- Often accompanied by minimal actual user activity events (clicks, views, etc)
+- Often accompanied by minimal actual user activity events (clicks, views, etc.)
 
 #### 2. `/flags` usage is abnormally high
 - Feature flags represent a significant portion of the total volume or cost

@@ -4,9 +4,8 @@ import { Button } from 'components/UI/Button'
 
 export default function WithoutArrow(): JSX.Element {
     return (
-        <Tooltip.Root>
-            <Tooltip.Trigger render={<Button />}>Save insight</Tooltip.Trigger>
-            <Tooltip.Popup showArrow={false}>Save this insight to your dashboard</Tooltip.Popup>
-        </Tooltip.Root>
+        <Tooltip content="Save this insight to your dashboard" showArrow={false}>
+            <Button>Save insight</Button>
+        </Tooltip>
     )
 }
