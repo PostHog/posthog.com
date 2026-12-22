@@ -39,18 +39,14 @@ If you use more than one project, set them up in each one.
 
 ### The default filter in new projects
 
-New projects start with one filter, which excludes the **Internal / Test users** [cohort](/docs/data/cohorts).
-This cohort contains people with the `$internal_or_test_user` person property set to `true`.
-It also contains people whose email ends with the domain of the person who created the project, unless that domain is a generic one like Gmail.
+New projects start with one filter, which excludes the **Internal / Test users** [cohort](/docs/data/cohorts). This cohort contains people with the `$internal_or_test_user` person property set to `true`. It also contains people whose email ends with the domain of the person who created the project, unless that domain is a generic one like Gmail.
 
 The JavaScript SDK sets `$internal_or_test_user` in two ways:
 
 - Call `posthog.setInternalOrTestUser()` in a browser to add that browser's person to the cohort.
 - With `defaults` set to `2026-01-30` or later, the SDK does this automatically for visitors on `localhost` and `127.0.0.1`.
 
-To tag other hosts, such as a staging site, set `internal_or_test_user_hostname` to a hostname or a regular expression.
-This replaces the default, so include `localhost` in the pattern if you still want it.
-To turn off automatic tagging, set the option to `null`.
+To tag other hosts such as a staging site, set `internal_or_test_user_hostname` to a hostname or a regular expression. This replaces the default, so include `localhost` in the pattern if you still want it. To turn off automatic tagging, set the option to `null`.
 
 ```js
 posthog.init('<ph_project_token>', {
