@@ -169,12 +169,14 @@ Set `workload_identity` on the client. Don't set `secret_key` or `personal_api_k
 ```python
 from posthog import Posthog, WorkloadExchangeEvent, WorkloadIdentity, file_subject_token
 
+
 def log_exchange(event: WorkloadExchangeEvent) -> None:
     if event.error is not None:
         print(
             f"PostHog token exchange failed ({event.error.code}), "
             f"next try at {event.next_retry}: {event.error.message}"
         )
+
 
 posthog = Posthog(
     "<ph_project_token>",
@@ -215,6 +217,7 @@ import requests
 
 from posthog import Posthog, WorkloadIdentity
 
+
 def identity_service_token(audience: str) -> str:
     response = requests.get(
         "https://identity.internal.example.com/token",
@@ -223,6 +226,7 @@ def identity_service_token(audience: str) -> str:
     )
     response.raise_for_status()
     return response.text
+
 
 posthog = Posthog(
     "<ph_project_token>",
