@@ -44,17 +44,19 @@ This round is loosely structured into 4 different sections:
 3. Talk about the hiring process and check if the candidate has seen our compensation calculator, so we know we're roughly aligned.
 4. Answer any open questions
 
-This stage is usually a 20-minute video chat.
+This stage is usually a 20 to 30 minute video chat, depending on the role.
 
 Candidates who are unsuccessful at this stage should receive a short personalized email with feedback.
 
-## 2. Technical interview with the hiring manager
+## 2. Technical interview with the hiring team lead
 
 In this round, the candidate will meet a future team member. This round is usually 45-60 minutes and will focus on a mix of experience and technical skills. Please check the specific hiring process for each team for more details.
 
 As a rule of thumb, everyone interviewing must feel a genuine sense of excitement about working with the candidate. Again - if it is not a _definite yes_, then it's a _no_. Ask yourself - does this candidate raise the bar?
 
 For engineering roles only: during high-volume seasons, this round might be recorded for training purposes to help us onboard and train new interviewers faster. The candidate will, of course, have the chance to opt out by either letting their recruiter know in advance or letting the interviewer know at the start of the interview.
+
+Candidates who are unsuccessful at this stage should receive a short email with feedback.
 
 ## 3. Interview with a Blitzscale Team member or relevant Group Lead
 
@@ -66,7 +68,7 @@ Candidates who are unsuccessful at this stage should receive a short email with 
 
 The final stage of our interview process is what we call a PostHog SuperDay. This is a paid full day of work with us, which we can flexibly arrange around the candidate's schedule. We are not able to bypass this stage so if the candidate is not interested in conducting this final round, unfortunately we will have to part ways and the candidate will no longer be considered for the role.
 
-> If it is difficult for a candidate to commit to a whole day in one go - they may not be able to get the time off, or have childcare commitments that make this difficult - we can be _very_ flexible. For example, we can split the SuperDay across two or more sessions, and can align timezones to suit the candidate, given we have a team that's globally distributed. A candidate will never lose out because they are not available to do a SuperDay right away.
+> If it is difficult for a candidate to commit to a whole day in one go - they may not be able to get the time off, or have childcare commitments that make this difficult - we can be _very_ flexible. For example, we can split the SuperDay across two back-to-back days (say, Monday and Tuesday), and can align timezones to suit the candidate, given we have a team that's globally distributed. A candidate will never lose out because they are not available to do a SuperDay right away.
 
 The candidate will be working on a task that is similar to the day-to-day work someone in this role does at PostHog. They will also have the chance to meet a few of their potential direct team members, and if they haven’t already, our founders. This gives the candidate a chance to show off their skills, and for us to see the quality, speed and communication of the candidate.
 
@@ -94,17 +96,19 @@ If you're joining a peer team interview, use the time to test cultural fit, tech
 
 Peer team interviews should also give the candidate time to ask their own questions and explore whether the team and culture are a fit from their perspective. It's a two-way conversation, not just an assessment.
 
-Reviewing the SuperDay output itself is _not_ part of a peer team interview. That review is owned by the hiring manager and Small Team lead, who are the most calibrated on what good output looks like and who ultimately own the hire.
+Reviewing the SuperDay output itself is _not_ part of a peer team interview. That review is owned by the hiring team lead and Small Team lead, who are the most calibrated on what good output looks like and who ultimately own the hire.
 
-Peer team interviews are optional — hiring managers don't need to include them. We don't run them by default for engineering roles, for example, but we generally find them helpful for marketing, CS, and sales roles, where they're useful for catching red flags as well as testing fit.
+Peer team interviews are optional — hiring team leads don't need to include them. We don't run them by default for engineering roles, for example, but we generally find them helpful for marketing, CS, and sales roles, where they're useful for catching red flags as well as testing fit.
 
 ## Decide if we will hire
 
 > We aim to make a decision within 48 hours of SuperDay - being decisive is important at this stage, as great candidates will probably be fielding multiple job offers.
 
-After a SuperDay, everyone involved in the day leaves their feedback on Ashby. This is hugely important to us in making a final decision so team members should make an effort in completing their feedback as soon as possible. If there are wildly different opinions, you should open an issue in `company-internal` to discuss.
+After a SuperDay, everyone involved in the day leaves their feedback on Ashby. This is hugely important to us in making a final decision so team members should make an effort in completing their feedback as soon as possible. If there are wildly different opinions, discuss them in the role's hiring team channel in Slack with the hiring team lead and, if needed, the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member.
 
-If a decision is made to hire, the <SmallTeam slug="people">People & Ops team</SmallTeam> will open an onboarding issue once the candidate has accepted and James/Tim will share in our Monday All Hands Meeting a brief overview of the following:
+Sometimes, after the SuperDay, we will ask the candidate to have a short chat with Tim before we make a final decision.
+
+If a decision is made to hire, the <SmallTeam slug="people">People & Ops team</SmallTeam> will open an onboarding issue once the candidate has accepted and Tim will share in our Monday All Hands Meeting a brief overview of the following:
 
 -   Who we ended up hiring and their background: what they will be doing, and a summary of the recruitment process (how long open for, no. of applicants etc.)
 -   Why we are hiring them: feedback from the interview process, both positive and areas to improve
@@ -117,8 +121,8 @@ If we don't make an offer, it's important to clearly outline to the candidate wh
 
 Hooray!
 
-The <SmallTeam slug="people">People & Ops team</SmallTeam> will prepare the offer details. James and Tim give final sign off. We then schedule an offer call with the candidate - this might be Charles, Fraser or a member of the <SmallTeam slug="people">people & ops team</SmallTeam>.
+The <SmallTeam slug="talent">Talent team</SmallTeam> runs full-cycle recruitment, from the kick-off call with the hiring team lead to extending the offer. Once Tim gives final sign off, the talent partner prepares the offer details in the Ops platform and extends the offer. The talent partner then schedules an offer call with the candidate.
 
-During the offer call, we'll share feedback from the interview process, and sell the opportunity here at PostHog. We will also briefly cover the offer details (salary, equity, benefits), and answer any open questions. Afterwards the person who made the offer will follow up with an offer email, outlining all the details. If a candidate is proving tricky to close, the team may escalate to James or Tim to help.
+During the offer call, we'll share feedback from the interview process, and sell the opportunity here at PostHog. We will also briefly cover the offer details (salary, equity, benefits), and answer any open questions. Afterwards, the talent partner can copy the offer details and send them to the candidate to review. If a candidate is proving tricky to close, the team can ask the assigned <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member to follow up with a post-offer call.
 
-Once the candidate accepts, the <SmallTeam slug="people">People & Ops team</SmallTeam> will kick off the [onboarding process](/handbook/people/onboarding) and take the role offline, after rejecting all remaining candidates.
+Once the candidate accepts, the talent partner rejects all remaining candidates, takes the role offline, and hands the new hire over to the <SmallTeam slug="people">People & Ops team</SmallTeam>. People & Ops then run the [onboarding process](/handbook/people/onboarding).

@@ -30,7 +30,7 @@ Beyond the specific skills listed in the job description, we generally look for:
 
 #### 1. Culture interview 
 
-The [culture interview](/handbook/people/hiring-process/interview-stages#1-talent-interview-with-talent) usually lasts around 30 minutes and will be with someone from our <SmallTeam slug="people" />. This round is loosely structured into 4 different sections:
+The [culture interview](/handbook/people/hiring-process/interview-stages#1-talent-interview-with-talent) usually lasts around 30 minutes and will be with someone from our <SmallTeam slug="talent">Talent team</SmallTeam>. This round is loosely structured into 4 different sections:
 
 1. PostHog - mission, vision, team, way of working etc. If it was cold outreach, we provide a little more context up front.
 2. Candidate background and mindset.

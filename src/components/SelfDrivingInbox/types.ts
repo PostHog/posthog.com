@@ -39,12 +39,13 @@ export interface ScoutSpec {
     /** Display-only, e.g. "Daily" – the app owns the real schedule. Lives in index.mdx. */
     schedule?: string
     /**
-     * A template key PostHog already ships, e.g. `costly-users`. Set it and the CTA opens that
-     * template in the app instead of encoding this SKILL.md into the link – the app's own copy
-     * carries tags and a schedule, which the `#createScout=` payload deliberately doesn't.
-     * Lives in index.mdx.
+     * A template key PostHog already ships, e.g. `costly-users`. Set it and the scout comes from the
+     * monorepo's file for that template, and its link also prefills the template's schedule and
+     * tags. Lives in index.mdx.
      */
     appTemplate?: string
+    /** The shipped template's config tags, from its file's `scout-tags`. */
+    tags?: string[]
 }
 
 /** Fallback rail label for a template that hasn't declared a category yet. */

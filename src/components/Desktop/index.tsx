@@ -6,7 +6,6 @@ import {
     HOME_SILHOUETTE,
     SCALE_SILHOUETTE,
     DOWNLOAD_SILHOUETTE,
-    DOCS_SILHOUETTE,
     TALK_TO_A_HUMAN_SILHOUETTE,
     WHY_POSTHOG_SILHOUETTE,
     LEARN_SILHOUETTE,
@@ -74,12 +73,6 @@ export const useProductLinks = () => {
                 label: 'Pricing',
                 Icon: <PricingIcon />,
                 url: '/pricing',
-                source: 'desktop',
-            },
-            {
-                label: 'Docs',
-                Icon: <GlassIcon path={DOCS_SILHOUETTE} fillRule="evenodd" />,
-                url: '/docs',
                 source: 'desktop',
             },
             {
