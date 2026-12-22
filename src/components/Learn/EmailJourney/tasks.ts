@@ -32,6 +32,9 @@ interface Task {
     isSolvedBy: (last: Frame) => boolean
 }
 
+const isAbout = ({ answer, world: { log } }: Frame, { booking }: Code): boolean =>
+    (log.find(({ id }) => id === answer?.id) ?? lastOf(log))?.booking === booking
+
 export const TASKS: Task[] = [
     {
         title: 'Get Edgar his confirmation.',
@@ -51,18 +54,18 @@ export const TASKS: Task[] = [
         sent: [CONFIRMED],
         start: { code: SECOND_STAY, road: OPEN_ROAD },
         solution: ANSWER_LOST,
-        isSolvedBy: ({ at, answer }) => at === 'inbox' && answer?.code === 'network_error',
+        isSolvedBy: (last) =>
+            last.at === 'inbox' && last.answer?.code === 'network_error' && isAbout(last, SECOND_STAY),
     },
     {
         title: 'Fix the connection and send that email again. Edgar should still have only one copy.',
-        hint: "Leave the code as it is. The key hasn't changed, so PostHog can tell that this is the same email.",
+        hint: "Leave the code as it is. The first try used this same key, booking-confirmation-B18, so PostHog can tell that it's the same email.",
         learned:
             "That's why Twig puts a key on the first try. If PostHog has the email, a retry does nothing. If it doesn't, the email goes out now.",
         sent: [CONFIRMED, ANSWER_LOST],
         start: ANSWER_LOST,
         solution: { code: SECOND_STAY, road: OPEN_ROAD },
-        isSolvedBy: ({ answer, world }) =>
-            Boolean(answer?.replayed) && world.log.find(({ id }) => id === answer?.id)?.booking === SECOND_STAY.booking,
+        isSolvedBy: (last) => Boolean(last.answer?.replayed) && isAbout(last, SECOND_STAY),
     },
     {
         title: 'Now send him that same email a second time.',
@@ -72,8 +75,7 @@ export const TASKS: Task[] = [
         sent: [CONFIRMED, ANSWER_LOST],
         start: { code: SECOND_STAY, road: OPEN_ROAD },
         solution: SENT_TWICE,
-        isSolvedBy: ({ at, world: { log } }) =>
-            at === 'inbox' && log.filter(({ booking }) => booking === lastOf(log)?.booking).length > 1,
+        isSolvedBy: (last) => last.at === 'inbox' && isAbout(last, SECOND_STAY),
     },
     {
         title: 'Get an ID back for an email that Edgar never receives.',
@@ -83,7 +85,8 @@ export const TASKS: Task[] = [
         sent: [CONFIRMED, ANSWER_LOST, SENT_TWICE],
         start: { code: THIRD_STAY, road: OPEN_ROAD },
         solution: { code: { ...THIRD_STAY, to: 'edgra@example.com' }, road: OPEN_ROAD },
-        isSolvedBy: ({ at, tone, answer }) => at === 'server' && tone === 'bad' && Boolean(answer?.id),
+        isSolvedBy: (last) =>
+            last.at === 'server' && last.tone === 'bad' && Boolean(last.answer?.id) && isAbout(last, THIRD_STAY),
     },
 ]
 

@@ -203,7 +203,7 @@ export default function EmailPlayground(): JSX.Element {
             </div>
             <p className="m-0 leading-relaxed">
                 This is the road from Twig's code to Edgar's inbox. Send an email down it, break something, and see who
-                notices. No real email gets sent.
+                notices. No real email gets sent, and every try at a task starts fresh.
             </p>
             <TaskCard index={task} solved={solved} onSelect={openTask} onShow={showSolution} isBusy={isPlaying} />
             <Figure>

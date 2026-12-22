@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 import { EMPTY_WORLD, OPEN_ROAD, lastOf, send } from './simulation.ts'
 import type { Frame, Road, SendRequest, World } from './simulation.ts'
-import { FIRST_CODE, TASKS, worldBefore, requestFor } from './tasks.ts'
+import { TASKS, worldBefore, requestFor } from './tasks.ts'
 import type { Setup } from './tasks.ts'
 
 const B17 = { to: 'edgar@example.com', key: 'booking-confirmation-B17', booking: 'B17' }
@@ -107,9 +107,19 @@ describe('the playground tasks', () => {
         )
     })
 
-    test('a retry of another booking does not solve the third task', () => {
-        const retry = run(worldBefore(TASKS[2]), { code: FIRST_CODE, road: OPEN_ROAD })
-        assert.equal(retry.answer?.replayed, true)
-        assert.ok(!TASKS[2].isSolvedBy(retry))
+    test('another booking does not solve a task about the beach house or the lake house', () => {
+        const others: [number, Partial<Setup['code']>][] = [
+            [1, { booking: 'B19' }],
+            [2, { booking: 'B17' }],
+            [3, { booking: 'B17' }],
+            [3, { booking: 'B17', key: 'guest' }],
+            [4, { booking: 'B18', key: 'time' }],
+        ]
+        for (const [index, change] of others) {
+            const task = TASKS[index]
+            const { code, road } = task.solution
+            const last = run(worldBefore(task), { code: { ...code, ...change }, road })
+            assert.ok(!task.isSolvedBy(last), `task ${index + 1} with ${JSON.stringify(change)}`)
+        }
     })
 })
