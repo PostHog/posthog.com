@@ -57,6 +57,21 @@ client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
 })
 ```
 
+In Python, use `gcp_subject_token`:
+
+```python
+from posthog import Posthog, WorkloadIdentity, gcp_subject_token
+
+posthog = Posthog(
+    "<ph_project_token>",
+    host="https://us.i.posthog.com",
+    workload_identity=WorkloadIdentity(
+        project_id=12345,
+        subject_token=gcp_subject_token(),
+    ),
+)
+```
+
 The SDK asks the metadata server for a token whose audience is the PostHog app host, such as `https://us.posthog.com`. See [server SDKs](/docs/workload-identity/server-sdks) for every option.
 
 Without the SDK, get the token yourself, then send the [token exchange](/docs/workload-identity/token-exchange):
