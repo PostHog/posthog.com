@@ -19,10 +19,14 @@ This tutorial shows you how to sync your Stripe data to PostHog and then create 
 To start, you need both a Stripe and PostHog account. Once you have those, head to PostHog's [Data pipeline page](https://app.posthog.com/data-management/sources) and:
 1. Under the sources tab, click **New source**
 2. Choose the Stripe option by clicking **Link**
-3. Choose an authentication type: connect with **OAuth**, or paste a [restricted API key](https://dashboard.stripe.com/apikeys/create) that can read the resources you want to query. Give the key **Write** access to **Webhooks** too, so PostHog can set up webhook syncing for you. Leave the account ID blank unless you use a Stripe Connect platform key. To test with a Stripe sandbox, use a restricted key: OAuth doesn't connect to sandboxes.
+3. Choose an authentication type. 
+    - Connect with **OAuth**, or paste a [restricted API key](https://dashboard.stripe.com/apikeys/create) that can read the resources you want to query. 
+    - Give the key **Write** access to **Webhooks** too, so PostHog can set up webhook syncing for you. 
+    - Leave the account ID blank unless you use a Stripe Connect platform key. 
+    - To test with a Stripe sandbox, use a restricted key as OAuth doesn't connect to sandboxes.
 4. Press **Next**, keep all tables selected and click **Import**
 
-> Use webhook syncing for your Stripe tables. Incremental syncs only add new records and miss updates to existing ones, like a canceled subscription, because the Stripe API can't query for updated data. See [setting up webhooks](/docs/data-pipelines/sources/stripe#setting-up-webhooks-for-real-time-syncing) for how to turn it on.
+> **Tip:** Use webhook syncing for your Stripe tables. Incremental syncs only add new records and miss updates to existing ones, like a canceled subscription, because the Stripe API can't query for updated data. See [setting up webhooks](/docs/data-pipelines/sources/stripe#setting-up-webhooks-for-real-time-syncing) for how to turn it on.
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/stripe_reports_link_9805834541.png"
@@ -130,9 +134,9 @@ GROUP BY currency
 ORDER BY current_mrr DESC
 ```
 
-This multiplies each price by its quantity, so a 10-seat plan counts 10 times, and converts daily, weekly, quarterly, and yearly prices to a monthly amount. It leaves out trials, as Stripe does, and metered prices, which don't have a fixed amount. It also doesn't subtract discounts, so it can be higher than the MRR Stripe shows. Each currency gets its own row, and dividing by 100 converts cents to dollars (skip it for zero-decimal currencies like JPY).
+This multiplies each price by its quantity, so a 10-seat plan counts 10 times, and converts daily, weekly, quarterly, and yearly prices to a monthly amount. It leaves out trials and metered prices, which don't have a fixed amount. It also doesn't subtract discounts, so it can be higher than what Stripe shows. Each currency gets its own row and dividing by 100 converts cents to dollars (skip this for zero-decimal currencies like JPY).
 
-> **Why can't we get a rolling MRR?** The `stripe.subscription` table only holds the current state of each subscription. When a subscription was created in July and canceled in November, the table shows it as canceled, not that it was active for all those months. A rolling MRR calculation needs the state of each subscription for every month in history. [Revenue Analytics](/docs/revenue-analytics/revenue-metrics) calculates MRR over time from your Stripe data, so use it when you need this.
+> **Why can't we get a rolling MRR?** The `stripe.subscription` table only holds the current state of each subscription. It shows when a subscription started (`start_date`) and ended (`ended_at`), but not how its price or quantity changed in between. If a customer upgraded in September, the table only shows the new plan. To estimate MRR over time, count each subscription as active from `start_date` to `ended_at` at its current price. To see what customers actually paid each month, use the [monthly invoiced revenue](#monthly-invoiced-revenue) insight above.
 
 ### Revenue churn
 
