@@ -19,7 +19,7 @@ The engineers can't tell. Everyone who got the reminder had already saved a stay
 
 ## Leave some guests out
 
-So they stop sending it to everyone. Half of the guests get the reminder, and the other half get nothing. PostHog picks at random who goes where, so the two groups are alike in everything but the email. The group that gets nothing is called a **holdout**.
+So they stop sending it to everyone. Half of the guests get the reminder, and the other half get nothing. PostHog assigns guests at random, so someone who was already likely to book has the same chance of ending up in either group. The group that gets nothing is called a **holdout**.
 
 In the automation, that's one more step after the wait, a [**Cohort branch**](/docs/workflows/automations/steps#branch):
 
@@ -32,7 +32,7 @@ Guest saves a stay
       └─ 50%: gets nothing
 ```
 
-At the start of both paths, the engineers add a [**Capture event**](/docs/workflows/automations/steps#act-in-posthog) step. It records `reminder_test_assigned` with the name of the group. Then a <Term name="funnel" /> can show how many guests in each group went on to book within seven days. Guests count in the group that PostHog picked for them, even if their reminder bounced.
+At the start of both paths, the engineers add a [**Capture event**](/docs/workflows/automations/steps#act-in-posthog) step. It records `reminder_test_assigned` with the name of the group. Then a <Term name="funnel" /> can show how many guests in each group booked within seven days of being assigned. Guests count in the group that PostHog picked for them, even if their reminder bounced.
 
 You'd only do this with an email that people can live without. Twig would never hold back a booking confirmation.
 
@@ -45,11 +45,11 @@ Here are the first 200 guests in the test:
 | Reminder | 100 | 8 |
 | Holdout | 100 | 8 |
 
-The holdout booked just as often. Without it, the other eight bookings would have looked like the reminder's work.
+Eight guests booked after getting the reminder. Eight booked without getting it, too. So far, both groups are booking at the same rate.
 
 Is the reminder useless, then? It's too early to say. With 100 guests in a group, a few bookings more or less can be chance. Before the test, the engineers agreed that the reminder should bring in at least four more bookings for every 100 guests. That would be 12 instead of 8, and a sample size calculator says that they need about 900 guests in each group to see a difference that small.
 
-So they let the test run, and then give the last guests their seven days, too. If the difference could still be chance by then, they'll turn it off. Nobody needs another email that doesn't help.
+So they let the test run. Once the last guests have had their seven days, too, the engineers will look at how many extra bookings the reminder brought in and how uncertain that estimate is. They'll use both to decide whether it clears the bar they set before the test.
 
 ## Send your own
 

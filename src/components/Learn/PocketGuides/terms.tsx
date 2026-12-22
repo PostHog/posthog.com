@@ -360,6 +360,29 @@ export const TERMS = {
             "A name you give to one email. If you send the same request again with the same key within 7 days, PostHog returns the first result and doesn't send the email twice.",
         slug: '/docs/workflows/transactional/retries-and-errors',
     },
+    bounce: {
+        title: 'Bounce',
+        description:
+            "An email that the recipient's mail server refused. A hard bounce is for good, so PostHog stops sending to that address. A soft bounce is for a short time, so the address may work again later.",
+        slug: '/docs/workflows/concepts/bounces-and-suppressions',
+    },
+    automation: {
+        title: 'Automation',
+        description:
+            'Steps that start when someone does something, then wait, branch, and send email or push notifications.',
+        slug: '/docs/workflows/automations',
+    },
+    'marketing email': {
+        title: 'Marketing email',
+        description:
+            'An email that promotes your product or keeps people engaged with it, like a newsletter or a reminder. People must be able to opt out of it.',
+        slug: '/docs/workflows/concepts/marketing-vs-transactional',
+    },
+    broadcast: {
+        title: 'Broadcast',
+        description: 'One email or push notification that goes to a group of people, once or on a schedule.',
+        slug: '/docs/workflows/broadcasts',
+    },
     'release condition': {
         title: 'Release conditions',
         description:

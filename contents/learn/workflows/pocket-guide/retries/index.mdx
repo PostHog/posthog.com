@@ -9,16 +9,16 @@ pocketGuideOrder: 3
 
 # Send it again, safely
 
-Edgar liked the cabin, so he books a beach house for next month. The booking is saved, but this time Twig's code gets an error instead of a message ID. It's called `network_error`, and it means that the connection dropped before an answer came back.
+Edgar liked the cabin, so he books a beach house for next month. The booking is saved, but this time Twig's code gets an error instead of a message ID. The SDK returns `network_error`. Twig knows it didn't get an answer, but it can't tell whether PostHog received the request.
 
 Does Edgar have his confirmation? There are two ways this can happen:
 
 - **The request got lost.** PostHog never heard about the email, so Edgar gets nothing.
 - **Only the answer got lost.** PostHog has the email, and it's already on its way.
 
-Twig's code can't tell which one it was. It gets the same error both times.
+The code gets the same error both times.
 
-So if the engineers do nothing, Edgar may never get his confirmation. If they send it again, he may get two, and wonder whether he's paid for two houses.
+So if the engineers do nothing, Edgar may never get his confirmation. If they send it again, Edgar might get two confirmations and wonder whether he booked the beach house twice.
 
 This time, they look in the Log. His email is there, so they leave it alone. But they don't want to do that every time a connection drops.
 
@@ -41,7 +41,7 @@ const { data, error } = await posthog.emails.send({
 
 The beach house is booking B18, so the name of its confirmation is `booking-confirmation-B18`.
 
-From now on, every confirmation goes out with a name like that. The connection can still drop, and the code still gets the same error. But now it can send the same email again without knowing what happened the first time. If PostHog has seen the name before, it sends nothing and answers with the first message ID. If it hasn't, it sends the email. The guest gets one confirmation either way.
+From now on, every confirmation goes out with a name like that. The connection can still drop, and the code still gets the same error. But now it can send the same email again without knowing what happened the first time. If PostHog already queued the same request, it returns the original message ID. If the first request never arrived, the retry can queue it. Twig can recover from a lost response without queuing a second copy.
 
 ## Pick a name that lasts
 
@@ -59,7 +59,7 @@ Think of Ana, too, whose confirmation bounced. An email to her new address is a 
 
 ## Know when to stop
 
-The PostHog SDK already retries by itself, up to two times, and those retries always share a key. If the connection is still down after that, Twig puts the email in a job queue and tries again later with the same content. That's a new call, so it needs Twig's own key to tell PostHog that it's the same email. PostHog remembers a key for 7 days, so Twig stops retrying before that.
+The PostHog SDK already retries by itself, up to two times, and those retries always share a key. If the connection is still down after that, Twig puts the email in a job queue and tries again later with the same content. That's a new call, so it needs Twig's own key to tell PostHog that it's the same email. PostHog keeps the key for seven days after accepting the original request. Once the key expires, a retry can queue another copy, so Twig stops retrying before then.
 
 Some errors won't go away. When a guest's address ends in `.con`, PostHog refuses the email with `recipient_unreachable`, and it will refuse it tomorrow, too. The engineers don't retry those. They ask the guest for the right address. The docs list [which errors to retry](/docs/workflows/transactional/retries-and-errors#what-to-retry).
 
@@ -69,8 +69,9 @@ That's a complete booking confirmation, and it's a good time to try it with your
 
 <CTA to="/docs/workflows/tutorials/first-transactional-email" external={false}>Send your first email</CTA>
 
+Every guest who books now gets one confirmation. Next, the engineers turn to the guests who save a stay and never book it.
+
 <LessonFooter
-    teaser="Every guest who books now gets one confirmation. But many visitors save a stay, close the tab, and never book it. Could an email bring them back?"
     nextLabel="Remind the guests who didn't book"
     nextHref="/learn/workflows/pocket-guide/reminders"
 >

@@ -9,13 +9,13 @@ pocketGuideOrder: 1
 
 # Send a booking confirmation
 
-Edgar's cabin is booked, and the address is somewhere in his Twig account. He'd rather find it in his inbox, next to his train ticket.
+Edgar just booked a cabin on Twig. He can find the address in his Twig account, but he'd rather have it in his inbox, next to his train ticket.
 
-So Twig's engineers want to send him one email, with the address and the dates. An email like this is called a <Term name="transactional email" />. One person gets it, because of something he just did, and he's waiting for it.
+So Twig's engineers want to email him a confirmation as soon as he books, with the cabin address and his check-in and checkout dates. An email like this is called a <Term name="transactional email" />. Edgar's booking triggers it, and it gives him the details he needs for his stay.
 
 ## Ask PostHog to send it
 
-Twig's server already uses the PostHog SDK to capture events. The same SDK can send email:
+Twig's server already uses the PostHog SDK to capture <Term name="event">events</Term>. The same SDK can send email:
 
 ```js
 await posthog.emails.send({
@@ -49,12 +49,11 @@ Saving a booking can fail, for example because someone else took the cabin a sec
 
 ## See what comes back
 
-Edgar's booking is saved, so his email goes out. PostHog checks it, puts it in a queue, and answers with a message ID, `data.id`. If something goes wrong, the code gets an `error` instead. PostHog answers before it sends the email, so Edgar sees "You're booked!" almost at once.
+Edgar's booking is saved, so Twig asks PostHog to send his confirmation. PostHog checks it, puts it in a queue, and answers with a message ID, `data.id`. If something goes wrong, the code gets an `error` instead. PostHog answers before it sends the email, so Edgar sees "You're booked!" almost at once.
 
-The ID means that PostHog has the email. It doesn't mean that Edgar has it.
+The ID means that PostHog has the email. It doesn't mean that Edgar has it. Twig's code is done, and his inbox is still empty. So where's his email?
 
 <LessonFooter
-    teaser="Twig's code is done, and Edgar's inbox is still empty. Where's his email?"
     nextLabel="Follow it to the inbox"
     nextHref="/learn/workflows/pocket-guide/delivery"
 >
