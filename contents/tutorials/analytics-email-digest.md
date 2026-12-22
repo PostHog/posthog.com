@@ -259,6 +259,5 @@ To find customers who missed their email, search the workflow's **Invocations** 
 
 ## Further reading
 
-- [How to set up email sign-in with PostHog](/tutorials/email-sign-in)
 - [Build customer-facing analytics with endpoints](/docs/endpoints/customer-facing-analytics)
 - [Show personal stats in an email](/docs/workflows/email/liquid#show-personal-stats)
