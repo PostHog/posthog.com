@@ -31,7 +31,9 @@ Afterwards, set up your project token and host in your `wrangler.jsonc` (or `wra
 }
 ```
 
-Set these values in your config even if they're already in `.env`. Wrangler reads `.env` during local development but doesn't deploy it, so a Worker that relies on `.env` has no project token in production. [Next.js with OpenNext](/docs/libraries/next-js#cloudflare-workers) and [Nuxt](/docs/libraries/nuxt-js#cloudflare-workers) read these values when they build instead, so set them wherever your build runs.
+Set these values in your config even if they're already in `.env`. Wrangler reads `.env` during local development but doesn't deploy it, so a Worker that relies on `.env` has no project token in production.
+
+Our [Next.js](/docs/libraries/next-js#cloudflare-workers) and [Nuxt](/docs/libraries/nuxt-js#cloudflare-workers) guides use `NEXT_PUBLIC_` and `NUXT_PUBLIC_` variables instead. Those are read at build time, so set them wherever your build runs. Any other variable your Worker reads at runtime, including through `getCloudflareContext().env`, still needs to be in `vars`.
 
 - **Named environments:** `vars` [aren't inherited](https://developers.cloudflare.com/workers/wrangler/configuration/#non-inheritable-keys). If you deploy with `--env production`, repeat both values under `env.production.vars`.
 - **`cloudflare.config.ts`:** If your project uses this file instead of a Wrangler config, add both values to `worker.env` with [`bindings.text()`](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
@@ -171,17 +173,17 @@ Workers isolates are stateless – they may be reused across requests on the sam
 | Framework | waitUntil access |
 |-----------|-----------------|
 | React Router 7 | `context.cloudflare.ctx.waitUntil()` |
-| Next.js (OpenNext) | `getCloudflareContext().ctx.waitUntil()` |
+| Next.js (OpenNext) | [`after()`](/docs/libraries/next-js#cloudflare-workers), or `getCloudflareContext().ctx.waitUntil()` in dynamic routes |
 | TanStack Start | `import { waitUntil } from 'cloudflare:workers'` |
 | SvelteKit 2 | `platform.ctx.waitUntil()` |
 | SvelteKit 3 | `import { waitUntil } from 'cloudflare:workers'` |
-| Nuxt | `event.waitUntil()` |
+| Nuxt | `event.waitUntil()`, using the [Nuxt helper](/docs/libraries/nuxt-js#cloudflare-workers) |
 | Astro 5 | `Astro.locals.runtime.ctx.waitUntil()` |
 | Astro 6+ | `Astro.locals.cfContext.waitUntil()` |
 | Hono | `c.executionCtx.waitUntil()` |
 | Raw Workers | `ctx.waitUntil()` (the `ExecutionContext` directly) |
 
-Pass the object before `.waitUntil()` as `ctx` to `createPostHogClient(env, ctx)`.
+Pass the object before `.waitUntil()` as `ctx` to `createPostHogClient(env, ctx)`. Nuxt needs its own helper because it keeps the token and host in its runtime config.
 
 For frameworks without a `ctx` parameter, import both values from `cloudflare:workers`. This `waitUntil` doesn't need `.bind()`:
 
@@ -200,7 +202,7 @@ export function createPostHogClient() {
 }
 ```
 
-Create a new PostHog client per request. Workers may reuse globals across requests on the same isolate, and a client with `waitUntil` that's shared between requests can lose events after the first one.
+Create a new PostHog client per request. Workers may reuse globals across requests on the same isolate, and a client that's shared between requests can stop sending events.
 
 The `waitUntil` option is experimental and may change in a minor release. To use only stable APIs, leave it out and call `ctx.waitUntil(posthog.shutdown())` after your last capture, including when your handler throws.
 

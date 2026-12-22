@@ -110,7 +110,7 @@ posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
 
 ### Cloudflare Workers
 
-With [OpenNext](https://opennext.js.org/cloudflare), create a client per request and use `after(() => posthog.shutdown())` in your route handlers. Don't share a client between requests on Workers, because it can stop sending events. OpenNext reads your `.env` files when it builds, so set your project token and host wherever the build runs, such as the [build variables](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) in Workers Builds. See the [Cloudflare Workers docs](/docs/libraries/cloudflare-workers) for more on running PostHog in Workers.
+With [OpenNext](https://opennext.js.org/cloudflare), create a client per request and use `after(() => posthog.shutdown())` in your route handlers. Don't share a client between requests on Workers, because it can stop sending events. Next.js reads the `NEXT_PUBLIC_` token and host when it builds, so set them wherever the build runs, such as the [build variables](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/) in Workers Builds. Build variables aren't available at runtime, so set any other server variables [on your Worker](/docs/libraries/cloudflare-workers#environment-variables). See the [Cloudflare Workers docs](/docs/libraries/cloudflare-workers) for more on running PostHog in Workers.
 
 ## Configuring a reverse proxy to PostHog
 
