@@ -107,7 +107,7 @@ export default function DemoStack(): JSX.Element {
                                     `relative block aspect-[8/5] w-full overflow-hidden ${WINDOW_EDGE} bg-primary text-left transition-[translate,scale,box-shadow,filter] ${EASE} hover:[translate:0_-4px] active:[scale:0.98]`,
                                     main
                                         ? 'shadow-lg hover:shadow-xl'
-                                        : 'brightness-[0.9] hover:brightness-[0.95] @2xl/demos:hover:[translate:-6px_0]',
+                                        : 'shadow-md hover:shadow-lg brightness-[0.9] hover:brightness-[0.95] @2xl/demos:hover:[translate:-6px_0]',
                                     open !== null && 'invisible'
                                 )}
                             >
@@ -124,7 +124,7 @@ export default function DemoStack(): JSX.Element {
                                     layout
                                     transition={layout}
                                     aria-hidden
-                                    className="pointer-events-none mt-2 flex h-5 items-center justify-center gap-1.5 text-sm text-primary"
+                                    className="pointer-events-none mt-2 flex h-5 items-center justify-center gap-1.5 text-sm text-secondary font-semibold"
                                 >
                                     <span className="size-4 shrink-0">
                                         <Icon />
