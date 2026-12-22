@@ -4,12 +4,11 @@ sidebar: Handbook
 showTitle: true
 ---
 
-Our default recruitment strategy is 100% inbound. We are not an outbound-first recruiting style organization and don't want to become one.
-That said, there are times when sourcing is the right tool for acquiring new candidates. This section explains when to reach for it, how to do it well, and how to know if it's working.
+Most of our hires still come from inbound – people who've read the handbook, tried the product, and decided they want to work here. That isn't changing. But we're hiring a lot, and as we scale we're opening more niche roles where the best people usually aren't out looking for a job. So the <SmallTeam slug="talent">Talent team</SmallTeam> goes out and finds them too. This section explains when to source, how to do it well, and how to know if it's working.
 
 ## When To Source
 
-We should source when inbound alone isn't generating enough qualified candidates at the top of the funnel for a specific role. This can happen for many reasons, including:
+We reach for sourcing when inbound alone won't get us enough great candidates for a role. That usually happens when:
 * The role requires a niche skill set, and the addressable talent pool is small.
 *  When headcount for a particular role is very high.
 *  A role has been open for 4+ weeks and we're not seeing enough quality applications.

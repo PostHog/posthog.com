@@ -84,7 +84,7 @@ Overall, you should spend at least 80% of your time and energy on the task and l
 
 #### Culture interview
 
-This is our usual first-round interview with a member of the <SmallTeam slug="people">People & Ops team</SmallTeam>.
+This is our usual first-round interview with a member of the <SmallTeam slug="talent">Talent team</SmallTeam>.
 
 #### Small Team interview
 
