@@ -45,6 +45,10 @@ import SvelteInstallServer from "../integrate/_snippets/install-svelte-server.md
 
 <SvelteInstallServer />
 
+### Cloudflare Workers
+
+With `@sveltejs/adapter-cloudflare`, create a client per request instead of sharing one from a module. See [environment variables](/docs/libraries/cloudflare-workers#environment-variables) and [event flushing](/docs/libraries/cloudflare-workers#event-flushing) in the Cloudflare Workers docs.
+
 ## Server span context
 
 For a Node server with SvelteKit 2.31.0 or later, use the same server client for PostHog events and OpenTelemetry span context. This setup needs the optional `posthog-node/otel` entrypoint.

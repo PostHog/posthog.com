@@ -172,6 +172,26 @@ export default defineEventHandler((event) => {
 })
 ```
 
+### Cloudflare Workers
+
+Workers can stop before the server client sends its queued events. Flush them with `event.waitUntil()`, which doesn't delay the response:
+
+```typescript file=server/api/example.ts
+export default defineEventHandler((event) => {
+  const posthog = useServerPostHog()
+
+  posthog.capture({
+    distinctId: 'user_123',
+    event: 'server_event',
+  })
+  event.waitUntil(posthog.flush())
+
+  return { success: true }
+})
+```
+
+See the [Cloudflare Workers docs](/docs/libraries/cloudflare-workers) for more on running PostHog in Workers.
+
 ### Request and span context
 
 This setup requires the Nuxt module release with `requestContext` and `getPostHogServerClient()`, plus the Node SDK release with the shared context bridge. Add the opt-in to your existing Nuxt configuration:
