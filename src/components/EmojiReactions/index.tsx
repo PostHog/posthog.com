@@ -62,9 +62,12 @@ export const emojiMap: Record<string, string> = {
 export const EmojiReactionBar = ({
     reactions,
     onToggle,
+    emojis = emojiMap,
 }: {
     reactions: EmojiReaction[]
     onToggle: (emoji: string, remove: boolean) => Promise<unknown>
+    // The emoji the picker offers. The server must accept every key.
+    emojis?: Record<string, string>
 }) => {
     const { user } = useUser()
     const { openSignIn } = useApp()
@@ -94,17 +97,13 @@ export const EmojiReactionBar = ({
                         key={reaction.emoji}
                         onClick={() => handleEmojiSelect(reaction.emoji)}
                         aria-pressed={reacted}
-                        title={reaction.profiles
-                            ?.map((profile) => [profile.firstName, profile.lastName].filter(Boolean).join(' '))
-                            .filter(Boolean)
-                            .join(', ')}
                         className={`rounded-lg px-2 flex flex-row items-center gap-x-1 hover:cursor-pointer border ${
                             reacted
                                 ? 'border-orange bg-orange/20 dark:bg-orange-dark/20 dark:border-orange-dark'
                                 : 'bg-accent/30 hover:bg-accent/50 border-transparent hover:border-primary'
                         }`}
                     >
-                        <span className="text-lg">{emojiMap[reaction.emoji]}</span>
+                        <span className="text-lg">{emojis[reaction.emoji]}</span>
                         <span className={`text-xs ${reacted ? 'font-semibold text-orange-dark dark:text-white' : ''}`}>
                             {(reaction.profiles?.length ?? 0).toLocaleString()}
                         </span>
@@ -127,14 +126,14 @@ export const EmojiReactionBar = ({
                 side="top"
             >
                 <div className="grid grid-cols-7 gap-1 px-2 max-h-[160px] overflow-y-auto scrollbar-hide">
-                    {Object.keys(emojiMap).map((emojiKey) => (
+                    {Object.keys(emojis).map((emojiKey) => (
                         <button
                             key={emojiKey}
                             onClick={() => handleEmojiSelect(emojiKey)}
                             className="text-xl hover:bg-accent/50 rounded transition-colors py-1 px-1.5"
                             title={emojiKey}
                         >
-                            {emojiMap[emojiKey]}
+                            {emojis[emojiKey]}
                         </button>
                     ))}
                 </div>
