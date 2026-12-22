@@ -200,6 +200,40 @@ function Thread({
     )
 }
 
+/** Answers that have finished streaming in, so they show in full when the visitor comes back to their chat. */
+const streamed = new WeakSet<ChatMessage>()
+const STREAM_TICK_MS = 20
+/** Ticks for the longest answer, so a long answer streams no slower than a short one. */
+const STREAM_MAX_TICKS = 75
+
+/** Inkeep sends the whole answer at once, so the answer shows a few words at a time, as if it were streaming. */
+function StreamedAnswer({ message }: { message: ChatMessage }) {
+    const tokens = message.content.split(/(\s+)/)
+    const [shown, setShown] = useState(() =>
+        streamed.has(message) || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? tokens.length : 0
+    )
+    const done = shown >= tokens.length
+
+    useEffect(() => {
+        if (done) {
+            streamed.add(message)
+            return
+        }
+        const step = Math.max(2, Math.ceil(tokens.length / STREAM_MAX_TICKS))
+        const timer = setTimeout(() => setShown((count) => count + step), STREAM_TICK_MS)
+        return () => clearTimeout(timer)
+    }, [shown])
+
+    return (
+        // Screen readers hear the answer once, when it is complete, not one word at a time.
+        <div aria-hidden={!done}>
+            <Markdown className={ANSWER_MARKDOWN} components={answerComponents}>
+                {tokens.slice(0, shown).join('')}
+            </Markdown>
+        </div>
+    )
+}
+
 /** The visitor's questions and Inkeep's answers. */
 function Messages({ messages, loading, error }: { messages: ChatMessage[]; loading: boolean; error?: string }) {
     return (
@@ -212,27 +246,11 @@ function Messages({ messages, loading, error }: { messages: ChatMessage[]; loadi
                 ) : (
                     <React.Fragment key={index}>
                         <AssistantName />
-                        <Markdown className={ANSWER_MARKDOWN} components={answerComponents}>
-                            {message.content}
-                        </Markdown>
+                        <StreamedAnswer message={message} />
                     </React.Fragment>
                 )
             )}
-            {loading && (
-                <>
-                    <AssistantName />
-                    <span className="flex gap-1">
-                        <span className="sr-only">PostHog AI is answering</span>
-                        {[0, 150, 300].map((delay) => (
-                            <span
-                                key={delay}
-                                className="size-1.5 rounded-full bg-[rgb(var(--text-primary)/0.4)] motion-safe:animate-pulse"
-                                style={{ animationDelay: `${delay}ms` }}
-                            />
-                        ))}
-                    </span>
-                </>
-            )}
+            {loading && <p className="m-0 text-sm text-secondary motion-safe:animate-pulse">Thinking…</p>}
             {error && <p className="m-0 text-sm text-secondary">{error}</p>}
         </>
     )
