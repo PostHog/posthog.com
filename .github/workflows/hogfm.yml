@@ -2,11 +2,6 @@ name: HogFM
 permissions:
     contents: read
 on:
-    push:
-        branches:
-            - master
-        paths:
-            - 'contents/handbook/**'
     workflow_dispatch:
 jobs:
     run-script:
