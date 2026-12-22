@@ -33,7 +33,7 @@ Afterwards, set up your project token and host in your `wrangler.jsonc` (or `wra
 
 Set these values in your config even if they're already in `.env`. Wrangler reads `.env` during local development but doesn't deploy it, so a Worker that relies on `.env` has no project token in production.
 
-Our [Next.js](/docs/libraries/next-js#cloudflare-workers) and [Nuxt](/docs/libraries/nuxt-js#cloudflare-workers) guides use `NEXT_PUBLIC_` and `NUXT_PUBLIC_` variables instead. Those are read at build time, so set them wherever your build runs. Any other variable your Worker reads at runtime, including through `getCloudflareContext().env`, still needs to be in `vars`.
+Our [Next.js](/docs/libraries/next-js#cloudflare-workers) and [Nuxt](/docs/libraries/nuxt-js#cloudflare-workers) guides use `NEXT_PUBLIC_` and `NUXT_PUBLIC_` variables instead. Those are read at build time, so set them wherever your build runs. Any other variable your Worker reads at runtime, including through `getCloudflareContext().env`, still needs to be set on your Worker, in `vars` or as a secret.
 
 - **Named environments:** `vars` [aren't inherited](https://developers.cloudflare.com/workers/wrangler/configuration/#non-inheritable-keys). If you deploy with `--env production`, repeat both values under `env.production.vars`.
 - **`cloudflare.config.ts`:** If your project uses this file instead of a Wrangler config, add both values to `worker.env` with [`bindings.text()`](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
