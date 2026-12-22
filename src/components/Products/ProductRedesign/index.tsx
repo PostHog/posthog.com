@@ -85,17 +85,18 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
             },
         productData.opinions?.length && {
             slug: 'opinions',
-            name: 'The opinion pages',
+            name: 'Why PostHog?',
             icon: <IconNewspaper className="size-4" />,
             content: <OpinionPages />,
         },
         {
             slug: 'reviews',
             name: 'Customer reviews',
+            hideFromNav: true,
             icon: <IconStar className="size-4" />,
             content: <CustomerReviews />,
         },
-        { slug: 'team', name: 'Team', icon: <IconPeople className="size-4" />, content: <ProductTeam /> },
+        { slug: 'team', name: 'Meet the team', icon: <IconPeople className="size-4" />, content: <ProductTeam /> },
         {
             slug: 'faq',
             name: 'FAQ',
@@ -108,12 +109,16 @@ export default function ProductRedesign({ productHandle }: ProductRedesignProps)
         name: string
         icon: React.ReactElement
         className?: string
+        hideFromNav?: boolean
         prose?: boolean
         content: React.ReactNode
     }[]
 
     const menuTabs = buildProductMenuTabs({
-        productData: { ...productData, productMenu: sections.map(({ slug, name, icon }) => ({ slug, name, icon })) },
+        productData: {
+            ...productData,
+            productMenu: sections.map(({ slug, name, icon, hideFromNav }) => ({ slug, name, icon, hideFromNav })),
+        },
         contentRef,
         activeSurface: 'product',
     })

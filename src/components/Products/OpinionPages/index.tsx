@@ -126,10 +126,7 @@ export default function OpinionPages(): JSX.Element | null {
     const papers = opinions.slice(0, PAPERS.length)
     return (
         <>
-            <SectionHeading
-                className="[&>p]:max-w-none"
-                lede="We have strong opinions about building products. Nobody else would print them, so we did."
-            >
+            <SectionHeading className="[&>p]:max-w-none" lede="Why do 500,000 teams use PostHog? We asked them.">
                 The opinion pages
             </SectionHeading>
             <div className="@container cursor-default">

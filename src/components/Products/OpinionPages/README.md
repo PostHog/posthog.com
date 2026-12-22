@@ -1,6 +1,6 @@
 # OpinionPages
 
-The "The opinion pages" section of the product redesign template (`ProductRedesign`). It shows illustrated newspapers in a tossed row. Each newspaper has a headline that states one of the product's opinions.
+The "The opinion pages" section of the product redesign template (`ProductRedesign`). It shows illustrated newspapers in a tossed row. Each newspaper has a headline that gives one reason to choose PostHog.
 
 The newspapers are decoration. They do not link anywhere.
 
@@ -10,8 +10,8 @@ Add `opinions` to the product data (`src/hooks/productData/<product>.tsx`). Each
 
 ```tsx
 opinions: [
-    'Insights should help your agents ship',
-    "Product data alone isn't enough",
+    'Product context in one place',
+    'No more flying blind',
 ],
 ```
 

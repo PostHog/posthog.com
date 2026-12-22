@@ -16,10 +16,12 @@ export default function ProductHero({ color = 'blue' }: ProductHeroProps): JSX.E
         <div className="@container relative @3xl:min-h-[24rem]">
             <div className="relative z-10 max-w-md space-y-6 @3xl:space-y-36">
                 <div className="space-y-4">
-                    <h1 className={`${PRODUCT_SURFACE_H1} m-0`}>
-                        <Emphasis color={color}>{name}</Emphasis>
+                    <h1
+                        className={`${PRODUCT_SURFACE_H1} m-0 @3xl:whitespace-nowrap @3xl:!text-[1.75rem] @5xl:!text-4xl`}
+                    >
+                        {hero?.title ?? <Emphasis color={color}>{name}</Emphasis>}
                     </h1>
-                    <p className="m-0 text-lg leading-relaxed">{hero?.description}</p>
+                    <p className="m-0 text-lg leading-relaxed @3xl:w-[34rem]">{hero?.description}</p>
                 </div>
                 <ProductCTAs wizardCommand={wizardCommand} links={[]} />
             </div>

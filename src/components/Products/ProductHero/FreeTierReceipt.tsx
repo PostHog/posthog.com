@@ -34,7 +34,7 @@ export default function FreeTierReceipt(): JSX.Element | null {
                     className="scale-receipt-scrawl -rotate-12 whitespace-pre pb-2 text-center text-3xl leading-none"
                     style={PEN}
                 >
-                    {'literally costs\nnothing!!'}
+                    {'generous\nfree tier!!'}
                 </motion.span>
                 <svg viewBox="0 0 60 24" className="ml-12 w-14 shrink-0 rotate-6" fill="none" stroke="currentColor">
                     <motion.path
