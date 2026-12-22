@@ -18,7 +18,7 @@ tags:
 
 import {ProductScreenshot} from 'components/ProductScreenshot'
 
-Many software development teams use multiple environments to split up their code, such as development, staging, and production. This ensures changes in development don’t affect production, helps teams test before release, and increases the quality of code that reaches end users.
+Many teams use multiple environments to split up their code, such as development, staging, and production. This ensures changes in one environment don’t affect another, helps teams test before release, and increases the quality of code that reaches end users.
 
 Using multiple environments requires splitting the data from each of them. If not, development and staging data combine with production data and can cause inaccuracy and issues. This tutorial goes over how to prevent those issues by setting up PostHog for use in multiple environments.
 
@@ -32,7 +32,7 @@ To create a new project, in [PostHog](https://app.posthog.com/), click your proj
 
 The free plan includes one project, so you need a paid plan to create separate development and staging projects. Usage from every project in your organization counts toward one bill and one free allowance. To keep each app's projects together in the project switcher, add them to a [project group](/docs/settings/projects#grouping-projects).
 
-This takes you through the project setup flow again and gives you a new project token. You can keep your old token for production, and add the new one in the relevant environment. You'll likely need [environment variables](https://medium.com/chingu/an-introduction-to-environment-variables-and-how-to-use-them-f602f66d15fa) for this (like a `.env` file) if you haven't set those up. Initializing PostHog with a different key in each environment connects them to a different project.
+This takes you through the project setup flow again and gives you a new project token. You can keep your old token for production, and add the new one in the relevant environment. You'll likely need [environment variables](https://medium.com/chingu/an-introduction-to-environment-variables-and-how-to-use-them-f602f66d15fa) for this (like a `.env` file) if you haven't set those up. Initializing PostHog with a different project token in each environment connects them to a different project.
 
 If you build something in one project that you want in another, you can copy it instead of recreating it. You can copy [dashboards](/docs/product-analytics/dashboards#copying-dashboards-and-templates-between-projects), [insights](/docs/product-analytics/insights#copying-insights-to-another-project), [experiments](/docs/experiments/managing-lifecycle#to-another-project), [feature flags](/docs/feature-flags/multi-project-feature-flags), [actions](/docs/data/actions#copying-an-action-to-another-project), [cohorts](/docs/data/cohorts#copying-a-cohort-to-another-project), [surveys](/docs/surveys/creating-surveys#copying-a-survey-to-another-project), and [early access features](/docs/feature-flags/early-access-feature-management#copying-a-feature-to-another-project) to another project in the same organization. Open the resource and click **Copy to another project**. Feature flags use the **Projects** tab instead, as described below.
 
@@ -60,7 +60,7 @@ To copy several flags at once, select them in the [feature flags list](https://a
 
 ## Conditional initialization
 
-### Opt-out of capturing on initialization
+### Opt out of capturing on initialization
 
 Another way to split up projects is by changing how you initialize PostHog based on the environment. For example, if you didn’t want to track your development environment at all, opt out of capturing by default there:
 
@@ -74,15 +74,17 @@ posthog.init('<ph_project_token>', {
 })
 ```
 
-When `opt_out_capturing_by_default` is `true`, PostHog doesn't send events or session replays from the start. Feature flags still load, so you can test them in development. Use whichever environment variable your framework sets in the browser. Bundlers like Vite and Next.js only expose some variables to client code, so a custom variable like `process.env.ENVIRONMENT` can be undefined there. Staging and preview builds usually run with `NODE_ENV` set to `production`, so use your own variable to opt those out too.
+When `opt_out_capturing_by_default` is `true`, PostHog doesn't send events or session replays from the start. Feature flags still load, so you can test them in development.
+
+`NODE_ENV` is `development` when you run your dev server, and `production` in any build you deploy, including staging. To skip staging too, set your own environment variable in each environment and check it instead. Your bundler only includes variables with a set prefix in browser code, such as `NEXT_PUBLIC_` in Next.js or `VITE_` in Vite. For example, set `NEXT_PUBLIC_APP_ENV` to `staging` on your staging site, and set `opt_out_capturing_by_default` to `process.env.NEXT_PUBLIC_APP_ENV !== 'production'`.
 
 If you use [cookieless tracking](/docs/privacy/data-collection#cookieless-tracking) with `cookieless_mode: 'on_reject'`, don't set `opt_out_capturing_by_default` to `true`: PostHog then treats a visitor who hasn't made a choice as opted out and sends cookieless events right away.
 
 `opt_out_capturing_by_default` only applies when the browser has no saved choice. If you called `opt_in_capturing()` in that browser before, for example by accepting your own cookie banner, PostHog keeps capturing there. Call `posthog.clear_opt_in_out_capturing()` to reset it. You can see the full list of config options in [our JavaScript docs](/docs/libraries/js/config).
 
-### Opt-out of capturing based on URL
+### Opt out of capturing based on URL
 
-Another popular option is checking if the URL includes `localhost` or `127.0.0.1` (local IP) and opting out of capturing if so. If you were using the HTML snippet, this would look like:
+Another popular option is checking if the hostname is `localhost` or `127.0.0.1` (local IP) and opting out of capturing if so. If you were using the HTML snippet, this would look like:
 
 ```html
 <script>
@@ -107,8 +109,8 @@ The previous options capture data to separate projects or don’t capture data a
 
 PostHog provides a toggle to filter internal users (as defined by you) from your analysis and visualization. To set this up, go to your project's [Customization settings](https://app.posthog.com/settings/project-customization#internal-user-filtering) and scroll down to **Filter out internal and test users**. Here you can add filters to identify your internal users and events so that they can be removed from insights. This could include filters like: 
 
-- `distinct ID does not contain your domain`
-- `host is not localhost`
+- `email does not contain @yourcompany.com`
+- `host is not staging.yourapp.com`
 - `environment is not development` (if you set an `environment` [super property](/docs/libraries/js/usage#super-properties))
 
 New projects already include a filter that excludes the **Internal / Test users** [cohort](/docs/data/cohorts). With `defaults` set to `2026-01-30` or later, the JavaScript SDK adds visitors on `localhost` and `127.0.0.1` to this cohort automatically. See our tutorial on [filtering internal users](/tutorials/filter-internal-users) for more.
