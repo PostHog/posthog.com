@@ -1,5 +1,5 @@
 import CloudinaryImage from 'components/CloudinaryImage'
-import { CallToAction, child, container, TrackedCTA } from 'components/CallToAction'
+import { CallToAction, TrackedCTA } from 'components/CallToAction'
 import { Check2 } from 'components/Icons/Icons'
 import Link from 'components/Link'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -7,24 +7,22 @@ import React, { useState, useCallback, useEffect, useRef } from 'react'
 import { NewsletterForm } from 'components/NewsletterForm'
 import usePostHog from '../../hooks/usePostHog'
 import { RenderInClient } from 'components/RenderInClient'
-import { useDropzone } from 'react-dropzone'
-import Input from '../OSForm/input'
-import Textarea from '../OSForm/textarea'
 import { useApp } from '../../context/App'
+import { useToast } from '../../context/Toast'
 import { useWindow } from '../../context/Window'
 import ScrollArea from 'components/RadixUI/ScrollArea'
-import { IconSpinner } from '@posthog/icons'
 import { AlertDialog } from 'components/UI/AlertDialog'
 import { Button } from 'components/UI/Button'
+import { Form } from 'components/UI/Form'
+import type { FormSubmit } from 'components/UI/Form'
+import { Note } from 'components/UI/Note'
+import ApplicationField, { pairShortFields } from './ApplicationField'
+import type { AshbyField } from './ApplicationField'
+import { clearDraft, DRAFT_LIFETIME_DAYS, loadDraft, saveDraftAnswer } from './applicationDraft'
+import type { DraftAnswers } from './applicationDraft'
 
-const allowedFileTypes = ['application/pdf']
-
-interface IResumeComponentProps {
-    title: string
-    required: boolean
-    path: string
-    placeholder: string
-}
+const ERROR_TOAST_DURATION_MS = 10000
+const GENERIC_FAILURE_MESSAGE = 'Something went wrong. Please try again.'
 
 interface AshbySubmissionResponse {
     success: boolean
@@ -48,200 +46,7 @@ class ApplicationError extends Error {
     }
 }
 
-const components = {
-    valueselect: ({
-        title,
-        required,
-        path,
-        options,
-    }: {
-        title: string
-        required: boolean
-        path: string
-        options: Array<{ label: string; value: string }>
-    }) => (
-        <div className="w-full">
-            <label className="block text-sm font-medium mb-1">
-                {title}
-                {required && <span className="text-red dark:text-yellow ml-0.5">*</span>}
-            </label>
-            <select
-                name={title}
-                data-path={path}
-                required={required}
-                className="w-full bg-primary border border-primary rounded px-2.5 py-2 text-[15px]"
-            >
-                <option disabled selected value="">
-                    Select an option
-                </option>
-                {options.map(({ label, value }: { label: string; value: string }) => {
-                    return (
-                        <option key={value} value={value}>
-                            {label}
-                        </option>
-                    )
-                })}
-            </select>
-        </div>
-    ),
-    string: ({ title, required, path, placeholder }: IResumeComponentProps) => (
-        <Input
-            label={title}
-            type="text"
-            size="md"
-            direction="column"
-            touched={false}
-            data-path={path}
-            required={required}
-            placeholder={title}
-            description={placeholder}
-            name={title}
-        />
-    ),
-    email: ({ title, required, path, placeholder }: IResumeComponentProps) => (
-        <Input
-            label={title}
-            type="email"
-            size="md"
-            direction="column"
-            touched={false}
-            data-path={path}
-            required={required}
-            placeholder={title}
-            description={placeholder}
-            name={title}
-        />
-    ),
-    url: ({ title, required, path, placeholder }: IResumeComponentProps) => (
-        <Input
-            label={title}
-            type="url"
-            size="md"
-            direction="column"
-            touched={false}
-            data-path={path}
-            required={required}
-            placeholder="https://"
-            description={placeholder}
-            name={title}
-        />
-    ),
-    longtext: ({ title, required, path, placeholder }: IResumeComponentProps) => (
-        <Textarea
-            label={title}
-            rows={5}
-            direction="column"
-            touched={false}
-            data-path={path}
-            required={required}
-            placeholder={title}
-            description={placeholder}
-            name={title}
-        />
-    ),
-    file: ({ title, required, path }: IResumeComponentProps) => {
-        const [fileName, setFileName] = useState<string | null>(null)
-
-        const onDrop = useCallback((acceptedFiles: File[]) => {
-            if (acceptedFiles.length > 0) {
-                setFileName(acceptedFiles[0].name)
-                const dataTransfer = new DataTransfer()
-                dataTransfer.items.add(acceptedFiles[0])
-                if (inputRef.current) {
-                    inputRef.current.files = dataTransfer.files
-                }
-            }
-        }, [])
-
-        const { getRootProps, getInputProps, isDragActive, inputRef, open } = useDropzone({
-            onDrop,
-            accept: {
-                'application/pdf': ['.pdf'],
-            },
-            maxFiles: 1,
-            multiple: false,
-            noClick: true,
-        })
-
-        return (
-            <div className="w-full">
-                <label className="block text-sm font-medium mb-1">
-                    {title}
-                    {required && <span className="text-red dark:text-yellow ml-0.5">*</span>}
-                </label>
-                <div
-                    {...getRootProps()}
-                    className={`relative h-24 w-full border border-primary ${
-                        isDragActive ? 'bg-blue/10' : 'bg-accent'
-                    } rounded-md flex justify-center items-center text-black/50 dark:text-white/50`}
-                >
-                    <div className="absolute">
-                        {fileName ? (
-                            <p className="flex items-center gap-2 !m-0">
-                                <span>{fileName}</span>
-                                <button
-                                    type="button"
-                                    className="text-red dark:text-yellow text-sm font-medium"
-                                    onClick={(e) => {
-                                        e.stopPropagation()
-                                        setFileName(null)
-                                        if (inputRef.current) {
-                                            inputRef.current.value = ''
-                                        }
-                                    }}
-                                >
-                                    Remove
-                                </button>
-                            </p>
-                        ) : (
-                            <p className="flex space-x-3 items-center !m-0">
-                                <button type="button" className={container('primary', 'sm')} onClick={open}>
-                                    <span className={child('primary', undefined, undefined, 'sm')}>Upload file</span>
-                                </button>
-                                <span className="text-sm">or drag and drop here</span>
-                            </p>
-                        )}
-                    </div>
-                    <input {...getInputProps()} ref={inputRef} data-path={path} required={required} name={title} />
-                </div>
-            </div>
-        )
-    },
-    boolean: ({ title, required, path }: IResumeComponentProps) => (
-        <div className="w-full">
-            <label className="block text-sm font-medium mb-1">
-                {title}
-                {required && <span className="text-red dark:text-yellow ml-0.5">*</span>}
-            </label>
-            <div className="flex space-x-4">
-                <label className="flex items-center space-x-2">
-                    <input
-                        data-path={path}
-                        type="radio"
-                        name={title}
-                        value={true}
-                        className="w-4 h-4"
-                        required={required}
-                    />
-                    <span>Yes</span>
-                </label>
-                <label className="flex items-center space-x-2">
-                    <input
-                        data-path={path}
-                        type="radio"
-                        name={title}
-                        value={false}
-                        className="w-4 h-4"
-                        required={required}
-                    />
-                    <span>No</span>
-                </label>
-            </div>
-        </div>
-    ),
-}
-
-const Form = ({
+const ApplicationForm = ({
     onSubmit,
     info,
     id,
@@ -254,45 +59,59 @@ const Form = ({
 }) => {
     const { setConfetti } = useApp()
     const posthog = usePostHog()
-    const [error, setError] = useState<string | null>(null)
-    const [loading, setLoading] = useState(false)
+    const { addToast } = useToast()
     const [confirming, setConfirming] = useState(false)
+    const [answers, setAnswers] = useState<Parameters<FormSubmit>[0]>({})
+    const [draft, setDraft] = useState<DraftAnswers | null>(null)
+    const [hasDraft, setHasDraft] = useState(false)
+    const [formVersion, setFormVersion] = useState(0)
     const formRef = useRef<HTMLFormElement>(null)
+    const fields: AshbyField[] =
+        info?.applicationFormDefinition?.sections?.flatMap(({ fields }: { fields: AshbyField[] }) => fields) ?? []
+
+    const resetFormTo = (nextDraft: DraftAnswers | null) => {
+        setDraft(nextDraft)
+        setHasDraft(!!nextDraft)
+        setFormVersion((version) => version + 1)
+    }
+
+    useEffect(() => {
+        const savedDraft = loadDraft(id)
+        if (savedDraft) resetFormTo(savedDraft)
+    }, [id])
+
+    const saveAnswer = (path: string, answer: string) => {
+        setHasDraft(saveDraftAnswer(id, path, answer))
+    }
+
+    const discardDraft = () => {
+        clearDraft(id)
+        resetFormTo(null)
+    }
 
     const preventEnterSubmit = (e: React.KeyboardEvent<HTMLFormElement>) => {
-        if (e.key === 'Enter' && e.target instanceof HTMLInputElement) {
+        if (e.key === 'Enter' && e.target instanceof HTMLInputElement && e.target.type !== 'file') {
             e.preventDefault()
         }
     }
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
+    const confirmSubmit: FormSubmit = (values) => {
+        setAnswers(values)
         setConfirming(true)
     }
 
     const submitApplication = async () => {
-        const formElement = formRef.current as HTMLFormElement
-        setLoading(true)
-        setError(null)
-
         try {
-            const data = new FormData(formElement)
             const form = new FormData()
 
-            for (const [name, value] of data as any) {
-                const el = formElement.querySelector(`[name="${name}"]`) as HTMLInputElement
-                const path = el?.dataset.path
-                if (el?.type === 'file') {
-                    if (!allowedFileTypes.includes((value as File).type)) {
-                        throw new ApplicationError(
-                            'invalid_file_type',
-                            `Allowed file types: ${allowedFileTypes.join(', ')}`
-                        )
-                    }
-                    form.append(name, value)
-                    form.append(path || '', name)
-                } else {
-                    form.append(path || '', value as string)
+            for (const { field } of fields) {
+                const { path, title, type } = field
+                if (type.toLowerCase() === 'file') {
+                    const file = new FormData(formRef.current as HTMLFormElement).get(path)
+                    form.append(title, file as File)
+                    form.append(path, title)
+                } else if (answers[path] != null) {
+                    form.append(path, answers[path])
                 }
             }
 
@@ -315,12 +134,12 @@ const Form = ({
                 if (ashbyRejectedSubmission) {
                     throw new ApplicationError(
                         `ashby_${ashbyStatus}`,
-                        'We could not submit this application. Please reach out to careers@posthog.com for help.'
+                        'Please reach out to careers@posthog.com for help.'
                     )
                 }
                 throw new ApplicationError(
                     ashbyStatus ? `ashby_${ashbyStatus}` : `http_${res.status}`,
-                    'Failed to submit application. Please try again.'
+                    GENERIC_FAILURE_MESSAGE
                 )
             }
 
@@ -331,10 +150,10 @@ const Form = ({
                 if (blockMessageForCandidateHtml) {
                     throw new ApplicationError(
                         'blocked_by_limit',
-                        'We could not submit this application because you reached one of our application limits. Please wait before you apply again.'
+                        'You reached one of our application limits. Please wait before you apply again.'
                     )
                 }
-                throw new ApplicationError('blocked', 'Failed to submit application. Please try again.')
+                throw new ApplicationError('blocked', GENERIC_FAILURE_MESSAGE)
             }
 
             if (!submission.success) {
@@ -342,20 +161,22 @@ const Form = ({
                     ?.map((error) => error.message)
                     .filter(Boolean)
                     .join(' ')
-                throw new ApplicationError('rejected', message || 'Failed to submit application. Please try again.')
+                throw new ApplicationError('rejected', message || GENERIC_FAILURE_MESSAGE)
             }
 
             posthog?.capture('job application submitted', { jobPostingId: id })
+            clearDraft(id)
             onSubmit()
             setConfetti(true)
         } catch (err) {
             const expected = err instanceof ApplicationError
             // A raw browser message ("Failed to fetch") means nothing to a candidate, so only show our own.
-            setError(
-                expected
-                    ? err.message
-                    : 'We could not submit your application. Please try again, or email us at careers@posthog.com.'
-            )
+            addToast({
+                title: 'Application not submitted',
+                description: expected ? err.message : 'Please try again, or email us at careers@posthog.com.',
+                error: true,
+                duration: ERROR_TOAST_DURATION_MS,
+            })
             // Ashby error text can quote what the candidate typed, so capture the reason and not the message.
             posthog?.capture('job application failed', {
                 jobPostingId: id,
@@ -364,104 +185,79 @@ const Form = ({
             if (!expected) {
                 posthog?.captureException?.(err)
             }
-        } finally {
-            setLoading(false)
-            setConfirming(false)
         }
     }
     return (
-        <div>
+        <>
             <h4 className="!text-lg mb-0">(Now for the fun part...)</h4>
             <p>Just fill out this painless form and we'll get back to you within a few days. Thanks in advance!</p>
-            {/*             
-            <p className="opacity-50 text-sm">
-                <span className="font-bold">Bolded fields</span> are required
-            </p> 
-            */}
-            <div className="bg-accent border border-primary rounded">
-                {isInExcludedCountry && (
-                    <div data-scheme="secondary" className="p-4 bg-accent border-b border-primary">
-                        <h5 className="m-0">Heads up!</h5>
-                        <p className="m-0 text-sm">
-                            It looks like you're applying from a country we don't hire in (yet!). You can learn more
-                            about where we hire in our{' '}
-                            <Link to="/handbook/people/hiring-process" state={{ newWindow: true }}>
-                                handbook
-                            </Link>
-                            .
+            {isInExcludedCountry && (
+                <Note color="warning" title="Heads up!" className="mb-6">
+                    It looks like you're applying from a country we don't hire in (yet!). You can learn more about where
+                    we hire in our{' '}
+                    <Link to="/handbook/people/hiring-process" state={{ newWindow: true }}>
+                        handbook
+                    </Link>
+                    .
+                </Note>
+            )}
+            <Form
+                key={formVersion}
+                ref={formRef}
+                validationMode="onBlur"
+                onFormSubmit={confirmSubmit}
+                onKeyDown={preventEnterSubmit}
+                className="gap-6 rounded-md border border-primary p-5 @container"
+            >
+                {pairShortFields(fields).map((row) => (
+                    <div
+                        key={row[0].field.path}
+                        className={`grid gap-x-4 gap-y-6 ${row.length > 1 ? '@md:grid-cols-2' : ''}`}
+                    >
+                        {row.map((props) => (
+                            <ApplicationField
+                                key={props.field.path}
+                                {...props}
+                                draftAnswer={draft?.[props.field.path]}
+                                onAnswer={(answer) => saveAnswer(props.field.path, answer)}
+                            />
+                        ))}
+                    </div>
+                ))}
+                <div className="flex flex-col gap-3">
+                    <div className="flex items-center gap-2">
+                        <Form.Submit>Submit</Form.Submit>
+                        {hasDraft && (
+                            <Button
+                                appearance="flat"
+                                confirm={{
+                                    title: 'Clear your draft?',
+                                    description: 'This deletes your answers for this role.',
+                                    confirmLabel: 'Clear draft',
+                                }}
+                                onClick={discardDraft}
+                            >
+                                Clear draft
+                            </Button>
+                        )}
+                    </div>
+                    {hasDraft && (
+                        <p className="m-0 text-13 text-secondary">
+                            Everything but your resume is saved in this browser for {DRAFT_LIFETIME_DAYS} days.
                         </p>
-                    </div>
-                )}
-                <form ref={formRef} onSubmit={handleSubmit} onKeyDown={preventEnterSubmit} className="p-4">
-                    <div className="grid grid-cols-2 gap-3">
-                        {info?.applicationFormDefinition?.sections?.map(({ fields }: { fields: any[] }) => {
-                            return fields.map(
-                                ({
-                                    field,
-                                    isRequired,
-                                    descriptionPlain,
-                                }: {
-                                    field: any
-                                    isRequired: boolean
-                                    descriptionPlain: string
-                                }) => {
-                                    const required = isRequired
-                                    const type = field?.type?.toLowerCase()
-
-                                    return (
-                                        <div
-                                            className={
-                                                type === 'string' ||
-                                                type === 'email' ||
-                                                type === 'url' ||
-                                                type === 'valueselect' ||
-                                                type === 'boolean'
-                                                    ? 'sm:col-span-1 col-span-2 flex flex-col'
-                                                    : 'col-span-2'
-                                            }
-                                            key={field?.path}
-                                        >
-                                            {components[type as keyof typeof components] &&
-                                                components[type as keyof typeof components]({
-                                                    title: field?.title,
-                                                    required,
-                                                    path: field?.path,
-                                                    placeholder: descriptionPlain,
-                                                    options: field?.selectableValues,
-                                                })}
-                                        </div>
-                                    )
-                                }
-                            )
-                        })}
-                    </div>
-                    {error && <p className="font-bold text-red m-0 mt-4">{error}</p>}
-                    <button className={`${container()} mt-6 shadow-none !w-full box-border`} disabled={loading}>
-                        <span className={child()}>
-                            {loading ? <IconSpinner className="size-5 animate-spin mx-auto" /> : 'Submit'}
-                        </span>
-                    </button>
-                </form>
-            </div>
-            <AlertDialog.Root open={confirming} onOpenChange={(open) => !loading && setConfirming(open)}>
-                <AlertDialog.Popup>
-                    <AlertDialog.Header>Submit your application?</AlertDialog.Header>
-                    <AlertDialog.Body>
-                        <AlertDialog.Description>
-                            You cannot edit your answers after you submit. Check them before you continue.
-                        </AlertDialog.Description>
-                    </AlertDialog.Body>
-                    <AlertDialog.Footer>
-                        <AlertDialog.Close render={<Button />} disabled={loading}>
-                            Keep editing
-                        </AlertDialog.Close>
-                        <Button appearance="raised" variant="primary" loading={loading} onClick={submitApplication}>
-                            Submit application
-                        </Button>
-                    </AlertDialog.Footer>
-                </AlertDialog.Popup>
-            </AlertDialog.Root>
-        </div>
+                    )}
+                </div>
+            </Form>
+            <AlertDialog
+                open={confirming}
+                onOpenChange={setConfirming}
+                title="Submit your application?"
+                description="You cannot edit your answers after you submit. Check them before you continue."
+                cancelLabel="Keep editing"
+                confirmLabel="Submit application"
+                onConfirm={submitApplication}
+            />
+        </>
     )
 }
 
@@ -702,6 +498,6 @@ export default function Apply({ id, info }: { id: string; info: any }) {
             <p>We will review your application as soon as possible and get back to you.</p>
         </>
     ) : (
-        <Form info={info} id={id} onSubmit={handleSubmit} isInExcludedCountry={isInExcludedCountry} />
+        <ApplicationForm info={info} id={id} onSubmit={handleSubmit} isInExcludedCountry={isInExcludedCountry} />
     )
 }

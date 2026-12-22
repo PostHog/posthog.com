@@ -236,7 +236,7 @@ export default function JobPage({
 
                 <div ref={applyRef}>
                     <Row id="apply" label="Apply" fullWidth open={applyOpen} onOpenChange={setApplyOpen}>
-                        <Apply id={applicationId} info={applicationInfo} />
+                        <Apply key={applicationId} id={applicationId} info={applicationInfo} />
                     </Row>
                 </div>
             </div>
