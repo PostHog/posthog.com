@@ -27,7 +27,7 @@ AARRR funnels are a framework for understanding how users engage with your produ
 
 The AARRR framework needs to be adapted slightly for each product — acquisition in your product, for example, may be a sign-up, a pageview, or something else entirely — but all stages can be tracked in PostHog using the [funnels](/docs/product-analytics/funnels) insight. We recommend creating a dashboard to help you track every stage in one place. 
 
-> 💡**PostHog Tip:** Want to know more? Check our [complete guide to AARRR pirate funnels](/blog/aarrr-pirate-funnel)!
+> 💡**PostHog Tip:** Want to know more? Check our [complete guide to AARRR pirate funnels](/product-engineers/aarrr-pirate-funnel)!
 
 ## 2. Track campaigns with trend insights
 ![how to track utms in posthog](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/activation-checklist-images/utm-tracking-in-posthog.png)

@@ -238,7 +238,7 @@ If you're interested in early-stage startups and product-led growth, you may fin
 
 - PostHog CEO, James Hawkins, on [how we found our Ideal Customer Profile](/newsletter/ideal-customer-profile-framework)
 
-- My guide to [building an AARRR pirate funnel](/blog/aarrr-pirate-funnel) for tracking your most important metrics
+- My guide to [building an AARRR pirate funnel](/product-engineers/aarrr-pirate-funnel) for tracking your most important metrics
 
 - Another piece from James on [how we made something people want](/blog/making-something-people-want)
 
