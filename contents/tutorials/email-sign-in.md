@@ -202,7 +202,7 @@ export const authClient = createAuthClient({
 
 ## Add the sign-in page
 
-The sign-in page is a form that asks for an email and calls `authClient.signIn.magicLink()`. We also pass the user's anonymous PostHog ID as `metadata`, which Better Auth forwards to `sendMagicLink`.
+The sign-in page is a form that asks for an email and calls `authClient.signIn.magicLink()`. We also pass the user's anonymous PostHog ID in two places: as `metadata`, which Better Auth forwards to `sendMagicLink`, and in the `callbackURL` so the dashboard can still link it if the user opens the email in another browser.
 
 Create `app/sign-in/page.tsx`:
 
@@ -220,11 +220,13 @@ export default function SignIn() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setStatus("sending")
+    const distinctId = posthog.get_distinct_id()
     const { error } = await authClient.signIn.magicLink({
       email,
-      callbackURL: "/dashboard",
+      // Lets the dashboard link this visitor, even from another browser
+      callbackURL: `/dashboard?requested_by=${encodeURIComponent(distinctId)}`,
       // Lets the server link the email to this visitor in PostHog
-      metadata: { distinctId: posthog.get_distinct_id() },
+      metadata: { distinctId },
     })
     setStatus(error ? "error" : "sent")
   }
@@ -259,44 +261,63 @@ export default function SignIn() {
 
 When the user clicks the link, Better Auth checks it, creates a session, and sends them to the `callbackURL`, which is `/dashboard`.
 
-The dashboard needs three files. First, a client component that identifies the user in PostHog with their user ID. This is the ID we pass as `distinctId` the next time they sign in. Create `app/dashboard/identify.tsx`:
+The dashboard needs three files. First, a client component that identifies the user in PostHog with their user ID. This is the ID we pass as `distinctId` the next time they sign in.
+
+If the user requested the link in one browser and opened it in another, `identify()` only merges the browser that opened it. The component then uses [`alias()`](/docs/product-analytics/identify#alias-assigning-multiple-distinct-ids-to-the-same-user) to also link the browser that requested it, which is the ID their first email went to. Create `app/dashboard/identify.tsx`:
 
 ```tsx file=app/dashboard/identify.tsx
 "use client"
 
 import { useEffect } from "react"
+import { useSearchParams } from "next/navigation"
 import posthog from "posthog-js"
 
 export function Identify({ id, email }: { id: string; email: string }) {
+  const requestedBy = useSearchParams().get("requested_by")
+
   useEffect(() => {
+    const browserId = posthog.get_distinct_id()
     posthog.identify(id, { email })
-  }, [id, email])
+    // The link was requested in another browser, so link that visitor too
+    if (requestedBy && requestedBy !== browserId && requestedBy !== id) {
+      posthog.alias(requestedBy, id)
+    }
+  }, [id, email, requestedBy])
   return null
 }
 ```
 
-Second, a sign-out button that ends the session and [resets](/docs/libraries/js/usage#resetting-a-user) PostHog so the next person on this browser isn't linked to this user. Create `app/dashboard/sign-out.tsx`:
+Second, a sign-out button that ends the session and [resets](/docs/libraries/js/usage#resetting-a-user) PostHog so the next person on this browser isn't linked to this user. If sign-out fails, it shows an error and keeps the user signed in to PostHog too. Create `app/dashboard/sign-out.tsx`:
 
 ```tsx file=app/dashboard/sign-out.tsx
 "use client"
 
+import { useState } from "react"
 import posthog from "posthog-js"
 import { useRouter } from "next/navigation"
 import { authClient } from "@/lib/auth-client"
 
 export function SignOut() {
   const router = useRouter()
+  const [failed, setFailed] = useState(false)
+
+  async function handleSignOut() {
+    const { error } = await authClient.signOut()
+    if (error) {
+      setFailed(true)
+      return
+    }
+    posthog.reset()
+    router.push("/sign-in")
+  }
+
   return (
-    <button
-      onClick={async () => {
-        await authClient.signOut()
-        posthog.reset()
-        router.push("/sign-in")
-      }}
-      className="border rounded px-4 py-2"
-    >
-      Sign out
-    </button>
+    <>
+      <button onClick={handleSignOut} className="border rounded px-4 py-2">
+        Sign out
+      </button>
+      {failed && <p className="text-red-600 mt-2">Couldn't sign out. Try again.</p>}
+    </>
   )
 }
 ```
