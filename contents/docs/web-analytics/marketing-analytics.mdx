@@ -46,9 +46,9 @@ The marketing dashboard contains multiple pre-built insights that help you under
 ### Marketing costs over time
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/chart_white_e4dddd2635.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/chart_dark_b615545f58.png"
-  alt="Marketing analytics dashboard showing marketing costs over time"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/chart_light_ec36c21474.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/chart_dark_5cd9d3b0e1.png"
+  alt="Line chart of marketing costs over time, with one series for each ad platform"
   classes="rounded"
 />
 
@@ -63,9 +63,9 @@ The marketing costs chart displays your total advertising spend across all confi
 ### Campaign breakdown
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/table_white_e64873d2b0.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/table_dark_9c7ba9afdb.png"
-  alt="Campaign costs breakdown table showing detailed performance metrics"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/table_light_b8cc672288.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/table_dark_53ae281ad3.png"
+  alt="Campaign table with cost, clicks, CTR, reported conversions, and conversion goal columns"
   classes="rounded"
 />
 
@@ -105,6 +105,13 @@ To pick your own columns, select **Custom** and click **Configure columns**. The
 
 By default, the table has one row for each campaign. To change this, click the dropdown in the table title (**Performance metrics by**) and choose a breakdown:
 
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/table_breakdown_menu_light_ef6cc3cfed.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/table_breakdown_menu_dark_5e3d13d2cc.png"
+  alt="Breakdown dropdown open in the campaign table title, with options from Channel to Ad"
+  classes="rounded"
+/>
+
 | Type     | Breakdowns                                  | What the table shows                                                                               |
 | -------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | Platform | Channel, Channel + Source, Source, Campaign | Ad platform columns and conversion goal columns                                                    |
@@ -141,9 +148,9 @@ Your selection and its order are saved per project in your browser and persist a
 ### Data source configuration
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_800,c_limit,q_auto,f_auto/Screenshot_2025_10_24_at_11_32_53_AM_11adfeb6c8.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_800,c_limit,q_auto,f_auto/Screenshot_2025_10_24_at_11_32_23_AM_00e27030df.png"
-  alt="Unified data source configuration showing native, data warehouse, and file sources"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/data_sources_light_5859d1505f.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/data_sources_dark_9f085d50aa.png"
+  alt="Data source configuration with three connected native sources and their sync status"
   classes="rounded"
 />
 
@@ -219,8 +226,8 @@ Please refer to the [data pipeline docs](/docs/data-pipelines/sources) for more 
 ### Conversion goals
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/cg_white_fa41a57c55.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/cg_dark_c6d0c0e1a1.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/conversion_goals_light_c22f9135ed.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/conversion_goals_dark_6862faa3c5.png"
   alt="Conversion goals configuration"
   classes="rounded"
 />
@@ -269,6 +276,13 @@ If you select **Currency from an event property** or **Currency from a column**,
 ### Attribution
 
 Attribution settings control which campaign gets the credit for a conversion. You configure them in [settings](https://app.posthog.com/settings/environment-marketing-analytics).
+
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/attribution_light_7f5d3eb2ea.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/attribution_dark_80198924cc.png"
+  alt="Attribution settings with the attribution window and the five attribution modes"
+  classes="rounded"
+/>
 
 The **attribution window** is how far back PostHog looks for marketing touchpoints before a conversion. You can set it from 1 to 90 days. The default is 90 days. For example, with a 30-day window, PostHog looks at the UTM campaigns a person interacted with in the 30 days before they converted.
 
@@ -358,8 +372,8 @@ This is particularly useful when:
 ### Base currency
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/bc_white_26b15e2184.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/bc_dark_c6547dfdb9.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/base_currency_light_5ca5fb79ac.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/base_currency_dark_018cc8f7a7.png"
   alt="Base currency configuration"
   classes="rounded"
 />
