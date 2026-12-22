@@ -174,23 +174,39 @@ export default defineEventHandler((event) => {
 
 ### Cloudflare Workers
 
-Workers can stop before the server client sends its queued events. Flush them with `event.waitUntil()`, which doesn't delay the response:
+On Workers, create a client per request instead of using `useServerPostHog()`. The shared client can stop sending events if a request ends while it's still sending.
+
+```typescript file=server/utils/posthog-worker.ts
+import type { H3Event } from 'h3'
+import { PostHog } from 'posthog-node'
+
+export function createPostHogClient(event: H3Event) {
+  const { publicKey, host } = useRuntimeConfig(event).public.posthog
+  return new PostHog(publicKey, {
+    host,
+    flushAt: 1, // Send events immediately
+    flushInterval: 0,
+    waitUntil: (promise) => event.waitUntil(promise), // Send without delaying the response
+  })
+}
+```
+
+Then use it in your server routes:
 
 ```typescript file=server/api/example.ts
 export default defineEventHandler((event) => {
-  const posthog = useServerPostHog()
+  const posthog = createPostHogClient(event)
 
   posthog.capture({
     distinctId: 'user_123',
     event: 'server_event',
   })
-  event.waitUntil(posthog.flush())
 
   return { success: true }
 })
 ```
 
-See the [Cloudflare Workers docs](/docs/libraries/cloudflare-workers) for more on running PostHog in Workers.
+Set `NUXT_PUBLIC_POSTHOG_KEY` and `NUXT_PUBLIC_POSTHOG_HOST` wherever your build runs, because the config above reads them at build time. See the [Cloudflare Workers docs](/docs/libraries/cloudflare-workers) for more on running PostHog in Workers.
 
 ### Request and span context
 

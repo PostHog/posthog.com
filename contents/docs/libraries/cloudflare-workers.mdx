@@ -31,12 +31,12 @@ Afterwards, set up your project token and host in your `wrangler.jsonc` (or `wra
 }
 ```
 
-Set these values in your config even if they're already in `.env`. Wrangler reads `.env` during local development but doesn't deploy it, so a Worker that relies on `.env` has no project token in production.
+Set these values in your config even if they're already in `.env`. Wrangler reads `.env` during local development but doesn't deploy it, so a Worker that relies on `.env` has no project token in production. [Next.js with OpenNext](/docs/libraries/next-js#cloudflare-workers) and [Nuxt](/docs/libraries/nuxt-js#cloudflare-workers) read these values when they build instead, so set them wherever your build runs.
 
 - **Named environments:** `vars` [aren't inherited](https://developers.cloudflare.com/workers/wrangler/configuration/#non-inheritable-keys). If you deploy with `--env production`, repeat both values under `env.production.vars`.
 - **`cloudflare.config.ts`:** If your project uses this file instead of a Wrangler config, add both values to `worker.env` with [`bindings.text()`](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
 
-Next, set up the PostHog helper to create a PostHog client. A Worker can stop as soon as it responds, which loses events that are still being sent. The `waitUntil` option keeps the Worker running until they're sent, without delaying the response.
+Next, set up the PostHog helper to create a PostHog client. A Worker can stop as soon as it responds, which loses events that are still being sent. The [experimental](#event-flushing) `waitUntil` option keeps the Worker running until they're sent, without delaying the response.
 
 ```jsx
 // src/posthog.js
@@ -89,6 +89,8 @@ You'll notice two different usage patterns here:
 
 1. We call `capture()` without awaiting it. This doesn't block the **response**, and the client's `waitUntil` option keeps the Worker running until the event is sent.
 2. We `await` flags which blocks the response until we get the [feature flag](/docs/feature-flags) data we need.
+
+To check that it works, run `npx wrangler dev`, open the URL it prints, and look for `hello_world_request` in your [activity feed](https://app.posthog.com/activity/explore).
 
 ### Error tracking
 
@@ -178,6 +180,8 @@ Workers isolates are stateless – they may be reused across requests on the sam
 | Astro 6+ | `Astro.locals.cfContext.waitUntil()` |
 | Hono | `c.executionCtx.waitUntil()` |
 | Raw Workers | `ctx.waitUntil()` (the `ExecutionContext` directly) |
+
+Pass the object before `.waitUntil()` as `ctx` to `createPostHogClient(env, ctx)`.
 
 For frameworks without a `ctx` parameter, import both values from `cloudflare:workers`. This `waitUntil` doesn't need `.bind()`:
 
