@@ -216,7 +216,7 @@ export default function EmailMap({
     const visibleZones = endsAt === 'queue' ? zones.slice(0, 2) : zones
 
     return (
-        <MotionConfig reducedMotion="user" transition={{ type: 'spring', duration: 0.8, bounce: 0.15 }}>
+        <MotionConfig reducedMotion="user" transition={{ type: 'spring', duration: 0.6, bounce: 0.15 }}>
             <motion.div layoutRoot className="@container relative">
                 <ol className="m-0 flex list-none flex-col gap-3 p-0 @2xl:flex-row @2xl:gap-2">
                     {visibleZones.map(({ name, size, stops }) => (

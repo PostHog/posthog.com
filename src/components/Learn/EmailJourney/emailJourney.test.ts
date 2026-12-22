@@ -94,18 +94,17 @@ describe('the playground tasks', () => {
         })
     }
 
-    for (const task of TASKS.slice(1)) {
+    for (const task of TASKS.slice(0, 2)) {
+        test(`"${task.name}" only needs a run`, () => {
+            assert.ok(task.isSolvedBy(run(worldBefore(task), task.start)))
+        })
+    }
+
+    for (const task of TASKS.slice(2)) {
         test(`"${task.name}" needs a change before the run`, () => {
             assert.ok(!task.isSolvedBy(run(worldBefore(task), task.start)))
         })
     }
-
-    test('losing the answer is all it takes to solve the second task', () => {
-        const { start, isSolvedBy } = TASKS[1]
-        assert.ok(
-            isSolvedBy(run(worldBefore(TASKS[1]), { ...start, road: { ...start.road, connection: 'answer-lost' } }))
-        )
-    })
 
     test('every task offers the controls that its solution needs', () => {
         for (const { name, start, solution, controls } of TASKS) {

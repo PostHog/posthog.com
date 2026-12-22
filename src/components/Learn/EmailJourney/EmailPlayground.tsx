@@ -272,7 +272,7 @@ export default function EmailPlayground(): JSX.Element {
                             >
                                 Run this code
                             </JourneyButton>
-                            {task && !isSolved && step.controls.length > 0 && (
+                            {task && !isSolved && task.solution !== task.start && (
                                 <JourneyButton variant="secondary" onClick={showSolution} isBusy={isPlaying}>
                                     Solve it for me
                                 </JourneyButton>

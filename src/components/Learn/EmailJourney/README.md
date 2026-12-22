@@ -9,7 +9,7 @@ A simulation of one `posthog.emails.send()` call. The reader follows a booking c
 | `useJourney.ts` | Plays the frames one after the other, lets the reader step through them, and sends the analytics events |
 | `EmailMap.tsx` | The picture of the road with the envelope on it. `endsAt="queue"` shows only the part that Twig's code can see. `controls` puts buttons at a stop, and `showHelp` replaces the note under it with a (?) |
 | `Panels.tsx` | What the code gets, what the Log says, what the guest has, and the text of the current step |
-| `figures.tsx` | The figures for the pocket guide chapters, the Workflows hub, and the Twig page |
+| `figures.tsx` | The figures for the pocket guide chapters and the Workflows hub |
 | `EmailPlayground.tsx` | The `/learn/workflows/live-playground/follow-an-email` page |
 
 ## Keep it true

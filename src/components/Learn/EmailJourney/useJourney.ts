@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react'
 import { EMPTY_WORLD, lastOf, send } from './simulation'
 import type { Frame, Road, SendRequest, StopId, World } from './simulation'
 
-const FIRST_STEP_MS = 600
-const STEP_MS = 1500
-const READING_MS_PER_CHARACTER = 45
+const FIRST_STEP_MS = 400
+const STEP_MS = 1000
 
 export interface Journey {
     frames: Frame[]
@@ -30,8 +29,7 @@ export function useJourney(source: string): Journey {
             setIsPlaying(false)
             return
         }
-        const readingTime = Math.max(STEP_MS, frames[index].text.length * READING_MS_PER_CHARACTER)
-        const timer = window.setTimeout(() => setIndex(index + 1), index === 0 ? FIRST_STEP_MS : readingTime)
+        const timer = window.setTimeout(() => setIndex(index + 1), index === 0 ? FIRST_STEP_MS : STEP_MS)
         return () => window.clearTimeout(timer)
     }, [isPlaying, index, lastIndex])
 

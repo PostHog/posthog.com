@@ -54,13 +54,13 @@ export const TASKS: Task[] = [
     },
     {
         name: 'Lose the answer',
-        context: 'Edgar booked a beach house, too, so the code now sends B18.',
-        goal: "Break the connection so that Edgar gets the email, but Twig's code gets an error.",
+        context: "Edgar booked a beach house, too. This time, PostHog's answer gets lost on its way back to Twig.",
+        goal: "Run the code, and compare what Twig's code gets with what Edgar gets.",
         learned:
-            "If the request had been lost, Twig's code would see the same network_error. It can't tell if Edgar got his email.",
+            "Edgar got his email, but Twig's code got an error. It would see the same error if the request had been lost, so it can't tell.",
         controls: ['connection'],
         sent: [CONFIRMED],
-        start: { code: SECOND_STAY, road: OPEN_ROAD },
+        start: ANSWER_LOST,
         solution: ANSWER_LOST,
         isSolvedBy: ({ at, answer }) => at === 'inbox' && answer?.code === 'network_error',
     },
