@@ -23,6 +23,16 @@ An account is in the audience when all of these are true:
 
 Any other stage counts, and so does no stage at all. A completed account can get an intervention email, and so can an account we handed to sales more than 28 days ago that still has no owner.
 
+## What you do
+
+**When a customer replies or books a call.** The email came from your address, so the reply comes to your inbox. On a call, an intervention account gets the same level of service as an onboarding account, and if there's a reason for a second call, we do it. The account won't get more emails from us unless it shows another signal while it still has no owner.
+
+**When the account should go to sales.** Follow the [referral instructions in Sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation). Stage reactor moves an account at `Onboarding Intervention` to `Sales Handoff`. The first time an account is handed off, it also stamps the handoff date, which pauses intervention emails for 28 days. A second handoff keeps the old date, so it doesn't pause them. A handoff from `Onboarding Intervention` doesn't add the `onboarding completed` tag or a completion date, and an account that already had them keeps them.
+
+**When you get a "Sales disqualified this referral" task.** Stage reactor creates it 28 days after a handoff when sales disqualified the lead and the account still has no owner ([the full conditions](/handbook/scaled-customer-success/sales-handover#lead-creation)). The task goes to the Onboarding specialist at handoff, or to <TeamMember name="Magda Olszewska" showOnlyFirstName /> if there was none. Check whether the account should come back to us, because nothing else will pick it up.
+
+**When you get a "Consider referring to sales" task.** `Onboarding:: Consider referring to Sales` runs every Wednesday and includes accounts at `Onboarding Intervention`. Intervention accounts have no Onboarding specialist, so their tasks go to <TeamMember name="Magda Olszewska" showOnlyFirstName />. An account can get this task at most once every three years. Check whether the account qualifies for a handoff, the same way as for an onboarding account.
+
 ## The billing signals
 
 The `Onboarding:: Scaled CS signals` scout runs once a day and looks for four signals. Its thresholds are fixed, so the scout makes no judgment calls.
@@ -106,16 +116,6 @@ A few things to know:
 - Each response is posted once. A new response from the same account is posted again, with the earlier one for context.
 - When the response has no email on it, the ping lists the account's most active admins instead, and the draft doesn't reveal anything about the answer, because the person reading it may not be the one who answered.
 - If the ping can't be posted, or the stage can't be set, <TeamMember name="Magda Olszewska" showOnlyFirstName /> gets a task in Customer Analytics instead.
-
-## What you do
-
-**When a customer replies or books a call.** The email came from your address, so the reply comes to your inbox. On a call, an intervention account gets the same level of service as an onboarding account, and if there's a reason for a second call, we do it. The account won't get more emails from us unless it shows another signal while it still has no owner.
-
-**When the account should go to sales.** Follow the [referral instructions in Sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation). Stage reactor moves an account at `Onboarding Intervention` to `Sales Handoff`. The first time an account is handed off, it also stamps the handoff date, which pauses intervention emails for 28 days. A second handoff keeps the old date, so it doesn't pause them. A handoff from `Onboarding Intervention` doesn't add the `onboarding completed` tag or a completion date, and an account that already had them keeps them.
-
-**When you get a "Sales disqualified this referral" task.** Stage reactor creates it 28 days after a handoff when sales disqualified the lead and the account still has no owner ([the full conditions](/handbook/scaled-customer-success/sales-handover#lead-creation)). The task goes to the Onboarding specialist at handoff, or to <TeamMember name="Magda Olszewska" showOnlyFirstName /> if there was none. Check whether the account should come back to us, because nothing else will pick it up.
-
-**When you get a "Consider referring to sales" task.** `Onboarding:: Consider referring to Sales` runs every Wednesday and includes accounts at `Onboarding Intervention`. Intervention accounts have no Onboarding specialist, so their tasks go to <TeamMember name="Magda Olszewska" showOnlyFirstName />. An account can get this task at most once every three years. Check whether the account qualifies for a handoff, the same way as for an onboarding account.
 
 ## Where to see it
 
