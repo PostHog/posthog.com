@@ -124,7 +124,7 @@ export default function DemoStack(): JSX.Element {
                                     layout
                                     transition={layout}
                                     aria-hidden
-                                    className="pointer-events-none mt-2 flex h-5 items-center justify-center gap-1.5 text-sm font-semibold text-secondary"
+                                    className="pointer-events-none mt-2 flex h-5 items-center justify-center gap-1.5 text-sm text-primary"
                                 >
                                     <span className="size-4 shrink-0">
                                         <Icon />
