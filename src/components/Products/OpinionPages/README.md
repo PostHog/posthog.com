@@ -34,4 +34,4 @@ To add a paper, upload its image to Cloudinary and add an entry to `PAPERS` in `
 
 ## Slider
 
-The newspapers lie as if tossed on a table. When the section is 768px wide or more, all six papers sit in one row across the full width of the section, and each paper overlaps the one before it by 2% of the row. In a narrower window, they show in a grid of three columns with a 1rem gap. Each paper has a small tilt, and the direction alternates. On hover, a paper comes to the front, lifts, and straightens. The cursor stays the default arrow over the papers, because the headline text is decoration, not text to select.
+The newspapers lie as if tossed on a table. When the section is 768px wide or more, all six papers sit in one row across the full width of the section, and each paper overlaps the one before it by 1% of the row. In a narrower window, they show in a grid of three columns with a 1rem gap. Each paper has a small tilt, and the direction alternates. On hover, a paper comes to the front, lifts, and straightens. The cursor stays the default arrow over the papers, because the headline text is decoration, not text to select.

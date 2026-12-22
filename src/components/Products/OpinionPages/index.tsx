@@ -138,7 +138,7 @@ export default function OpinionPages(): JSX.Element | null {
                         <div
                             key={headline}
                             className={cn(
-                                'relative min-w-0 transition-transform duration-200 ease-out hover:z-10 hover:-translate-y-2 hover:rotate-0 @3xl:flex-1 @3xl:[&:not(:first-child)]:-ml-[2%]',
+                                'relative min-w-0 transition-transform duration-200 ease-out hover:z-10 hover:-translate-y-2 hover:rotate-0 @3xl:flex-1 @3xl:[&:not(:first-child)]:-ml-[1%]',
                                 TILTS[index]
                             )}
                         >
