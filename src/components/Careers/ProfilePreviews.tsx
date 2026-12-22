@@ -81,17 +81,11 @@ export const PreviewLink = ({
     children: React.ReactNode
     tabIndex?: number
 }) => (
-    <PreviewCard.Root>
-        <PreviewCard.Trigger appearance="none" render={<span className="inline-flex" />}>
-            <Link to={to} state={{ newWindow: true }} className={className} tabIndex={tabIndex}>
-                {children}
-            </Link>
-        </PreviewCard.Trigger>
-        <PreviewCard.Popup className="w-64">
-            <PreviewCard.Arrow />
-            {preview}
-        </PreviewCard.Popup>
-    </PreviewCard.Root>
+    <PreviewCard appearance="none" render={<span className="inline-flex" />} content={preview} popupClassName="w-64">
+        <Link to={to} state={{ newWindow: true }} className={className} tabIndex={tabIndex}>
+            {children}
+        </Link>
+    </PreviewCard>
 )
 
 export type TeamMemberProfile = {
@@ -141,6 +135,7 @@ export const TeamMemberAvatars = ({ profiles, max }: { profiles: TeamMemberProfi
                                 }}
                                 appearance="none"
                                 render={<span className="inline-flex" />}
+                                onContextMenu={() => preview.close()}
                             >
                                 <Link
                                     to={`/community/profiles/${id}`}

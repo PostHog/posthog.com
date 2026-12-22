@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'
 import { contentPopup, focusRing, popupArrow, positionerLayer } from '../styles'
 import { linkTargetProps, mergeClassName, positionerPropNames, splitProps, withClassName } from '../utils'
@@ -38,6 +38,10 @@ export type PreviewCardTriggerProps = BasePreviewCard.Trigger.Props &
         appearance?: 'link' | 'none'
     }
 
+const ignoreFocusFromPortals: BasePreviewCard.Trigger.Props['onFocus'] = (event) => {
+    if (!event.currentTarget.contains(event.target)) event.preventBaseUIHandler()
+}
+
 const Trigger = React.forwardRef<HTMLAnchorElement, PreviewCardTriggerProps>(function PreviewCardTrigger(
     { appearance = 'link', delay = 0, closeDelay = 0, className, to, newWindow, ...props },
     ref
@@ -49,6 +53,7 @@ const Trigger = React.forwardRef<HTMLAnchorElement, PreviewCardTriggerProps>(fun
             closeDelay={closeDelay}
             className={appearance === 'link' ? mergeClassName(previewCardTrigger, className) : className}
             {...linkTargetProps(to, newWindow)}
+            onFocus={ignoreFocusFromPortals}
             {...props}
         />
     )
@@ -63,9 +68,11 @@ export type PreviewCardProps = Omit<PreviewCardTriggerProps, 'content'> &
     }
 
 function ContentPreviewCard({ content, popupClassName, side, align, ...triggerProps }: PreviewCardProps): JSX.Element {
+    const actionsRef = useRef<BasePreviewCard.Root.Actions>(null)
+
     return (
-        <BasePreviewCard.Root>
-            <Trigger {...triggerProps} />
+        <BasePreviewCard.Root actionsRef={actionsRef}>
+            <Trigger onContextMenu={() => actionsRef.current?.close()} {...triggerProps} />
             <Popup className={popupClassName} side={side} align={align}>
                 <Arrow />
                 {content}

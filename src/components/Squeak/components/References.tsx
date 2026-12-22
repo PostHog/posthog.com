@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React from 'react'
 import useSWR from 'swr'
 import qs from 'qs'
 import dayjs from 'dayjs'
@@ -255,43 +255,6 @@ const PostCard = ({ permalink }: { permalink: string }) => {
     )
 }
 
-const HoverCard = ({
-    trigger,
-    triggerClassName,
-    contentClassName,
-    children,
-}: {
-    trigger: React.ReactNode
-    triggerClassName?: string
-    contentClassName: string
-    children: React.ReactNode
-}) => {
-    const [open, setOpen] = useState(false)
-    const contextMenuOpen = useRef(false)
-
-    return (
-        <PreviewCard.Root open={open} onOpenChange={(next) => setOpen(next && !contextMenuOpen.current)}>
-            <PreviewCard.Trigger
-                appearance="none"
-                render={<span className={triggerClassName} />}
-                onContextMenu={() => {
-                    contextMenuOpen.current = true
-                    setOpen(false)
-                }}
-                onPointerEnter={() => {
-                    contextMenuOpen.current = false
-                }}
-            >
-                {trigger}
-            </PreviewCard.Trigger>
-            <PreviewCard.Popup className={contentClassName}>
-                <PreviewCard.Arrow />
-                {children}
-            </PreviewCard.Popup>
-        </PreviewCard.Root>
-    )
-}
-
 export const ProfileHoverCard = ({
     profileId,
     triggerClassName,
@@ -301,15 +264,20 @@ export const ProfileHoverCard = ({
     triggerClassName?: string
     children: React.ReactNode
 }) => (
-    <HoverCard trigger={children} triggerClassName={triggerClassName} contentClassName="w-72">
-        <ProfileCard profileId={profileId} />
-    </HoverCard>
+    <PreviewCard
+        appearance="none"
+        render={<span className={triggerClassName} />}
+        content={<ProfileCard profileId={profileId} />}
+        popupClassName="w-72"
+    >
+        {children}
+    </PreviewCard>
 )
 
 const PostHoverCard = ({ permalink, children }: { permalink: string; children: React.ReactNode }) => (
-    <HoverCard trigger={children} contentClassName="w-80">
-        <PostCard permalink={permalink} />
-    </HoverCard>
+    <PreviewCard appearance="none" render={<span />} content={<PostCard permalink={permalink} />} popupClassName="w-80">
+        {children}
+    </PreviewCard>
 )
 
 type MarkdownLinkProps = { href?: string; title?: string; children?: React.ReactNode; node?: unknown }
