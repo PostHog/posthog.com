@@ -106,6 +106,8 @@ Peer team interviews are optional — hiring team leads don't need to include th
 
 After a SuperDay, everyone involved in the day leaves their feedback on Ashby. This is hugely important to us in making a final decision so team members should make an effort in completing their feedback as soon as possible. If there are wildly different opinions, discuss them in the role's hiring team channel in Slack with the hiring team lead and, if needed, the <SmallTeam slug="blitzscale">Blitzscale team</SmallTeam> member.
 
+Sometimes, after the SuperDay, we will ask the candidate to have a short chat with Tim before we make a final decision.
+
 If a decision is made to hire, the <SmallTeam slug="people">People & Ops team</SmallTeam> will open an onboarding issue once the candidate has accepted and Tim will share in our Monday All Hands Meeting a brief overview of the following:
 
 -   Who we ended up hiring and their background: what they will be doing, and a summary of the recruitment process (how long open for, no. of applicants etc.)
