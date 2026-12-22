@@ -59,7 +59,7 @@ Think of Ana, too, whose confirmation bounced. An email to her new address is a 
 
 ## Know when to stop
 
-The PostHog SDK already retries by itself, up to two times, and those retries always share a key. If the connection is still down after that, Twig puts the email in a job queue and tries again later with the same content. That's a new call, so it needs Twig's own key to tell PostHog that it's the same email. PostHog remembers a key for 7 days.
+The PostHog SDK already retries by itself, up to two times, and those retries always share a key. If the connection is still down after that, Twig puts the email in a job queue and tries again later with the same content. That's a new call, so it needs Twig's own key to tell PostHog that it's the same email. PostHog remembers a key for 7 days, so Twig stops retrying before that.
 
 Some errors won't go away. When a guest's address ends in `.con`, PostHog refuses the email with `recipient_unreachable`, and it will refuse it tomorrow, too. The engineers don't retry those. They ask the guest for the right address. The docs list [which errors to retry](/docs/workflows/transactional/retries-and-errors#what-to-retry).
 
