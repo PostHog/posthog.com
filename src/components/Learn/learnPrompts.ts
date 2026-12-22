@@ -277,7 +277,7 @@ Then help me choose an idempotency key for that email. Test my choice against tw
             title: 'Retries and delivery',
             prompt: `Teach me how to find out what happened to a transactional email that a customer says never arrived. Make up the customer and the email, and start with a request to PostHog that timed out, so I don't know whether it was sent. Give me one clue at a time, including a lookup by idempotency key that returns 404 at first, an email that's queued, and one that's delivered. For each clue, have me say what it proves and what it doesn't.
 
-Then look at how my code sends email today. Show me what it does when a request times out, and whether a customer could get the same email twice. Last, show me where to find a real email in the Transactional Log, but don't read anyone's messages yourself.`,
+Then look at how my code sends email today. Show me what it does when a request times out, and whether a customer could get the same email twice. Last, show me where to find a real email in the Transactional Log, but don't read anyone's messages yourself. If we haven't sent any with PostHog yet, help me send one to myself and find that.`,
         },
         {
             title: 'Marketing email',

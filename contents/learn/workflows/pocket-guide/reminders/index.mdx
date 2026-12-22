@@ -32,7 +32,7 @@ The next step is **Wait until**. It holds each guest for up to two days and watc
     src="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_nudge_light_a39ccb7811.png"
     srcDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_nudge_dark_d1e90858ae.png"
     alt="An automation with a trigger, a welcome email, a wait of up to two days, and a reminder email only on the No match path"
-    caption="The same setup at Hedgebox. Only people who haven't uploaded a file within two days get the reminder."
+    caption="The same setup at Hedgebox, which sends a welcome email first. Only people who haven't uploaded a file within two days get the reminder."
 />
 
 The wait looks for any booking by the guest, and it can't check whether it's for the stay they saved. That's fine here, because someone who just booked a beach house doesn't need a nudge about a cabin.
@@ -47,7 +47,7 @@ So the engineers put the reminder in a marketing category and add an unsubscribe
 
 Next month, Twig opens its first stays by the sea. The announcement should go out on a Thursday morning, no matter when each guest last used Twig. That's a job for a [broadcast](/docs/workflows/tutorials/first-broadcast), which sends one email to a whole audience, either once or on a schedule, like every Monday.
 
-The engineers filter for guests who signed up for destination news, and PostHog shows them how many people that is. They pick a marketing category, write the email, and send a test to themselves to check the links. Then they schedule it for Thursday.
+The engineers filter for guests whose profile says they want destination news, and PostHog shows them how many people that is. (A broadcast can't filter on events. To email everyone who did something, put them in a [static cohort](/docs/data/cohorts) first.) They pick a marketing category, write the email, and send a test to themselves to check the links. Then they schedule it for Thursday.
 
 Broadcasts only go out from a domain you've verified. A new project can also send just 100 emails a day at first, so [check your limit](/docs/workflows/reference/limits#sending-tiers) before you plan a launch around one.
 

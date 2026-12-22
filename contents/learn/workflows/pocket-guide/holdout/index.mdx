@@ -19,9 +19,11 @@ These numbers can't tell you. Everyone who got the reminder had already saved a 
 
 ## Leave some guests out
 
-A random group that doesn't get the email is called a **holdout**. Twig's test starts at the end of the two-day wait, with the guests who haven't booked by then. A [**Cohort branch**](/tutorials/workflows-ab-testing) step sends half of them down one path and half down the other, at random.
+A random group that doesn't get the email is called a **holdout**. You'd only do this with an email that people can live without, so Twig never holds back a booking confirmation.
 
-On both paths, the next step captures an event called `reminder_test_assigned`. Its `group` property is `reminder` on one path and `holdout` on the other. The email comes after that step, and only on the reminder path.
+Twig's test starts at the end of the two-day wait, because guests who have booked by then wouldn't get a reminder anyway. A [**Cohort branch**](/docs/workflows/automations/steps#branch) step sends half of the remaining guests down one path and half down the other, at random.
+
+On both paths, the next step captures an event called `reminder_test_assigned`. Its `group` property is `reminder` on one path and `holdout` on the other. The email comes after that step, and only on the reminder path. That way, both groups are counted at the same point, even if PostHog skips an email because the guest has unsubscribed.
 
 To compare the groups, the engineers build a <Term name="funnel" /> from `reminder_test_assigned` to `booking_completed`, give guests seven days to book, and break it down by `group`. Here's how the next 200 guests do:
 
@@ -33,8 +35,6 @@ To compare the groups, the engineers build a <Term name="funnel" /> from `remind
 The guests in the holdout booked just as often. Without them, the eight bookings in the other group would have looked like the reminder's work.
 
 So the engineers don't add a second reminder. They don't turn off the first one yet either, because with 100 guests in each group, a difference of a few bookings can easily be chance. They decide that the reminder is worth sending if it gets 12 guests in 100 to book instead of 8. To spot a difference of that size, they need about 900 guests in each group, so they let the test run until then and keep an eye on unsubscribes. If the groups still look the same, they'll turn the reminder off.
-
-They don't run tests like this on booking confirmations, because everyone who books needs one.
 
 ## Pick your next step
 
@@ -48,7 +48,7 @@ What to do next depends on what your product sends today:
 
 <LessonFooter>
 
-<a href="/docs/workflows/metrics">Email results</a> · <a href="/docs/workflows/email/engagement-events">Email engagement events</a> · <a href="/learn/workflows/agent-prompts-and-mcp">Prompts for your agent</a>
+<a href="/tutorials/workflows-ab-testing">Compare two versions of an email</a> · <a href="/docs/workflows/metrics">Email results</a> · <a href="/docs/workflows/email/engagement-events">Email engagement events</a> · <a href="/learn/workflows/agent-prompts-and-mcp">Prompts for your agent</a>
 
 </LessonFooter>
 
