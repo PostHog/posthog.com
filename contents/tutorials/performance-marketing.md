@@ -116,7 +116,7 @@ Marketing Analytics is in beta, so first turn it on in your [feature previews](h
 
 ### Connecting your ad platforms
 
-PostHog has data warehouse sources for most ad platforms, including [Meta Ads](/docs/data-pipelines/sources/meta-ads), [Google Ads](/docs/data-pipelines/sources/google-ads), [LinkedIn Ads](/docs/data-pipelines/sources/linkedin-ads), [TikTok Ads](/docs/data-pipelines/sources/tiktok-ads), [Reddit Ads](/docs/data-pipelines/sources/reddit-ads), and [Bing Ads](/docs/data-pipelines/sources/bing-ads) (see [the docs](/docs/web-analytics/marketing-analytics#native-sources) for the full list). PostHog scans your events for UTMs and click IDs, and suggests the platforms you already run ads on at the top of the **Paid ads** tab. Click **Connect** next to one and follow its setup guide. These sources sync your campaign data automatically, and Marketing Analytics maps their columns for you.
+PostHog has data warehouse sources for most ad platforms, including [Meta Ads](/docs/data-pipelines/sources/meta-ads), [Google Ads](/docs/data-pipelines/sources/google-ads), [LinkedIn Ads](/docs/data-pipelines/sources/linkedin-ads), [TikTok Ads](/docs/data-pipelines/sources/tiktok-ads), [Reddit Ads](/docs/data-pipelines/sources/reddit-ads), and [Bing Ads](/docs/data-pipelines/sources/bing-ads). PostHog scans your events for UTMs and click IDs, and suggests the platforms you already run ads on at the top of the **Paid ads** tab. Click **Connect** next to one and follow its setup guide. These sources sync your campaign data automatically, and Marketing Analytics maps their columns for you.
 
 ![Connect your ad platforms](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_connect_platforms_04460842f1.png)
 
@@ -129,11 +129,11 @@ date,source,campaign,cost,clicks,impressions,currency
 2026-12-08,linkedin,holiday_sale,62.45,10,1684,USD
 ```
 
-Go to [Sources](https://app.posthog.com/data-management/sources), click **New source**, and choose **File upload**. Set **File format** to **CSV**, upload your file, enter a **Table name** like `ad_spend`, and click **Upload and create table**. Then go to the [Marketing Analytics settings](https://app.posthog.com/settings/project-marketing-analytics), click the **Map columns** (pencil) icon next to your table, and map your columns. **Campaign**, **Cost**, **Date**, **Id**, and **Source** are required. If you don't have a separate campaign ID, map your campaign column to **Id** too.
+Go to [Sources](https://app.posthog.com/data-management/sources), click **New source**, and choose **File upload**. Set **File format** to **CSV**, upload your file, enter a **Table name** like `ad_spend`, and click **Upload and create table**. Then go to the [Marketing Analytics settings](https://app.posthog.com/settings/project-marketing-analytics), click the **Map columns** (pencil) icon next to your table, and map your columns. **Campaign**, **Cost**, **Date**, `Id`, and **Source** are required. If you don't have a separate campaign ID, map your campaign column to `Id` too.
 
 ![Map columns](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_map_columns_5dcc62d52d.png)
 
-Your `source` and `campaign` values need to match your UTMs, or your spend won't line up with your conversions. Use the platform name in the `source` column, like `meta`, `google`, or `linkedin`. Marketing Analytics groups `utm_source` values like `facebook` and `instagram` under `meta`, so a file that says `facebook` won't match them. For ad platform sources, you can match other UTM names with [custom source mappings](/docs/web-analytics/marketing-analytics#custom-source-mappings) and [UTM campaign mappings](/docs/web-analytics/marketing-analytics#utm-campaign-manual-mappings).
+Your `source` and `campaign` values need to match your UTMs or your spend won't line up with your conversions. Use the platform name in the `source` column like `meta`, `google`, or `linkedin`. Marketing Analytics groups `utm_source` values like `facebook` and `instagram` under `meta`, so a file that says `facebook` won't match them. For ad platform sources, you can match other UTM names with [custom source mappings](/docs/web-analytics/marketing-analytics#custom-source-mappings) and [UTM campaign mappings](/docs/web-analytics/marketing-analytics#utm-campaign-manual-mappings).
 
 ### Adding a conversion goal
 
@@ -149,11 +149,13 @@ With a source and a conversion goal set up, the **Paid ads** tab shows your tota
 
 ![Marketing Analytics dashboard](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_dashboard_433beb27aa.png)
 
-Below that, the campaign table shows cost, clicks, click-through rate (CTR), and your goal's conversions for each campaign and source. (**Reported conversions** are the conversions your ad platform reports itself.) This is where you compare what you pay for each signup. In our example, the Meta `holiday_sale` campaign brought in 32 signups for $424 (about $13 each), while the LinkedIn `holiday_sale` campaign cost about $1,000 for 17 signups (about $60 each).
+Below that, the campaign table shows cost, clicks, click-through rate (CTR), and your goal's conversions for each campaign and source. Reported conversions** are the conversions your ad platform reports itself. 
+
+This is where you compare what you pay for each signup. In our example, the Meta `holiday_sale` campaign brought in 32 signups for $424 (about $13 each), while the LinkedIn `holiday_sale` campaign cost about $1,000 for 17 signups (about $60 each).
 
 ![Campaign performance table](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_campaign_table_dc65e16ef3.png)
 
-Rows with conversions but no cost are traffic you don't pay for, like a newsletter, or campaigns whose UTMs don't match any ad data, like LinkedIn `brand_awareness` in our example. If a paid campaign shows up with $0 cost, check that its `utm_source` and `utm_campaign` match the `source` and `campaign` values in your ad data.
+Some rows have conversions but $0 cost. This means one of two things: you don't pay for that traffic (like the `december_digest` newsletter campaign in our example), or PostHog has no ad spend that matches the campaign's UTMs (like LinkedIn `brand_awareness`, which isn't in our ad spend file). If a paid campaign has $0 cost, check that its `utm_source` and `utm_campaign` match the `source` and `campaign` values in your ad data.
 
 ## What are the benefits of measuring your performance marketing?
 
