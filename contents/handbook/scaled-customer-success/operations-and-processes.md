@@ -29,7 +29,7 @@ The program is guided by a few key principles:
 
 **Comprehensive onboarding view** (<PrivateLink url="https://us.posthog.com/project/2/customer_analytics/accounts?view=01a11d0a-3430-73f3-be27-777e0b6c904b">link</PrivateLink>)
 
-You'll find three Scaled CS dashboards on the account.
+Within an account, three Scaled CS views appear as tabs across the top. If you don't see them, click **Configure tabs** and add them.
 
 - **Scaled CS: main view** shows the pipeline, conversations, notes, tasks, meetings, and Sales activity.
 - **Scaled CS: product usage** shows events, libraries, and session replay settings for US accounts.
