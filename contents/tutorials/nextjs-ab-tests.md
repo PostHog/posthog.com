@@ -1,6 +1,6 @@
 ---
 title: How to set up Next.js A/B tests
-date: 2026-12-18
+date: 2026-12-22
 seo:
   metaTitle: How to run A/B tests in Next.js with PostHog
   metaDescription: Set up an A/B test in a Next.js App Router app with PostHog. Bootstrap feature flags on the server and show each variant without flicker.
