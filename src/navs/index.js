@@ -658,6 +658,10 @@ export const handbookSidebar = [
                 url: '/handbook/content/blogs',
             },
             {
+                name: 'Tutorials',
+                url: '/handbook/content/tutorials',
+            },
+            {
                 name: 'Video',
                 url: '/handbook/marketing/video',
                 children: [
