@@ -25,6 +25,8 @@ const getRenderer = () => (renderer ??= createTakumiRenderer())
 
 type Post = { subject: string; body?: string }
 
+const STRAPI_TIMEOUT_MS = 4000
+
 const getPost = async (permalink: string): Promise<Post | null> => {
     const host = process.env.GATSBY_SQUEAK_API_HOST
     if (!host) throw new Error('GATSBY_SQUEAK_API_HOST is not set')
@@ -32,7 +34,8 @@ const getPost = async (permalink: string): Promise<Post | null> => {
     url.searchParams.set('filters[permalink][$eq]', permalink)
     url.searchParams.set('fields[0]', 'subject')
     url.searchParams.set('fields[1]', 'body')
-    const response = await fetch(url)
+    // Stop waiting before the bot or Vercel gives up, so the handler can still send its fallback.
+    const response = await fetch(url, { signal: AbortSignal.timeout(STRAPI_TIMEOUT_MS) })
     if (!response.ok) throw new Error(`Question request failed: ${response.status}`)
     const json = await response.json()
     const post = json?.data?.[0]?.attributes

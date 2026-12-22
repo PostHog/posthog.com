@@ -1,0 +1,10 @@
+{
+    // Vercel compiles the TypeScript functions in api/ (and the files they import) with the nearest
+    // tsconfig.json. The root config uses "module": "esnext", but Vercel runs the output as CommonJS
+    // .js files, where import statements and extensionless paths fail. CommonJS output fixes both.
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "module": "commonjs"
+    },
+    "include": ["./**/*"]
+}
