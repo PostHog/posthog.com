@@ -62,8 +62,6 @@ Doing a combination of these to fit the performance marketing you are doing help
 
 > **Tip:** For a quick overview without building insights, the [web analytics dashboard](/docs/web-analytics/dashboard) breaks down visitors by [channel type](/docs/data/channel-type) (like Paid Search or Paid Social), referrer, and UTM.
 
-<MaxCTA question="Which UTM campaigns are driving the most traffic this month?" />
-
 ## Tracking signups from performance marketing
 
 Every company has a goal for its performance marketing like activation or leads. For us at PostHog, it is signups. In this section, feel free to replace the signup event (in our case, action) with the relevant goal for you. 
@@ -103,8 +101,6 @@ Second, we can change the graph type to “Historical trends” to give us a bet
 ![Historical trends type funnel](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_funnel_type_eb4c82d00b.png)
 
 On top of these, there are lots of settings to tweak your funnel such as “Conversion rate calculation,” “Conversion window limit,” and the date range to match your desired insights.
-
-<MaxCTA question="Create a funnel showing my performance marketing conversion from pageview to signup" />
 
 ## Tracking ad spend with Marketing Analytics
 
