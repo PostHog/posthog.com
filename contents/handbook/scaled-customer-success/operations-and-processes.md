@@ -27,9 +27,9 @@ The program is guided by a few key principles:
 
 #### Customer Analytics view
 
-**Comprehensive onboarding view** (<PrivateLink url="https://us.posthog.com/project/2/customer_analytics/accounts?view=01a11d0a-3430-73f3-be27-777e0b6c904b">link</PrivateLink>)
+The **Comprehensive onboarding view** (<PrivateLink url="https://us.posthog.com/project/2/customer_analytics/accounts?view=01a11d0a-3430-73f3-be27-777e0b6c904b">link</PrivateLink>) covers all accounts. It shows every account in the onboarding queue, one row per account with key information at a glance.
 
-Within an account, three Scaled CS views appear as tabs across the top. If you don't see them, click **Configure tabs** and add them.
+The three Scaled CS views are for a single account. Open an account and they appear as tabs across the top. If you don't see them, click **Configure tabs** and add them.
 
 - **Scaled CS: main view** shows the pipeline, conversations, notes, tasks, meetings, and Sales activity.
 - **Scaled CS: product usage** shows events, libraries, and session replay settings for US accounts.
@@ -37,7 +37,7 @@ Within an account, three Scaled CS views appear as tabs across the top. If you d
 
 The **Team Onboarding** sidebar includes **Onboarding Pipeline**, **Forecasted MRR**, and **Check-in status**. To restore the team's defaults, click the gear in **Properties** in the left sidebar.
 
-For EU accounts, look for **Usage dashboard** in the account properties. It opens the full breakdown for either region. Pin it in the left sidebar if you use it often. Don't click **Save filters** on the dashboard, or everyone will see that customer's filters.
+On any account, look for **Usage dashboard** in the account properties. It opens the full breakdown for US and EU accounts. Pin it in the left sidebar if you use it often. Don't click **Save filters** on the dashboard, or everyone will see that customer's filters.
 
 The view is automatically sorted by Onboarding Priority. The formula weights MRR, renewal date, when we last contacted the account, and more, so you mostly work from the top to the bottom of the queue. Since our role is focused on proactively providing users with value and setting them up for success, we’ve found it’s best to contact them ~14 days before their bill renews. This gives them enough time to see our email, schedule a call, and implement potential improvements in their setup.
 
