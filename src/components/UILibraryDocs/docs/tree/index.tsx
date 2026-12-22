@@ -114,9 +114,19 @@ export const doc: ComponentDoc = {
                     description: 'The ids of the open rows. Use onExpandedChange with expanded.',
                 },
                 {
+                    name: 'onExpandedChange',
+                    type: '(ids: string[]) => void',
+                    description: 'Receives the expanded IDs.',
+                },
+                {
                     name: 'selected / defaultSelected',
                     type: 'string[]',
                     description: 'The ids of the selected rows. Use onSelectedChange with selected.',
+                },
+                {
+                    name: 'onSelectedChange',
+                    type: '(ids: string[]) => void',
+                    description: 'Receives the selected IDs.',
                 },
                 {
                     name: 'onAction',
@@ -139,12 +149,37 @@ export const doc: ComponentDoc = {
             ],
         },
         {
+            component: 'Tree items entry',
+            rows: [
+                {
+                    name: 'id',
+                    type: 'string',
+                    description: 'Identifies the node in state and callbacks. Required.',
+                },
+                { name: 'label', type: 'ReactNode', description: 'Shows the node label. Required.' },
+                { name: 'icon', type: 'ReactNode', description: 'Shows an icon beside the label.' },
+                { name: 'textValue', type: 'string', description: 'Supplies text for keyboard typeahead.' },
+                { name: 'disabled', type: 'boolean', description: 'Disables the node.' },
+                { name: 'children', type: 'TreeNode<Data>[]', description: 'Supplies the child nodes.' },
+                {
+                    name: 'href',
+                    type: 'string',
+                    description: 'FileTree only. Makes an enabled node a link to this path or URL.',
+                },
+            ],
+        },
+        {
             component: 'CheckboxTree',
             rows: [
                 {
                     name: 'checked / defaultChecked',
                     type: 'string[]',
                     description: 'The ids of the checked rows. Use onCheckedChange with checked.',
+                },
+                {
+                    name: 'onCheckedChange',
+                    type: '(ids: string[]) => void',
+                    description: 'Receives the checked IDs.',
                 },
                 {
                     name: 'strict',

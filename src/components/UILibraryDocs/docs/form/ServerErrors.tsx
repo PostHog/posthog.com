@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
-import { Button } from 'components/UI/Button'
-import { Field } from 'components/UI/Field'
 import { Form } from 'components/UI/Form'
+import { Input } from 'components/UI/Input'
 
 const takenUsernames = ['max', 'hoggy']
 
@@ -21,16 +20,15 @@ export default function ServerErrors(): JSX.Element {
 
     return (
         <Form className="max-w-xs" errors={errors} onFormSubmit={(values) => claimUsername(String(values.username))}>
-            <Field.Root name="username">
-                <Field.Label>Username</Field.Label>
-                <Field.Control required defaultValue="max" />
-                <Field.Description>The usernames max and hoggy are taken.</Field.Description>
-                <Field.Error />
-            </Field.Root>
+            <Input
+                label="Username"
+                name="username"
+                required
+                defaultValue="max"
+                description="The usernames max and hoggy are taken."
+            />
             <div className="flex items-center gap-3">
-                <Button type="submit" appearance="raised" variant="primary">
-                    Claim
-                </Button>
+                <Form.Submit>Claim</Form.Submit>
                 {claimedUsername && <span className="text-sm text-secondary">You are {claimedUsername}</span>}
             </div>
         </Form>

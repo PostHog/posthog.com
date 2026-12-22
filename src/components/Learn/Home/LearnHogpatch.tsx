@@ -186,7 +186,13 @@ function Photos(): JSX.Element {
                 {GALLERY_ITEMS.length > VISIBLE_PHOTOS && (
                     <button
                         type="button"
-                        onClick={() => setShowAll((value) => !value)}
+                        onClick={() => {
+                            if (!showAll)
+                                window.posthog?.capture('learn_community_action', {
+                                    action: 'hogpatch_photos_expanded',
+                                })
+                            setShowAll((value) => !value)
+                        }}
                         aria-expanded={showAll}
                         className="shrink-0 text-sm font-semibold text-secondary hover:text-primary hover:underline"
                     >

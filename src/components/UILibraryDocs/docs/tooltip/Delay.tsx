@@ -6,11 +6,8 @@ const OPEN_DELAY_MS = 600
 
 export default function TooltipDelay(): JSX.Element {
     return (
-        <Tooltip.Root>
-            <Tooltip.Trigger delay={OPEN_DELAY_MS} render={<Button />}>
-                Hover and wait
-            </Tooltip.Trigger>
-            <Tooltip.Popup>Opens after {OPEN_DELAY_MS} ms</Tooltip.Popup>
-        </Tooltip.Root>
+        <Tooltip content={`Opens after ${OPEN_DELAY_MS} ms`} delay={OPEN_DELAY_MS}>
+            <Button>Hover and wait</Button>
+        </Tooltip>
     )
 }

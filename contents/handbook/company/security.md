@@ -28,7 +28,7 @@ We previously required all employees to purchase and configure two Yubikeys. The
 
 ## Signed commits
 
-Every commit pushed to a PostHog repository must be cryptographically signed. An org-wide GitHub ruleset enforces this on all branches, so we can verify who authored a commit instead of trusting the `Author` field, which anyone can set. Engineers should [set up commit signing](/handbook/engineering/security#commit-signing) in their first week.
+Every commit pushed to a PostHog repository must be cryptographically signed. An org-wide GitHub ruleset enforces this on all branches, so we can verify who authored a commit instead of trusting the `Author` field, which anyone can set. Engineers should [set up commit signing](/handbook/engineering/security/best-practices#commit-signing) in their first week.
 
 ## Mobile device management (MDM)
 

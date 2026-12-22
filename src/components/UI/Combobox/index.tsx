@@ -32,11 +32,14 @@ import {
     splitProps,
     useSmoothHeight,
     withClassName,
+    toOption,
 } from '../utils'
-import { IconButton } from '../Button'
+import { Button } from '../Button'
+import { inField } from '../Field'
+import type { FieldText } from '../Field'
 import { cn } from '../../../utils'
 import type { FieldAppearance, FieldSize } from '../styles'
-import type { PositionerPropName } from '../utils'
+import type { PositionerPropName, TextOption } from '../utils'
 import { TruncatedText, truncateTextChildren } from '../truncation'
 
 const comboboxListMessage = 'px-3.5 py-2 text-sm leading-none text-muted empty:p-0'
@@ -183,7 +186,7 @@ const Clear = React.forwardRef<HTMLButtonElement, BaseCombobox.Clear.Props>(func
                 const clearProps = { ...baseProps }
                 delete clearProps.children
                 return (
-                    <IconButton
+                    <Button
                         appearance="flat"
                         {...clearProps}
                         size={fieldIconButtonIconSize[size]}
@@ -469,7 +472,135 @@ const GroupLabel = withClassName(BaseCombobox.GroupLabel, `${menuGroupLabel} pl-
 
 const Separator = withClassName(BaseCombobox.Separator, menuSeparator)
 
-export const Combobox = {
+export type ComboboxOption<Value extends string = string> = Value | TextOption<Value>
+
+export type ComboboxOptionGroup<Value extends string = string> = {
+    label: string
+    options: readonly ComboboxOption<Value>[]
+}
+
+type ComboboxOptions<Value extends string> = readonly ComboboxOption<Value>[] | readonly ComboboxOptionGroup<Value>[]
+
+type ValueGroup = { value: string; items: string[] }
+
+function optionGroups(options: ComboboxOptions<string>): readonly ComboboxOptionGroup[] | undefined {
+    const [first] = options
+    return typeof first === 'object' && 'options' in first ? (options as readonly ComboboxOptionGroup[]) : undefined
+}
+
+type ComboboxSelection<Value extends string> =
+    | {
+          multiple?: false
+          value?: Value | null
+          defaultValue?: Value | null
+          onValueChange?: (value: Value | null) => void
+      }
+    | {
+          multiple: true
+          value?: Value[]
+          defaultValue?: Value[]
+          onValueChange?: (value: Value[]) => void
+      }
+
+export type ComboboxProps<Value extends string = string> = FieldText &
+    ComboboxSelection<Value> & {
+        options: ComboboxOptions<Value>
+        placeholder?: string
+        emptyText?: React.ReactNode
+        size?: FieldSize
+        appearance?: FieldAppearance
+        className?: string
+        disabled?: boolean
+        required?: boolean
+        name?: string
+        'aria-label'?: string
+    }
+
+type AnySelectionRootProps = React.ComponentProps<typeof BaseCombobox.Root<string, boolean>>
+
+function OptionsCombobox<Value extends string = string>({
+    options,
+    label,
+    description,
+    error,
+    validate,
+    placeholder,
+    emptyText = 'No results',
+    size,
+    appearance,
+    className,
+    'aria-label': ariaLabel,
+    ...rootProps
+}: ComboboxProps<Value>): JSX.Element {
+    const { values, labelOf, disabledValues } = React.useMemo(() => {
+        const groups = optionGroups(options)?.map((group) => ({
+            value: group.label,
+            items: group.options.map(toOption) as TextOption[],
+        }))
+        const entries = groups
+            ? groups.flatMap((group) => group.items)
+            : ((options as readonly ComboboxOption[]).map(toOption) as TextOption[])
+        const labels = new Map(entries.map((entry) => [entry.value, entry.label]))
+        return {
+            values: groups
+                ? groups.map((group): ValueGroup => ({ ...group, items: group.items.map((entry) => entry.value) }))
+                : entries.map((entry) => entry.value),
+            labelOf: (value: string): string => labels.get(value) ?? value,
+            disabledValues: new Set(entries.filter((entry) => entry.disabled).map((entry) => entry.value)),
+        }
+    }, [options])
+    const itemOf = (value: string): JSX.Element => (
+        <Item key={value} value={value} disabled={disabledValues.has(value)}>
+            {labelOf(value)}
+        </Item>
+    )
+    const groupOf = (group: ValueGroup): JSX.Element => (
+        <BaseCombobox.Group key={group.value} items={group.items}>
+            <GroupLabel>{group.value}</GroupLabel>
+            <BaseCombobox.Collection>{itemOf}</BaseCombobox.Collection>
+        </BaseCombobox.Group>
+    )
+    return inField(
+        { label, description, error, validate },
+        <BaseCombobox.Root
+            items={values}
+            itemToStringLabel={labelOf}
+            {...(rootProps as unknown as AnySelectionRootProps)}
+        >
+            <InputGroup size={size} appearance={appearance} className={className}>
+                {rootProps.multiple ? (
+                    <Chips>
+                        <BaseCombobox.Value>
+                            {(selected: string[]) => (
+                                <>
+                                    {selected.map((value) => (
+                                        <Chip key={value} aria-label={labelOf(value)}>
+                                            {labelOf(value)}
+                                            <ChipRemove aria-label={`Remove ${labelOf(value)}`} />
+                                        </Chip>
+                                    ))}
+                                    <Input
+                                        placeholder={selected.length > 0 ? '' : placeholder}
+                                        aria-label={ariaLabel}
+                                    />
+                                </>
+                            )}
+                        </BaseCombobox.Value>
+                    </Chips>
+                ) : (
+                    <Input placeholder={placeholder} aria-label={ariaLabel} />
+                )}
+                <Clear />
+            </InputGroup>
+            <Popup>
+                <Empty>{emptyText}</Empty>
+                <List>{optionGroups(options) ? groupOf : itemOf}</List>
+            </Popup>
+        </BaseCombobox.Root>
+    )
+}
+
+export const Combobox = Object.assign(OptionsCombobox, {
     Root: BaseCombobox.Root,
     Label,
     InputGroup,
@@ -492,4 +623,4 @@ export const Combobox = {
     useFilter: BaseCombobox.useFilter,
     useFilteredItems: BaseCombobox.useFilteredItems,
     createItems: BaseCombobox.createItems,
-}
+})

@@ -13,15 +13,12 @@ const products = [
 
 export default function AccordionMultiple(): JSX.Element {
     return (
-        <Accordion.Root className="max-w-xl" multiple defaultValue={['analytics', 'replay']}>
+        <Accordion className="max-w-xl" multiple defaultValue={['analytics', 'replay']}>
             {products.map((item) => (
-                <Accordion.Item key={item.value} value={item.value}>
-                    <Accordion.Header>
-                        <Accordion.Trigger>{item.name}</Accordion.Trigger>
-                    </Accordion.Header>
-                    <Accordion.Panel>{item.summary}</Accordion.Panel>
+                <Accordion.Item key={item.value} value={item.value} title={item.name}>
+                    {item.summary}
                 </Accordion.Item>
             ))}
-        </Accordion.Root>
+        </Accordion>
     )
 }

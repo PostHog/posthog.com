@@ -11,29 +11,26 @@ const products = [
 
 export default function Interactive(): JSX.Element {
     return (
-        <Table.Root interactive striped>
-            <Table.Header>
-                <Table.Row>
-                    <Table.Head>Product</Table.Head>
-                    <Table.Head>Use it for</Table.Head>
-                    <Table.Head align="end">
-                        <span className="sr-only">Docs</span>
-                    </Table.Head>
-                </Table.Row>
-            </Table.Header>
-            <Table.Body>
-                {products.map(({ name, job, docs }) => (
-                    <Table.Row key={name}>
-                        <Table.Head scope="row">{name}</Table.Head>
-                        <Table.Cell className="text-secondary">{job}</Table.Cell>
-                        <Table.Cell align="end" className="whitespace-nowrap">
-                            <Link to={docs} className="font-medium text-red dark:text-yellow">
-                                Read docs
-                            </Link>
-                        </Table.Cell>
-                    </Table.Row>
-                ))}
-            </Table.Body>
-        </Table.Root>
+        <Table
+            interactive
+            striped
+            rows={products}
+            rowKey="name"
+            columns={[
+                { key: 'name', header: 'Product', rowHeader: true },
+                { key: 'job', header: 'Use it for', className: 'text-secondary' },
+                {
+                    key: 'docs',
+                    header: <span className="sr-only">Docs</span>,
+                    align: 'end',
+                    className: 'whitespace-nowrap',
+                    cell: (product) => (
+                        <Link to={product.docs} className="font-medium text-red dark:text-yellow">
+                            Read docs
+                        </Link>
+                    ),
+                },
+            ]}
+        />
     )
 }

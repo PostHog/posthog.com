@@ -68,7 +68,11 @@ export default function LearnEvents(): JSX.Element {
                         { label: `Upcoming (${upcoming.length})`, value: 'upcoming' },
                         { label: `Past (${past.length})`, value: 'past' },
                     ]}
-                    onValueChange={(value) => value && setTab(value as Tab)}
+                    onValueChange={(value) => {
+                        if (!value || value === tab) return
+                        setTab(value as Tab)
+                        window.posthog?.capture('learn_community_action', { action: 'events_tab_changed', tab: value })
+                    }}
                     value={tab}
                 />
             </div>
@@ -82,7 +86,17 @@ export default function LearnEvents(): JSX.Element {
                 <ul className="m-0 mt-6 list-none space-y-3 p-0">
                     {shown.map((event) => (
                         <li key={event.id}>
-                            <EventListItem event={event} onClick={() => setSelected(event)} />
+                            <EventListItem
+                                event={event}
+                                onClick={() => {
+                                    setSelected(event)
+                                    window.posthog?.capture('learn_community_action', {
+                                        action: 'event_opened',
+                                        event: event.name,
+                                        tab,
+                                    })
+                                }}
+                            />
                         </li>
                     ))}
                 </ul>

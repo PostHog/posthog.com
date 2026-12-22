@@ -3,7 +3,7 @@ import { HedgehogTwoPlayer } from '@posthog/brand/hoggies'
 import { Logo } from '@posthog/brand/logo'
 import { IconArrowRight, IconX } from '@posthog/icons'
 import { IconDiscord } from 'components/OSIcons'
-import { ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Skeleton } from 'components/UI/Skeleton'
 import LiveOnDiscord, { LiveDot } from './LiveOnDiscord'
 import MemberSpotlight from './MemberSpotlight'
@@ -65,7 +65,7 @@ function Hero(): JSX.Element {
                     other hogs.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <ButtonLink
+                    <Button
                         variant="primary"
                         size="lg"
                         iconEnd={<IconArrowRight />}
@@ -73,7 +73,7 @@ function Hero(): JSX.Element {
                         external
                     >
                         Join the server
-                    </ButtonLink>
+                    </Button>
                 </div>
                 <div className="mt-8 flex min-h-5 items-center">
                     <ServerCounts />

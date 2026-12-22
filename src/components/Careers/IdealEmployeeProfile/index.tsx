@@ -19,7 +19,7 @@ import { Emphasis } from 'components/UI/Emphasis'
 import type { EmphasisColor } from 'components/UI/Emphasis'
 import { Chip } from 'components/UI/Chip'
 import type { ChipColor } from 'components/UI/Chip'
-import { FloatingIconButton } from 'components/UI/FloatingButton'
+import { FloatingButton } from 'components/UI/FloatingButton'
 import { cn } from '../../../utils'
 import { SwipeDeck } from '../SwipeDeck'
 import { PersonPreview, TeamPreview } from '../ProfilePreviews'
@@ -97,8 +97,8 @@ const PersonChip = ({ name, color }: { name: string; color: ChipColor }) => {
             color={color}
             appearance="soft"
             className="[&>img]:bg-white"
-            href={`/community/profiles/${person.squeakId}`}
-            state={{ newWindow: true }}
+            to={`/community/profiles/${person.squeakId}`}
+            newWindow
             image={avatar}
             preview={<PersonPreview name={name} avatar={avatar} role={person.companyRole} location={person.location} />}
         >
@@ -117,8 +117,8 @@ const TeamChip = ({ slug, color }: { slug: string; color: ChipColor }) => {
             color={color}
             appearance="soft"
             className="[&>img]:bg-white"
-            href={`/teams/${team.slug}`}
-            state={{ newWindow: true }}
+            to={`/teams/${team.slug}`}
+            newWindow
             image={getImage(team.miniCrest)?.images.fallback?.src}
             preview={<TeamPreview name={team.name} crest={crest} tagline={team.tagline} />}
         >
@@ -261,14 +261,14 @@ const Phone = ({ active, onActiveChange }: { active: number; onActiveChange: (in
             >
                 {(fly) => (
                     <>
-                        <FloatingIconButton
+                        <FloatingButton
                             type="button"
                             aria-label="Next profile"
                             onClick={() => fly(-1)}
                             icon={<IconX />}
                             className="absolute bottom-3 left-3 text-white dark:text-white"
                         />
-                        <FloatingIconButton
+                        <FloatingButton
                             type="button"
                             aria-label="Previous profile"
                             onClick={() => fly(1)}

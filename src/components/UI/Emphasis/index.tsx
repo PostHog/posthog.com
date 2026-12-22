@@ -2,9 +2,9 @@ import React from 'react'
 import type { HTMLAttributes } from 'react'
 import { cn } from '../../../utils'
 import { colorEmphasis } from '../colors'
-import type { ColorName } from '../colors'
+import type { ColorOrStatus } from '../colors'
 
-export type EmphasisColor = ColorName
+export type EmphasisColor = ColorOrStatus
 
 export type EmphasisProps = Omit<HTMLAttributes<HTMLSpanElement>, 'color'> & { color?: EmphasisColor }
 

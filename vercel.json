@@ -237,6 +237,11 @@
     ],
     "redirects": [
         {
+            "source": "/components/ui/button-link",
+            "destination": "/components/ui/button",
+            "statusCode": 301
+        },
+        {
             "source": "/community",
             "destination": "/learn",
             "statusCode": 301
@@ -1997,6 +2002,14 @@
             "destination": "/self-driving"
         },
         {
+            "source": "/teams/demand-gen",
+            "destination": "/teams/growth-marketing"
+        },
+        {
+            "source": "/teams/demand-gen/:path*",
+            "destination": "/teams/growth-marketing/:path*"
+        },
+        {
             "source": "/teams/warehouse-sources",
             "destination": "/teams/warehouse-pipelines"
         },
@@ -3109,6 +3122,10 @@
         {
             "source": "/docs/user-guides/organizations:ext(\\.md)?",
             "destination": "/docs/settings/projects:ext?"
+        },
+        {
+            "source": "/handbook/engineering/security",
+            "destination": "/handbook/engineering/security/best-practices"
         },
         {
             "source": "/handbook/engineering/enterprise-prioritization",
@@ -7842,6 +7859,11 @@
         {
             "source": "/blog/what-is-a-product-engineer",
             "destination": "/product-engineer/what-is-a-product-engineer"
+        },
+        {
+            "source": "/blog/semantic-layer:ext(\\.md)?",
+            "destination": "/blog/what-is-a-semantic-layer:ext?",
+            "statusCode": 301
         },
         {
             "source": "/blog/how-we-turned-clickhouse-into-our-eventmansion:ext(\\.md)?",

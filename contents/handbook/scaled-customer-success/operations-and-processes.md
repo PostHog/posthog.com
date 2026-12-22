@@ -4,7 +4,11 @@ sidebar: Handbook
 showTitle: true
 ---
 
-The <SmallTeam slug="scaled-customer-success">onboarding team</SmallTeam> operates a high volume, high velocity sales pipeline with all pay-as-you-go (or YC) accounts that are forecasted to spend > $500 and are not otherwise engaged by Sales/CSM. As such, Onboarding is a linear flow moving from initial outreach to confirming the product is configured properly, ending with customers who are happy paying multiple bills. We aim to keep engagements to ~8 weeks, or 2 full billing periods, but in practice, there is some spillover depending on responsiveness.
+The <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam> does two things: it onboards new accounts, and it reaches out to bigger accounts that nobody manages (the Scaled CS intervention).
+
+The onboarding pipeline is high volume and high velocity. It takes all new accounts that are forecasted to spend $500 or more a month and are not otherwise engaged by Sales/CSM. Onboarding is a linear flow moving from initial outreach to confirming the product is configured properly, ending with customers who are happy paying multiple bills. We aim to keep engagements to ~8 weeks, or 2 full billing periods, but in practice, there is some spillover depending on responsiveness.
+
+The [Scaled CS intervention](/handbook/scaled-customer-success/scaled-cs-intervention) emails unmanaged accounts above $20k ARR when they hit a billing moment, like a usage spike or a billing limit that starts dropping data. It has its own page. This one covers onboarding.
 
 ### Principles
 
@@ -25,15 +29,25 @@ The program is guided by a few key principles:
 
 **Comprehensive onboarding view** (<PrivateLink url="https://us.posthog.com/project/2/customer_analytics/accounts?view=01a11d0a-3430-73f3-be27-777e0b6c904b">link</PrivateLink>)
 
+You'll find three Scaled CS dashboards on the account.
+
+- **Scaled CS: main view** shows the pipeline, conversations, notes, tasks, meetings, and Sales activity.
+- **Scaled CS: product usage** shows events, libraries, and session replay settings for US accounts.
+- **Scaled CS: billing breakdown** shows spend and forecasts by product, past bills, credits, and refunds.
+
+The **Team Onboarding** sidebar includes **Onboarding Pipeline**, **Forecasted MRR**, and **Check-in status**. To restore the team's defaults, click the gear in **Properties** in the left sidebar.
+
+For EU accounts, look for **Usage dashboard** in the account properties. It opens the full breakdown for either region. Pin it in the left sidebar if you use it often. Don't click **Save filters** on the dashboard, or everyone will see that customer's filters.
+
 The view is automatically sorted by Onboarding Priority. The formula weights MRR, renewal date, when we last contacted the account, and more, so you mostly work from the top to the bottom of the queue. Since our role is focused on proactively providing users with value and setting them up for success, we’ve found it’s best to contact them ~14 days before their bill renews. This gives them enough time to see our email, schedule a call, and implement potential improvements in their setup.
 
-**Onboarding Eligibility** is calculated for you, so you never set it by hand. An account is `Eligible` when it has a next bill date, at least $500 forecasted MRR, three billed months or fewer, no CSM or AE, no active trial, and isn't cancelled or deactivated. Once it's in the pipeline it reads `In progress`, and when it's finished it reads `Done`. An account that stops qualifying drops to `Not eligible` on its own.
+**Onboarding Eligibility** is calculated for you, so you never set it by hand. An account is `Eligible` when it has a next bill date, at least $500 forecasted MRR, three billed months or fewer, no CSM, AE, TAM, or Growth TAM, no active trial, and isn't canceled or deactivated. Once it reaches `2. Onboarding Initiated` it reads `In progress`, and when it's finished it reads `Done`. An account at `1. New Account` that stops qualifying drops to `Not eligible` on its own. The view only shows `Eligible` and `In progress` accounts at stage 1 or 2, so it then drops out of the view.
 
 **Onboarding Priority** runs from 0 to 100 and only has a value on `Eligible` and `In progress` accounts. It's built from how soon the next bill is (0 to 14 days scores highest), the strongest usage or billing signal, forecasted MRR and a small ICP fit bump. Anything the team emailed in the last 13 days scores 0, so you don't double up on a teammate.
 
 Keep an eye on “Onboarding Pipeline,” which indicates whether the account is New or Onboarding has been initiated.
 
-In the view, you have other useful columns like OS Priority, OS Last Messaged, forecasted MRR, or who’s assigned to the account. All these help in prioritizing your work.
+The view also shows **Check-in status**, **Onboarding Next Bill At**, **Forecasted MRR**, **Paid invoice count**, **OS Last Messaged**, and the **Onboarding specialist**. All these help in prioritizing your work.
 
 Maintaining good hygiene and attention to detail is key here. Keep labels up to date and make sure not to miss accounts that were recently added to the queue—they might appear at the top of the list among accounts you’ve already worked through.
 
@@ -50,60 +64,43 @@ For day-to-day operations, these are the statuses we use to track users in the *
 - `1. New Account` - Where new customers land when they become eligible. `Onboarding:: Enter queue` sets it once a day and adds the `onboarding lead` tag. During the outreach, we audit the account and share observations on current usage and optimization tips. We point out any configuration issues affecting their bill or ability to use the product properly. Our main objective is oriented towards trimming unnecessary spending, and communicating our position that [we are the cheapest for every product](https://posthog.com/why). This step can also involve refunding/adjusting bills for misconfigurations, per [our policy](https://posthog.com/handbook/growth/sales/refunds).
 - `2. Onboarding Initiated` - Assigned as soon as the first outreach goes out, whether the email sequence sent it or you did from your own inbox.
 - `3. Onboarding Completed` - The onboarding program has been completed, by the email sequence, by the daily close-out, or by hand.
-- `Sales Handoff` - Assigned to customers that we [hand over to sales](/handbook/scaled-customer-success/sales-handover). This can happen at any stage throughout the process.
+- `Not Eligible` - Where a `1. New Account` account goes after its **Onboarding Eligibility** has read `Not eligible` for 14 days, if nobody has emailed it and it has no Onboarding specialist. `Onboarding:: Leave queue when not eligible` sets it once a day, and `Onboarding:: Enter queue` brings the account back to `1. New Account` once it's eligible again.
+- `Sales Handoff` - Stage reactor moves an account here when we refer it from stage 1, 2, or 3, `Onboarding Intervention`, or `Purchased Onboarding Call`. See [how to refer an account to Sales](/handbook/scaled-customer-success/sales-handover#lead-creation).
 - `Purchased Onboarding Call` - Assigned when someone buys our consultation via the merch store. The status is applied automatically via <PrivateLink url="https://us.posthog.com/project/2/workflows/019ae005-7196-0000-2099-ab41737ab9f6/workflow">this Workflow</PrivateLink>.
-- `Onboarding Intervention` - Set by `Onboarding:: Scaled CS intervention` when it emails an unmanaged account above $20k ARR about a billing moment (more visits to the billing page, a usage spike that's also a billing spike, or a billing limit set on a product). It can land on an account at any stage except 1 and 2, and the sender becomes the account's Onboarding specialist for 30 days.
+- `Onboarding Intervention` - Set when we reach an unmanaged account above $20k ARR that isn't at stage 1 or 2, either with an automated email about a billing moment or by emailing it after a negative survey response. Nobody becomes its Onboarding specialist. See [Scaled CS intervention](/handbook/scaled-customer-success/scaled-cs-intervention).
 
-The last three are not numbered, as they happen "outside" of the regular pipeline.
+The last four are not numbered, as they happen "outside" of the regular pipeline.
 
-You don't need to keep tags or dates in step by hand. `Onboarding:: Stage reactor` does it on every stage change: it adds `onboarding lead` on stages 1 and 2, swaps it for `onboarding completed` at the end, and stamps the date the account first reached each stage. The first teammate to email an unassigned stage 1 or 2 account from their own inbox becomes its **Onboarding specialist**, and the specialist is cleared when the account is completed or handed to sales.
+The first teammate to email an unassigned stage 1 or 2 account becomes its **Onboarding specialist**. This includes the sender of an automated email. Stage reactor clears the specialist at `3. Onboarding Completed`, `Sales Handoff`, `Purchased Onboarding Call`, or `Not Eligible`. When **Check-in status** prompts you to follow up, check whether the customer tried your suggestions and offer help.
 
 See [Email sequence](/handbook/scaled-customer-success/email-sequence) for who writes the first email, when to follow up, and [how we track clicks](/handbook/scaled-customer-success/email-sequence#link-tracking).
 
 #### Account analysis for outreach and meetings
 
--   Take a look at the [Metabase primer](https://posthog.com/handbook/onboarding/metabase-account-analysis) and follow the tips included there.
--   Check and get familiar with the [Account health check](https://posthog.com/handbook/customer-success/health-tracking) and the [Onboarding conversations](/handbook/scaled-customer-success/conversations-playbook) pages.
+-   Use the [Customer Analytics views](#customer-analytics-view) and the [account analysis checklist](/handbook/onboarding/metabase-account-analysis#what-to-pay-attention-to) to review billing and product usage.
+-   Check and get familiar with the [Account health check](/handbook/customer-success/health-tracking) and the [Onboarding conversations](/handbook/scaled-customer-success/conversations-playbook) pages.
 -   Use our docs, and link to relevant information.
--   Check the [Matching PostHog to a business type](https://posthog.com/handbook/growth/sales/utilization-by-business-type) page to understand your customers better in general.
--   Use Wappalyzer (browser or extension) to understand the customer's tech stack better. Credentials available in 1password.
+-   Check the [Matching PostHog to a business type](/handbook/growth/sales/utilization-by-business-type) page to understand your customers better in general.
+-   Check the **Tech Stack Signals** property on the account. It lists the competing tools the customer uses, each next to the matching PostHog product. For anything it misses, use Wappalyzer (browser or extension). Credentials available in 1password.
 
 ### How this is organized in Workflows
 
-All onboarding automation lives in the `Onboarding::` <PrivateLink url="https://us.posthog.com/project/2/workflows">workflows</PrivateLink>:
-
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a05810-fb1c-0000-5c4d-7ae187210c4d/workflow">Enter queue</PrivateLink>** - Every day, moves eligible accounts with no onboarding stage to `1. New Account` and adds the `onboarding lead` tag.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9f0-60a6-0000-af22-9cd658e27d6c/workflow">Email sequence</PrivateLink>** - Sends all four onboarding emails (first outreach, second outreach, last chance, and graduation) and moves the account through the stages. It skips accounts that have an owner, a referral tag, a booked call, no admin emails, or that opted out.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c9ee-f490-0000-4f72-e7640fd225e1/workflow">Stage reactor</PrivateLink>** - Keeps the tags, stage dates, and Onboarding specialist in step with the stage. It also moves referral accounts to `Sales Handoff`.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a12061-1ad1-0000-2b7e-9f88bc570da1/workflow">Set &quot;Onboarding Initiated&quot; when contacted by OS</PrivateLink>** - Moves an account from `1. New Account` to `2. Onboarding Initiated` when someone on the team emails it from their own inbox.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a11b55-55c2-0000-ecfc-d8c471e18ffb/workflow">Automated 'check-in' status removal</PrivateLink>** - Clears the Check-in status after a specialist emails the account.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0859c-b295-0000-9509-e7e282dc9f20/workflow">Check in after the meeting</PrivateLink>** - Creates a task for the Onboarding specialist 14 days after a meeting.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a11165-4311-0000-eec5-642052e6944c/workflow">Consider referring to Sales</PrivateLink>** - Every week, creates a task for high-spend accounts that can be a good fit for Sales.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0c97d-358a-0000-6ee6-d8b989c088a3/workflow">Close out finished sequences</PrivateLink>** - Every day, moves accounts that finished the sequence from `2. Onboarding Initiated` to `3. Onboarding Completed`.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a07bfe-b0f8-0000-7687-9575eeec3b0f/workflow">Automated Payment Failed</PrivateLink>** - Emails accounts in stage 1 or 2 when a payment fails.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a1165b-7003-0000-42c5-4e13f3d663dc/workflow">Gong call summaries to account notes</PrivateLink>** - Every hour, adds a summary note to the account for each new Gong call.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a0ab7a-3d0a-0000-f90b-fa73ccc51695/workflow">Create customer tasks from scout reports</PrivateLink>** - Creates a "Review onboarding brief" task for each onboarding research report from the scout.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/019ae005-7196-0000-2099-ab41737ab9f6/workflow">User orders an onboarding consultation from the merch store</PrivateLink>** - Sets the account to `Purchased Onboarding Call`, emails the buyer the booking link, and tells the team.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a162bb-966b-0000-2224-b7f2d51da219/workflow">Consultation workflow failure monitor</PrivateLink>** - Every week, posts failed runs of the merch store workflow to `#team-onboarding`, so someone can set the purchase up by hand.
-- **<PrivateLink url="https://us.posthog.com/project/2/workflows/01a158f0-d5c4-0000-f2bb-2373069d6ba1/workflow">Scaled CS intervention</PrivateLink>** - Emails unmanaged accounts above $20k ARR when the `Onboarding:: Scaled CS signals` scout spots a billing moment, moves them to `Onboarding Intervention`, and makes the sender their Onboarding specialist for 30 days.
+Find the trigger and steps for each automation in [Workflows](/handbook/scaled-customer-success/workflows).
 
 ### Tags
 
-Stage reactor keeps these in step with the stage, so you rarely add or remove them by hand:
-
-- `onboarding lead` - On every account at `1. New Account` or `2. Onboarding Initiated`.
-- `onboarding completed` - Replaces `onboarding lead` at `3. Onboarding Completed` or `Sales Handoff`, so other teams can see the Onboarding has been completed.
-- `onboarding intervention` - Added on top of the account's other tags when it reaches `Onboarding Intervention`.
-
-Any tag containing `referral` (like `ae referral`) stops every onboarding email and moves the account to `Sales Handoff`. See [Sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation).
+See [which tags Stage reactor updates and when](/handbook/scaled-customer-success/workflows#tags).
 
 ### Alerts and revenue tracking
 
-We occasionally shift our attention to help customers who may need more urgent assistance. For these, we have a few types of alerts (tasks) in Customer Analytics, where Magda is a failsafe if the account doesn't have an assigned OS.
+Customer Analytics assigns tasks to the account's Onboarding specialist, or to Magda if the account has none. A sales handoff clears the specialist, so "Sales disqualified this referral" goes to the specialist who held the account at handoff. It goes to Magda if there was no specialist at handoff.
 
 -   **Failed payments** - `Onboarding:: Automated Payment Failed` emails the customer (see [Failed payments](#failed-payments) below). The overdue alerts in `#sales-alerts` only cover a failed card payment when the account has an AE, CSM or TAM ([failed/late payments](/handbook/growth/sales/billing#failedlate-payments)), so on an onboarding account it raises no internal alert. The **Stripe delinquent** property on the account shows it. It's a good moment to reach out and offer help in figuring out their volume/billing.
--   **Upcoming large invoice alert** - It lets us prioritize the customer to touch base and make sure the bill doesn't come as a surprise.
--   **Event/Feature Flag/Replay/Error tracking spike indicator for OS** - unusually high usage that may point to a misconfiguration and require our assistance.
+-   **Billing limits** - The **Billing Limits Hit** property on the account names the products where a billing limit is dropping the customer's data right now, or reads `None`. It can be up to about 6 hours behind.
+-   **Consider referring to sales** - Every Wednesday, the workflow checks which accounts might be ready for a [sales handover](/handbook/scaled-customer-success/sales-handover). An account can get this task at most once every three years.
+-   **Check in after the meeting** - A task 14 days after a meeting, unless the account has finished onboarding by then.
+-   **Negative survey response** - A task for a negative product survey response from an account at stage 1 or 2, with a summary of what the customer said.
+-   **Sales disqualified this referral** - A task 28 days after a `Sales Handoff`, if sales disqualified the account in the meantime. Check whether it should come back to onboarding.
 
 ### Specific cases
 
@@ -117,7 +114,7 @@ See [how to opt out an account or suppress one address](/handbook/scaled-custome
 
 #### Failed payments
 
-`Onboarding:: Automated Payment Failed` runs once a day and emails accounts at stage 1 or 2 whose payment failed. An account gets at most one email every 30 days. It skips accounts with a CSM, AE or TAM, a referral tag or no admin emails, and it ignores **Onboarding opted out** on purpose, because it's about billing rather than onboarding.
+`Onboarding:: Automated Payment Failed` emails accounts at stage 1 or 2 whose payment failed, at most once every 30 days. [Workflows](/handbook/scaled-customer-success/workflows#emailing-customers) lists what it skips. It ignores **Onboarding opted out** on purpose, because it's about billing rather than onboarding.
 
 We may still see a failed payment on a customer we haven't engaged with yet. In this case, since we're unsure whether the customer is going to stay with us, we don't have to do a deep account analysis. It's enough to remind them to settle the invoice, offer help, and briefly point out obvious spikes and main drivers of the bill. 
 
@@ -125,6 +122,6 @@ It's enough to reach out just once, as the <SmallTeam slug="finance">finance tea
 
 Keep "payment" in the subject line. The onboarding numbers ignore any email whose subject mentions payment, overdue, unpaid or outstanding, so it won't count as onboarding outreach, and `Onboarding:: Set "Onboarding Initiated" when contacted by OS` skips a delinquent account.
 
-When you reach out regarding a failed payment, the account should stay as `New Account` and resurface in the Customer Analytics queue before the next renewal, if the customer settles the payment. When that happens, do our regular outreach with a deep account analysis and enroll them in the program.
+When you reach out regarding a failed payment, the account should stay as `1. New Account` and resurface in the Customer Analytics queue before the next renewal, if the customer settles the payment. When that happens, do our regular outreach with a deep account analysis and enroll them in the program.
 
 

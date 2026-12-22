@@ -163,4 +163,28 @@ const Root = React.forwardRef<HTMLElement, BreadcrumbsRootProps>(function Breadc
     )
 })
 
-export const Breadcrumbs = { Root, Item, Link, Separator, Page }
+export type BreadcrumbsEntry = string | { label: React.ReactNode; to?: string }
+
+export type BreadcrumbsProps = Omit<BreadcrumbsRootProps, 'children'> & { items: readonly BreadcrumbsEntry[] }
+
+const ItemsBreadcrumbs = React.forwardRef<HTMLElement, BreadcrumbsProps>(function Breadcrumbs(
+    { items, ...props },
+    ref
+) {
+    return (
+        <Root ref={ref} {...props}>
+            {items.flatMap((entry, index) => {
+                const { label, to } = typeof entry === 'string' ? { label: entry, to: undefined } : entry
+                const isLast = index === items.length - 1
+                return [
+                    <Item key={`item-${index}`}>
+                        {to && !isLast ? <Link to={to}>{label}</Link> : <Page>{label}</Page>}
+                    </Item>,
+                    !isLast && <Separator key={`separator-${index}`} />,
+                ]
+            })}
+        </Root>
+    )
+})
+
+export const Breadcrumbs = Object.assign(ItemsBreadcrumbs, { Root, Item, Link, Separator, Page })
