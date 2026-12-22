@@ -72,7 +72,7 @@ If your team values engineering focus, adopting GitHub as a CMS is a practical w
 
 ## Further reading
 
-- [Developer marketing for early-stage startups – what we’ve learned](/blog/dev-marketing-for-startups)
+- [Developer marketing for early-stage startups – what we’ve learned](/founders/dev-marketing-for-startups)
 - [How (and why) our marketing team uses PostHog](/blog/posthog-marketing)
 - [Check out our posthog.com repo](https://github.com/PostHog/posthog.com) to explore what using GitHub as a CMS looks like in reality
 

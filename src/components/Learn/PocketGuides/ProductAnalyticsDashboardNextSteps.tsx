@@ -10,6 +10,14 @@ const maxPromptUrl = `https://app.posthog.com/#panel=max:!${encodeURIComponent(D
 const codexPromptUrl = `codex://new?prompt=${encodeURIComponent(DASHBOARD_PROMPT)}`
 const claudeCodePromptUrl = `claude-cli://open?q=${encodeURIComponent(DASHBOARD_PROMPT)}`
 
+const trackOpen = (option: 'posthog_ai' | 'claude_code' | 'codex') =>
+    window.posthog?.capture('learn_resource_selected', {
+        volume: 'product-analytics',
+        resource: 'agent_example',
+        option,
+        surface: 'pocket_guide_next_steps',
+    })
+
 export default function ProductAnalyticsDashboardNextSteps(): JSX.Element {
     return (
         <div className="not-prose mt-5 min-w-0 @container">
@@ -29,7 +37,15 @@ export default function ProductAnalyticsDashboardNextSteps(): JSX.Element {
                 <section className="flex min-w-0 flex-col self-start rounded border border-primary bg-accent p-4 dark:bg-accent-dark">
                     <h3 className="m-0 text-lg font-semibold">PostHog AI</h3>
                     <p className="mb-5 mt-2 text-secondary">Run this prompt in your PostHog project.</p>
-                    <OSButton asLink to={maxPromptUrl} external hideExternalIcon variant="primary" size="md">
+                    <OSButton
+                        asLink
+                        to={maxPromptUrl}
+                        external
+                        hideExternalIcon
+                        variant="primary"
+                        size="md"
+                        onClick={() => trackOpen('posthog_ai')}
+                    >
                         Build with PostHog AI
                     </OSButton>
                 </section>
@@ -42,7 +58,10 @@ export default function ProductAnalyticsDashboardNextSteps(): JSX.Element {
                             variant="primary"
                             size="md"
                             icon={<IconClaudeCode className="[&_path]:!fill-current" />}
-                            onClick={() => window.location.assign(claudeCodePromptUrl)}
+                            onClick={() => {
+                                trackOpen('claude_code')
+                                window.location.assign(claudeCodePromptUrl)
+                            }}
                         >
                             Open in Claude Code
                         </OSButton>
@@ -51,7 +70,10 @@ export default function ProductAnalyticsDashboardNextSteps(): JSX.Element {
                             variant="primary"
                             size="md"
                             icon={<LogomarkCodex className="[&_path]:!fill-current" />}
-                            onClick={() => window.location.assign(codexPromptUrl)}
+                            onClick={() => {
+                                trackOpen('codex')
+                                window.location.assign(codexPromptUrl)
+                            }}
                         >
                             Open in Codex
                         </OSButton>

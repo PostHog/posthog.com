@@ -1,6 +1,6 @@
 # Learn TV
 
-The Learn video window. Each video opens in its own Learn TV modal window, the same as the `/demo` video. A product hub's Videos page and the hub overview link to it with `VideoCard`. On `/learn/videos`, its `VideoCard` links to it.
+The Learn video window. Each video opens in its own Learn TV modal window, the same as the `/demo` video. A product hub's Videos page and the hub overview link to it with `VideoCard`. On `/learn/videos`, its card's **Play** links to it.
 
 The video plays from Wistia in the site's `MediaPlayer`. Its captions and the transcript come from the captions uploaded to the same Wistia media, so the repo has no video or caption files.
 
@@ -11,20 +11,29 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 | `index.tsx` | `LearnTV`: the Learn TV window body. A visually hidden `h1` with the video title, `MediaPlayer` with captions, the details with Up next, and the transcript |
 | `Transcript.tsx` | The transcript list. Each line is a button that plays from that line |
 | `wistiaCaptions.ts` | `useWistiaCaptions` loads and parses a Wistia media's English WebVTT captions. Also `wistiaCaptionsUrl`, `parseVtt`, and `activeLineIds` |
+| `videoTracking.ts` | `addVideoPosition`: the watched seconds and the progress milestones of one watch. See [Analytics](#analytics) |
 | `LearnTVPage.tsx` | `LearnTVPage`: the page for one video, by `slug`. It sets the SEO tags and the window title ("Learn TV") |
 | `videos.ts` | `LEARN_VIDEOS`, the list of videos, and the `learnVideoUrl` and `learnVideoBySlug` helpers |
-| `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and a `VideoCard` for each video, in groups. See [Videos page](#videos-page) |
-| `tapes.ts` | `TAPE_GROUPS`, the tapes on `/learn/videos`: one tape for each video in `LEARN_VIDEOS`. Today that is "Traces and generations" |
-| `VideoCard.tsx` | A poster card that opens the Learn TV window. `/learn/videos`, product hub pages, and hub overviews use it. Pass `to` to link somewhere else |
+| `VideoLibrary.tsx` | The `/learn/videos` section: "Video lessons", a product filter, and a grid of video cards for each group. See [Videos page](#videos-page) |
+| `tapes.ts` | `TAPE_SERIES`, the series and their videos on `/learn/videos`, with each video's product and length |
+| `VideoCard.tsx` | A poster card that opens the Learn TV window. Product hub pages and hub overviews use it. Pass `to` to link somewhere else |
 
 ## Videos page
 
-`/learn/videos` shows a `VideoCard` for each video: the poster with a play button, the series, the title, and the description. The cards sit in the groups from `TAPE_GROUPS` in `tapes.ts`, under the product filter and the video count. A tape with no video (a placeholder) has no card.
+`/learn/videos` shows "Video lessons", the product filter, and the video count. Under them is a grid for each series in `TAPE_SERIES`: the series heading (e.g. "Build with AI"), then a card for each video, in order. The filter shows the videos for that product. A tape with no video has no card.
 
-- **Open.** A card opens the video's Learn TV window.
-- **Analytics.** Opening a card sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`.
+- **Card.** The poster with the video's length, the title, the description, **Play**, and **Copy link**.
+- **Grid.** One card in a row in a narrow window, two from a 28rem section (`@md`), and three from 48rem (`@3xl`). The section is the `@container`, so the grid follows the Learn window's width, not the browser's.
+- **Play.** **Play** opens the video's Learn TV window.
+- **Analytics.** **Play** sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`.
 
-To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')` to its group in `tapes.ts`.
+## Analytics
+
+- **Watching.** `LearnTV` sends `learn_video_progress` with `resource: 'video'`, the video's slug as `option` (the same keys as `learn_resource_selected`), and `percent`: `0` when the first second plays, then `25`, `50`, and `75`, and `100` at 95% of the video. It counts each second of the video that plays, once. A seek, a transcript jump, a seek while paused, and a replay of a part already seen add nothing (`addVideoPosition` in `videoTracking.ts`). So `100` means that 95% of the video's seconds played at least once. Each milestone is sent once per page view. `MediaPlayer` passes the duration as the second argument of `onTimeUpdate`, and as the third, whether the position comes from playback (not a seek, and not paused).
+- **Autoplay.** `MediaPlayer` starts the video when the player is ready, and the browser often allows it. So `percent: 0` means "playback started", not "the reader chose to watch". Use `25` or later as the signal that someone watched.
+- **Transcript.** A click on a transcript line sends `learn_video_transcript_used` with `resource: 'video'`, the slug as `option`, and `action: 'seek'`. The captions download link sends it with `action: 'captions_download'`.
+
+To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a video](#add-a-video)), then in its series in `tapes.ts`, add `videoTape('<slug>', '<PRODUCT>', '<m:ss>')`.
 
 ## Add a video
 

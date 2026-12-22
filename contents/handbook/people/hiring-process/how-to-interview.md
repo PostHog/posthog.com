@@ -57,6 +57,8 @@ Beware of how you're feeling through the interview, and adapt as you go.
 
 If a technical interview makes you feel worried someone isn't fast, energetic, or intelligent enough, or whatever else - do some digging on those themes.
 
+Sometimes when you get part of the way into a technical interview it becomes clear that the person is not a fit. Because rejecting candidates needs to be done in a specific way, please continue the interview as usual and do not reject on the call. It's okay to end the interview a bit early - interviews often don't take the entire time, and it's okay to give this caveat ahead of every technical interview.
+
 ## Write out mild concerns
 
 Imagine any perceived issue being magnified 10x when the candidate starts. Mention in your feedback to others if you had a mild concern about something. Sometimes you'll find that everyone shares this concern, which means we shouldn't hire.
@@ -100,7 +102,7 @@ When you have conducted an interview, you should leave feedback no later than th
 
 ## Managing candidates
 
-All of our candidates are managed in [Ashby](https://www.ashbyhq.com/) – all team members have access to the platform and Ashby will automate your specific level of access based on the role you play during the hiring process (i.e. hiring manager, team member, etc.). If you need additional access, please reach out to Coua or Charles.
+All of our candidates are managed in [Ashby](https://www.ashbyhq.com/) – all team members have access to the platform and Ashby will automate your specific level of access based on the role you play during the hiring process (i.e. hiring team lead, team member, etc.). If you need additional access, please reach out to the <SmallTeam slug="talent">Talent team</SmallTeam>.
 
 We record all candidate-related comms in Ashby, so we can ensure we provide all candidates with the best experience we possibly can - even if they are unsuccessful, they should come away feeling like they had a great interaction with PostHog.
 
@@ -120,7 +122,7 @@ When we book a meeting, we have the option of selecting a Google Meet or Zoom ca
 
 If you are involved in interviewing it is important to keep your calendar up to date. Candidates can book directly into your calendar so having your calendar blocked when you are not available to interview is important. This includes things like personal appointments, travelling, attending off-sites etc.
 
-If you have an interview booked in you cannot make, do not just respond "no" to the calendar invite, please let the <SmallTeam slug="people">ops team</SmallTeam> know asap, or even better find a replacement for your interview and let Ops know, and we can update the interview. We aim to provide a great candidate experience and moving interviews is one way to reduce the quality of that experience.
+If you have an interview booked in you cannot make, do not just respond "no" to the calendar invite, please let the <SmallTeam slug="talent">Talent team</SmallTeam> know asap – or even better, find a replacement for your interview and let Talent know, and we can update the interview. We aim to provide a great candidate experience and moving interviews is one way to reduce the quality of that experience.
 
 ### How Ashby works for interviewers
 

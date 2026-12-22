@@ -167,7 +167,7 @@ Personal access tokens are not an option here. Classic PATs are blocked org-wide
 
 Use a finely scoped, purpose-specific GitHub App instead. Scope each App to its use case and ideally a single repo. Prefer creating a new App over expanding an existing one's permissions, otherwise every Action using that App inherits permissions it doesn't need.
 
-Send a message in #team-security if you need help setting up a new GitHub App.
+To create an app and let a workflow get a token for it, follow [GitHub Apps](/handbook/engineering/security/github-apps). Send a message in #team-security if you need help setting up a new GitHub App.
 
 #### Signing commits from workflows
 

@@ -17,7 +17,7 @@ interface EndpointResponse {
 
 async function callEndpoint(endpointName: string): Promise<EndpointResponse> {
   const response = await fetch(
-    `<ph_app_host>/api/environments/{project_id}/endpoints/${endpointName}/run`,
+    `<ph_app_host>/api/projects/{project_id}/endpoints/${endpointName}/run`,
     {
       headers: {
         "Authorization": `Bearer ${process.env.POSTHOG_PERSONAL_API_KEY}`
@@ -38,7 +38,7 @@ async function callEndpoint(
   variables: Record<string, string>
 ): Promise<EndpointResponse> {
   const response = await fetch(
-    `<ph_app_host>/api/environments/{project_id}/endpoints/${endpointName}/run`,
+    `<ph_app_host>/api/projects/{project_id}/endpoints/${endpointName}/run`,
     {
       method: "POST",
       headers: {

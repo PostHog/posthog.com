@@ -17,7 +17,7 @@ tags:
 
 In the wise words of Picasso: "Good artists copy, great artists steal." So, to help you become a great A/B test "artist," we’ve researched how some of Y Combinator’s most successful companies do A/B tests.
 
-> If you're new to A/B testing, we recommend reading our [software engineer's guide to A/B testing](/blog/ab-testing-guide-for-engineers) as a primer.
+> If you're new to A/B testing, we recommend reading our [software engineer's guide to A/B testing](/product-engineers/ab-testing-guide-for-engineers) as a primer.
 
 ## 1. Monzo – Low-risk "pellets" > slow-moving "cannonballs"
 
@@ -192,7 +192,7 @@ The Bayesian approach focuses more on the average magnitude of wrong decisions o
 ## More on A/B testing
 
 - [Annoying A/B testing mistakes every engineer should know](/blog/ab-testing-mistakes)
-- [When and how to run group-targeted A/B tests](/blog/running-group-targeted-ab-tests)
+- [When and how to run group-targeted A/B tests](/product-engineers/running-group-targeted-ab-tests)
 - [Guides to running A/B tests in PostHog](/tutorials/categories/experimentation)
 
 <NewsletterForm />

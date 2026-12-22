@@ -44,7 +44,7 @@ Churn is a metric we associate closely with customer satisfaction but alone it i
 
 Your users are constantly providing feedback through their actions; which features they interact with, how they scroll, where their mouse hovers. By interpreting those actions, you’ll better understand what keeps them on your platform and be able to build more of what they need and love.
 
-Product engagement also makes a great [North Star Metric](https://posthog.com/blog/north-star-metrics), as it’s usually a reliable forecast for retention and can provide a strong foundation for product development.
+Product engagement also makes a great [North Star Metric](https://posthog.com/founders/north-star-metrics), as it’s usually a reliable forecast for retention and can provide a strong foundation for product development.
 
 ## What are product engagement metrics?
 The engagement metrics you need to track will depend on what your business looks like and what your product is.
@@ -110,11 +110,11 @@ Paying attention to engagement and building more of what your customers love is 
 
 ## Further reading
 
-- [Finding your North Star metric and why it matters](/blog/north-star-metrics): Successful products need actionable metrics. Here's how to find them.
+- [Finding your North Star metric and why it matters](/founders/north-star-metrics): Successful products need actionable metrics. Here's how to find them.
 
 - [What is user segmentation?](/blog/how-to-do-user-segmentation): A quick guide to user segmentation and how to apply it to your business
 
-- [B2B Product Metrics 101:](/blog/b2b-saas-product-metrics): Everything you need to know about metrics for B2B SaaS products
+- [B2B Product Metrics 101:](/product-engineers/b2b-saas-product-metrics): Everything you need to know about metrics for B2B SaaS products
 
 <NewsletterForm />
 

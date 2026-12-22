@@ -55,7 +55,7 @@ The views above are built mainly on these sources:
 
 **Production ClickHouse**
 - Event and person data for all teams (projects)
-- person to distinct_id mappings
+- Person to distinct_id mappings
 
 **PostHog's own project warehouse**
 - Copies of the billing and production Postgres tables, queryable in the project's SQL editor
@@ -76,7 +76,7 @@ These are the tables we query most, under the names the SQL editor uses:
 
 | Table | Purpose | Key fields |
 |-------|---------|------------|
-| `postgres.prod.invoice_with_annual` | Billing data with revenue amortization | Revenue (mrr), billing period, type (annual, completed, upcoming, etc) |
+| `postgres.prod.invoice_with_annual` | Billing data with revenue amortization | Revenue (mrr), billing period, type (annual, completed, upcoming, etc.) |
 | `postgres.prod.billing_usagereport` | Daily usage report per organization | Date, organization, usage report |
 | `postgres.posthog_organization` | Org-level configurations | Settings, feature access, creation date |
 | `postgres.posthog_team` | Project/team settings | Project configuration, organization |

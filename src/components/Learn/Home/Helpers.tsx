@@ -136,7 +136,7 @@ export default function ThankYou(): JSX.Element | null {
     const thanksList = thankYouList(humanReplies(questions.data, AI_PROFILE_ID))
     if (!hasSettled || thanksList.length === 0) return null
     return (
-        <section>
+        <section data-learn-area="thank_you">
             <h2 className="relative m-0 text-xl font-bold">
                 <RoughAnnotation type="underline" color="brand">
                     Cracked

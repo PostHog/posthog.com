@@ -1,5 +1,5 @@
 ---
-title: "Building a semantic layer: What it is and how we did it at PostHog"
+title: "What is a semantic layer?"
 date: 2026-08-19
 rootPage: /blog
 sidebar: Blog
@@ -17,8 +17,8 @@ tags:
     - Context Warehouse
     - Data Modeling
 seo:
-    metaTitle: Our context warehouse knows your data, the semantic layer tells it what to trust
-    metaDescription: A semantic layer is a governed catalog of definitions that sits on top of your existing data and tells agents and people what to trust. Here's how we built one into PostHog's context warehouse.
+    metaTitle: "What is a semantic layer? Meaning and examples"
+    metaDescription: "Explore semantic layer meaning with a real example. See how PostHog uses shared metric definitions so people and AI agents get consistent answers."
 ---
 
 Ask Claude, Cursor, and PostHog AI the same question: "what was our MRR last month?", and you'll get three different queries and three different numbers.

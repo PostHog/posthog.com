@@ -1,24 +1,24 @@
 import { LEARN_VIDEOS, type LearnVideo } from './videos'
 
 /**
- * The VHS tapes on `/learn/videos`: one tape for each video in `LEARN_VIDEOS`, in groups. Add a video's tape here
- * with `videoTape()` when the video is in `LEARN_VIDEOS`.
+ * The videos on `/learn/videos`, in series. A tape without a video has no card. Add a video's tape with `videoTape()`
+ * when the video is in `LEARN_VIDEOS`.
  */
 
 export interface VhsTape {
-    /** The anchor on `/learn/videos`, and the key. */
+    /** The key. */
     slug: string
     title: string
-    /** The label text on the tape, e.g. "SESSION REPLAY". The product filter uses it too. */
+    /** The product, in capitals, e.g. "AI OBSERVABILITY". The product filter uses it. */
     product: string
     description: string
     /** "m:ss" */
     duration: string
-    /** The Learn TV video. Without it, the tape is a placeholder. */
+    /** The Learn TV video. Without it, the tape has no card. */
     video?: LearnVideo
 }
 
-export interface TapeGroup {
+export interface TapeSeries {
     title: string
     tapes: VhsTape[]
 }
@@ -30,9 +30,13 @@ const videoTape = (videoSlug: string, product: string, duration: string): VhsTap
     return { slug: video.slug, title: video.title, product, description: video.description, duration, video }
 }
 
-export const TAPE_GROUPS: TapeGroup[] = [
+export const TAPE_SERIES: TapeSeries[] = [
     {
         title: 'Build with AI',
-        tapes: [videoTape('aio-traces', 'AI OBSERVABILITY', '4:24')],
+        tapes: [
+            videoTape('aio-traces', 'AI OBSERVABILITY', '4:24'),
+            videoTape('aio-evals', 'AI OBSERVABILITY', '4:58'),
+            videoTape('aio-patterns', 'AI OBSERVABILITY', '4:42'),
+        ],
     },
 ]
