@@ -95,7 +95,7 @@ Once it looks right, click **Save as endpoint** and name it `weekly_form_stats`.
 
 Turn on **Materialization** in the endpoint's **Configuration** tab. Leave **Data freshness** at 1 day.
 
-A materialized endpoint runs the query once a day for every account, caches the results, and responds using this cache. This matters because the workflow calls the endpoint once for every customer at about the same time, and a materialized endpoint can take 1,200 requests a minute compared to the 240 a minute or 1,200 an hour of a [standard endpoint](/docs/endpoints/rate-limits).
+A materialized endpoint runs the query once a day for every account, caches the results, and responds using this cache. This matters because the workflow calls the endpoint once for every customer at about the same time, and a materialized endpoint can take 1,200 requests a minute compared to the 240 a minute or 2,400 an hour of a [standard endpoint](/docs/endpoints/rate-limits).
 
 Materialization only works when the variable is in the query's top-level `WHERE` clause (not the subquery).
 
@@ -162,9 +162,9 @@ Save these numbers as [variables](/docs/workflows/automations/steps#use-results-
 | `views` | Number | `body.results[0][0]` |
 | `submissions` | Number | `body.results[0][1]` |
 | `views_last_week` | Number | `body.results[0][2]` |
-| `top_forms` | String | `body.results[0][3]` |
+| `top_forms` | JSON | `body.results[0][3]` |
 
-`results[0]` is the first row, and the second number is the column. `top_forms` is saved as a list even though its type says **String**.
+`results[0]` is the first row, and the second number is the column. `top_forms` is saved as a list.
 
 ![Output variables on the webhook step saving views from body.results[0][0]](https://res.cloudinary.com/dmukukwp6/image/upload/analytics_email_digest_output_variables_77476a07cb.png)
 
@@ -239,7 +239,7 @@ Also test a person whose account has no recent events. The webhook step stores n
 
 Turn on **Log responses** on the webhook step to see what the endpoint sent back if it fails. A `401` or `403` means the key is wrong or doesn't have the `endpoint:read` scope. Turn **Log responses** off again once it works.
 
-Click **Enable** when you're happy with it. The workflow runs on the schedule you set. Click **Trigger** to send it to everyone right away.
+If you tested with **PostHog test sender**, switch **From** to your own domain first. Then click **Enable** when you're happy with it. The workflow runs on the schedule you set. Click **Trigger** to send it to everyone right away.
 
 ## Send to a large audience
 
@@ -247,13 +247,15 @@ The batch starts a run for every customer at once, and each run calls the endpoi
 
 PostHog retries a `429` up to 3 times and waits as long as the endpoint's `Retry-After` header asks. If every retry fails, the step logs `Webhook failed with status 429`. `views` isn't set and that customer doesn't get an email that week.
 
+New projects can only send 100 emails a day, and emails over your [sending limit](/docs/workflows/reference/limits) wait in the queue.
+
 Up to about 1,000 customers fit in one run. For more, split them into groups:
 
 1. Give each customer a `digest_group` person property, such as a number from 1 to 5, when you identify them.
 2. Add a `digest_group` condition to the audience, so each workflow reaches one group.
 3. Make one workflow for each group. Schedule them at least 10 minutes apart.
 
-To find customers who missed their email, search the workflow's **Logs** for `Webhook failed`. They get next week's email as normal. To send this week's now, change the audience to their `account_id` values and click **Trigger**. Changing the audience pauses the schedule, so set the schedule again afterward.
+To find customers who missed their email, search the workflow's **Invocations** tab for `Webhook failed`. They get next week's email as normal. To send this week's now, change the audience to their `account_id` values and click **Trigger**. Changing the audience pauses the schedule, so set the schedule again afterward.
 
 ## Further reading
 
