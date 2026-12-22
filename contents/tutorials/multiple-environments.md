@@ -111,7 +111,7 @@ PostHog provides a toggle to filter internal users (as defined by you) from your
 
 - `email does not contain @yourcompany.com`
 - `host is not staging.yourapp.com`
-- `environment is not development` (if you add an `environment` property to every event with [`posthog.register()`](/docs/libraries/js/usage#super-properties))
+- `environment is not development` (if you add an `environment` property to every event with [`posthog.register()`](/docs/libraries/js/usage#attach-global-properties))
 
 New projects already include a filter that excludes the **Internal / Test users** [cohort](/docs/data/cohorts). With `defaults` set to `2026-01-30` or later, the JavaScript SDK adds visitors on `localhost` and `127.0.0.1` to this cohort automatically. See our tutorial on [filtering internal users](/tutorials/filter-internal-users) for more.
 
