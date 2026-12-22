@@ -170,6 +170,19 @@ The **Evaluations** page shows all your evaluations with their pass rates and re
 
 You can also filter generations by evaluation results or create [insights](/docs/product-analytics/insights) based on evaluation data to build quality monitoring dashboards.
 
+### Checking what an LLM judge costs
+
+On an LLM judge's detail page, click the info icon next to **Total runs** to see the estimated cost of those runs on your AI provider key. The estimate covers the selected date range. It doesn't show when you view the runs of a backfill.
+
+The estimate counts only runs that called the judge model on your own provider key:
+
+- Runs on PostHog's key and runs skipped before the model call are left out.
+- A backfill run counts on the date of the generation, trace, or session it graded.
+- The cost comes from each model's list price, so your provider's bill can differ.
+- A run's cost is unknown when its model has no known price or the provider reported no token usage. The estimate leaves these runs out and tells you how many there are.
+
+The runs table of an LLM judge also has a **Cost** column. It shows the cost of each run, or **PostHog's key**, **No model call**, or **Unknown** when the run has no cost on your key.
+
 ## Catch regressions with datasets
 
 When an eval flags a bad response, add that trace to a [dataset](/docs/ai-evals/datasets). Your CI can then run the dataset with [offline evals](/docs/ai-evals/offline-evals) on every change, so the same problem can't ship again unnoticed. To see the full loop, read [turn a production failure into a test case](/docs/ai-evals/datasets#example-turn-a-production-failure-into-a-test-case).
