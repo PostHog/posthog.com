@@ -14,6 +14,12 @@ After you've analyzed your experiment metrics and determined a winning variant, 
 
 After you've determined a winning variant, click the **End experiment** button on the experiment page. This lets you choose a variant to ship and end the experiment. By default, the chosen variant is served at 100% within the flag's existing release conditions, so only the experiment population sees it and per-condition overrides keep working. You can optionally choose to roll the variant out to all users instead, which adds a catch-all release condition to the flag.
 
+If the experiment runs on a feature flag rule, shipping ends the experiment and replaces its rule with a release of the selected variant. The rule keeps its targeting, and you can't roll the variant out to all users instead. Also:
+
+- Users that the rule targets but that miss its rollout get the selected variant too.
+- If the rule is paused, everyone it targets gets the selected variant.
+- If the feature flag is off, it stays off, and the release takes effect when you enable it.
+
 When an experiment is ended (or when a variant is shipped while the experiment is still running), the experiment creator receives an in-app notification with the primary metric outcome – either significant or inconclusive. This notification isn't sent if the person ending the experiment is the same person who created it.
 
 Beyond this, we recommend:
@@ -36,9 +42,11 @@ When ending an experiment, you can check **Open a draft PR removing `<flag key>`
 
 This requires the GitHub integration to be connected in your project settings. If more than one repository is connected, pick one in the dialog. You can also set a default repository for all experiments in experiment settings.
 
+This option isn't available for experiments that run on a feature flag rule.
+
 ### Ending an already rolled out experiment
 
-If you've already shipped a variant to 100% of users, you can still end the experiment using the **End experiment** button. In this case, the experiment is marked as complete without changing the feature flag.
+If you've already shipped a variant to 100% of users, you can still end the experiment using the **End experiment** button. In this case, the experiment is marked as complete without changing the feature flag. This also applies to an experiment on a feature flag rule whose variant was already shipped.
 
 ## Pausing an experiment
 
@@ -48,9 +56,11 @@ You can temporarily pause an experiment to stop collecting data without ending i
 - External factors might temporarily affect results (e.g., a major marketing campaign)
 - You want to review interim results before continuing
 
-To pause an experiment, click the **Pause experiment** button on the experiment page. This will disable the feature flag behind the experiment, so no new data will be collected.
+To pause an experiment, click the **Pause experiment** button on the experiment page. This disables the feature flag behind the experiment, so users stop receiving experiment variants.
 
-When you're ready to continue, click **Resume experiment** to start collecting data again. The experiment will continue from where it left off.
+If the experiment runs on a feature flag rule, pausing the experiment pauses only its rule instead. Everyone the rule targets gets the flag's default value, and the flag's other rules keep serving.
+
+When you're ready to continue, click **Resume experiment** to start collecting data again. The experiment will continue from where it left off. For an experiment on a feature flag rule, resuming the experiment resumes its rule, and users get the same variants as before the pause. The feature flag must be on to resume the rule.
 
 ## Freezing exposure
 
@@ -80,9 +90,11 @@ Technically speaking it resets the experiment's start and end dates. All events 
 
 This is useful when you need to restart data collection, for example after fixing a bug in your experiment setup or changing metric definitions.
 
+You can't reset an experiment that runs on a feature flag rule.
+
 ## Duplicating an experiment
 
-You can duplicate an experiment within the same project or copy it to another project in your organization.
+You can duplicate an experiment within the same project or copy it to another project in your organization. You can't duplicate or copy an experiment that runs on a feature flag rule.
 
 ### Within the same project
 
@@ -108,7 +120,7 @@ Here's how the actions differ:
 | Status        | Feature flag                                     | Users see         | Exposure tracking               | Results  | Can resume     |
 | ------------- | ------------------------------------------------ | ----------------- | ------------------------------- | -------- | -------------- |
 | **Running**   | Enabled                                          | Multiple variants | Continues                       | Updating | N/A            |
-| **Pausing**   | Disabled                                         | Control variant   | Stops                           | Fixed    | Yes            |
+| **Pausing**   | Disabled (or only the experiment's rule is paused) | Control variant (or the flag's default value) | Stops                           | Fixed    | Yes            |
 | **Freezing**  | Narrowed to snapshot cohort                      | Keeps assigned variant | Stops for new users        | Updating | Yes (unfreeze) |
 | **Ending**    | Serves chosen variant (experiment population by default, or all users) | Chosen variant    | Continues (chosen variant only) | Fixed    | No             |
 | **Resetting** | Unchanged                                        | Multiple variants | Continues                       | Cleared  | Yes (relaunch) |
