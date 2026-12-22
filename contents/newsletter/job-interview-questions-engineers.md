@@ -219,9 +219,9 @@ Finally, early-stage companies often fall apart because the founders break up, s
 
 ## 😎 Cool tech jobs
 
-- **[Product Engineers](/careers/product-engineer?utm_source=posthog-newsletter&utm_medium=post&utm_campaign=interview-questions) at PostHog**
-- **[Security Engineer](/careers/security-engineer?utm_source=posthog-newsletter&utm_medium=post&utm_campaign=interview-questions) at PostHog**
-- **[Technical Support Engineer](/careers/technical-support-engineer?utm_source=posthog-newsletter&utm_medium=post&utm_campaign=interview-questions) at PostHog**
+- **[Product Engineers](/careers?utm_source=posthog-newsletter&utm_medium=post&utm_campaign=interview-questions) at PostHog**
+- **[Security Engineer](/careers?utm_source=posthog-newsletter&utm_medium=post&utm_campaign=interview-questions) at PostHog**
+- **[Technical Support Engineer](/careers?utm_source=posthog-newsletter&utm_medium=post&utm_campaign=interview-questions) at PostHog**
 - **[Open Source Engineer](https://jobs.ashbyhq.com/resend/c3829072-7788-4db5-918e-c6965d8c817c) at Resend**
 - **[AI Tooling Engineer](https://jobs.ashbyhq.com/supabase/5943bcc8-2304-47ca-8429-780eedf3f53b) at Supabase**
 - **[Senior Engineer](https://jobs.gem.com/zep/am9icG9zdDruahx6m_TnEkWP11kC3JBv?utm_source=posthog) at Zep**
