@@ -87,7 +87,7 @@ Want to join us in helping make more products successful? We're currently hiring
 
 - [Product Designer](/careers)
 - [Senior Data Engineer](/careers)
-- [Site Reliability Engineer - Kubernetes](/careers/site-reliability-engineer-(us-pacificmountain-time))
+- [Site Reliability Engineer (US - Pacific/Mountain time)](/careers/site-reliability-engineer-(us-pacificmountain-time))
 - [Full Stack Engineer](/careers)
 
 Curious about what it's like to work at PostHog? Check out our [careers page](https://posthog.com/careers) for more info about our all-remote team and transparent culture. Don’t see a specific role listed? That doesn't mean we won't have a spot for you. [Send us a speculative application!](mailto:careers@posthog.com)
