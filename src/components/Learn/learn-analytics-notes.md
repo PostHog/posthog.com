@@ -12,6 +12,8 @@ These events come from shared components, so every Learn hub sends them with its
 reader window active, and the reader reaching the chapter's end; it is an engagement signal,
 not proof of comprehension.
 These events include the volume and a short resource, section, or chapter key, without prompt text.
+The agent prompt copy and the Open in Claude Code and Open in Codex buttons also send `prompt_title`, the
+prompt's title as the reader sees it, such as "Events and properties". It is not the prompt text.
 Agent and Twig selections measure the choice to open a resource, not successful use inside it.
 The copyable Twig link is the plain Twig URL. Clicking or pressing Enter on Explore Twig
 passes the website visitor ID and current session, when available, in a URL fragment only after
