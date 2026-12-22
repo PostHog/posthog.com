@@ -66,13 +66,13 @@ Doing a combination of these to fit the performance marketing you are doing help
 
 ## Tracking signups from performance marketing
 
-Every company has a goal for its performance marketing. For some, it is activation. For others, it is leads. For us at PostHog, it is signups. In this section, feel free to replace the signup event (in our case, action) with the relevant goal (event or action) for you. 
+Every company has a goal for its performance marketing like activation or leads. For us at PostHog, it is signups. In this section, feel free to replace the signup event (in our case, action) with the relevant goal for you. 
 
 Tracking signups is relatively similar to tracking traffic, we just replace the pageview event with our signup action. 
 
-To filter, you can again use a UTM attribute. If you included it as a property in your signup event, you can use the event property as a filter. If not, you can use a UTM value (or initial UTM value) in person properties. This option is used more because PostHog automatically adds these values to identified persons.
+To filter, you can again use a UTM attribute. If you included it as a property in your signup event, you can use the event property as a filter. If not, you can use a UTM value (or initial UTM value) in person properties.
 
-> A person has both initial UTM properties and most recent ones. The initial property is the first UTM value set for a person  – i.e. the first time they ever visited your website. The most recent property is the last UTM value set for a person. Events only have a single UTM property for the most recent value.
+> **Note:** A person has both initial UTM properties and most recent ones. The initial property is the first UTM value set for a person  – i.e. the first time they ever visited your website. The most recent property is the last UTM value set for a person. Events only have a single UTM property for the most recent value.
 >
 > By default, PostHog only creates person profiles for identified users. When you call `identify()` (for example, on signup), PostHog sets the initial UTM properties from the user's first visit, but it doesn't backfill the latest ones. See [UTM segmentation](/docs/data/utm-segmentation#capturing-utm-parameters) for details.
 
@@ -88,7 +88,7 @@ You can use other UTM filters from the prior section to get the signup numbers (
 
 Now that we have information on traffic and our key metric (signups), we can also look at the conversion between the two. We want to make sure the traffic we are paying for converts into signups and customers. To do this, we are going to use the funnel insight.
 
-Create a new insight and select the **Funnels** tab. We’ll want our first step to be a pageview with a UTM filter of some sort (like we’ve done before). Use the event's UTM properties here, not initial UTM person properties. By default, visitors who are never identified don't have a person profile, so a person property filter leaves them out and makes conversion look higher than it is. Our second step is a visit to our signup page. Our third, and final, step is our key metric (signups). Altogether, this will look something like this:
+Create a new insight and select the **Funnels** tab. Make the first step a pageview with a UTM filter of some sort (like we’ve done before). Use the event's UTM properties here, not initial UTM person properties. By default, visitors who are never identified don't have a person profile, so a person property filter leaves them out and makes conversion look higher than it is. Our second step is a visit to our signup page. Our third, and final, step is our key metric (signups). Altogether, this will look something like this:
 
 ![Performance marketing funnel](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_funnel_basic_0b90960af4.png)
 
@@ -108,17 +108,19 @@ On top of these, there are lots of settings to tweak your funnel such as “Conv
 
 ## Tracking ad spend with Marketing Analytics
 
-UTMs tell you which campaigns bring in signups, but not what those signups cost. To find out, you need your ad spend next to your conversions. [Marketing Analytics](/docs/web-analytics/marketing-analytics) does this. It imports cost, clicks, and impressions from your ad platforms and joins them to your PostHog events by `utm_source` and `utm_campaign`.
+UTMs tell you which campaigns bring in signups, but not what those signups cost. To find out, you need your ad spend next to your conversions.
+
+Your ad spend gets into PostHog through [data warehouse sources](/docs/data-pipelines/sources). These sync cost, clicks, and impressions from your ad platforms, or from a file you upload. [Marketing Analytics](/docs/web-analytics/marketing-analytics) then joins that data to your PostHog events by `utm_source` and `utm_campaign`, and shows it as cost, conversions, and cost per conversion for each campaign.
 
 Marketing Analytics is in beta, so first turn it on in your [feature previews](https://app.posthog.com/settings/user-feature-previews#marketing-analytics). Then open [Marketing Analytics](https://app.posthog.com/marketing) in PostHog.
 
 ### Connecting your ad platforms
 
-PostHog has native sources for most ad platforms, including [Meta Ads](/docs/data-pipelines/sources/meta-ads), [Google Ads](/docs/data-pipelines/sources/google-ads), [LinkedIn Ads](/docs/data-pipelines/sources/linkedin-ads), [TikTok Ads](/docs/data-pipelines/sources/tiktok-ads), [Reddit Ads](/docs/data-pipelines/sources/reddit-ads), and [Bing Ads](/docs/data-pipelines/sources/bing-ads) (see [the docs](/docs/web-analytics/marketing-analytics#native-sources) for the full list). PostHog scans your events for UTMs and click IDs, and suggests the platforms you already run ads on at the top of the **Paid ads** tab. Click **Connect** next to one and follow its setup guide. A native source syncs your campaign data automatically, and PostHog maps its columns for you.
+PostHog has data warehouse sources for most ad platforms, including [Meta Ads](/docs/data-pipelines/sources/meta-ads), [Google Ads](/docs/data-pipelines/sources/google-ads), [LinkedIn Ads](/docs/data-pipelines/sources/linkedin-ads), [TikTok Ads](/docs/data-pipelines/sources/tiktok-ads), [Reddit Ads](/docs/data-pipelines/sources/reddit-ads), and [Bing Ads](/docs/data-pipelines/sources/bing-ads) (see [the docs](/docs/web-analytics/marketing-analytics#native-sources) for the full list). PostHog scans your events for UTMs and click IDs, and suggests the platforms you already run ads on at the top of the **Paid ads** tab. Click **Connect** next to one and follow its setup guide. These sources sync your campaign data automatically, and Marketing Analytics maps their columns for you.
 
 ![Connect your ad platforms](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_connect_platforms_04460842f1.png)
 
-If a platform doesn't have a native source, or you want to try Marketing Analytics with data you already have, you can [upload a file](/docs/data-pipelines/sources/file-upload) instead. Export your ad spend as a CSV with one row per campaign per day:
+If a platform doesn't have a source, or you want to try Marketing Analytics with data you already have, you can [upload a file](/docs/data-pipelines/sources/file-upload) instead. Export your ad spend as a CSV with one row per campaign per day:
 
 ```csv
 date,source,campaign,cost,clicks,impressions,currency
@@ -131,7 +133,7 @@ Go to [Sources](https://app.posthog.com/data-management/sources), click **New so
 
 ![Map columns](https://res.cloudinary.com/dmukukwp6/image/upload/performance_marketing_map_columns_5dcc62d52d.png)
 
-Your `source` and `campaign` values need to match your UTMs, or your spend won't line up with your conversions. Use the platform name in the `source` column, like `meta`, `google`, or `linkedin`. Marketing Analytics groups `utm_source` values like `facebook` and `instagram` under `meta`, so a file that says `facebook` won't match them. For native sources, you can match other UTM names with [custom source mappings](/docs/web-analytics/marketing-analytics#custom-source-mappings) and [UTM campaign mappings](/docs/web-analytics/marketing-analytics#utm-campaign-manual-mappings).
+Your `source` and `campaign` values need to match your UTMs, or your spend won't line up with your conversions. Use the platform name in the `source` column, like `meta`, `google`, or `linkedin`. Marketing Analytics groups `utm_source` values like `facebook` and `instagram` under `meta`, so a file that says `facebook` won't match them. For ad platform sources, you can match other UTM names with [custom source mappings](/docs/web-analytics/marketing-analytics#custom-source-mappings) and [UTM campaign mappings](/docs/web-analytics/marketing-analytics#utm-campaign-manual-mappings).
 
 ### Adding a conversion goal
 
