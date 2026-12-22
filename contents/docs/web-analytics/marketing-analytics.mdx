@@ -1,6 +1,7 @@
 ---
-title: Marketing analytics
-description: Connect Google Ads, Meta Ads, LinkedIn Ads, and other ad platforms to PostHog to see cost, clicks, and conversions for each campaign next to your product data.
+title: Marketing Analytics
+seo:
+  metaDescription: Connect Google Ads, Meta Ads, LinkedIn Ads, and other ad platforms to PostHog to see cost, clicks, and conversions for each campaign next to your product data.
 sidebar: Docs
 showTitle: true
 availability:
@@ -11,7 +12,7 @@ availability:
 
 import { ProductScreenshot } from "components/ProductScreenshot";
 
-Marketing analytics shows what you spend on ads and what that spend brings in. You connect your ad platforms to PostHog, and the [marketing analytics dashboard](https://app.posthog.com/marketing) combines their campaign, cost, and click data with the conversions PostHog tracks from your events.
+Marketing Analytics shows what you spend on ads and what that spend brings in. You connect your ad platforms to PostHog, and the [Marketing Analytics dashboard](https://app.posthog.com/marketing) combines their campaign, cost, and click data with the conversions PostHog tracks from your events.
 
 An ad platform is a third-party service where you run your ads, such as Google Ads, Meta Ads, or LinkedIn Ads. PostHog is not an ad platform. See the [supported ad platforms](#native-sources).
 
@@ -24,13 +25,13 @@ On this page:
 
 <CalloutBox icon="IconFlask" title="Beta feature" type="action">
 
-Marketing analytics is in beta. If you don't see it in your project, turn it on in the [feature previews settings](https://app.posthog.com/settings/user-feature-previews#marketing-analytics). To send feedback or ask a question, leave a comment on this page or use the in-app support modal.
+Marketing Analytics is in beta. If you don't see it in your project, turn it on in the [feature previews settings](https://app.posthog.com/settings/user-feature-previews#marketing-analytics). To send feedback or ask a question, leave a comment on this page or use the in-app support modal.
 
 </CalloutBox>
 
 ## Getting started
 
-The first time you open the [marketing analytics dashboard](https://app.posthog.com/marketing) without data sources, PostHog checks the campaign tracking in your events from the last 7 days and suggests the ad platforms it finds. For the check to find a platform, your ad links must include UTM parameters, such as `utm_source` and `utm_medium`, and PostHog must capture them.
+The first time you open the [Marketing Analytics dashboard](https://app.posthog.com/marketing) without data sources, PostHog checks the campaign tracking in your events from the last 7 days and suggests the ad platforms it finds. For the check to find a platform, your ad links must include UTM parameters, such as `utm_source` and `utm_medium`, and PostHog must capture them.
 
 1. Connect a suggested ad platform. If PostHog suggests none, or you want a different source, click **Skip and add manually** to choose from all [data sources](#data-source-configuration).
 2. Wait for the first sync to finish. Spend and ad performance appear after that. You can leave the page while the import runs.
@@ -146,7 +147,7 @@ Your selection and its order are saved per project in your browser and persist a
   classes="rounded"
 />
 
-PostHog supports three types of data sources for marketing analytics. All sources are configured through a unified interface that shows the connection status, required table syncing, and column mapping for each source type.
+PostHog supports three types of data sources for Marketing Analytics. All sources are configured through a unified interface that shows the connection status, required table syncing, and column mapping for each source type.
 
 <CalloutBox icon="IconInfo" title="No data sources configured" type="fyi">
 
@@ -175,7 +176,7 @@ PostHog can automatically sync marketing data from supported advertising platfor
 | Apple Ads     | [Setup guide](/docs/data-pipelines/sources/apple-search-ads) | `campaigns` and `campaign_report`             |
 | OpenAI Ads    | [Setup guide](/docs/data-pipelines/sources/openai-ads)       | `campaigns` and `campaign_insights`           |
 
-For Amazon Ads, marketing analytics includes Sponsored Products campaigns only.
+For Amazon Ads, Marketing Analytics includes Sponsored Products campaigns only.
 
 For Apple Ads, also sync `ad_groups` and `ad_group_report` to break down performance by ad group. OpenAI Ads data is available at the campaign level only.
 
@@ -183,7 +184,7 @@ Each native source automatically handles data formatting and provides the requir
 
 #### Data Warehouse sources
 
-You can _optionally_ connect external Data Warehouse sources (currently BigQuery) to use in marketing analytics. You'll need to map the required columns for each table to enable the functionality.
+You can _optionally_ connect external Data Warehouse sources (currently BigQuery) to use in Marketing Analytics. You'll need to map the required columns for each table to enable the functionality.
 
 **Required field mappings:**
 
@@ -224,7 +225,7 @@ Please refer to the [data pipeline docs](/docs/data-pipelines/sources) for more 
   classes="rounded"
 />
 
-Define conversion goals by selecting events, actions, or Data Warehouse tables. These goals are used to track and analyze user conversions in marketing analytics.
+Define conversion goals by selecting events, actions, or Data Warehouse tables. These goals are used to track and analyze user conversions in Marketing Analytics.
 
 A conversion goal can also count as revenue. For a revenue goal, you can choose the currency of its amounts. See [revenue goal currency](#revenue-goal-currency).
 
