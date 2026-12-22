@@ -147,6 +147,10 @@ With PostHog installed and our action set up, we're ready to create our experime
 4. Click **Save as draft**.
 5. On the experiment's page, click **Launch**.
 
+![The first step of PostHog's new experiment wizard with the name Main CTA test and the feature flag key main-cta](https://res.cloudinary.com/dmukukwp6/image/upload/nextjs_ab_tests_new_experiment_136b791fbd.png)
+
+![PostHog's Create experiment metric dialog with Funnel selected and the Clicked Main CTA action as the funnel step](https://res.cloudinary.com/dmukukwp6/image/upload/nextjs_ab_tests_metric_34c8c6679d.png)
+
 Once done, you're ready to go back to your app to start implementing it.
 
 ## 5. Bootstrapping feature flags
@@ -287,6 +291,8 @@ Before you trust the results, check that both variants work. To force your own b
 Then go to `http://localhost:3000/?utm_source=test` and reload the page. Your first visit records `utm_source` on your person profile, so the override applies from the second load, and the button shows "Click this button for free money." Remove the condition set when you're done testing. In a real experiment, test the variants before you launch it, because your own visits count toward the results.
 
 As users visit your app, the experiment's page shows how many users saw each variant and the conversion rate of the "Clicked Main CTA" funnel for each. PostHog shows the delta and the chance that each variant wins once it has enough data. To get a summary of the results and a recommendation on what to do next, you can also [ask PostHog AI](/docs/experiments/analyze-experiments-ai).
+
+![A running PostHog experiment with 40 exposures and the Clicked Main CTA funnel conversion rate for the control and test variants](https://res.cloudinary.com/dmukukwp6/image/upload/nextjs_ab_tests_results_42459e7e99.png)
 
 ## Further reading
 
