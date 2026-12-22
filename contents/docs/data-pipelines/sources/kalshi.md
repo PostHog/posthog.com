@@ -13,13 +13,13 @@ import SourceSetupIntro from "../\_snippets/source-setup-intro.mdx"
 import SyncModes from "../\_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../\_snippets/dw-troubleshooting-link.mdx"
 
-The Kalshi connector syncs markets, events, series, and more into the PostHog data warehouse, so you can analyze them alongside your product data. You can also sync your own portfolio data – fills, orders, positions, and settlements – by adding an API key.
+The Kalshi connector syncs markets, events, series, and more into the PostHog data warehouse, so you can analyze them alongside your product data. You can also sync your own portfolio data – fills, orders, positions, settlements, credit history, and corporate action payments on margin positions – by adding an API key.
 
 ## Prerequisites
 
-Kalshi's public market tables (markets, events, series, trades, milestones) need no credentials.
+Kalshi's public market tables (markets, events, series, trades, milestones, incentive schedules) need no credentials.
 
-To sync portfolio tables (fills, orders, positions, settlements), you need a Kalshi API key ID and private key. Create one in your [Kalshi account settings](https://kalshi.com/account/profile). The key only needs read access.
+To sync portfolio tables (fills, orders, positions, settlements, credit history, corporate action payments), you need a Kalshi API key ID and private key. Create one in your [Kalshi account settings](https://kalshi.com/account/profile). The key only needs read access.
 
 ## Adding a data source
 
@@ -33,10 +33,12 @@ Kalshi's market data endpoints are public, so the source works without an API ke
 
 Some Kalshi tables sync incrementally, so later runs only fetch new or updated rows. The rest are full refresh.
 
-| Sync method  | Tables                                                             |
-| ------------ | ------------------------------------------------------------------ |
-| Incremental  | `fills`, `historical_fills`, `settlements`                         |
-| Full refresh | `orders`, `historical_orders`, `positions`, `historical_positions` |
+| Sync method  | Tables                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------ |
+| Incremental  | `fills`, `historical_fills`, `settlements`                                                             |
+| Full refresh | `orders`, `historical_orders`, `positions`, `historical_positions`, `corporate_action_payment_history` |
+
+Each sync of `corporate_action_payment_history` reads payments from January 1, 2026 to the current date.
 
 Public market tables follow their own sync modes as listed in the table below.
 

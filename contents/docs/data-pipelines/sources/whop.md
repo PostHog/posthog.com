@@ -30,7 +30,7 @@ You'll be asked for:
 - **API key**: create a company API key in the [Developer tab](https://whop.com/dashboard/developer) of your Whop dashboard. Grant it read access to the resources you want to sync: `company:basic:read`, `member:basic:read`, `payment:basic:read`, `access_pass:basic:read`, `plan:basic:read`, `promo_code:basic:read`, `invoice:basic:read`, `social_account:read`, `payout:withdrawal:read`, `company:balance:read`, `payout:transfer:read`, and `courses:read`, plus `developer:manage_webhook` if you want PostHog to register the webhook for you.
 - **Company ID**: the ID of the Whop company to sync, shown in your Whop dashboard URL.
 
-The `payouts`, `financial_activity`, `variants`, `transfers`, `reviews`, and `courses` tables are available on API versions `2026-10-13-1` and `2026-10-29-8`. They aren't available on the `2025-01-01` pin.
+The `payouts`, `financial_activity`, `variants`, `transfers`, `reviews`, and `courses` tables are available on API versions `2026-10-13-1`, `2026-10-29-8`, and `2026-12-16-2`. New sources use `2026-12-16-2`. They aren't available on the `2025-01-01` pin.
 
 ## Sync modes
 

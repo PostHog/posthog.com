@@ -67,7 +67,9 @@ Some tables do not have an incremental field and use full refresh. Each sync rep
 | `purchase_order_line_items` | Full refresh                         |
 | `purchase_order_deliveries` | Full refresh                         |
 
-The purchase order tables (`purchase_orders`, `purchase_order_line_items`, and `purchase_order_deliveries`) are available only on Lightspeed API version 2026-07, which new sources use. A source pinned to API version 2.0 or 2026-01 does not show these tables.
+The purchase order tables (`purchase_orders`, `purchase_order_line_items`, and `purchase_order_deliveries`) are available on Lightspeed API versions 2026-07 and 2026-10. New sources use 2026-10. A source pinned to API version 2.0 or 2026-01 does not show these tables.
+
+From API version 2026-10, each product belongs to a product family, and the `products` table has `family_id`, `variant_name`, and `prices` columns. The `active` column is an object with separate `in_store` and `ecwid` flags.
 
 ## Configuration
 
