@@ -11,17 +11,17 @@ pocketGuideOrder: 2
 
 A `network_error` means that Twig never got an answer. PostHog might not have received the request at all, or it might have queued the email before the connection dropped. Twig's engineers can't tell which.
 
-If they send the email again and the first one did go out, Edgar gets two confirmations and wonders whether he paid twice. If they do nothing, he might not get one at all.
+If they do nothing, Edgar might never get his confirmation. If they send it again, he might get two and wonder whether he paid twice. But the first request had a key, `booking-confirmation-B17`, and PostHog uses it to recognize an email it already has.
 
 ## Retry with the same key
 
-This is what the <Term name="idempotency key" /> is for. The engineers send the same request again with the same key, `booking-confirmation-B17`. If PostHog already has that email, it sends nothing new and returns the message ID of the first one. If the first request never arrived, PostHog queues the email now. In both cases there's one confirmation, and the engineers get a message ID that they can follow.
+The engineers send the same request again, with the same <Term name="idempotency key" />. If PostHog already has that email, it sends nothing new and returns the message ID of the first one. If the first request never arrived, PostHog queues the email now. In both cases there's one confirmation, and the engineers get a message ID that they can follow.
 
-The PostHog SDKs already retry like this up to two times before they return an error. If you still get one, as Twig did, keep the booking and send the email again later from your own code, for example from a job queue. PostHog remembers a key for 7 days.
+After a network error, the PostHog SDKs already [retry](/docs/workflows/transactional/retries-and-errors#what-to-retry) up to two times with the same key. If you still get `network_error`, as Twig did, keep the booking and put the same request in a job queue, with the same key and the same content. PostHog remembers a key for 7 days. After that, a retry could send a second email.
 
 This only works if the key belongs to the email. With a timestamp in the key, every retry looks like a new email, and Edgar gets all of them. With his account ID as the key, the first confirmation works. But when he books another stay the next day, PostHog sees a key it knows with different content, and refuses the email with a `422` error. The booking ID avoids both problems.
 
-You can also look up an email by its key before you retry. Just don't read too much into a `404`. An email takes a few seconds to show up there, so a `404` doesn't prove that nothing was sent.
+You don't have to find out first whether the email went out. You can [look it up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key), but the lookup can miss an email for the first few seconds, so a `404` doesn't prove that nothing was sent.
 
 In the [email playground](/learn/workflows/live-playground), you can try each choice and see what Edgar gets.
 
@@ -55,7 +55,7 @@ Until you verify a domain, PostHog sends from a test address that only reaches m
 
 To email your customers, [verify your domain](/docs/workflows/domain). Your code stays the same.
 
-Edgar has his confirmation now. But other guests save a cabin and never book it, and Twig's engineers would like to remind them. They could write another background job for that, but PostHog already knows who saved a stay and who booked one.
+So far, Twig's own code has sent every email. The next chapter is about the ones that PostHog can send by itself.
 
 <LessonFooter nextLabel="Marketing email" nextHref="/learn/workflows/pocket-guide/reminders">
 

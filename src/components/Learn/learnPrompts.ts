@@ -277,21 +277,21 @@ Then help me choose an idempotency key for that email. Test my choice against tw
             title: 'Retries and delivery',
             prompt: `Teach me how to find out what happened to a transactional email that a customer says never arrived. Make up the customer and the email, and start with a request to PostHog that timed out, so I don't know whether it was sent. Give me one clue at a time, including a lookup by idempotency key that returns 404 at first, an email that's queued, and one that's delivered. For each clue, have me say what it proves and what it doesn't.
 
-Then look at how my code sends email today. Show me what it does when a request times out, and whether a customer could get the same email twice. Last, show me where to find a real email in the Transactional Log, but don't read anyone's messages yourself. If we haven't sent any with PostHog yet, help me send one to myself and find that.`,
+If you can see my code, look at how it sends email today. Show me what it does when a request times out, and whether a customer could get the same email twice. Last, show me where to find a real email in the Transactional Log, but don't read anyone's messages yourself. If we haven't sent any with PostHog yet, help me send one to myself and find that.`,
         },
         {
             title: 'Marketing email',
             prompt: `Teach me when to use a PostHog automation and when to use a broadcast, with a marketing email I'd like to send. An automation reacts to what each person does. A broadcast sends one email to a whole audience, either once or on a schedule. Ask me what the email is for, and help me pick one.
 
-If it's an automation, use my events to choose what starts it and what should stop it. Then walk four made-up people through a two-day wait: one who reaches the goal on the first day, one who unsubscribes, one who triggers it six times in an evening, and one who does nothing else. Have me say who gets an email, and how many, before you tell me which setting decides it.
+If it's an automation, use my events to choose what starts it and what should stop it. Then walk four made-up people through a two-day wait, with the default trigger frequency and no frequency cap: one who reaches the goal on the first day, one who unsubscribes, one who triggers it six times in an evening, and one who does nothing else. Have me say who gets an email, and how many. Then have me find the setting that gets the person with six triggers down to one email.
 
-If it's a broadcast, help me describe the audience. Then give me three made-up customers and have me say who should get it. After that, walk me through what to check before it goes out: the audience size, the message category, the unsubscribe link, the send time, and a test email to myself.`,
+If it's a broadcast, help me describe the audience. Then give me three made-up customers and have me say who should get it. After that, walk me through what to check before it goes out: the verified domain, my daily sending limit, the audience size, the message category, the unsubscribe link, the send time, and a test email to myself.`,
         },
         {
             title: 'Holdouts',
             prompt: `Teach me how to find out whether a marketing email changes what people do. Start with a made-up campaign where many people open the email and some of them buy. Have me explain why that doesn't show that the email worked. Then show me how a holdout, a random group that doesn't get the email, answers the question.
 
-Then help me plan one for an email of mine: the random split, the event to capture on both paths, and the funnel that compares the groups. Ask me what the smallest improvement is that would make the email worth sending. Use that, my current conversion rate, and the number of people who would reach the split each week to estimate how long the test has to run, and tell me what you assumed. Leave transactional email out of the test, because people need those.`,
+Then help me plan one for an email of mine: the random split, the event to capture on both paths, and the funnel that compares the groups. Ask me what the smallest improvement is that would make the email worth sending. To estimate how long the test has to run, use that, the number of people who would reach the split each week, and how many of them convert today within the test's time window. If you can't measure the last one, ask me for a guess. Leave time for the last people in the test to finish their window, and tell me what you assumed. Leave transactional email out of the test, because people need those.`,
         },
     ],
 }

@@ -11,7 +11,7 @@ pocketGuideOrder: 1
 
 Edgar has found a cabin for the weekend on [Twig](https://twig.com) and clicks **Book stay**. Now he needs an email with the address and the dates.
 
-He unsubscribed from Twig's marketing last week, but he still gets this one. A booking confirmation is a <Term name="transactional email" />: he needs it because of something he did, so a marketing opt-out doesn't block it. An email with "three more stays you might like" is marketing, and Edgar has opted out of that. Twig's engineers keep the two apart, so the confirmation doesn't recommend other stays.
+He unsubscribed from Twig's marketing last week, but he still gets this one. A booking confirmation is a <Term name="transactional email" />: he needs it because of something he did, so a marketing opt-out doesn't block it. An email with "three more stays you might like" is marketing, and Edgar has opted out of that. So the confirmation sticks to the address and the dates.
 
 ## Send it after the booking is saved
 
@@ -38,7 +38,7 @@ Twig builds the `html` in its own code. The `templateKey` is only a name that gr
 
 The `distinctId` is the ID that Twig uses to identify Edgar in PostHog. It puts the confirmation on his timeline, next to everything else he does on Twig.
 
-The `idempotencyKey` is a name for this one email. Edgar's booking has the ID B17, so his key is `booking-confirmation-B17`.
+The `idempotencyKey` is a name for this one email, so PostHog can recognize it if the same request comes in twice. Edgar's booking has the ID B17, so his key is `booking-confirmation-B17`.
 
 When the call works, `data.id` is the email's message ID. When it doesn't, `error.code` says why. Edgar's booking is saved, but the request for his email times out, and the code is `network_error`.
 

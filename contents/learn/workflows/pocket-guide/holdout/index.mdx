@@ -6,14 +6,14 @@ pocketGuideOrder: 4
 pocketGuideCta:
   kind: prompt
   label: Plan it with PostHog AI
-  prompt: Help me plan a holdout test for one of my marketing emails. Look at the events in this project and suggest one that should start the email and one that should count as success. Describe the automation step by step, including the trigger, how often one person can enter, the wait, the random split, and the event to capture on both paths before the email. Then ask me what the smallest improvement is that would make the email worth sending. Use that, my current conversion rate, and the number of people who would reach the split each week to estimate how long the test has to run, and tell me what you assumed. Don't create, turn on, or send anything.
+  prompt: Help me plan a holdout test for one of my marketing emails. Look at the events in this project and suggest one that should start the email and one that should count as success. Describe the automation step by step, including the trigger, how often one person can enter, the wait, the random split, and the event to capture on both paths before the email. Then ask me what the smallest improvement is that would make the email worth sending. To estimate how long the test has to run, use that, the number of people who would reach the split each week, and how many of them convert today within the test's time window. If you can't measure the last one, ask me for a guess. Leave time for the last people in the test to finish their window, and tell me what you assumed. Don't create, turn on, or send anything.
 ---
 
 <RightPage>
 
 # Test a campaign with a holdout
 
-Twig's reminder has gone out to 100 guests. PostHog recorded 40 opens, and eight of the guests booked a stay within a week. How many of those bookings happened because of the reminder?
+Twig's reminder has gone out to 100 guests. PostHog recorded 40 opens, and eight of the guests booked a stay within a week. Someone on the team wants to add a second reminder. But how many of those bookings happened because of the first one?
 
 These numbers can't tell you. Everyone who got the reminder had already saved a stay, and some of them were going to book anyway. It doesn't help to compare the guests who opened it with the ones who didn't, because people who are excited about a trip are more likely to open the email and to book. The engineers need to know what similar guests do without a reminder.
 
@@ -34,7 +34,9 @@ To compare the groups, the engineers build a <Term name="funnel" /> from `remind
 
 The guests in the holdout booked just as often. Without them, the eight bookings in the other group would have looked like the reminder's work.
 
-So the engineers don't add a second reminder. They don't turn off the first one yet either, because with 100 guests in each group, a difference of a few bookings can easily be chance. They decide that the reminder is worth sending if it gets 12 guests in 100 to book instead of 8. To spot a difference of that size, they need about 900 guests in each group, so they let the test run until then and keep an eye on unsubscribes. If the groups still look the same, they'll turn the reminder off.
+That's no reason to add a second reminder. It isn't enough to turn off the first one either, because with 100 guests in each group, a few bookings more or less can easily be chance.
+
+The engineers decide that the reminder is worth sending if it gets 12 guests in 100 to book instead of 8. They put both numbers into a sample size calculator, and with the usual settings (80% power and a 5% significance level) it asks for about 900 guests in each group. So the test keeps running. Once the last of those guests has had seven days to book, the engineers will compare the groups again and check how many people unsubscribed. If the reminder still makes no difference, they'll turn it off.
 
 ## Pick your next step
 
