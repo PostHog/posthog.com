@@ -20,9 +20,9 @@ seo:
 
 A tale as old as time: a founding team ships their MVP, installs [Google Analytics](/compare/posthog-vs-ga4), watches pageview numbers go up, and feels good about themselves. 
 
-Three months later they realize they have no idea why users churn, what ["activated"](/newsletter/wtf-is-activation) means, or which features actually matter, so they start duct-taping together a bunch of different tools to try to figure it out.
+Three months later they realize they have no idea why [users churn](/tutorials/churn-rate), what ["activated"](/newsletter/wtf-is-activation) means, or which features actually matter, so they start duct-taping together a bunch of different tools to try to figure it out.
 
-If you're early stage, that's months of valuable context you just missed by not setting yourself up with the right solution from the start – context that could've gotten you to [product market fit](/founders/product-market-fit-game) faster. 
+If you're early stage, that's months of valuable context you just missed by not setting yourself up with the right solution from the start – context that could've gotten you to [product-market fit](/founders/product-market-fit-game) faster.
 
 Don't make the same mistake. This guide compares the best product analytics tools for startups, taking into consideration what actually matters at each stage of growth. 
 
@@ -68,7 +68,7 @@ We also have a full guide on [how to measure product-market fit](/founders/measu
 
 **Your situation:** You have an MVP with a few hundred users. You don't know if they're getting value. Retention is a mystery. The product might look completely different in six weeks.
 
-**The metrics that matter**: focus on [building a key metrics dashboard](/founders/early-stage-analytics) and finding your [activation metrics](/product-engineers/activation-metrics), aka the actions correlated with long-term retention. *Correlated* is key – you're not guessing, you're testing which actions predict whether someone comes back.
+**The metrics that matter:** Focus on [building a key metrics dashboard](/founders/early-stage-analytics) and finding your [activation metrics](/product-engineers/activation-metrics), aka the actions correlated with long-term retention. *Correlated* is key – you're not guessing, you're testing which actions predict whether someone comes back.
 
 You should also be looking at [onboarding completion rate](/blog/how-to-find-and-fix-app-onboarding-drop-off) (funnel from signup → first meaningful action).
 
@@ -92,7 +92,7 @@ We've compared the best [session replay tools](/compare/best-session-replay-tool
 **The metrics that matter:**
 
 - **Cohort retention curves** – use [retention](/docs/product-analytics/retention) by signup week to see whether groups of users continue returning over time.
-- **Engagement depth** – DAU/MAU ratio, session frequency, feature breadth per user
+- **Engagement depth** – [DAU/MAU ratio](/tutorials/dau-mau-ratio), session frequency, feature breadth per user
 - **Feature adoption** – what percentage of activated users tried the new feature? Use [feature retention analysis](/tutorials/feature-retention) to see whether they continue to use it.
 - **Conversion to paid** – [funnel](/docs/product-analytics/funnels) from trial → paid → retained subscription
 
@@ -179,22 +179,22 @@ Most products have a [monthly free tier](/pricing). Self-driving includes free c
 
 If your company is less than 2 years old and has raised less than $5M, you may qualify for [PostHog for Startups](/startups). The program offers $50,000 in credits for 12 months, plus partner benefits and merch. Credits cover products such as AI Observability and the data warehouse. The exclusions include PostHog AI, PostHog Desktop, the Slack app, Replay Vision, and Inbox.
 
-You can set [billing limits](/docs/billing/estimating-usage-costs) on most products. You can start without a credit card, and the [managed reverse proxy](/docs/advanced/proxy) is free for PostHog Cloud users.
+You can set [billing limits](/docs/billing/limits-alerts) on most products. You can start without a credit card, and the [managed reverse proxy](/docs/advanced/proxy) is free for PostHog Cloud users.
 
 ### What does PostHog include?
 
 - [AI-powered analytics](/ai) with natural language queries, SQL generation, session replay summaries, an [MCP server](/docs/model-context-protocol) and [CLI](/docs/cli) for AI workflows
-- [Funnels](/docs/product-analytics/funnels), [retention](/docs/product-analytics/retention), [paths](/docs/product-analytics/paths), [cohorts](/docs/data/cohorts), [lifecycle analysis](/docs/product-analytics/lifecycle) – all included in free tier
+- [Funnels](/docs/product-analytics/funnels), [retention](/docs/product-analytics/retention), [paths](/docs/product-analytics/paths), [cohorts](/docs/data/cohorts), [lifecycle analysis](/docs/product-analytics/lifecycle) – all included in the free tier
 - [Session replay](/session-replay) with console logs, network requests, and performance data
 - [Experimentation](/experiments) with statistical significance built on [feature flags](/feature-flags)
-- [Surveys](/surveys) with PMF templates, NPS, and targeting by user behavior
+- [Surveys](/surveys) with [PMF templates](/templates/pmf-survey), [NPS](/templates/nps-survey), and targeting by user behavior
 - [Error tracking](/error-tracking) with stack traces alongside user behavior context
 - [AI observability](/docs/ai-observability) to monitor and optimize AI features, and [MCP analytics](/mcp-analytics) to see how AI agents use your MCP server
 - [Data warehouse](/docs/data-warehouse) and [data pipelines](/docs/data-pipelines) for cross-product queries, external source connections, and syncing data between tools
 
 ### Getting started
 
-There is no need to jump on a "quick sales call" or to request a demo (unless you want to [talk to a human](/talk-to-a-human)), PostHog is fully self-serve. 
+There is no need to jump on a "quick sales call" or to request a demo (unless you want to [talk to a human](/talk-to-a-human)). PostHog is fully self-serve.
 
 Create a free account at [posthog.com](/), pick US or EU hosting, and you're in. No credit card needed.
 
@@ -249,7 +249,7 @@ Use the [pricing calculator](/pricing) to estimate costs based on your actual vo
 - Your team is entirely non-technical – PMs who need point-and-click everything may find the learning curve steep
 - You *only* need in-app guides and onboarding flows
 - You want a warehouse-native analytics tool that sits on top of your existing BigQuery, Snowflake, or Databricks setup – PostHog has its own [data warehouse](/docs/data-warehouse) and can sync data in and out, but it's not designed to be a query layer for an external warehouse you already own
-- You want a [dedicated mobile analytics platform](/compare/best-mobile-app-analytics-tools) – PostHog has mobile SDKs and [mobile replay](/docs/session-replay), but you might be better served by a tool with deeper mobile-specific features
+- You want a [dedicated mobile analytics platform](/compare/best-mobile-app-analytics-tools) – PostHog has mobile SDKs and [mobile replay](/docs/session-replay/mobile), but you might be better served by a tool with deeper mobile-specific features
 
 </details>
 
@@ -402,7 +402,7 @@ Free and Plus each include one active experiment for Feature Experimentation and
 
 [Heap](/compare/posthog-vs-heap) automatically captures supported interactions, such as clicks and pageviews. You can use its visual labeling tool to define events and analyze interactions that Heap already captured.
 
-Famous for their autocapture capabilities, Heap is particularly appealing for non-technical founders and early-stage teams who don't want to commit to a tracking plan before they understand what matters. The free plan includes 10K sessions/mo, 6 months of data history, and SSO.
+Famous for its autocapture capabilities, Heap is particularly appealing for non-technical founders and early-stage teams who don't want to commit to a tracking plan before they understand what matters. The free plan includes 10K sessions/mo, 6 months of data history, and SSO.
 
 [Contentsquare](/compare/best-contentsquare-alternatives) acquired Heap in 2023. On [Heap's plans](https://www.heap.io/pricing), session replay is an add-on for Pro and Premier. You'll need a separate tool for feature flags.
 
@@ -580,7 +580,7 @@ Four more options, if none of the six fit:
 - **[Userpilot](/compare/best-userpilot-alternatives)**: Product analytics with in-app onboarding flows. Its [Starter plan](https://userpilot.com/pricing/) starts at $299 per month, billed annually.
 - **Countly**: [Lite](https://countly.com/lite) is free, open source, and self-hosted. The hosted [Flex plan](https://countly.com/pricing) starts at $175 per month.
 
-### Recommendations by team type
+## Recommendations by team type
 
 **For pre-PMF startups and solo founders**
 - **PostHog** if you want analytics, replay, surveys, flags, and more in one quick install with a generous free tier
@@ -716,7 +716,7 @@ Define [your activation hypothesis](/newsletter/wtf-is-activation), build one fu
 <details>
 <summary>What is a tracking plan and when do I need one?</summary>
 
-A tracking plan is a document that defines every event you track, its properties, and its naming conventions. You don't need one on day one – [autocapture](/docs/product-analytics/autocapture) gets you started immediately. But once you have multiple people instrumenting events or your product has grown beyond a few core flows, a tracking plan prevents duplicate events, inconsistent naming, and data you can't trust.
+[A tracking plan](/tutorials/event-tracking-guide) is a document that defines every event you track, its properties, and its naming conventions. You don't need one on day one – [autocapture](/docs/product-analytics/autocapture) gets you started immediately. But once you have multiple people instrumenting events or your product has grown beyond a few core flows, a tracking plan prevents duplicate events, inconsistent naming, and data you can't trust.
 
 </details>
 
