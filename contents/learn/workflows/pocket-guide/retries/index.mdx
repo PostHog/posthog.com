@@ -42,7 +42,7 @@ The beach house is booking B18, so the name of its confirmation is `booking-conf
 
 From now on, every confirmation goes out with a name like that. The connection can still drop, and the code still gets the same error. But now it can send the same email again without knowing what happened the first time. If PostHog has seen the name before, it sends nothing and answers with the first message ID. If it hasn't, it sends the email. The guest gets one confirmation either way.
 
-Try it. Lose the email again, then send it once more with the same key or with a new one:
+Here's the beach house again, now with a name. Let the answer get lost, try again with the same key, and count Edgar's emails. Then start over, and try again with a new key:
 
 <EmailLostFigure retry />
 

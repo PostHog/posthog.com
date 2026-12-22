@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 import { EMPTY_WORLD, OPEN_ROAD, lastOf, send } from './simulation.ts'
 import type { Frame, Road, World } from './simulation.ts'
-import { FIRST_CODE, TASKS, framesBefore, requestFor } from './tasks.ts'
+import { FIRST_CODE, TASKS, worldBefore, requestFor } from './tasks.ts'
 import type { Setup } from './tasks.ts'
 
 const B17 = { to: 'edgar@example.com', key: 'booking-confirmation-B17', booking: 'B17' }
@@ -58,43 +58,44 @@ describe('the email simulation', () => {
         assert.equal(copiesFor(outcome(soft.world, { ...B17, key: 'another' })), 1)
     })
 
+    test('asks for a new address after a hard bounce, and only for a new key after a soft one', () => {
+        const wrongAddress = { ...B17, to: 'edgra@example.com' }
+        assert.match(outcome(outcome(EMPTY_WORLD, wrongAddress).world, wrongAddress).text, /Correct the address/)
+        const retry = outcome(outcome(EMPTY_WORLD, B17, { mailbox: 'full' }).world)
+        assert.match(retry.text, /new key/)
+        assert.doesNotMatch(retry.text, /address/)
+    })
+
     test('delivers an email after the provider was busy', () => {
         assert.equal(copiesFor(outcome(EMPTY_WORLD, B17, { provider: 'busy' })), 1)
     })
 })
 
 describe('the playground tasks', () => {
-    const runAfter = (frames: Frame[], { code, road }: Setup): Frame => {
-        const world = lastOf(frames)?.world ?? EMPTY_WORLD
-        return outcome(world, requestFor(code, world), road)
-    }
+    const run = (world: World, { code, road }: Setup): Frame => outcome(world, requestFor(code, world), road)
 
     for (const task of TASKS) {
-        test(`"${task.title}" starts unsolved, and "Show me" solves it`, () => {
-            const start = framesBefore(task)
-            const last = lastOf(start)
-            assert.ok(!last || !task.isSolvedBy(last))
-            assert.ok(task.isSolvedBy(runAfter(start, task.solution)))
+        test(`"Show me" solves "${task.title}"`, () => {
+            assert.ok(task.isSolvedBy(run(worldBefore(task), task.solution)))
+        })
+    }
+
+    for (const task of TASKS.slice(1)) {
+        test(`"${task.title}" needs a change before the run`, () => {
+            assert.ok(!task.isSolvedBy(run(worldBefore(task), task.start)))
         })
     }
 
     test('losing the answer is all it takes to solve the second task', () => {
-        const task = TASKS[1]
-        const { code, road } = task.start
-        assert.ok(task.isSolvedBy(runAfter(framesBefore(task), { code, road: { ...road, connection: 'answer-lost' } })))
+        const { start, isSolvedBy } = TASKS[1]
+        assert.ok(
+            isSolvedBy(run(worldBefore(TASKS[1]), { ...start, road: { ...start.road, connection: 'answer-lost' } }))
+        )
     })
 
-    test('a retry of a bounced email does not solve the third task', () => {
-        const setup: Setup = { code: FIRST_CODE, road: { ...OPEN_ROAD, mailbox: 'full' } }
-        const bounced = runAfter([], setup)
-        const retry = runAfter([bounced], { ...setup, road: OPEN_ROAD })
+    test('a retry of another booking does not solve the third task', () => {
+        const retry = run(worldBefore(TASKS[2]), { code: FIRST_CODE, road: OPEN_ROAD })
         assert.equal(retry.answer?.replayed, true)
         assert.ok(!TASKS[2].isSolvedBy(retry))
-    })
-
-    test('an old duplicate does not solve the fourth task for a new booking', () => {
-        const twice = framesBefore(TASKS[4])
-        const next = runAfter(twice, { code: { ...FIRST_CODE, booking: 'B19' }, road: OPEN_ROAD })
-        assert.ok(!TASKS[3].isSolvedBy(next))
     })
 })

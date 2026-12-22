@@ -15,7 +15,7 @@ export interface Journey {
     isDone: boolean
     run: (request: SendRequest, road: Road, options?: { until?: StopId; before?: World }) => void
     goTo: (index: number) => void
-    show: (frames: Frame[]) => void
+    clear: () => void
 }
 
 export function useJourney(source: string): Journey {
@@ -61,6 +61,6 @@ export function useJourney(source: string): Journey {
             })
         },
         goTo: (nextIndex) => update(frames, nextIndex, false),
-        show: (nextFrames) => update(nextFrames, Math.max(0, nextFrames.length - 1), false),
+        clear: () => update([], 0, false),
     }
 }

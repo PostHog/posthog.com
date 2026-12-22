@@ -104,7 +104,10 @@ export function send(before: World, request: SendRequest, road: Road): Frame[] {
             at: 'checks',
             label: 'nothing sent',
             tone: 'waiting',
-            text: 'PostHog knows this key, so it sends nothing new, even though that email bounced. To try again, use a new key.',
+            text:
+                earlier.reason === 'hard'
+                    ? "PostHog knows this key, so it sends nothing new. That mailbox doesn't exist. Correct the address, and use a new key."
+                    : 'PostHog knows this key, so it sends nothing new, even though that email bounced. To try again, use a new key.',
         })
         return frames
     }
@@ -115,7 +118,7 @@ export function send(before: World, request: SendRequest, road: Road): Frame[] {
             label: 'already sent',
             tone: 'good',
             text: isAnswerLost
-                ? 'PostHog knows this key, so it sends nothing new. But this answer gets lost, too.'
+                ? 'PostHog knows this key, so it sends nothing new. But this answer gets lost.'
                 : `PostHog knows this key, so it sends nothing new and answers with the first message ID, ${earlier.id}.`,
         })
         return frames

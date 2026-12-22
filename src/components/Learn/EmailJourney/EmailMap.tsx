@@ -40,13 +40,13 @@ const STOP_DETAILS: Record<StopId, StopDetails> = {
     queue: {
         name: 'Queue',
         note: 'Waits here',
-        help: "The email waits here until PostHog can hand it on. Twig's code already has its message ID. If the provider is busy, the email comes back here and PostHog tries again later.",
+        help: "The email waits here until the provider can take it. PostHog has already answered Twig's code with a message ID. If the provider is busy, the email comes back here, and PostHog tries again later.",
         Icon: IconStack,
     },
     provider: {
         name: 'Provider',
         note: 'Sends it on',
-        help: 'PostHog sends its email through Amazon SES. SES takes the email and brings it to the guest\'s mail server. From here on, the status is "sent".',
+        help: 'PostHog sends its email through Amazon SES, which brings it to the guest\'s mail server. Once SES takes the email, the status is "sent". If SES is busy, the email goes back to the queue.',
         Icon: IconSend,
     },
     server: {

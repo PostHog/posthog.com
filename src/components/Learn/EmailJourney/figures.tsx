@@ -81,7 +81,7 @@ const LOST_ON_THE_WAY = {
 
 export function EmailLostFigure({ retry = false }: { retry?: boolean }): JSX.Element {
     const journey = useJourney(retry ? 'retry_figure' : 'lost_figure')
-    const [connection, setConnection] = useState<keyof typeof LOST_ON_THE_WAY>('request-lost')
+    const [connection, setConnection] = useState<keyof typeof LOST_ON_THE_WAY>(retry ? 'answer-lost' : 'request-lost')
     const [step, setStep] = useState<'send' | 'retry' | 'start-over'>('send')
 
     const sendAgain = (key: string): void => {
@@ -89,7 +89,7 @@ export function EmailLostFigure({ retry = false }: { retry?: boolean }): JSX.Ele
         setStep('start-over')
     }
     const startOver = (): void => {
-        journey.show([])
+        journey.clear()
         setStep('send')
     }
     const primary = {

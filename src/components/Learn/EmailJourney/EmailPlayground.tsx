@@ -5,9 +5,9 @@ import { Select } from 'components/UI/Select'
 import Figure from '../Figure'
 import EmailMap from './EmailMap'
 import { CodeResult, JourneyButton, Log, Mailbox, Panel, StepBar } from './Panels'
-import { EMPTY_WORLD, lastOf } from './simulation'
-import type { Road } from './simulation'
-import { TASKS, framesBefore, requestFor } from './tasks'
+import { lastOf } from './simulation'
+import type { Road, World } from './simulation'
+import { TASKS, requestFor, worldBefore } from './tasks'
 import type { Code, Setup } from './tasks'
 import { useJourney } from './useJourney'
 
@@ -159,7 +159,9 @@ export default function EmailPlayground(): JSX.Element {
     const [task, setTask] = useState(0)
     const [solved, setSolved] = useState<number[]>([])
     const journey = useJourney('playground')
-    const { frames, frame, world, isDone, isPlaying } = journey
+    const { frames, frame, isDone, isPlaying } = journey
+    const worldAtStart = worldBefore(TASKS[task])
+    const world = frame?.world ?? worldAtStart
 
     useEffect(() => {
         const last = lastOf(frames)
@@ -175,20 +177,22 @@ export default function EmailPlayground(): JSX.Element {
     const openTask = (index: number): void => {
         setTask(index)
         setUp(TASKS[index].start)
-        journey.show(framesBefore(TASKS[index]))
+        journey.clear()
     }
     const startOver = (): void => {
         setSolved(solved.filter((index) => index !== task))
         openTask(task)
     }
-    const run = (): void => {
-        journey.run(requestFor(code, lastOf(frames)?.world ?? EMPTY_WORLD), road)
+    const run = ({ code, road }: Setup, before: World): void => {
+        journey.run(requestFor(code, before), road, { before })
+    }
+    const runCode = (): void => {
+        const lastWorld = solved.includes(task) ? lastOf(frames)?.world : undefined
+        run({ code, road }, lastWorld ?? worldAtStart)
     }
     const showSolution = (): void => {
-        const { solution } = TASKS[task]
-        const before = lastOf(framesBefore(TASKS[task]))?.world ?? EMPTY_WORLD
-        setUp(solution)
-        journey.run(requestFor(solution.code, before), solution.road, { before })
+        setUp(TASKS[task].solution)
+        run(TASKS[task].solution, worldAtStart)
     }
 
     return (
@@ -243,7 +247,7 @@ export default function EmailPlayground(): JSX.Element {
                         </CodeLine>
                         <CodeLine>{'})'}</CodeLine>
                         <div className="mt-2 flex flex-wrap items-center gap-2 font-sans">
-                            <JourneyButton variant="primary" icon={<IconPlay />} onClick={run} isBusy={isPlaying}>
+                            <JourneyButton variant="primary" icon={<IconPlay />} onClick={runCode} isBusy={isPlaying}>
                                 Run this code
                             </JourneyButton>
                             <JourneyButton
@@ -258,7 +262,11 @@ export default function EmailPlayground(): JSX.Element {
                     </div>
                     <StepBar
                         journey={journey}
-                        idle="Run the code to send an email. The buttons in the picture break things."
+                        idle={
+                            task
+                                ? 'The Log and the mailbox show what was sent before this task.'
+                                : 'Run the code to send an email. The buttons in the picture break things.'
+                        }
                     />
                     <EmailMap
                         frame={frame}

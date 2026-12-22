@@ -23,4 +23,6 @@ The rules in `simulation.ts` come from these pages. When one of them changes, ch
 
 The simulation knows one mailbox, `edgar@example.com`, and one domain that gets email, `example.com`. An unknown mailbox on that domain is a hard bounce. Any other domain is unreachable.
 
-`pnpm test:pocket-guides` checks these rules, and that every task starts unsolved and can be solved from there.
+`pnpm test:pocket-guides` checks these rules, and that **Show me** solves every task.
+
+Until a task is solved, every run starts from what was sent before that task, so an earlier try can't make a right answer fail.

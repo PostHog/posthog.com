@@ -32,9 +32,6 @@ interface Task {
     isSolvedBy: (last: Frame) => boolean
 }
 
-const copiesOf = ({ log }: World, booking?: string): number =>
-    log.filter((email) => email.booking === booking && email.folder).length
-
 export const TASKS: Task[] = [
     {
         title: 'Get Edgar his confirmation.',
@@ -48,7 +45,7 @@ export const TASKS: Task[] = [
     },
     {
         title: 'Make the code fail while Edgar still gets his email.',
-        hint: 'Edgar has booked a beach house, so the code now sends B18. Pick something in the picture that breaks after PostHog has the email.',
+        hint: "Edgar has booked a beach house, so the code now sends B18. The email has to get through, but Twig's code must not hear about it. Look at the buttons under Twig's code.",
         learned:
             "The code sees network_error, and PostHog sees a delivered email. From Twig's side, that looks the same as a request that never arrived.",
         sent: [CONFIRMED],
@@ -65,17 +62,18 @@ export const TASKS: Task[] = [
         start: ANSWER_LOST,
         solution: { code: SECOND_STAY, road: OPEN_ROAD },
         isSolvedBy: ({ answer, world }) =>
-            Boolean(answer?.replayed) && copiesOf(world, world.log.find(({ id }) => id === answer?.id)?.booking) === 1,
+            Boolean(answer?.replayed) && world.log.find(({ id }) => id === answer?.id)?.booking === SECOND_STAY.booking,
     },
     {
-        title: 'Now send him the same email twice.',
+        title: 'Now send him that same email a second time.',
         hint: 'What in the code would make a retry look like a new email?',
         learned:
             'You changed the key, so PostHog saw a new email. A key with the time in it does that on every retry. Build the key from the booking, so it only changes when the booking does.',
         sent: [CONFIRMED, ANSWER_LOST],
         start: { code: SECOND_STAY, road: OPEN_ROAD },
         solution: SENT_TWICE,
-        isSolvedBy: ({ at, world }) => at === 'inbox' && copiesOf(world, lastOf(world.log)?.booking) > 1,
+        isSolvedBy: ({ at, world: { log } }) =>
+            at === 'inbox' && log.filter(({ booking }) => booking === lastOf(log)?.booking).length > 1,
     },
     {
         title: 'Get an ID back for an email that Edgar never receives.',
@@ -96,9 +94,9 @@ export function requestFor({ booking, to, key }: Code, { log }: World): SendRequ
     return { to, booking, key: `booking-confirmation-${suffix}` }
 }
 
-export function framesBefore({ sent }: Task): Frame[] {
-    return sent.reduce<Frame[]>((frames, { code, road }) => {
-        const world = lastOf(frames)?.world ?? EMPTY_WORLD
-        return send(world, requestFor(code, world), road)
-    }, [])
+export function worldBefore({ sent }: Task): World {
+    return sent.reduce(
+        (world, { code, road }) => lastOf(send(world, requestFor(code, world), road))?.world ?? world,
+        EMPTY_WORLD
+    )
 }
