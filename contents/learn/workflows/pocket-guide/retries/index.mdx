@@ -11,12 +11,11 @@ pocketGuideOrder: 3
 
 Edgar liked the cabin, so he books a beach house for next month. The booking is saved, but this time Twig's code gets an error instead of a message ID. It's called `network_error`, and it means that the connection dropped before an answer came back.
 
-Does Edgar have his confirmation? There are two ways this can happen:
+Does Edgar have his confirmation? There are two ways this can happen. Try both, and compare what Twig's code gets with what Edgar has:
 
-- **The request got lost.** PostHog never heard about the email, so Edgar gets nothing.
-- **Only the answer got lost.** PostHog has the email, and it's already on its way.
+<EmailLostFigure />
 
-Twig's code can't tell which one it was. It gets the same error both times.
+When the request gets lost, PostHog never hears about the email. When only the answer gets lost, the email is already on its way. You can see that in the picture, but Twig's code can't. It gets the same error both times.
 
 So if the engineers do nothing, Edgar may never get his confirmation. If they send it again, he may get two, and wonder whether he's paid for two houses.
 
@@ -39,11 +38,17 @@ The beach house is booking B18, so the name of this email is `booking-confirmati
 
 Now the engineers can send it again without knowing what happened the first time. If PostHog has seen the name before, it sends nothing and answers with the first message ID. If it hasn't, it sends the email. Edgar gets one confirmation either way.
 
+Lose the email again. This time, you can try again with the same key or with a new one:
+
+<EmailLostFigure retry />
+
 ## Pick a name that lasts
 
 The name has to stay the same when Twig retries, and change when it's a different email. The booking's ID does both.
 
 The time doesn't work, because every retry would get a new name, and Edgar would get every copy. His guest ID doesn't work either. His second booking would have the same name as his first, and PostHog would refuse it, because the content is different.
+
+In the [playground](/learn/workflows/live-playground), you can swap the key in the code and see each of these happen.
 
 ## Know when to stop
 

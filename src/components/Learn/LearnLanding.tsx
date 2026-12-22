@@ -44,7 +44,7 @@ function AgentTeachingPreview({ to, onSelect }: { to: string; onSelect: () => vo
 }
 
 interface LearnLandingPlayground {
-    /** A Twig view for the preview, or an exercise from the hub's own playground. */
+    /** A Twig view for the preview, or a figure from the hub's own playground. */
     figure: React.ReactNode
     caption?: string
     /** Place the figure below the introduction so both replay panels have room. */

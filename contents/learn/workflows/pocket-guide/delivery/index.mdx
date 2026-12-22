@@ -11,7 +11,11 @@ pocketGuideOrder: 2
 
 When we left Edgar's email, it was in PostHog's queue. It still has three stops to go: the email provider, Edgar's mail server, and his mailbox.
 
-At each stop, PostHog gives the email a new status. `queued` means it's waiting, `sent` means the email provider has it, and `delivered` means Edgar's mail server took it.
+At each stop, PostHog gives the email a new status. Watch it change:
+
+<EmailDeliveryFigure />
+
+`queued` means it's waiting, `sent` means the email provider has it, and `delivered` means Edgar's mail server took it.
 
 Twig's engineers can look up every email they send in the [Transactional Log](/docs/workflows/transactional#see-each-send). It shows the same stops, with the time for each one:
 
@@ -33,9 +37,11 @@ One email in spam can happen. If more guests write in, the engineers will check 
 
 ## When it never gets there
 
-Then Ana writes in. She booked a stay, too, and her confirmation isn't in spam either. The engineers look it up in the Log, and its status is `bounced`.
+Then Ana writes in. She booked a stay, too, and her confirmation isn't in spam either. Send hers, and see where it stops:
 
-Ana has typed her address with one "n" too many. There's no such mailbox, so the mail server refused the email. The reason is `hard`, which means that trying again won't help. PostHog won't send to that address anymore.
+<EmailDeliveryFigure guest="ana" />
+
+Ana has typed her address with one "n" too many. There's no such mailbox, so the mail server refuses the email, and its status is `bounced`. The reason is `hard`, which means that trying again won't help. PostHog won't send to that address anymore.
 
 The engineers ask Ana for the right address and send her a new confirmation.
 
