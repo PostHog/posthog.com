@@ -1,6 +1,6 @@
 ---
 title: How to redact event data before it is sent to PostHog
-date: 2026-12-18
+date: 2026-12-21
 seo:
   metaTitle: How to redact event data with PostHog's before_send hook
   metaDescription: Redact URLs, referrers, hosts, and user agents from events before they leave the browser with PostHog's before_send hook, and stop PostHog storing client IPs.
@@ -95,7 +95,7 @@ PostHog will use the client IP address found during an event capture request if 
 
 ![PostHog privacy settings showing the IP data capture configuration section with the Discard client IP data toggle](https://res.cloudinary.com/dmukukwp6/image/upload/web_redact_properties_discard_ip_72862087ab.png)
 
-PostHog still receives the IP with each request, so the [GeoIP transformation](/docs/data-pipelines/transformations/template-geoip) still adds location properties and the [bot detection transformation](/docs/data-pipelines/transformations/template-bot-detection) still uses it before the IP is dropped. To stop that too, disable the GeoIP transformation in your project. See [IP data capture](/docs/privacy/data-collection#ip-data-capture) for details.
+PostHog still receives the IP with each request, so the [GeoIP transformation](/docs/data-pipelines/transformations/template-geoip) still adds location properties and the [bot detection transformation](/docs/data-pipelines/transformations/template-bot-detection) still uses it before the IP is dropped. To stop location enrichment, disable the GeoIP transformation in your project. To stop bot detection from checking the IP, disable the bot detection transformation too. See [IP data capture](/docs/privacy/data-collection#ip-data-capture) for details.
 
 ## More privacy controls
 
