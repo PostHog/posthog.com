@@ -1,6 +1,6 @@
 ---
 title: 'How to set up Next.js analytics, feature flags, and more'
-date: 2026-12-18
+date: 2026-12-21
 seo:
   metaTitle: How to set up Next.js analytics and feature flags
   metaDescription: Add PostHog to a Next.js App Router app. Capture pageviews and custom events, use feature flags, and track events from API routes with the Node SDK.
@@ -207,6 +207,64 @@ When you go to the home page, you should see the new button. You can also test t
 
 ![Feature flag controls button](https://res.cloudinary.com/dmukukwp6/image/upload/nextjs_analytics_flag_button_38fb45f808.png)
 
+## Identifying users
+
+By default, PostHog gives each visitor an anonymous distinct ID. When a user logs in, call `posthog.identify()` with their ID from your database or authentication system. This connects their anonymous events to their person profile, and lets you add person properties like their email. When they log out, call `posthog.reset()` so the next user on the same browser gets a new anonymous ID.
+
+To show this, add **Log in** and **Log out** buttons to `page.js`:
+
+```js
+// app/page.js
+'use client'
+import Link from 'next/link'
+import posthog from 'posthog-js'
+import { useState, useEffect } from 'react'
+
+export default function Home() {
+
+  const [showMainCTA, setShowMainCTA] = useState(false)
+
+  const captureButtonClick = () => {
+    posthog.capture('button_clicked', {
+      cool: true
+    })
+  }
+
+  const logIn = () => {
+    // Use the user's ID from your database or authentication system
+    posthog.identify('user_123', {
+      email: 'max@hedgehogmail.com',
+      name: 'Max the Hedgehog'
+    })
+  }
+
+  const logOut = () => {
+    posthog.reset()
+  }
+
+  useEffect(() => {
+    return posthog.onFeatureFlags(() => {
+      setShowMainCTA(posthog.isFeatureEnabled('main-cta'))
+    })
+  }, [])
+
+  return (
+    <main className="flex flex-col items-start gap-4 p-8">
+      <h1 className="text-2xl font-bold">Home</h1>
+      <Link href="/about" className="underline">Go to About</Link>
+      <button onClick={captureButtonClick} className="rounded border px-4 py-2">Click me</button>
+      <button onClick={logIn} className="rounded border px-4 py-2">Log in</button>
+      <button onClick={logOut} className="rounded border px-4 py-2">Log out</button>
+      {showMainCTA && <button className="rounded bg-blue-600 px-4 py-2 font-bold text-white">Sign up to get rich!!!</button>}
+    </main>
+  )
+}
+```
+
+When you click **Log in**, PostHog links your earlier anonymous events to the `user_123` person and sets their email and name. It also reloads feature flags for the identified user, so the `onFeatureFlags` callback runs again and the button updates if the flag's value changes.
+
+In a real app, call `identify()` after a successful login and again when a logged-in user reloads the page, so their events stay connected. See our [guide to identifying users](/tutorials/identifying-users-guide) for more details.
+
 ## Setting up PostHog on the server side
 
 A key part of the popularity of Next.js is its combination of client and server options. PostHog supports both, but you need to install and use the PostHog Node SDK for the server side.
@@ -282,7 +340,9 @@ export async function GET(request) {
 
 To test it, open your browser's developer console on your app's home page and run `fetch('/api/hello')`. You should see a `hello_world` event in PostHog with the same person as your pageviews.
 
-> **Note:** If a request has no `x-posthog-distinct-id` header (for example, a request from `curl`), the distinct ID is `undefined`. The Node SDK then captures the event without a person profile instead of grouping every such request under one person. Once users log in, use the ID from your database or authentication system instead.
+After a user logs in and you call `identify()`, the header carries their identified distinct ID, so server events go to the same person as their client events.
+
+> **Note:** If a request has no `x-posthog-distinct-id` header (for example, a request from `curl`), the distinct ID is `undefined`. The Node SDK then captures the event without a person profile instead of grouping every such request under one person. If your server already knows the logged-in user from your authentication system, use that ID instead of the header.
 
 Server-side events create or update a person profile by default, while posthog-js only creates profiles for identified users. To capture an event without a person profile, pass `options: { process_person_profile: false }` to `posthog.capture()`.
 
