@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { describe, test } from 'node:test'
 import { EMPTY_WORLD, OPEN_ROAD, lastOf, send } from './simulation.ts'
-import type { Frame, Road, World } from './simulation.ts'
+import type { Frame, Road, SendRequest, World } from './simulation.ts'
 import { FIRST_CODE, TASKS, worldBefore, requestFor } from './tasks.ts'
 import type { Setup } from './tasks.ts'
 
 const B17 = { to: 'edgar@example.com', key: 'booking-confirmation-B17', booking: 'B17' }
 
-const outcome = (world: World, request = B17, road: Partial<Road> = {}): Frame => {
+const outcome = (world: World, request: SendRequest = B17, road: Partial<Road> = {}): Frame => {
     const last = lastOf(send(world, request, { ...OPEN_ROAD, ...road }))
     assert.ok(last)
     return last
@@ -64,6 +64,20 @@ describe('the email simulation', () => {
         const retry = outcome(outcome(EMPTY_WORLD, B17, { mailbox: 'full' }).world)
         assert.match(retry.text, /new key/)
         assert.doesNotMatch(retry.text, /address/)
+    })
+
+    test('sends an email without a key every time, and never mentions a key', () => {
+        const withoutKey = { to: B17.to, booking: B17.booking }
+        const { world } = outcome(EMPTY_WORLD, withoutKey)
+        assert.equal(copiesFor(outcome(world, withoutKey)), 2)
+        for (const { text } of send(EMPTY_WORLD, withoutKey, OPEN_ROAD)) assert.doesNotMatch(text, /key/)
+    })
+
+    test('says so when the answer about a bounced email gets lost', () => {
+        const { world } = outcome(EMPTY_WORLD, B17, { mailbox: 'full' })
+        const retry = outcome(world, B17, { connection: 'answer-lost' })
+        assert.deepEqual(retry.answer, { code: 'network_error' })
+        assert.match(retry.text, /answer gets lost/)
     })
 
     test('delivers an email after the provider was busy', () => {

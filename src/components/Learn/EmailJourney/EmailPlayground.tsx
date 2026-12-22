@@ -254,7 +254,7 @@ export default function EmailPlayground(): JSX.Element {
                                 variant="secondary"
                                 icon={<IconRefresh />}
                                 onClick={startOver}
-                                isBusy={!frames.length}
+                                isBusy={false}
                             >
                                 Restart this task
                             </JourneyButton>

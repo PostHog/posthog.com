@@ -8,8 +8,9 @@ import { EMPTY_WORLD, OPEN_ROAD } from './simulation'
 import type { SendRequest } from './simulation'
 import { useJourney } from './useJourney'
 
-const FIRST_STAY: SendRequest = { to: 'edgar@example.com', key: 'booking-confirmation-B17', booking: 'B17' }
-const SECOND_STAY: SendRequest = { ...FIRST_STAY, key: 'booking-confirmation-B18', booking: 'B18' }
+const FIRST_STAY: SendRequest = { to: 'edgar@example.com', booking: 'B17' }
+const SECOND_STAY: SendRequest = { ...FIRST_STAY, booking: 'B18' }
+const KEY = 'booking-confirmation-B18'
 
 function FigureLayout({ children }: { children: React.ReactNode }): JSX.Element {
     return (
@@ -96,11 +97,15 @@ export function EmailLostFigure({ retry = false }: { retry?: boolean }): JSX.Ele
         send: {
             label: 'Send it',
             onClick: () => {
-                journey.run(SECOND_STAY, { ...OPEN_ROAD, connection }, { before: EMPTY_WORLD })
+                journey.run(
+                    retry ? { ...SECOND_STAY, key: KEY } : SECOND_STAY,
+                    { ...OPEN_ROAD, connection },
+                    { before: EMPTY_WORLD }
+                )
                 if (retry) setStep('retry')
             },
         },
-        retry: { label: 'Try again with the same key', onClick: () => sendAgain(SECOND_STAY.key) },
+        retry: { label: 'Try again with the same key', onClick: () => sendAgain(KEY) },
         'start-over': { label: 'Start over', onClick: startOver },
     }[step]
 
@@ -129,16 +134,16 @@ export function EmailLostFigure({ retry = false }: { retry?: boolean }): JSX.Ele
                 <JourneyButton
                     variant={step === 'start-over' ? 'secondary' : 'primary'}
                     icon={step === 'send' ? <IconPlay /> : undefined}
-                    isBusy={journey.isPlaying}
+                    isBusy={step === 'retry' ? !journey.isDone : journey.isPlaying}
                     onClick={primary.onClick}
                 >
                     {primary.label}
                 </JourneyButton>
-                {step === 'retry' && (
+                {retry && step !== 'send' && (
                     <JourneyButton
                         variant="secondary"
-                        isBusy={journey.isPlaying}
-                        onClick={() => sendAgain(`${SECOND_STAY.key}-2`)}
+                        isBusy={step === 'start-over' || !journey.isDone}
+                        onClick={() => sendAgain(`${KEY}-2`)}
                     >
                         Try again with a new key
                     </JourneyButton>

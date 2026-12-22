@@ -12,7 +12,7 @@ export const OPEN_ROAD: Road = { connection: 'works', provider: 'works', mailbox
 
 export interface SendRequest {
     to: string
-    key: string
+    key?: string
     booking: string
 }
 
@@ -61,14 +61,11 @@ export function send(before: World, request: SendRequest, road: Road): Frame[] {
     const reply = (value: Answer): void => {
         answer = isAnswerLost ? { code: 'network_error' } : value
     }
+    const withLostAnswer = (text: string): string =>
+        isAnswerLost ? `${text} The answer gets lost, so Twig's code only sees network_error.` : text
     const refuse = (code: string, text: string): Frame[] => {
         reply({ code })
-        step({
-            at: 'checks',
-            label: 'refused',
-            tone: 'bad',
-            text: isAnswerLost ? `${text} The answer gets lost, so Twig's code only sees network_error.` : text,
-        })
+        step({ at: 'checks', label: 'refused', tone: 'bad', text: withLostAnswer(text) })
         return frames
     }
 
@@ -88,10 +85,12 @@ export function send(before: World, request: SendRequest, road: Road): Frame[] {
     step({
         at: 'checks',
         tone: 'moving',
-        text: 'PostHog checks if it knows the key, and if the address can get email.',
+        text: request.key
+            ? 'PostHog checks if it knows the key, and if the address can get email.'
+            : 'PostHog checks if the address can get email.',
     })
 
-    const earlier = world.log.find(({ key }) => key === request.key)
+    const earlier = request.key ? world.log.find(({ key }) => key === request.key) : undefined
     if (earlier && (earlier.to !== request.to || earlier.booking !== request.booking)) {
         return refuse(
             'idempotency_key_reused',
@@ -104,10 +103,11 @@ export function send(before: World, request: SendRequest, road: Road): Frame[] {
             at: 'checks',
             label: 'nothing sent',
             tone: 'waiting',
-            text:
+            text: withLostAnswer(
                 earlier.reason === 'hard'
                     ? "PostHog knows this key, so it sends nothing new. That mailbox doesn't exist. Correct the address, and use a new key."
-                    : 'PostHog knows this key, so it sends nothing new, even though that email bounced. To try again, use a new key.',
+                    : 'PostHog knows this key, so it sends nothing new, even though that email bounced. To try again, use a new key.'
+            ),
         })
         return frames
     }

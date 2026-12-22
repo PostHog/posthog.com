@@ -68,7 +68,7 @@ export const TASKS: Task[] = [
         title: 'Now send him that same email a second time.',
         hint: 'What in the code would make a retry look like a new email?',
         learned:
-            'You changed the key, so PostHog saw a new email. A key with the time in it does that on every retry. Build the key from the booking, so it only changes when the booking does.',
+            "You changed the key, so PostHog saw a new email. A key with the time in it does that on every retry. A key with the guest's ID never changes, so PostHog would refuse Edgar's next stay. Build it from the booking's ID.",
         sent: [CONFIRMED, ANSWER_LOST],
         start: { code: SECOND_STAY, road: OPEN_ROAD },
         solution: SENT_TWICE,
