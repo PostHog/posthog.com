@@ -4,10 +4,12 @@ import OSButton from 'components/OSButton'
 export default function LessonFooter({
     nextLabel,
     nextHref,
+    teaser,
     children,
 }: {
     nextLabel?: string
     nextHref?: string
+    teaser?: string
     children: React.ReactNode
 }): JSX.Element {
     return (
@@ -16,7 +18,14 @@ export default function LessonFooter({
             aria-label={nextLabel ? 'Lesson resources and next lesson' : 'Lesson resources'}
         >
             {nextLabel && (
-                <div className="mb-6 flex flex-wrap items-center gap-3">
+                <div
+                    className={`mb-6 flex flex-wrap items-center gap-3 ${
+                        teaser ? 'rounded border border-primary bg-accent p-4 dark:bg-accent-dark @md:p-5' : ''
+                    }`}
+                >
+                    {teaser && (
+                        <p className="m-0 w-full text-lg font-semibold leading-relaxed text-primary">{teaser}</p>
+                    )}
                     <OSButton
                         variant="primary"
                         size="md"
@@ -30,6 +39,7 @@ export default function LessonFooter({
                             })
                         }
                     >
+                        {teaser && 'Next: '}
                         {nextLabel} →
                     </OSButton>
                     {!nextHref && <span className="text-sm text-secondary">Coming soon</span>}

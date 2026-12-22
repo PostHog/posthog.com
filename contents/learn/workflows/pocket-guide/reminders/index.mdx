@@ -1,67 +1,73 @@
 ---
-title: Marketing email that knows when to stop
-shortTitle: Marketing email
-subtitle: Send a reminder only to the people who still need it.
-pocketGuideOrder: 3
+title: Remind the guests who didn't book
+shortTitle: Remind guests
+subtitle: Let PostHog send an email when something doesn't happen.
+pocketGuideOrder: 4
 ---
 
 <RightPage>
 
-# Marketing email that knows when to stop
+# Remind the guests who didn't book
 
-Many of Twig's guests save a stay and never book it, and the engineers would like to remind them. They could write a background job for that, but PostHog already knows who saved a stay and who booked one.
+On Twig, you can save a stay for later. Many guests do that and never come back, so the engineers want to send them a reminder after two days: "Still thinking it over?"
 
-The first version is simple. Two days after someone saves a stay, they get an email with the subject "Still thinking it over?"
+With the confirmation, they knew where to put the call, because it came right after the booking. This time, the email depends on something that *doesn't* happen, and there's no line of code for that.
 
-One guest saves a stay on Monday, books it on Tuesday, and gets the reminder on Wednesday. It asks them to book a stay they've already paid for, because the reminder doesn't check for a booking.
-
-Other guests take longer. This one saves a stay on January 10 and books it on January 15:
+But PostHog can notice. Twig already sends it an event when someone saves a stay, `stay_saved`, and another when someone books, `booking_completed`. Here's a guest who takes five days to decide:
 
 <SavedStayJourneyFigure />
 
-On January 12, this guest hadn't booked yet, so a reminder makes sense for them.
+## Let PostHog send it
 
-## Stop when the guest books
+The engineers build an [automation](/docs/workflows/automations/first-automation). It's a list of steps in PostHog that starts with an event. Every guest who saves a stay goes through the steps on their own.
 
-The engineers build the next version as an [automation](/docs/workflows/automations/first-automation) in PostHog. An event starts it, and each person then moves through the steps in their own time. This one starts with `stay_saved`, an event that Twig already sends to PostHog. A filter limits it to guests who agreed to marketing and haven't booked before.
+Their first version has two steps: wait two days, then send the email. It goes wrong in the first week. One guest saves a stay on Monday, books it on Tuesday, and on Wednesday gets an email asking if they're still thinking it over.
 
-By default, every `stay_saved` event starts the automation again, and someone who saves six cabins in one evening would get six reminders. The engineers set the [frequency](/docs/workflows/automations/triggers#how-often-one-person-can-enter) to **One time per period** and pick **ever**, so each guest enters once.
-
-The next step is **Wait until**. It holds each guest for up to two days and watches for a `booking_completed` event. Guests who book take one path, straight to the exit. Guests who don't book in time take the other path, and that's the only one with an email on it.
+So the engineers replace the wait with a step called **Wait until**. It waits for up to two days, too, but it also watches for `booking_completed`. A guest who books leaves the automation. Only a guest who hasn't booked after two days gets the email.
 
 <ScreenshotFigure
     n={1}
     src="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_nudge_light_a39ccb7811.png"
     srcDark="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/first_automation_nudge_dark_d1e90858ae.png"
     alt="An automation with a trigger, a welcome email, a wait of up to two days, and a reminder email only on the No match path"
-    caption="The same setup at Hedgebox, which sends a welcome email first. Only people who haven't uploaded a file within two days get the reminder."
+    caption="The same idea at Hedgebox, which sends a welcome email first. Only people who haven't uploaded a file within two days get the reminder."
 />
 
-The guest who books on Tuesday now leaves the automation that day. The one who saved a stay on January 10 gets the reminder on January 12.
+One more setting matters. Some guests save six cabins in one evening, and each one would start the automation again. The engineers set the [frequency](/docs/workflows/automations/triggers#how-often-one-person-can-enter) to **One time per period** and pick **ever**, so everyone gets at most one reminder.
 
-PostHog knows that a saved stay and a booking came from the same guest because Twig sends both events with the same guest ID. It can't check whether they're about the same stay. That's fine here, because someone who just booked a beach house doesn't need a nudge about a cabin.
+## Let people say no
 
-The reminder goes to the address in the guest's PostHog profile, which Twig [sets as a property](/docs/workflows/installation/quick-start#capture-events-from-your-app) called `email`.
+Edgar saves a mountain hut, doesn't book it, and gets the reminder. He doesn't want emails like this, so he clicks **Unsubscribe**.
 
-## Treat it as marketing
+Then he books another cabin. Should he still get the confirmation?
 
-Saving a stay triggers the reminder, just as booking one triggers the confirmation, so it can look like transactional email too. To tell them apart, ask whether the guest would still need the email if they had turned off all the others. Edgar needs the address of the cabin he booked. Nobody needs a nudge to book one, and in most places the law says that people must be able to stop emails like that.
+Yes, because he needs it. The confirmation is transactional, and he's waiting for it. The reminder is **marketing**: it's Twig that wants something from him. People can opt out of marketing, and in most places the law says that you have to let them.
 
-In the email step, Twig picks a marketing category and adds an unsubscribe link. Before each send, PostHog checks [whether the guest has opted out](/docs/workflows/sending-rules) and, if you've set a frequency cap, how many marketing emails they've had recently. If someone saves a stay and unsubscribes the next morning, their reminder never goes out.
+That's why the engineers pick a marketing category in the reminder's email step and add an unsubscribe link. Before PostHog sends the reminder to anyone, it [checks if they've opted out](/docs/workflows/sending-rules). It doesn't check that for a confirmation.
 
-With the category and the link in place, the engineers test the email step and click **Enable**.
+If you're not sure which kind of email you have, ask whether the person would miss it.
 
-## Use a broadcast for news
+## Tell everyone at once
 
-Next month, Twig opens its first stays by the sea. The announcement should go out on a Thursday morning, no matter when each guest last used Twig. That's a job for a [broadcast](/docs/workflows/tutorials/first-broadcast), which sends one email to a whole audience, either once or on a schedule, like every Monday.
+Next month, Twig opens its first stays by the sea, and everyone who signed up for news should hear about it on Thursday morning. This one doesn't start with something a guest did, so it isn't an automation. It's a [broadcast](/docs/workflows/tutorials/first-broadcast): one email to a list of people, at a time you pick.
 
-The engineers pick the guests who signed up for destination news, and PostHog estimates how many that is. They choose a marketing category, write the email with an unsubscribe link, and send themselves a test to check it. Then they schedule it for Thursday, and PostHog checks the list again right before it sends.
+It's marketing, too, so it needs a category and an unsubscribe link. Broadcasts also need a [domain you've verified](/docs/workflows/domain), and new projects have a [daily sending limit](/docs/workflows/reference/limits#sending-tiers). Look it up before you plan a big launch.
 
-Broadcasts only go out from a domain you've verified. New projects also start with a [daily sending limit](/docs/workflows/reference/limits#sending-tiers), which grows as you send, as long as few of your emails bounce or get reported as spam. Look it up before you plan a launch around a broadcast.
+That makes three ways to send an email with PostHog:
 
-<LessonFooter nextLabel="Holdouts" nextHref="/learn/workflows/pocket-guide/holdout">
+| Who starts it | Twig's example | Where it is in PostHog |
+| --- | --- | --- |
+| Your code | Booking confirmation | **Transactional** |
+| Something people do, or don't do | Reminder for a saved stay | **Workflows** |
+| You, for a list of people | News about stays by the sea | **Broadcasts** |
 
-<a href="/docs/workflows/automations/steps">Automation steps</a> · <a href="/docs/workflows/broadcasts/audiences">Broadcast audiences</a> · <a href="/docs/workflows/sending-rules">Sending rules</a>
+<LessonFooter
+    teaser="The reminder has gone out to 100 guests, and eight of them booked. The engineers are happy, until one of them asks: wouldn't they have booked anyway?"
+    nextLabel="Find out if the reminder works"
+    nextHref="/learn/workflows/pocket-guide/holdout"
+>
+
+<a href="/docs/workflows/automations/steps">Automation steps</a> · <a href="/docs/workflows/concepts/marketing-vs-transactional">Marketing vs. transactional email</a> · <a href="/docs/workflows/broadcasts/audiences">Broadcast audiences</a>
 
 </LessonFooter>
 
