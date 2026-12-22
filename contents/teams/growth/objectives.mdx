@@ -1,132 +1,165 @@
-## Q4 2026 objectives
+## Q1 2027 objectives
 
 These are the primary goals the team is prioritizing this quarter.
+
+### Goals
+
+#### Before anything else
+
+<details>
+<summary>Get a better hold of our metrics – <TeamMember name="Rafael Audibert" photo /></summary>
+
+**Motivation:** We have never felt like the metrics we go by are the best metrics. We also have a North Star metric that none of us like. Every goal below depends on knowing where we are, so this comes first. We might get a PM soon, and we want this groundwork done before they start.
+
+**What we'll ship:**
+- 5 core metrics we'll follow closely, experiments will depend on them
+- A breakdown of where we are on each path into PostHog: product-led (PLG), agent-led (ALG), and sales-led (SLG) growth, plus breakdown for signups coming from connectors, hog/wizard
+- A North Star metric for the Growth team that we actually believe in
+
+**We'll know we're successful when:**
+- Every goal on this page has a number we can track week to week
+
+</details>
+
+#### The actual goals
+
+<details>
+<summary>PostHog is the best showcase of what's possible in coding harnesses – <TeamMember name="Matt Brooker" photo /></summary>
+
+**Motivation:** More and more signups come from coding agents, and coding harnesses have more influence over which tools their users adopt every month. Users are moving out of the browser and into their harnesses, and they're not happy with how we interact with their agents: skill and tool management, plugin usability, and more. Every harness has its own hooks, plugin features, and preference for CLIs, MCPs, or APIs. We want harnesses to discover, implement, and use PostHog in the best way possible.
+
+**What we'll ship:**
+- Higher growth from coding harnesses, with our tooling tuned for how each popular harness works
+- Harness-specific capabilities (e.g. a ChatGPT sidebar page, a getting started prompt) that drive discovery, adoption, and cross-sell
+- Work that PostHog starts with users' agents (MCP Events?). As agents become always on, we should tell them proactively when something needs their attention, instead of waiting for the user to ask
+- More repeat usage from agents and harnesses
+- A test harness for coding harnesses, so we can catch the quirks of each agent and development environment before users do
+
+**We'll know we're successful when:**
+- Users who sign up through a coding harness go on to use PostHog, and come back
+- We can say how much adoption and revenue each popular harness brings us
+
+</details>
+
+<details>
+<summary>Increase PostHog value, in the UI and through agents – <TeamMember name="Fernando Gomes" photo /></summary>
+
+**Motivation:** Almost every user who goes through onboarding also installs PostHog with their coding agent. The onboarding flow itself barely changed last quarter, while our measure of activation went down (because we get so many connector signups). We want every new user to get value in their first session, and every account to grow its PostHog usage, through the UI or through their agent.
+
+**What we'll ship:**
+- An "aha" moment while the user's agent installs PostHog, which might replace the onboarding flow we have today
+- A clear view of installation health: is PostHog ready, and what is still missing
+- A quick start through the MCP and coding agents
+- Account expansion, with activation and cross-sell as an intrinsic part of the UI instead of a separate flow
+
+**We'll know we're successful when:**
+- More new users get value in their first session, whether they start in the UI or with an agent
+- Accounts use more PostHog products over time
+
+</details>
+
+<details>
+<summary>Figure out hog's future – <TeamMember name="Rafael Audibert" photo /></summary>
+
+**Motivation:** We shipped [hog](/docs/cli) last quarter. It installs PostHog at least as well as the wizard, and posthog.com already points (almost) every install at it. Today it's barely more than an installation medium, though. Can it be to PostHog what wrangler is to Cloudflare? Our Terraform provider works well and gets about 1M downloads a year, so infrastructure as code clearly has a place. The MCP also has shortcomings (such as logged in and logged out auth) that a local CLI might not have. And because hog runs locally, it can act on the codebase in ways a remote MCP can't.
+
+**What we'll ship:**
+- Experiments that show whether agents prefer hog or the MCP for the same tasks
+- The MCP through hog: a local MCP that reuses hog's auth, searches the codebase better, reads and returns info from `posthog.json`, and offers "install" tools
+- Infrastructure as code in hog, so agents can build feature flags, experiments, and insights in code and sync them to PostHog
+- A decision on whether to merge the wizard into hog
+- Skills in context-mill that come from our docs
+
+**We'll know we're successful when:**
+- We know if hog is more than an installation medium, and have the data to back it
+- Agents reach for hog for tasks other than installing PostHog
+
+**Synergy:**
+- <SmallTeam slug="context-and-mcp" /> owns the MCP. An MCP through hog must give agents at least the same tools but hopefully with an ever better experience
+- <SmallTeam slug="wizard-and-docs" /> owns the wizard and also wants context-mill to derive its skills from our docs. We should agree on who does what before either of us starts
+
+</details>
+
+### Projects
+
+<details>
+<summary>Let the brand shine through in-app</summary>
+
+**Motivation:** As agents do more of the work, only some flows still need a human in the UI. The UI should be about the brand, while the MCP is about the work. The flows that stay in the UI should make PostHog look like PostHog, tell people what we are and what we do, and spark joy.
+
+**What we'll ship:**
+- A branded onboarding flow
+- A branded OAuth authorization and approval flow
+- A branded billing flow
+
+</details>
+
+<details>
+<summary>Traveling growthman <FutureTeamMember href="/careers" /></summary>
+
+**Motivation:** Instead of solving activation for every team at once, pick two teams and solve it for them. Some teams already optimize the empty states of their products on their own, and others run their own growth quarters. We could join them, do the work with them, and build shared knowledge along the way. We'll pick this up after the goals above are on track, and it's a great fit for a new hire on the team.
+
+**Things we could do:**
+- Use hog for per-product installs
+- Optimize the installation skills
+- Build custom wizards, or a cloud wizard install for each team
+- Simplify SDKs to make installation simpler
+
+</details>
+
+### Writing
+
+We'll write about the cool things we built on the company blog:
+- <TeamMember name="Rafael Audibert" photo />: hog, by January 31
+- <TeamMember name="Fernando Gomes" photo />: by February 28
+- <TeamMember name="Matt Brooker" photo />: by March 31
+
+## Q4 2026 recap
+
+These were the primary goals the team prioritized last quarter.
 
 <details>
 <summary>Make agents first-class citizens for onboarding and implementation – <TeamMember name="Matt Brooker" photo /> <TeamMember name="Rafael Audibert" photo /></summary>
 
-**Note:** Rafael will drive this goal while Matt is on parental leave.
-
-**Motivation:** As an agent, it is hard to sign up, to implement PostHog correctly, and to know what to do with it. The wizard exists and it's amazing at installing PostHog. It is, however, hard to use the wizard as an agent because it's a TUI application. Also, agents don't usually use the wizard as their default way to implement PostHog. They prefer to implement it "from memory" rather than running the wizard or checking our docs.
-
-**What we'll ship:**
-- A production-ready headless CLI wizard that works with any user's coding agent
-- Our skills exposed through a CLI, plus a way to make agents aware of it
-- A provisioning API and authorization flows for agent-first onboarding via the wizard, which might include headless signups and a first-party OAuth app for the wizard
-- Extensions to the wizard platform that the headless and cloud wizards need
-- Broader evals of agents attempting to install PostHog when exposed to different scenarios (with/without Wizard/MCP/CLI/docs)
-
-**We'll know we're successful when:**
-- Agents can sign up, provision a project, and implement PostHog without a human opening a browser
-- Agents reach for the wizard or our skills instead of implementing PostHog "from memory"
-- We can compare how well agents implement PostHog depending on the scenario they are exposed to
-
-**Synergy:**
-- <SmallTeam slug="wizard-and-docs" /> owns the underlying wizard platform and agent library, and the TUI wizard. We build the headless wizard on top of it and contribute platform extensions back
-- <SmallTeam slug="wizard-and-docs" /> is building an official benchmark for agents using our docs. Our evals cover MCP, CLI, and SDKs, and both teams will try Gauge if the pricing makes sense
-- <SmallTeam slug="context-and-mcp" /> is choosing the MCP architecture. The CLI and the MCP should expose the same skills and give agents the same experience
-- <SmallTeam slug="client-libraries" /> is rebuilding the SDKs around shared specifications. New SDKs (`@posthog/browser` v2, `@posthog/next` v1, and others) should be easy for agents to implement, and our evals should catch regressions in how agents use them
+- Split the goal in two: onboarding (Matt) and implementation (Rafael)
+- Shipped [hog](/docs/cli), which installs PostHog at least as well as the wizard by showing our skills to agents. posthog.com moved to hog completely, and users are slowly migrating to it
+- Shipped changes to improve the connector signup rate, but agents still struggle to use PostHog properly
+- Emailed connector signups to learn why they sign up (lots of hobby projects and ChatGPT mobile app users), and collected transcripts to learn how people prompt their agents
 
 </details>
 
 <details>
 <summary>Improve the human journey through their time using PostHog – <TeamMember name="Fernando Gomes" photo /></summary>
 
-**Motivation:** As a human, it is hard to know how to get set up and what you can do with PostHog. We have solved some of our onboarding issues and also our complicated sidebar, BUT PostHog is still rooted in a world where we portray our product in the same way we organize our teams internally. This is not how customers want to use the product. They want it to be organized the way **their own product** is organized instead.
-
-**What we'll ship:**
-- User-centric, task-oriented onboarding for the parts of your product you care about, instead of setting up each PostHog tool one by one
-- A cloud in-app wizard for point implementations, such as adding a new product
-- Handoffs between the wizard and the PostHog app, so users can start a task in one and finish it in the other. For example, the wizard detects data warehouse sources and users complete source creation in the app
-- A review of the onboarding email flow for the current stage of PostHog
-- A more careful onboarding flow for each new product you add
-
-**We'll know we're successful when:**
-- More new users reach their first meaningful use of PostHog, and they get there faster
-- Users add a new product from the app with the cloud wizard instead of writing the code themselves
-- Tasks that start in the wizard finish in the app (and the other way around) without users getting lost
-
-**Synergy:**
-- <SmallTeam slug="wizard-and-docs" /> and Growth both own the handoffs between the wizard and the PostHog app
-- <SmallTeam slug="self-driving" /> wants a UI-first onboarding and runs the CLI wizard in a cloud sandbox. We share the cloud wizard infrastructure and the handoff from PostHog onboarding to Self-Driving onboarding
-- <SmallTeam slug="platform-ux" /> is working to make PostHog web simple again. Together, we want to introduce spaces: customers split PostHog into the parts of their own product (e.g. checkout, onboarding, mobile app), and each space brings together the insights, replays, flags, and errors for that part. Spaces should become the default way to view PostHog, instead of the per-product split that mirrors how our teams are organized
-- <SmallTeam slug="error-tracking" />, <SmallTeam slug="analytics" />, <SmallTeam slug="feature-flags" />, and <SmallTeam slug="experiments" /> all want wizard-guided setup for their products. The cloud wizard should make that easy for them
+- Explored the onboarding flow and what users really need from it
+- Found that almost every user who goes through onboarding also installs PostHog with their agent
+- Started to explore removing onboarding completely, in favor of an "aha" moment while the agent installs PostHog
 
 </details>
 
 <details>
-<summary>Cross-sell PostHog products via agents – <TeamMember name="Rafael Audibert" photo /></summary>
+<summary>Cross-sell PostHog products via agents (deprioritized) – <TeamMember name="Rafael Audibert" photo /></summary>
 
-**Motivation:** After a codebase uses one product, how do we make sure agents suggest and implement the other PostHog products that go with it? We have a lot of products, and we have found different ways to cross-sell them to customers: in-app exposition, email campaigns, social media awareness posts, etc. Some of these methods, specifically the ones that happen in our UI, don't translate to a world where the main way customers interact with PostHog is via an agent. This goal is more abstract than the others, so we must try many things to see what sticks.
-
-**What we'll ship:**
-- New product and tool suggestions in MCP and CLI tool call responses
-- Incremental skill surfacing that guides users to new products
-- Cross-sell and incremental upgrade opportunities in the cloud in-app wizard
-- Wizard signals (product and tech stack metadata from user codebases) used to enrich customer profiles and create opportunities for activation, cross-sell, and upgrades in the PostHog app
-- More docs that agents can index
-
-**We'll know we're successful when:**
-- Agents suggest a second PostHog product without being asked, and users accept the suggestion
-- Codebase signals from the wizard turn into in-app cross-sell and upgrade opportunities that convert
-
-**Synergy:**
-- <SmallTeam slug="wizard-and-docs" /> is building a Jev / Decisions API wizard feature that tags user codebases with product and tech stack metadata. We use those signals downstream
-- <SmallTeam slug="wizard-and-docs" /> is turning docs into a skill library. Incremental skill surfacing builds on it
-- <SmallTeam slug="context-and-mcp" /> owns the MCP, where tool call responses can suggest new products
-- <SmallTeam slug="self-driving" /> reports already find problems in a customer's product. They are a natural place to suggest the PostHog product that solves them
-- <SmallTeam slug="surfaces" /> runs agent sessions in PostHog Desktop, which is another place where agents can suggest new products
-- <SmallTeam slug="feature-flags" /> is shipping a "flag by default" skill that the wizard installs. It's a good model for how other products can cross-sell through agents
+- Deprioritized. <SmallTeam slug="context-and-mcp" /> worked on this too, and Rafael spent most of the quarter on the first goal while Matt was out
 
 </details>
 
-### Side-quest
+### What else we built
 
-<details>
-<summary>Increase product-depth for humans</summary>
+- [Stunthog](https://github.com/PostHog/stunthog), a predictable testing harness for agents, to replace some of the problems we had with Gauge
+- [Tastelab](https://github.com/PostHog/tastelab), to iterate faster on new UIs for onboarding (and other areas)
+- OAuth step-up and OAuth groups, so every MCP client can use our MCP well
+- Enterprise managed access with Anthropic and ChatGPT, which exposes the PostHog MCP to every user in an organization automatically
+- hog and the wizard working together on different fronts, so whoever installs PostHog (human or agents) gets the experience intended for them
+- The cloud wizard, fully launched. It works well for signups, and other teams are now exploring it in-app
+- Partner-paid provisioning, where a partner pays for its customers' PostHog accounts
+- Workload authentication and service accounts, with <SmallTeam slug="platform-features" />
 
-**Motivation:** After a user starts to use a product, how do we deepen their knowledge about that product so that the user uses it more? Each product team should own this for its own product, but not all of them do it well.
+All of this added up: the team merged 2.3x more PRs per week in Q4 than in Q3 (82 vs 36), even though we had around 15% less human resources.
 
-**What we'll ship:**
-- A platform that makes it easy for product teams to deepen usage of their own product
+### What we learned
 
-</details>
-
-## Q3 2026 recap
-
-These were the primary goals the team prioritized this quarter.
-
-<details>
-<summary>Redesign the authentication and onboarding flows – <TeamMember name="Fernando Gomes" photo /></summary>
-
-- Built new self-driving optimized onboarding
-- Redesigned login/signup flow around the new website design
-- Handoff from PostHog onboarding to self-driving onboarding
-- Wizard cloud infrastructure
-
-</details>
-
-<details>
-<summary>Measure success of the AI positioning at the company level – <TeamMember name="Rafael Audibert" photo /></summary>
-
-- Establish baseline of Code activation
-- Monitor impact on existing revenue streams
-
-</details>
-
-<details>
-<summary>Streamlined data layer for the RevOps flow – <TeamMember name="Matt Brooker" photo /></summary>
-
-- Model what kind of customer someone is to guide them towards the right onboarding process – <TeamMember name="Mine Kansu" photo />
-- Avoid keeping stale enriched data
-- Replaced Clay with in-house enrichment model
-- Built "AI-pilledness" pipeline in the new system
-
-</details>
-
-## Next quarters
-
-Non-exhaustive list of things we want to work on eventually:
-- One-click/wizard-based migration away from competitors (<SmallTeam slug="forward-deployed-engineering" /> owns the migration playbook and wants to put it in the wizard)
-- Demo environment for customers to try out PostHog with existing data (and relatable to their own business domain)
-- Improved ingestion URL (dynamic, harder to block/guess)
+- Agents now pick and install PostHog well, because we control more of that experience. Activation and expansion are the next problems
+- Most users install PostHog with their agent, even when they go through onboarding in the UI. The UI should be about the brand, while the MCP is about the work
+- We can't fix what we can't measure. Activation dropped and we didn't have the metrics to know why, which is why metrics come first this quarter
+- Open questions we keep coming back to: should we own PostHog activation, or only installation and leave per-product activation to product teams? How much should we optimize for humans versus agents? What value do we provide that users can't vibecode for themselves?
