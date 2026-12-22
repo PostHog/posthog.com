@@ -19,11 +19,11 @@ But PostHog can notice. Twig already sends it an event when someone saves a stay
 
 ## Let PostHog send it
 
-The engineers build an [automation](/docs/workflows/automations/first-automation). It's a list of steps in PostHog that starts with an event. Every guest who saves a stay goes through the steps on their own.
+The engineers build an [automation](/docs/workflows/automations/first-automation). It's a list of steps in PostHog that starts with an event. Every guest who saves a stay goes through the steps on their own. PostHog takes their email address from their profile, where Twig saves it when they sign up.
 
 Their first version has two steps: wait two days, then send the email. It goes wrong in the first week. One guest saves a stay on Monday, books it on Tuesday, and on Wednesday gets an email asking if they're still thinking it over.
 
-So the engineers replace the wait with a step called **Wait until**. It waits for up to two days, too, but it also watches for `booking_completed`. A guest who books leaves the automation. Only a guest who hasn't booked after two days gets the email.
+So the engineers replace the wait with a step called **Wait until**. It waits for up to two days, too, but it also watches for `booking_completed`. A guest who books any stay leaves the automation. Only a guest who hasn't booked after two days gets the email.
 
 <ScreenshotFigure
     n={1}
@@ -33,7 +33,7 @@ So the engineers replace the wait with a step called **Wait until**. It waits fo
     caption="The same idea at Hedgebox, which sends a welcome email first. Only people who haven't uploaded a file within two days get the reminder."
 />
 
-One more setting matters. Some guests save six cabins in one evening, and each one would start the automation again. The engineers set the [frequency](/docs/workflows/automations/triggers#how-often-one-person-can-enter) to **One time per period** and pick **ever**, so everyone gets at most one reminder.
+One more setting matters. Some guests save six cabins in one evening, and each one would start the automation again. The engineers set the [frequency](/docs/workflows/automations/triggers#how-often-one-person-can-enter) to **One time per period** and pick **ever**, so everyone gets at most one reminder. They can allow more once they know that it helps.
 
 ## Let people say no
 
@@ -49,7 +49,7 @@ If you're not sure which kind of email you have, ask whether the person would mi
 
 ## Tell everyone at once
 
-Next month, Twig opens its first stays by the sea, and everyone who signed up for news should hear about it on Thursday morning. This one doesn't start with something a guest did, so it isn't an automation. It's a [broadcast](/docs/workflows/tutorials/first-broadcast): one email to a list of people, at a time you pick.
+Next month, Twig adds its first houseboats, and everyone who signed up for news should hear about it on Thursday morning. This one doesn't start with something a guest did, so it isn't an automation. It's a [broadcast](/docs/workflows/tutorials/first-broadcast): one email to a list of people, at a time you pick.
 
 It's marketing, too, so it needs a category and an unsubscribe link. Broadcasts also need a [domain you've verified](/docs/workflows/domain), and new projects have a [daily sending limit](/docs/workflows/reference/limits#sending-tiers). Look it up before you plan a big launch.
 
@@ -58,8 +58,8 @@ That makes three ways to send an email with PostHog:
 | Who starts it | Twig's example | Where it is in PostHog |
 | --- | --- | --- |
 | Your code | Booking confirmation | **Transactional** |
-| Something people do, or don't do | Reminder for a saved stay | **Workflows** |
-| You, for a list of people | News about stays by the sea | **Broadcasts** |
+| Something people do, or don't do | Reminder for a saved stay | **Workflows** (automations) |
+| You, for a list of people | News about houseboats | **Broadcasts** |
 
 <LessonFooter
     teaser="The reminder has gone out to 100 guests, and eight of them booked. The engineers are happy, until one of them asks: wouldn't they have booked anyway?"

@@ -13,7 +13,7 @@ pocketGuideCta:
 
 # Find out if the reminder works
 
-Twig's reminder has gone out to 100 guests, and eight of them booked a stay within a week. Would they have booked anyway?
+Twig's reminder has gone out to 150 guests, and 12 of them booked a stay within a week. Would they have booked anyway?
 
 The engineers can't tell. Everyone who got the reminder had already saved a stay, so some of them were going to book with or without it. To see what the email adds, they need to know what guests like these do when they don't get one.
 
@@ -32,20 +32,20 @@ Guest saves a stay
       └─ 50%: gets nothing
 ```
 
-At the start of both paths, the engineers capture an event, `reminder_test_assigned`, with the name of the group. Then a <Term name="funnel" /> can show how many guests in each group went on to book within seven days.
+At the start of both paths, the engineers add a [**Capture event**](/docs/workflows/automations/steps#act-in-posthog) step. It records `reminder_test_assigned` with the name of the group. Then a <Term name="funnel" /> can show how many guests in each group went on to book within seven days. Guests count in the group that PostHog picked for them, even if their reminder bounced.
 
 You'd only do this with an email that people can live without. Twig would never hold back a booking confirmation.
 
 ## Read the first results
 
-Here are the first 200 guests:
+Here are the first 200 guests in the test:
 
 | Group | Guests | Booked within seven days |
 | --- | ---: | ---: |
-| Got the reminder | 100 | 8 |
-| Got nothing | 100 | 8 |
+| Reminder | 100 | 8 |
+| Holdout | 100 | 8 |
 
-The guests who got nothing booked just as often. Without them, those eight bookings would have looked like the reminder's work.
+The holdout booked just as often. Without it, the other eight bookings would have looked like the reminder's work.
 
 Is the reminder useless, then? It's too early to say. With 100 guests in a group, a few bookings more or less can be chance. Before the test, the engineers agreed that the reminder should bring in at least four more bookings for every 100 guests. To see a difference that small, a sample size calculator tells them they need about 900 guests in each group.
 

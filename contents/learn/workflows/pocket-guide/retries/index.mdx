@@ -19,12 +19,16 @@ When the request gets lost, PostHog never hears about the email. When only the a
 
 So if the engineers do nothing, Edgar may never get his confirmation. If they send it again, he may get two, and wonder whether he's paid for two houses.
 
-## Give the email a name
+This time, they look in the Log. His email is there, so they leave it alone. But they don't want to do that every time a connection drops.
 
-So the engineers give this one email a name. It's called an <Term name="idempotency key" />, and Twig makes it from the ID of the booking:
+## Name the email before you send it
+
+There's a better way, and it starts before the first try. Twig gives each confirmation a name of its own. The `templateKey` can't be that name, because every booking confirmation has the same one.
+
+The name is called an <Term name="idempotency key" />, and Twig makes it from the ID of the booking:
 
 ```js
-await posthog.emails.send({
+const { data, error } = await posthog.emails.send({
     to: booking.guestEmail,
     subject: "Your stay is confirmed",
     html: confirmationHtml,
@@ -34,25 +38,33 @@ await posthog.emails.send({
 })
 ```
 
-The beach house is booking B18, so the name of this email is `booking-confirmation-B18`.
+The beach house is booking B18, so the name of its confirmation is `booking-confirmation-B18`.
 
-Now the engineers can send it again without knowing what happened the first time. If PostHog has seen the name before, it sends nothing and answers with the first message ID. If it hasn't, it sends the email. Edgar gets one confirmation either way.
+Imagine that Twig had sent it with that name. The connection drops, and the code gets the same error. But now it can send the same email again without knowing what happened the first time. If PostHog has seen the name before, it sends nothing and answers with the first message ID. If it hasn't, it sends the email. Edgar gets one confirmation either way.
 
-Lose the email again. This time, you can try again with the same key or with a new one:
+Try it. Lose the email again, then send it once more with the same key or with a new one:
 
 <EmailLostFigure retry />
 
 ## Pick a name that lasts
 
-The name has to stay the same when Twig retries, and change when it's a different email. The booking's ID does both.
+The name has to stay the same when Twig retries, and change when it's a different email. Here are three ways to build it:
 
-The time doesn't work, because every retry would get a new name, and Edgar would get every copy. His guest ID doesn't work either. His second booking would have the same name as his first, and PostHog would refuse it, because the content is different.
+| The name ends with | When Twig retries | When Edgar books another stay |
+| --- | --- | --- |
+| The booking's ID | Same name, so he gets one copy | New name, so he gets a new email |
+| The time | New name, so he gets a second copy | New name, so he gets a new email |
+| Edgar's guest ID | Same name, so he gets one copy | Same name, so PostHog refuses it |
+
+Only the booking's ID gets both right.
+
+Think of Ana, too, whose confirmation bounced. An email to her new address is a different email, so it needs a new name. The engineers add `-2` to the old one.
 
 In the [playground](/learn/workflows/live-playground), you can swap the key in the code and see each of these happen.
 
 ## Know when to stop
 
-With a key in place, the PostHog SDK retries by itself, up to two times. If the connection is still down, Twig puts the email in a job queue and tries again later with the same key. PostHog remembers a key for 7 days.
+With a key in place, the PostHog SDK retries by itself, up to two times. If the connection is still down, Twig puts the email in a job queue and tries again later with the same content and the same key. PostHog remembers a key for 7 days.
 
 Some errors won't go away. When a guest's address ends in `.con`, PostHog refuses the email with `recipient_unreachable`, and it will refuse it tomorrow, too. The engineers don't retry those. They ask the guest for the right address. The docs list [which errors to retry](/docs/workflows/transactional/retries-and-errors#what-to-retry).
 

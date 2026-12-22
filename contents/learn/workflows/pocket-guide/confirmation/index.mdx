@@ -28,7 +28,7 @@ await posthog.emails.send({
 
 The first three lines are the email: who gets it, the subject, and the content that Twig has built. The `templateKey` is a name for this kind of email. PostHog uses it to group all of Twig's booking confirmations.
 
-To be allowed to send, the server needs a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key). It stays on the server and never goes to the browser.
+Two things have to be in place first. The server needs a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key), which stays on the server and never goes to the browser. And to email its guests, Twig has [verified its domain](/docs/workflows/domain).
 
 ## Send it after the booking is saved
 
@@ -37,7 +37,7 @@ Now the engineers need a place for that call. In Twig's code, it comes right aft
 ```js
 const booking = await saveBooking(request)
 
-await posthog.emails.send({
+const { data, error } = await posthog.emails.send({
     to: booking.guestEmail,
     subject: "Your stay is confirmed",
     html: confirmationHtml,
@@ -53,7 +53,7 @@ Edgar's booking is saved, so his email goes out. Here's Twig's side of it:
 
 <EmailRequestFigure />
 
-PostHog checks the email, puts it in a queue, and answers with a message ID. All of that takes a moment, so Edgar doesn't have to wait for his email to be sent before he sees "You're booked!"
+PostHog checks the email, puts it in a queue, and answers with a message ID, `data.id`. If something goes wrong, the code gets an `error` instead. All of that takes a moment, so Edgar doesn't have to wait for his email to be sent before he sees "You're booked!"
 
 The ID means that PostHog has the email. It doesn't mean that Edgar has it.
 
