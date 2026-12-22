@@ -14,6 +14,13 @@ private val client = OkHttpClient.Builder()
 
 > **Note:** Only metric-like data like speed, size, and response code are captured. No data is captured from the request or response body.
 
+## What gets recorded
+
+- **Duration** – `duration` ends when your app finishes reading or closes the response body, or when the response headers arrive if there is no body to read (such as `HEAD`, `204`, `304`, or `0`-byte responses). If your app never reads or closes a response body, the request isn't recorded.
+- **Transfer size** – `transferSize` is omitted if your app closes the body early, a read fails mid-body, or the request or response length is unknown (such as chunked or transparently gzipped responses).
+- **URLs** – The interceptor removes username and password credentials from recorded URLs.
+- **Excluded requests** – The interceptor skips the SDK's own ingestion requests and WebSocket upgrades.
+
 ## Add tracing headers
 
 The same interceptor can also add PostHog tracing headers to matching hosts. See the [Android tracing headers docs](/docs/libraries/android#posthogconfig) for setup.
