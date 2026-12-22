@@ -230,7 +230,7 @@ Some of these rules are stricter than legacy capture:
 - **Distinct ID type.** Legacy capture turns a non-string distinct ID, such as a number, into text. Capture v1 rejects the whole request with `400` `request_parsing_error`. PostHog SDKs always send strings.
 - **Event UUIDs.** Every event needs a valid UUID of its own. See [event UUIDs](#event-uuids).
 
-On PostHog Cloud, the AI endpoint accepts AI events up to 8MB each. See [capturing large AI events](/docs/ai-observability/large-events#limits).
+On PostHog Cloud, the AI endpoint accepts AI events up to your project's AI event cap, 12MB of `properties` by default. See [AI event size limit](#ai-event-size-limit) and [capturing large AI events](/docs/ai-observability/large-events#limits).
 
 The request body limits above are for PostHog Cloud. On a self-hosted instance, both endpoints accept at least 10MB as sent and 50MB after decompression, and AI events are limited to about 900KB each.
 
@@ -261,6 +261,12 @@ Errors from capture use this body. `error` is a stable tag you can match on. A r
 }
 ```
 
+### AI event size limit
+
+Responses from `/i/v1/ai/events` have a `PostHog-Max-Event-Bytes` header, on a `200` and on an error status alike, when the request has a project token in `Authorization`. Its value is your project's AI event cap in bytes, as a decimal integer, for example `PostHog-Max-Event-Bytes: 12000000`. PostHog measures an AI event as the size of its `properties` object, as sent in JSON. Browsers can read the header on cross-origin requests, like `Retry-After`. Responses from `/i/v1/analytics/events` don't have it.
+
+PostHog SDKs with an AI capture method read this header and fit AI events under the cap before they send them. See [capturing large AI events](/docs/ai-observability/large-events#limits). If you send AI events over HTTP yourself, read the header from any response and keep each event's `properties` under it.
+
 ### Per-event results
 
 A `200` response always has a `results` object, with one result for every event, keyed by the event's `uuid`. PostHog SDKs treat a `2xx` response without a `results` object as a failed request and don't resend it.
@@ -272,7 +278,8 @@ A `200` response always has a `results` object, with one result for every event,
     "019a0000-0000-7000-8000-000000000002": { "result": "warning", "details": "person_processing_disabled" },
     "019a0000-0000-7000-8000-000000000003": { "result": "drop", "details": "invalid_options" },
     "019a0000-0000-7000-8000-000000000004": { "result": "retry", "details": "not_persisted" },
-    "019a0000-0000-7000-8000-000000000005": { "result": "ok", "duplicates_dropped": 2 }
+    "019a0000-0000-7000-8000-000000000005": { "result": "ok", "duplicates_dropped": 2 },
+    "019a0000-0000-7000-8000-000000000006": { "result": "drop", "details": "ai_event_too_big", "limit": 12000000, "size": 13400000 }
   }
 }
 ```
@@ -280,6 +287,8 @@ A `200` response always has a `results` object, with one result for every event,
 PostHog writes each key as a lowercase UUID with hyphens, whatever form you sent it in. Compare UUIDs in that form when you match results to your events.
 
 `duplicates_dropped` appears only when the request repeated that event's UUID. It's the number of later copies PostHog dropped. The result and `details` belong to the first copy, which PostHog kept. Two UUIDs that differ only in letter case or format count as the same UUID.
+
+`limit` and `size` appear only on an `ai_event_too_big` drop. `limit` is the size limit PostHog applied, which on `/i/v1/ai/events` is the same value as the `PostHog-Max-Event-Bytes` header. `size` is the size of that event's `properties`. Both are in bytes. Ignore any field in a result that you don't recognize, because PostHog can add new ones.
 
 | Result | Meaning | What to do |
 |---|---|---|
@@ -303,7 +312,7 @@ PostHog writes each key as a lowercase UUID with hyphens, whatever form you sent
 | `invalid_options` | `drop` | `options` isn't an object, or an option value can't be read |
 | `event_too_big` | `drop` | The event is too large to store |
 | `misrouted_event` | `drop` | A non-AI event was sent to the AI endpoint |
-| `ai_event_too_big` | `drop` | An AI event is over the size limit for the endpoint it was sent to |
+| `ai_event_too_big` | `drop` | An AI event is over the size limit for the endpoint it was sent to. The result also has `limit` and `size` in bytes |
 | `ai_byte_rate_limited` | `drop` | Your project is sending AI event data faster than its rate limit allows |
 | `person_processing_disabled` | `ok` or `warning` | Stored without a person profile. The result is `ok` when the distinct ID is a placeholder like `anonymous`, and `warning` when PostHog's rate limiter turned person processing off |
 | `not_persisted` | `retry` | PostHog couldn't store it right now |
@@ -322,7 +331,7 @@ Retry when the response is `404`, `408`, `429`, `500`, `502`, `503`, or `504`, w
 
 When you retry:
 
-- Resend only the events that need it. Events with `ok`, `warning`, or `drop` are final.
+- Resend only the events that need it. Events with `ok`, `warning`, or `drop` are final. One exception: PostHog SDKs that read the [AI event cap](#ai-event-size-limit) send an event dropped with `ai_event_too_big` once more, without its [content](/docs/ai-observability/large-events#limits).
 - Keep the same `PostHog-Request-Id` and each event's `uuid`.
 - Increase `PostHog-Attempt` by one.
 - Set a new `PostHog-Request-Timestamp`.
