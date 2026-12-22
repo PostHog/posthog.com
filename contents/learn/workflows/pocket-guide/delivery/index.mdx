@@ -13,6 +13,10 @@ A `network_error` means that Twig never got an answer. PostHog might not have re
 
 If they do nothing, Edgar might never get his confirmation. If they send it again, he might get two and wonder whether he paid twice. But the first request had a key, `booking-confirmation-B17`, and PostHog uses it to recognize an email it already has.
 
+Try each option, and see what Edgar gets:
+
+<TimeoutExercise />
+
 ## Retry with the same key
 
 The engineers send the same request again, with the same <Term name="idempotency key" />. If PostHog already has that email, it sends nothing new and returns the message ID of the first one. If the first request never arrived, PostHog queues the email now. In both cases there's one confirmation, and the engineers get a message ID that they can follow.
@@ -22,6 +26,8 @@ After a network error, the PostHog SDKs already [retry](/docs/workflows/transact
 This only works if every email has its own key and keeps it on each retry. With a timestamp in the key, every retry looks like a new email, and Edgar gets all of them. With his account ID as the key, the first confirmation works. But when he books another stay the next day, PostHog sees a key it knows with different content, and refuses the email with a `422` error. The booking ID avoids both problems.
 
 You don't have to find out first whether the email went out. You can [look it up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key), but the lookup can miss an email for the first few seconds, so a `404` doesn't prove that nothing was sent.
+
+The [email playground](/learn/workflows/live-playground) lets you try the different keys, too.
 
 ## See where the email went
 

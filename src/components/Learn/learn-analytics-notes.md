@@ -39,6 +39,7 @@ These clicks are buttons, not links, so they send their own events:
 - `learn_playground_interaction` with an `action`:
   - `exhibit_reset`: the Reset button on an interactive exhibit, in a guide or a Live playground page.
   - `evals_advance` (with the `step` it moves to), `evals_start_over`, and `evals_close_loop`: the online and offline evals playground.
+  - `email_choice` (with the `exercise` and the `choice`): a choice in the Workflows email playground. The `timeout` exercise also sits in the "Retries and delivery" chapter and on the Workflows hub.
 - `pocket_guide_interaction` gets two new `kind` values: `stack_frame_expanded` (a stack frame opened in an exhibit) and `next_lesson_click` (the next lesson button, with its `destination`).
 - `learn_resource_selected` with `surface: 'pocket_guide_next_steps'`, `resource: 'agent_example'`, and `option` set to `posthog_ai`, `claude_code`, or `codex`: the "Build with PostHog AI", "Open in Claude Code", and "Open in Codex" buttons at the end of the product analytics dashboards chapter.
 

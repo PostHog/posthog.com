@@ -44,11 +44,13 @@ function AgentTeachingPreview({ to, onSelect }: { to: string; onSelect: () => vo
 }
 
 interface LearnLandingPlayground {
-    /** A Twig view for the preview. */
+    /** A Twig view for the preview, or an exercise from the hub's own playground. */
     figure: React.ReactNode
     caption?: string
     /** Place the figure below the introduction so both replay panels have room. */
     fullWidth?: boolean
+    /** For a hub with its own playground: replaces the introduction to Twig and the link to it. */
+    ownPlayground?: { heading: string; text: string; to: string; label: string }
 }
 
 /** Short Twig preview for the Learn overview. */
@@ -56,8 +58,13 @@ function LearnByDoingPreview({
     figure,
     caption,
     fullWidth = false,
+    ownPlayground,
     onExploreTwig,
-}: LearnLandingPlayground & { onExploreTwig: (event: React.MouseEvent) => void }): JSX.Element {
+    onOpenPlayground,
+}: LearnLandingPlayground & {
+    onExploreTwig: (event: React.MouseEvent) => void
+    onOpenPlayground: () => void
+}): JSX.Element {
     return (
         <div
             className={`not-prose grid min-w-0 items-start gap-6 @2xl/reader-content:gap-8 ${
@@ -70,22 +77,29 @@ function LearnByDoingPreview({
                     <h2 className="m-0 text-2xl font-bold">Learn by doing</h2>
                 </div>
                 <h3 className="mt-0 mb-3 text-lg font-semibold leading-relaxed">
-                    Explore a fully instrumented product.
+                    {ownPlayground?.heading ?? 'Explore a fully instrumented product.'}
                 </h3>
                 <p className="mt-0 mb-5 leading-relaxed text-secondary">
-                    Twig is a real website with a live playground for learning PostHog and exploring real code.
+                    {ownPlayground?.text ??
+                        'Twig is a real website with a live playground for learning PostHog and exploring real code.'}
                 </p>
-                <OSButton
-                    asLink
-                    to={TWIG_URL}
-                    external
-                    hideExternalIcon
-                    variant="primary"
-                    size="md"
-                    onClick={onExploreTwig}
-                >
-                    Explore Twig
-                </OSButton>
+                {ownPlayground ? (
+                    <OSButton asLink to={ownPlayground.to} variant="primary" size="md" onClick={onOpenPlayground}>
+                        {ownPlayground.label}
+                    </OSButton>
+                ) : (
+                    <OSButton
+                        asLink
+                        to={TWIG_URL}
+                        external
+                        hideExternalIcon
+                        variant="primary"
+                        size="md"
+                        onClick={onExploreTwig}
+                    >
+                        Explore Twig
+                    </OSButton>
+                )}
             </div>
             <div className="min-w-0">
                 {figure}
@@ -264,6 +278,7 @@ export default function LearnLanding({
                 >
                     <LearnByDoingPreview
                         {...playground}
+                        onOpenPlayground={() => selectResource('playground', 'open_playground')}
                         onExploreTwig={(event) => {
                             selectResource('twig', 'explore_twig')
                             // Read the live SDK: it may load after this page renders.
