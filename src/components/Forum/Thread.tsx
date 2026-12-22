@@ -37,7 +37,7 @@ import { useToast } from '../../context/Toast'
 import { useWindow } from '../../context/Window'
 import { ForumTopic, useForumPost } from './hooks'
 import ForumMenu, { ForumMenuItem } from './ForumMenu'
-import VoteBox from './VoteBox'
+import Reactions from './Reactions'
 import TopicIcon from './TopicIcon'
 import { commentCount, TagPills } from './PostRow'
 import DeletePostDialog from './DeletePostDialog'
@@ -404,12 +404,7 @@ export default function Thread({ permalink, topics }: { permalink: string; topic
                                 </EditWrapper>
                             </div>
                             <div className="flex items-center gap-1 mt-2 flex-wrap">
-                                <VoteBox
-                                    inline
-                                    postId={question.id}
-                                    numUpvotes={post.numUpvotes}
-                                    hasUpvoted={post.hasUpvoted}
-                                />
+                                <Reactions questionId={question.id} />
                                 {/* Reply emails: the thread subscription that Squeak questions use */}
                                 <SubscribeButton contentType="question" id={question.id} label="Subscribe" />
                                 <CopyPostLink permalink={permalink} />

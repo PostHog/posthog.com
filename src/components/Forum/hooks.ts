@@ -6,6 +6,7 @@ import slugify from 'slugify'
 import { useUser } from 'hooks/useUser'
 import { useToast } from '../../context/Toast'
 import { useQuestions } from 'hooks/useQuestions'
+import { EmojiReaction } from 'hooks/useRoadmaps'
 import { ForumSubscription, ForumTagData, ForumTopicData, StrapiRecord } from 'lib/strapi'
 
 const API = `${process.env.GATSBY_SQUEAK_API_HOST}/api`
@@ -335,7 +336,7 @@ export const feedFields = [
     'subject',
     'permalink',
     'body',
-    'numUpvotes',
+    'numReactions',
     'numReplies',
     'activeAt',
     'createdAt',
@@ -346,7 +347,7 @@ export const feedFields = [
     'locked',
 ]
 
-// Active and Popular use scores that Strapi stores on each post: log10(1 + comments or upvotes) plus the time of the
+// Active and Popular use scores that Strapi stores on each post: log10(1 + comments or reactions) plus the time of the
 // last activity or of publishing, divided by a decay. Newer posts rank higher unless older ones have many more.
 const sorts: Record<ForumSort, string[]> = {
     latest: ['publishedAt:desc', 'id:desc'],
@@ -532,11 +533,31 @@ export const useForumPost = () => {
     return {
         // Deletes the post and every comment on it. Authors can delete their own posts; staff can delete any.
         deletePost: (id: number) => request(`/questions/${id}`, { method: 'DELETE' }),
-        setUpvote: (id: number, upvote: boolean) =>
-            request<{ data: { hasUpvoted: boolean; numUpvotes: number } }>(`/questions/${id}/upvote`, {
-                method: upvote ? 'PUT' : 'DELETE',
-            }).then((res) => res.data),
         updatePost: (id: number, data: Record<string, unknown>) =>
             request(`/questions/${id}`, { method: 'PUT', body: { data } }),
     }
+}
+
+type ForumReactions = { post: EmojiReaction[]; replies: Record<number, EmojiReaction[]> }
+
+// Emoji reactions for a post and all its replies, from one request. The post and each reply call this with the same
+// key, so SWR sends the request once.
+export const useForumReactions = (questionId: number) => {
+    const request = useForumRequest()
+    const { data, mutate } = useSWR<ForumReactions>(questionId ? ['forum-reactions', questionId] : null, () =>
+        request<{ data: ForumReactions }>(`/questions/${questionId}/emoji-reactions`).then((res) => res.data)
+    )
+    // Adds or removes the user's reaction, then puts the server's list for that post or reply in the cache.
+    const toggle = async ({ replyId, emoji, remove }: { replyId?: number; emoji: string; remove: boolean }) => {
+        const path = replyId ? `/replies/${replyId}` : `/questions/${questionId}`
+        const { data: list } = await request<{ data: EmojiReaction[] }>(`${path}/emoji-reactions/${emoji}`, {
+            method: remove ? 'DELETE' : 'PUT',
+        })
+        await mutate(
+            (current = { post: [], replies: {} }) =>
+                replyId ? { ...current, replies: { ...current.replies, [replyId]: list } } : { ...current, post: list },
+            { revalidate: false }
+        )
+    }
+    return { reactions: data, toggle }
 }

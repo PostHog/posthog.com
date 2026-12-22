@@ -1,0 +1,15 @@
+import React from 'react'
+import { EmojiReactionBar } from 'components/EmojiReactions'
+import { useForumReactions } from './hooks'
+
+// Emoji reactions on a forum post, or on one of its replies when replyId is set. They replace upvotes: post reactions
+// feed the Popular sort.
+export default function Reactions({ questionId, replyId }: { questionId: number; replyId?: number }) {
+    const { reactions, toggle } = useForumReactions(questionId)
+    const list = (replyId ? reactions?.replies?.[replyId] : reactions?.post) ?? []
+    return (
+        <div className="flex items-center gap-1 flex-wrap">
+            <EmojiReactionBar reactions={list} onToggle={(emoji, remove) => toggle({ replyId, emoji, remove })} />
+        </div>
+    )
+}
