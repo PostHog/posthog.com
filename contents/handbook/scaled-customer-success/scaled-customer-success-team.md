@@ -68,7 +68,7 @@ The team-specific tools for this team are:
 - The Impact dashboard, described under [Reporting](#reporting).
 - [Skills](/handbook/scaled-customer-success/skills), the Claude skills we've built for work we do over and over, like researching an account.
 - The weekly <PrivateLink url="https://github.com/PostHog/company-internal/issues?q=is%3Aissue+in%3Atitle+%22%5BSPRINT%5D+Scaled+CS%22">`[SPRINT] Scaled CS` issue</PrivateLink> in the `company-internal` repo, where each of us adds a retro and next week's plan as a comment.
-- [Shared Calendly link](https://calendly.com/posthog-onboarding-team) - make sure to add buffer to your schedule to avoid having calls back-to-back.
+- [Shared Calendly link](https://calendly.com/d/cvth-7jj-ks9/posthog-onboarding-meeting-30min) - make sure to add buffer to your schedule to avoid having calls back-to-back.
 - [GitHub project board](https://github.com/orgs/PostHog/projects/134/views/1).
 - <PrivateLink url="https://drive.google.com/drive/u/0/folders/0ADuSyIJNgdr-Uk9PVA">Onboarding Google Drive</PrivateLink> with all relevant documents.
 - <PrivateLink url="https://github.com/PostHog/company-internal/tree/master/onboarding-team">Alfred workflows</PrivateLink>.
