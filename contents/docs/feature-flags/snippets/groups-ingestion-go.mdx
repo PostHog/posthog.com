@@ -1,0 +1,25 @@
+Using groups with go requires the latest version of [posthog-go](/docs/libraries/go). Update dependencies via:
+
+```shell
+go get -u github.com/posthog/posthog-go/v2
+```
+
+
+```go
+// Capturing an event with groups
+client.Enqueue(posthog.Capture{
+    DistinctId: "user_distinct_id",
+    Event:      "some_event",
+    Groups: posthog.NewGroups().
+        Set("company", "id:5").
+})
+
+// Updating a groups properties
+client.Enqueue(posthog.GroupIdentify{
+    Type: "company",
+    Key:  "id:5",
+    Properties: posthog.NewProperties().
+        Set("name", "Awesome Inc").
+        Set("employees", 11),
+})
+```
