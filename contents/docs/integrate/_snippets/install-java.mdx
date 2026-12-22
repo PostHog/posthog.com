@@ -2,6 +2,23 @@ The best way to install the PostHog Java SDK is with a build system like Gradle 
 
 The examples use version 2.30.0. Look up the latest version of [`com.posthog.posthog-server`](https://central.sonatype.com/artifact/com.posthog/posthog-server) and use it instead.
 
+#### Spring Boot
+
+In Spring Boot 3.5 or later, or 4.x, add `posthog-spring-boot-starter` instead of `posthog-server`. It brings `posthog-server` and creates the client as a bean, so skip the setup below:
+
+```gradle_kotlin file=build.gradle
+dependencies {
+  implementation 'com.posthog:posthog-spring-boot-starter:0.1.0'
+}
+```
+
+```properties file=application.properties
+posthog.project-token=<ph_project_token>
+posthog.host=<ph_client_api_host>
+```
+
+Then inject `PostHogInterface` where you need it. The starter also captures unhandled exceptions. Set `posthog.error-tracking.enabled=false` to turn that off.
+
 #### Gradle
 
 All you need to do is add the `posthog-server` module to your `build.gradle`:
@@ -55,7 +72,26 @@ class Sample {
 
 ## Integrating with Spring
 
-To see how to integrate the PostHog SDK with Spring, check out this [sample project](https://github.com/PostHog/posthog-android/tree/main/posthog-samples/posthog-spring-sample).
+In Spring Boot 3.5 or later, or 4.x, [`posthog-spring-boot-starter`](https://central.sonatype.com/artifact/com.posthog/posthog-spring-boot-starter) reads these properties:
+
+| Property | Default | |
+| --- | --- | --- |
+| `posthog.enabled` | `true` | When `false`, the client does nothing. |
+| `posthog.project-token` | The `POSTHOG_PROJECT_TOKEN` variable | Without a token, the client does nothing. |
+| `posthog.host` | The `POSTHOG_HOST` variable, else US Cloud | |
+| `posthog.personal-api-key` | | Only for [local evaluation](/docs/feature-flags/local-evaluation) of feature flags. |
+| `posthog.error-tracking.enabled` | `true` | Captures [unhandled exceptions](/docs/error-tracking/installation/java). |
+| `posthog.error-tracking.in-app-includes` | The packages Spring Boot scans | Package prefixes of your code. |
+| `posthog.request-context.enabled` | `true` | Reads the person and session of a request from its [tracing headers](/docs/libraries/js/config#tracing-headers) or PostHog cookie. |
+
+For any other option, declare a `PostHogConfigCustomizer` bean. To build the client yourself, declare a `PostHogInterface` bean, and the starter uses that one.
+
+```java
+@Bean
+PostHogConfigCustomizer posthogOptions() {
+    return config -> config.setFlushIntervalSeconds(5);
+}
+```
 
 ## Debug mode
 
