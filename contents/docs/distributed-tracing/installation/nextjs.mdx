@@ -7,7 +7,9 @@ showStepsToc: true
 import { Steps, Step } from 'components/Docs/Steps'
 import TracingNextSteps from './_snippets/tracing-next-steps.mdx'
 
-> **Already using `posthog-node` on the server?** Route handlers, server actions, and server components can create spans with its own span API instead of OpenTelemetry, with no extra packages – see the [Node.js guide](/docs/distributed-tracing/installation/nodejs). Either way, spans are server-side only: there is no browser span API.
+> **Using `@posthog/next`?** To link your OpenTelemetry server spans to PostHog users and sessions automatically, use `createPostHogSpanContext` from `@posthog/next/otel` (App Router) or `@posthog/next/pages/otel` (Pages Router) – see [Link server spans to sessions](/docs/libraries/next-js#link-server-spans-to-sessions).
+>
+> **Already using `@posthog/next` or `posthog-node` on the server?** Route handlers, Server Actions, Server Components, and Pages Router server handlers can create spans directly using `startSpan()` / `withSpan()` on the client returned by `await getPostHog()` (or `posthog-node`'s span API) instead of OpenTelemetry, with no extra packages – see the [Node.js guide](/docs/distributed-tracing/installation/nodejs). Either way, spans are server-side only: there is no browser span API.
 
 <Steps>
 
@@ -90,6 +92,8 @@ export function register() {
 > **Note:** The `tracerProvider` is created outside of `register()` so it can be exported and used to flush spans in route handlers. This pattern is necessary because Route Handlers complete execution before batched spans have a chance to be sent to the collector. By exporting the provider, we can manually flush spans at the end of each request.
 
 > **Note:** `@opentelemetry/sdk-trace-node` only works in the Node.js runtime. If parts of your app use the [edge runtime](https://nextjs.org/docs/app/api-reference/edge) (e.g. middleware), the [Next.js OpenTelemetry guide](https://nextjs.org/docs/app/guides/open-telemetry) recommends moving Node-only setup into a separate file that `register()` dynamically imports behind the `NEXT_RUNTIME === 'nodejs'` check.
+>
+> **Combining with `@posthog/next` error capture:** If you also use `@posthog/next` to capture unhandled server errors, call `await registerPostHog()` from `@posthog/next/instrumentation` inside your `register()` function alongside `tracerProvider.register()`. See [Capture errors](/docs/libraries/next-js#server-side-and-process-errors).
 
 Alternatively, you can pass the token as a query parameter:
 

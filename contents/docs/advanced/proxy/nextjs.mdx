@@ -21,6 +21,12 @@ To avoid these costs, use the [managed reverse proxy](/docs/advanced/proxy/manag
 
 This guide shows you how to use [Next.js rewrites](https://nextjs.org/docs/app/api-reference/next-config-js/rewrites) as a reverse proxy for PostHog.
 
+<CalloutBox icon="IconInfo" title="Using @posthog/next?" type="fyi">
+
+If you use [`@posthog/next`](/docs/libraries/next-js#add-the-proxy-file), `postHogMiddleware({ proxy: true })` provides a built-in reverse proxy at `/ingest` (including `/static/*` and `/array/*` assets routing and header sanitization) with no manual rewrite rules required. If you prefer `next.config.js` rewrites over middleware, follow the steps below and point `PostHogProvider` at your rewrite path.
+
+</CalloutBox>
+
 <iframe
   src="https://www.youtube-nocookie.com/embed/MD-jI2moPV0"
   className="rounded shadow-xl"
@@ -118,18 +124,25 @@ export const config = {
 
 <Step title="Update your PostHog SDK">
 
-In your application code, update your PostHog initialization to use your proxy path:
+In your application code, update your PostHog configuration to use your proxy path:
 
 <MultiLanguage>
 
-```js file=US
+```tsx file=@posthog/next
+// app/layout.tsx
+<PostHogProvider clientOptions={{ api_host: '/yourpath' }}>
+  {children}
+</PostHogProvider>
+```
+
+```js file=posthog-js (US)
 posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
   api_host: '/yourpath',
   ui_host: 'https://us.posthog.com'
 })
 ```
 
-```js file=EU
+```js file=posthog-js (EU)
 posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
   api_host: '/yourpath',
   ui_host: 'https://eu.posthog.com'
@@ -138,7 +151,7 @@ posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN, {
 
 </MultiLanguage>
 
-The `api_host` tells the SDK where to send events. Using a relative path ensures requests go to your domain. The `ui_host` must point to PostHog's actual domain so features like the toolbar link correctly.
+The `api_host` tells the SDK where to send events. Using a relative path ensures requests go to your domain. With `@posthog/next`, `PostHogProvider` automatically derives `ui_host` whenever `api_host` is a relative path and `NEXT_PUBLIC_POSTHOG_HOST` is set to an absolute PostHog URL; otherwise, pass `ui_host` in `clientOptions`. If you call `posthog.init()` directly, set `ui_host` to PostHog's app domain (`https://us.posthog.com` or `https://eu.posthog.com`) so features like the toolbar link correctly.
 
 </Step>
 

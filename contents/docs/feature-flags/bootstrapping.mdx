@@ -12,7 +12,7 @@ Bootstrapping Feature Flags makes precomputed flag values available as soon as a
 
 This page covers feature flag-specific behavior. See [bootstrapping PostHog SDKs](/docs/libraries/bootstrapping) for identity, session, persistence, and cross-SDK behavior.
 
-> **Note:** Feature flag bootstrapping is available in the [JavaScript web](/docs/libraries/js), [React Native](/docs/libraries/react-native), [iOS](/docs/libraries/ios), [Android](/docs/libraries/android), and [Flutter](/docs/libraries/flutter) SDKs.
+> **Note:** Feature flag bootstrapping is available in the [JavaScript web](/docs/libraries/js), [Next.js](/docs/libraries/next-js), [React Native](/docs/libraries/react-native), [iOS](/docs/libraries/ios), [Android](/docs/libraries/android), and [Flutter](/docs/libraries/flutter) SDKs.
 
 ## Bootstrap flag values
 
@@ -139,6 +139,31 @@ posthog.init('<ph_project_token>', {
 
 See [bootstrapping an identity](/docs/libraries/bootstrapping#bootstrap-an-identity) for anonymous IDs, identified IDs, and persisted identity reconciliation.
 
+### Bootstrap flags in Next.js
+
+In the Next.js App Router with [`@posthog/next`](/docs/libraries/next-js#bootstrap-feature-flags), pass `bootstrapFlags` to `PostHogProvider` to evaluate flags on the server and bootstrap the client automatically using the shared identity cookie:
+
+```tsx file=app/layout.tsx
+import { PostHogProvider, PostHogPageView } from '@posthog/next'
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+    return (
+        <html lang="en">
+            <body>
+                <PostHogProvider bootstrapFlags>
+                    <PostHogPageView />
+                    {children}
+                </PostHogProvider>
+            </body>
+        </html>
+    )
+}
+```
+
+You can also pass a config object (`{ flags, groups, personProperties, groupProperties }`) to evaluate specific flags. Because `bootstrapFlags` calls `cookies()` internally, it opts routes under that provider into dynamic rendering.
+
+In the Pages Router (`@posthog/next/pages`), evaluate flags inside `getServerSideProps` with `await posthog.getAllFlagsAndPayloads()` and pass the result to `clientOptions.bootstrap` in `pages/_app.tsx`. See the [Next.js server setup guide](/docs/libraries/next-js#use-posthog-on-the-server) for a complete example.
+
 ## Understand the flag lifecycle
 
 Bootstrapped flags seed the SDK's initial state. They don't permanently override values from PostHog.
@@ -153,7 +178,7 @@ Bootstrapping only seeds enabled flags. Use `true` for a boolean flag or a non-e
 
 ## Bootstrap flags in single-page apps
 
-In environments where `posthog.init()` runs once during a session, such as a single-page app using Next.js `instrumentation-client`, choose one of these approaches:
+In environments where `posthog.init()` runs once during a session, such as a single-page app or a Next.js app using manual `instrumentation-client` setup, choose one of these approaches:
 
 - **Server-side pre-evaluation** – Evaluate flags before the app renders, then pass the values into the app and add them to `bootstrap` or use them directly.
 - **Client-side pre-evaluation** – Evaluate the flag in an earlier page or state than the one where you need it, then store and reuse it.
