@@ -24,6 +24,7 @@ export default function AgentPromptsPage({
     chapterPrompts,
     examplePrompts,
     askFirst,
+    wizard,
     children,
 }: AgentPromptsPageProps): JSX.Element {
     const posthog = usePostHog()
@@ -81,6 +82,13 @@ export default function AgentPromptsPage({
                         </ul>
                     </aside>
                 </div>
+                {wizard && (
+                    <section className="min-w-0 border-t border-primary pt-6">
+                        <h2 className="mt-0 mb-2 text-xl font-semibold">{wizard.title}</h2>
+                        <p className="mt-0 mb-4 leading-relaxed">{wizard.text}</p>
+                        <WizardCommand command={wizard.command} />
+                    </section>
+                )}
                 {prompts.map(({ title, prompt, label, resource }) => (
                     <section key={title} className="min-w-0 border-t border-primary pt-6">
                         <h2 className="mt-0 mb-4 text-xl font-semibold">{title}</h2>

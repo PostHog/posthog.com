@@ -24,6 +24,7 @@ export interface LearnPromptSet {
      * explaining, and hints instead of answers. The starter asks what the reader knows and has them predict.
      */
     askFirst?: boolean
+    wizard?: { title: string; text: string; command: string }
 }
 
 /** The `askFirst` instructions for topic and example prompts. */
@@ -266,6 +267,11 @@ export const WORKFLOWS_PROMPTS: LearnPromptSet = {
     docsSlug: 'workflows',
     focus: 'receipts, invites, reminders, and other emails, whichever tool sends them today',
     askFirst: true,
+    wizard: {
+        title: 'Add email to your app',
+        text: "Run the setup wizard in your server's project. It sets up the PostHog SDK and adds your first transactional email to your code.",
+        command: 'email',
+    },
     chapterPrompts: [
         {
             title: 'Transactional email',

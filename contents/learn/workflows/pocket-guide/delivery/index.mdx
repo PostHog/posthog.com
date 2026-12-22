@@ -1,37 +1,19 @@
 ---
-title: Retries and delivery
-shortTitle: Retries and delivery
-subtitle: Retry a send without emailing someone twice, then find out where the email went.
+title: Follow it to the inbox
+shortTitle: Follow it to the inbox
+subtitle: See where an email is, and where it can stop.
 pocketGuideOrder: 2
 ---
 
 <RightPage>
 
-# Retries and delivery
+# Follow it to the inbox
 
-A `network_error` means that Twig never got an answer. PostHog might not have received the request at all, or it might have queued the email before the connection dropped. Twig's engineers can't tell which.
+When we left Edgar's email, it was in PostHog's queue. It still has three stops to go: the email provider, Edgar's mail server, and his mailbox.
 
-If they do nothing, Edgar might never get his confirmation. If they send it again, he might get two and wonder whether he paid twice. But the first request had a key, `booking-confirmation-B17`, and PostHog uses it to recognize an email it already has.
+At each stop, PostHog gives the email a new status. `queued` means it's waiting, `sent` means the email provider has it, and `delivered` means Edgar's mail server took it.
 
-Try each option, and see what Edgar gets:
-
-<TimeoutExercise />
-
-## Retry with the same key
-
-The engineers send the same request again, with the same <Term name="idempotency key" />. If PostHog already has that email, it sends nothing new and returns the message ID of the first one. If the first request never arrived, PostHog queues the email now. In both cases there's one confirmation, and the engineers get a message ID that they can follow.
-
-After a network error, the PostHog SDKs already [retry](/docs/workflows/transactional/retries-and-errors#what-to-retry) up to two times with the same key. If you still get `network_error`, as Twig did, keep the booking and put the same request in a job queue, with the same key and the same content. PostHog remembers a key for 7 days. After that, a retry could send a second email.
-
-This only works if every email has its own key and keeps it on each retry. With a timestamp in the key, every retry looks like a new email, and Edgar gets all of them. With his account ID as the key, the first confirmation works. But when he books another stay the next day, PostHog sees a key it knows with different content, and refuses the email with a `422` error. The booking ID avoids both problems.
-
-You don't have to find out first whether the email went out. You can [look it up by its key](/docs/workflows/transactional/status#find-an-email-by-its-idempotency-key), but the lookup can miss an email for the first few seconds, so a `404` doesn't prove that nothing was sent.
-
-The [email playground](/learn/workflows/live-playground) lets you try the different keys, too.
-
-## See where the email went
-
-The retry worked, but Edgar still can't find his confirmation. The engineers open it in the [Transactional Log](/docs/workflows/transactional#see-each-send), which shows how far each email got and what the person did before and after it.
+Twig's engineers can look up every email they send in the [Transactional Log](/docs/workflows/transactional#see-each-send). It shows the same stops, with the time for each one:
 
 <ScreenshotFigure
     n={1}
@@ -41,29 +23,47 @@ The retry worked, but Edgar still can't find his confirmation. The engineers ope
     caption="One email in the Log. This one is a password reset from Hedgebox, another of our example companies."
 />
 
-| Status | What it means for Edgar's email |
-| --- | --- |
-| `queued` | It's waiting to go out. |
-| `sent` | PostHog handed it to the email provider. |
-| `delivered` | Edgar's mail server accepted it. |
-| `bounced` | His mail server refused it. A `hard` bounce is permanent, for example because the address has a typo. A `soft` one is temporary, for example because his mailbox is full. |
-| `failed` | It wasn't sent, and the `reason` says why. |
+## When it's delivered and nobody can find it
 
-Edgar's email says `delivered`, so it's tempting to tell him that it's in his inbox. But `delivered` only means that his mail server accepted the email. It doesn't say which folder it went to. The engineers ask him to check his spam, and there it is. If other guests found theirs in spam, too, the engineers would check the [DNS records](/docs/workflows/domain#the-dns-records) of Twig's domain next.
+Edgar's email says `delivered`, but he writes to Twig that he can't find it.
 
-## Send one to yourself
+His mail server took the email, and that's the last thing it tells anyone. It doesn't say which folder it picked. The engineers ask Edgar to check his spam, and there it is.
 
-Until you verify a domain, PostHog sends from a test address that only reaches members of your organization, so you can't email a customer by accident. Send yourself an email, then run the same request again with the same key. You should get the same message ID back, and no second email.
+One email in spam can happen. If more guests write in, the engineers will check the [DNS records](/docs/workflows/domain#the-dns-records) of Twig's domain, because mail servers use them to decide whom to trust.
 
-<CTA to="/docs/workflows/tutorials/first-transactional-email" external={false}>Send your first email</CTA>
+## When it never gets there
 
-To email your customers, [verify your domain](/docs/workflows/domain). Your code stays the same.
+Then Ana writes in. She booked a stay, too, and her confirmation isn't in spam either. The engineers look it up in the Log, and its status is `bounced`.
 
-So far, Twig's own code has sent every email. The next chapter is about the ones that PostHog can send by itself.
+Ana has typed her address with one "n" too many. There's no such mailbox, so the mail server refused the email. The reason is `hard`, which means that trying again won't help. PostHog won't send to that address anymore.
 
-<LessonFooter nextLabel="Marketing email" nextHref="/learn/workflows/pocket-guide/reminders">
+The engineers ask Ana for the right address and send her a new confirmation.
 
-<a href="/docs/workflows/transactional/retries-and-errors">Retries and errors</a> · <a href="/docs/workflows/transactional/status">Email status</a> · <a href="/docs/workflows/transactional/examples">Sign-in codes, invites, and receipts</a>
+A bounce can also be `soft`, for example when a mailbox is full. That address may work again later.
+
+## Put it on Edgar's timeline
+
+The Log knows Edgar's address, but it doesn't know that this is the same Edgar who booked the cabin. The engineers add one line to the call, with the ID that Twig already uses for him in PostHog:
+
+```js
+await posthog.emails.send({
+    to: booking.guestEmail,
+    subject: "Your stay is confirmed",
+    html: confirmationHtml,
+    templateKey: "booking-confirmation",
+    distinctId: booking.guestId, // new
+})
+```
+
+Now his confirmation is on the same timeline as his bookings and everything else he does on Twig. The next time he writes in, the engineers can see both in one place.
+
+<LessonFooter
+    teaser="So far, every email had a message ID that the engineers could look up. Then Edgar books a second stay, the connection drops, and there's no ID at all."
+    nextLabel="Send it again, safely"
+    nextHref="/learn/workflows/pocket-guide/retries"
+>
+
+<a href="/docs/workflows/transactional/status">Every status and reason</a> · <a href="/docs/workflows/concepts/bounces-and-suppressions">Bounces and suppressions</a> · <a href="/docs/workflows/transactional/send-from-code#link-emails-to-your-users">Link emails to your users</a>
 
 </LessonFooter>
 
