@@ -91,7 +91,7 @@ The request context has:
 
 ### IP addresses
 
-`POSTHOG_CAPTURE_IP=false` only stops the SDK from sending the visitor's address. PostHog still records the address its ingestion request came from, which is your server's. To keep no IP addresses, turn on **Discard client IP data** in the project's IP data capture settings.
+`POSTHOG_CAPTURE_IP=false` only stops the SDK from sending the visitor's address. PostHog still records the address its ingestion request came from, which is your server's. To stop PostHog storing IP addresses with your events, turn on **Discard client IP data** in the project's IP data capture settings. Our [internal request logs](/docs/privacy/data-collection#ip-addresses-in-request-logs) still keep the address.
 
 ### Cookie fallback
 

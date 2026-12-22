@@ -136,7 +136,7 @@ IP addresses can be considered personal data under GDPR. You can control IP data
 
 **Organization-level defaults:**
 
-For organizations using PostHog Cloud EU, IP data capture is automatically disabled by default for all new projects. This ensures that client IP addresses are not collected unless explicitly enabled, helping maintain GDPR compliance across all environments.
+For organizations using PostHog Cloud EU, IP data capture is automatically disabled by default for all new projects. This means PostHog removes client IP addresses before storing events, unless you turn IP data capture on. PostHog still receives the IP address with each request, and our [internal request logs](/docs/privacy/data-collection#ip-addresses-in-request-logs) keep it for troubleshooting and security.
 
 You can configure this default setting at the organization level in **Settings** > **Organization** > **General** under the **IP data capture default** setting. This allows you to ensure consistent privacy controls across all new projects without requiring manual configuration for each environment.
 

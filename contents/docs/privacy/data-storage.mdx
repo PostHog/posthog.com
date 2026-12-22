@@ -44,7 +44,7 @@ When this setting is enabled:
 - Client IP addresses are **not stored** with your events
 - Transformations like [GeoIP enrichment](https://posthog.com/docs/data-pipelines/transformations/template-geoip) and [bot detection](https://posthog.com/docs/data-pipelines/transformations/template-bot-detection) can **still use the IP** before it is discarded
 
-This allows you to enrich your events with location data or filter out bot traffic while ensuring raw IP addresses are not retained in your data.
+This allows you to enrich your events with location data or filter out bot traffic without storing raw IP addresses in your event data. Our internal request logs still keep IP addresses for troubleshooting and security. See [IP addresses in request logs](/docs/privacy/data-collection#ip-addresses-in-request-logs).
 
 > **Note:** This does not apply when [Cookieless server hash mode](/tutorials/cookieless-tracking) is enabled. In cookieless mode, the IP is stripped before transformations run, so GeoIP enrichment and bot detection won't enrich your events.
 
