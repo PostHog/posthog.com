@@ -76,7 +76,7 @@ posthog.init('<ph_project_token>', {
 
 When `opt_out_capturing_by_default` is `true`, PostHog doesn't send events or session replays from the start. Feature flags still load, so you can test them in development. You can see the full list of config options in [our JavaScript docs](/docs/libraries/js/config).
 
-`NODE_ENV` is `development` when you run your dev server, and `production` in any build you deploy, including staging. To skip staging too, set your own environment variable in each environment and check it instead. Your bundler only includes variables with a set prefix in browser code, such as `NEXT_PUBLIC_` in Next.js or `VITE_` in Vite. For example, set `NEXT_PUBLIC_APP_ENV` to `staging` on your staging site, and set `opt_out_capturing_by_default` to `process.env.NEXT_PUBLIC_APP_ENV !== 'production'`.
+`NODE_ENV` is `development` when you run your dev server, and `production` in any deployment, including staging. To skip staging too, set your own environment variable in each environment and check it instead. Your bundler only includes variables with a set prefix in browser code, such as `NEXT_PUBLIC_` in Next.js or `VITE_` in Vite. For example, set `NEXT_PUBLIC_APP_ENV` to `staging` on your staging site, and set `opt_out_capturing_by_default` to `process.env.NEXT_PUBLIC_APP_ENV !== 'production'`.
 
 If you use [cookieless tracking](/docs/privacy/data-collection#cookieless-tracking) with `cookieless_mode: 'on_reject'`, don't set `opt_out_capturing_by_default` to `true`: PostHog then treats a visitor who hasn't made a choice as opted out and sends cookieless events right away.
 
@@ -111,7 +111,7 @@ PostHog provides a toggle to filter internal users (as defined by you) from your
 
 - `email does not contain @yourcompany.com`
 - `host is not staging.yourapp.com`
-- `environment is not development` (if you set an `environment` [super property](/docs/libraries/js/usage#super-properties))
+- `environment is not development` (if you add an `environment` property to every event with [`posthog.register()`](/docs/libraries/js/usage#super-properties))
 
 New projects already include a filter that excludes the **Internal / Test users** [cohort](/docs/data/cohorts). With `defaults` set to `2026-01-30` or later, the JavaScript SDK adds visitors on `localhost` and `127.0.0.1` to this cohort automatically. See our tutorial on [filtering internal users](/tutorials/filter-internal-users) for more.
 
