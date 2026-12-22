@@ -78,16 +78,14 @@ Finally, turn on **Formula mode** and enter `(A-B)/100`. This subtracts refunds 
 
 ### Monthly invoiced revenue
 
-A quick way to see how much revenue comes in each month is to multiply the number of paying customers by their average invoice. This is close to monthly recurring revenue, but it's not the same: it counts annual and one-off invoices in full in the month they're created. For true MRR, use the SQL in the next section.
+A quick way to see how much revenue comes in each month is to add up your paid invoices. This is close to monthly recurring revenue, but it's not the same: it counts annual and one-off invoices in full in the month they're created. For true MRR, use the SQL in the next section.
 
-To do this, we'll rely on the `stripe.invoice` table. Make sure to set `customer_id` as the distinct ID field before you select it, and then change the aggregation type to unique users. We also want to filter out invoices with nothing paid, so add a filter where `amount_paid` is greater than 0.
+To do this, we'll rely on the `stripe.invoice` table. Make sure to set `customer_id` as the distinct ID field before you select it, and then change the aggregation type to **Property value sum** of `amount_paid`. We also only want invoices that are paid, so add a filter where `status` equals `paid`.
 
-Next, we can copy that series to create another but modify it to aggregate by property value average of `amount_paid`. 
-
-Finally, we use formula mode to divide the amount by 100 and then multiply by the number of users with `(B/100)*A`. You can set the currency unit and likely want to change the graph to the last 180 days grouped by month. As with gross revenue, add a breakdown by `currency` if you charge in more than one.
+Finally, turn on **Formula mode** and enter `A/100` to convert cents to dollars. You can set the currency unit and likely want to change the graph to the last 180 days grouped by month. As with gross revenue, add a breakdown by `currency` if you charge in more than one.
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/stripe_reports_invoiced_0116dbbad6.png"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/stripe_reports_invoiced_cdb4e72101.png"
   alt="PostHog trends insight showing monthly invoiced revenue from the stripe.invoice table"
   classes="rounded"
 />
@@ -142,30 +140,47 @@ If you pause payment collection on some subscriptions, like test accounts, add `
 
 ### Revenue churn
 
-For many companies, the amount of money they lose is just as important as the amount they retain. To measure this, we can track revenue churn. 
+For many companies, the amount of money they lose is just as important as the amount they retain. To measure this, we can track revenue churn.
 
-To do this, we write SQL to query both the `stripe.invoice` and `stripe.subscription` tables for customers who paid an invoice but no longer have an active subscription. This requires joining the tables together on the `customer_id` value, and looks like this for the last 30 days:
+To do this, we query `stripe.subscription` for subscriptions that ended in the last 30 days and add up the monthly recurring revenue they were bringing in. It uses the same price math as the MRR query above, and it leaves out subscriptions canceled during their trial, because those customers never paid:
 
 ```sql
-with 
-    recent_invoices as (
-        select customer_id, currency, amount_paid, created_at 
-        from stripe.invoice 
-        where created_at >= now() - INTERVAL 30 day
-        and status = 'paid'
+WITH
+    churned_items AS (
+        SELECT
+            id,
+            arrayJoin(JSONExtractArrayRaw(items ?? '[]', 'data')) AS item
+        FROM stripe.subscription
+        WHERE status = 'canceled'
+            AND ended_at >= now() - INTERVAL 30 DAY
+            AND (trial_end IS NULL OR ended_at > trial_end)
     ),
-    subscribed_customers as (
-        select DISTINCT customer_id
-        from stripe.subscription
-        where status in ('active', 'trialing', 'past_due')
+    item_amounts AS (
+        SELECT
+            id,
+            JSONExtractString(JSONExtractRaw(item, 'price'), 'currency') AS currency,
+            JSONExtractString(JSONExtractRaw(item, 'price', 'recurring'), 'interval') AS billing_interval,
+            greatest(JSONExtractInt(JSONExtractRaw(item, 'price', 'recurring'), 'interval_count'), 1) AS interval_count,
+            JSONExtractFloat(JSONExtractRaw(item, 'price'), 'unit_amount')
+                * if(JSONHas(item, 'quantity'), JSONExtractInt(item, 'quantity'), 1) AS amount
+        FROM churned_items
+        WHERE JSONExtractString(JSONExtractRaw(item, 'price', 'recurring'), 'usage_type') = 'licensed'
     )
-select
-    recent_invoices.currency as currency,
-    sum(recent_invoices.amount_paid) / 100 as churned_revenue
-from recent_invoices
-LEFT JOIN subscribed_customers on subscribed_customers.customer_id = recent_invoices.customer_id
-where subscribed_customers.customer_id IS NULL
-group by currency
+SELECT
+    currency,
+    sum(
+        multiIf(
+            billing_interval = 'day', amount * 365 / 12,
+            billing_interval = 'week', amount * 52 / 12,
+            billing_interval = 'month', amount,
+            billing_interval = 'year', amount / 12,
+            0
+        ) / interval_count
+    ) / 100 AS churned_mrr,
+    count(DISTINCT id) AS churned_subscriptions
+FROM item_amounts
+GROUP BY currency
+ORDER BY churned_mrr DESC
 ```
 
 ### Revenue growth rate
@@ -259,22 +274,29 @@ The `latest_reason` comes from Stripe's charge outcome, for example `insufficien
 
 ### Trial conversion rate
 
-If you offer free trials, the share that convert to paid subscriptions is one of your most important numbers. This query groups subscriptions by the month their trial started and counts how many converted:
+If you offer free trials, the share that convert to paid subscriptions is one of your most important numbers. This query groups subscriptions by the month their trial started and checks `stripe.invoice` to see which ones converted:
 
 ```sql
+WITH paid_subscriptions AS (
+    SELECT DISTINCT subscription_id
+    FROM stripe.invoice
+    WHERE status = 'paid'
+        AND amount_paid > 0
+)
 SELECT
-    toStartOfMonth(trial_start) AS trial_month,
+    toStartOfMonth(subscription.trial_start) AS trial_month,
     count() AS ended_trials,
-    countIf(status IN ('active', 'past_due') OR ended_at > trial_end) AS converted,
+    countIf(paid_subscriptions.subscription_id IS NOT NULL) AS converted,
     round(converted / ended_trials * 100, 1) AS conversion_rate
-FROM stripe.subscription
-WHERE trial_start IS NOT NULL
-    AND status != 'trialing'
+FROM stripe.subscription AS subscription
+LEFT JOIN paid_subscriptions ON paid_subscriptions.subscription_id = subscription.id
+WHERE subscription.trial_start IS NOT NULL
+    AND subscription.status != 'trialing'
 GROUP BY trial_month
 ORDER BY trial_month DESC
 ```
 
-It only counts trials that are over, because subscriptions still in their trial haven't converted or churned yet. A subscription counts as converted if it's active or past due, or if it ended after its trial did, which means the customer paid before canceling.
+It only counts trials that are over, because subscriptions still in their trial haven't converted or churned yet. A subscription counts as converted only if it has a paid invoice for more than $0. Trial invoices are $0, so this means the customer paid after their trial. A subscription that became active but hasn't paid its first invoice doesn't count.
 
 ### Usage by top customers
 
