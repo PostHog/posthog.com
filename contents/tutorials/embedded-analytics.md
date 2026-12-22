@@ -170,7 +170,7 @@ WHERE
 
 Click **Variables** above the query, then **New variable** > **String**. Name it `team` and save it. Set its value to `blue` and run the query to check it. Then click **Save as** > **Endpoint**, name it `embedded_button_clicks`, and click **Submit**.
 
-![PostHog endpoint query for embedded_button_clicks, filtering home_button_clicked events by the team variable](https://res.cloudinary.com/dmukukwp6/image/upload/embedded_analytics_endpoint_308c0c78cb.png)
+![SQL editor Save as menu with Endpoint highlighted, for the button clicks query with the team variable](https://res.cloudinary.com/dmukukwp6/image/upload/embedded_analytics_endpoint_88f1c3f46c.png)
 
 ### Calling the endpoints from API routes
 
