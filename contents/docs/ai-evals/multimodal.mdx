@@ -86,7 +86,7 @@ OpenAI audio models read audio only. Pick a Gemini model to judge audio together
 
 A file goes as a link when PostHog stored it apart from the event and the provider downloads links. Every other file goes inline, inside the request, and shares the 15 MB total. For example, all audio goes inline, and so do PDFs on OpenAI and OpenRouter.
 
-Each file also has to fit in one captured AI event. Your project's AI event cap is 12 MB by default, and base64 encoding leaves about 9 MB of that for the raw file. See [Capturing large AI events](/docs/ai-observability/large-events#limits).
+Each file also has to fit in one captured AI event. AI events can be up to 12 MB, and base64 encoding leaves about 9 MB of that for the raw file. See [Capturing large AI events](/docs/ai-observability/large-events#limits).
 
 ## When a file isn't attached
 
