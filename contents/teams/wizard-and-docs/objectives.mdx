@@ -1,168 +1,215 @@
-## Missions for 2026
+## Missions for 2027
+
+Our continuing mission:
+
+- To create mindshare and educate builders with agent projects
+- To build scalable natural-language context systems for agents
+- To craft engaging learning experiences for people
+- To boldly go where no hog has gone before
+
+## Goals for Q1 2027
 
 <details>
-<summary>We’ve established the AI Wizard as the fastest way to activate PostHog</summary>
+<summary>Knowledge Writer continues: docs at the speed of code</summary>
 
-This means agentic integration for multiple products across multiple frameworks. This also means support for additional “skills” like migrations and troubleshooting. Ultimately, the Wizard closes the gap between curiosity and real usage. It's an agent that delivers working PostHog solutions within a user’s codebase in minutes.
+**Owner:** <TeamMember name="John Waters" photo />
 
-</details>
+**Motivation:** Knowledge Writer turns PR merges, support tickets, Signals, and other product feedback loops into documentation. It's a cloud agent system that enables engineering teams to ship context alongside their code, making docs a natural byproduct of product development.
 
-<details>
-<summary>We’ve created a content-as-context platform that gives us a competitive edge</summary>
+**What we'll ship:**
+- More feedback sources: support answers, reader and agent feedback from Signals, errors, and the fact library
+- Feature flag awareness: spot flagged changes in merges and hold their docs until the feature is live
+- Guardrails: PR volume controls, cost per merged PR, runbook, alerts, and a kill switch
+- Stretch goal: turn Knowledge Writer into a customer alpha product
 
-This means our content like docs, handbook, and blog posts play a central role in context engineering. By structuring our content into composable and reusable context, like skills, we can build agentic workflows that show how the entire product suite works together in practice. Success means developers see our content platform as both a well-organized knowledge base for readers and a context-rich ecosystem for agents. 
+**We'll know we're successful when:**
+- Knowledge Writer reaches all-time highs in usage, quality, and coverage
+- Product engineers merge Knowledge Writer PRs instead of creating docs PRs with their own agents
+- Most Knowledge Writer PRs merge without edits
+- Knowledge Writer is on par with other dedicated documentation products in the industry
 
-</details>
-
-<details>
-<summary>We’ve built systems that make product docs mostly self-serve</summary>
-
-This means each product engineering team writes and maintains their own product docs at a strong baseline level of quality by using the templates, tools, and processes we’ve put in place. We partner with teams to review, improve, or overhaul their docs when needed. Success means keeping current product docs updated and launching several new products with docs, without slowing down.
-
-</details>
-
-
-## Goals for Q4 2026 
-
-<details>
-<summary>Optimize the wizard as a platform for data-first PostHog setup</summary>
-
-**Driver:** <TeamMember name="Edwin Lim" photo /> <TeamMember name="Vincent Ge" photo />
-
-**Motivation:** The wizard should push adoption of PostHog's data-first products and use cases. We'll optimize the wizard to install and instrument the PostHog platform to deepen data capture and data usage for new users.
-
-**What we'll ship:** 
-- Wizard support for all data-first PostHog products in the default wizard command
-- MCP install and setup as a primary interface for PostHog usage
-- Refreshed TUI, content, and setup flow to showcase value of PostHog's data platform
-- Wizard-as-platform improvements in performance, speed, in-app handoffs, and exensibility so other teams can build on top of it
-
-**We'll know we're successful when:** 
-- The wizard is improving activation of data-first products and features
-- The wizard is increasing MCP installations and usage
-- Users reach their first meaningful use of that data faster
-- Users praise the wizard's new data-first experience in #brand-mentions
-
-**Distribution ideas:** 
-- Position the wizard as a personalized PostHog data setup consultant. Community members are asking for help setting up PostHog in Discord. The wizard should be our first recommendation.
-
-**Synergy:**
-- <SmallTeam slug="growth" /> is owning the headless CLI wizard that works with anyone's coding agent
-- <SmallTeam slug="growth" /> is owning the in-app cloud wizard for cross-sell, upgrade opportunities, etc.
-- <SmallTeam slug="forward-deployed-engineering" /> is owning a first-class migration wizard program for data competitors
-
-</details>
-
-<details>
-<summary>Build an agent RAG system for updating and searching our docs</summary>
-
-**Driver:** <TeamMember name="John Waters" photo /> <TeamMember name="Sarah Sanders" photo />
-
-**Motivation:** The quality of our RAG search for docs is getting worse and so is the performance of our docs writer agent. AI agents now read our docs ~2:1 compared to carbon units (humans), so our docs need better tools and systems to stay correct and up to date for AI consumption.
-
-**What we'll ship:** 
-- An integration with our Business Knowledge product to index and search across our docs, repos, and other sources through a shared RAG system
-- An agent writer system that creates docs PRs from multiple triggers: monorepo merges, support tickets, docs evals, scouts, Slack tags, feature flag rollouts, etc.
-- Improve the agent writer's accuracy, consistency, and adherence to our style guide
-- Replace the website AI chat with a new RAG-powered feature
-- An approval / notification system for docs PRs generated by the agent writer
-
-**We'll know we're successful when:** 
-- Docs PRs merge at the highest velocity ever 
-- Product teams and developer marketers trust that their product docs are up to date and accurate
-- We can reuse the new agent writer to maintain the handbook, READMEs, changelog, and other technical content
-- New RAG system provides useful answers from our docs in #at-posthog-anything and on the website
-- We're providing great product feedback to the Conversations Teams
-
-**Distribution ideas:**
-- Write a blog post about how we used Business Knowledge to overhaul our docs search and maintenance 
-systems
-- Expose our docs RAG search through a public search-docs API endpoint for users and agents
-
+**How we distribute:**
+- Convert every product eng team at PostHog into Knowledge Writer users
+- Potentially offer Knowledge Writer as a free PostHog product, feature, or add-on to users
 
 **Synergy:** 
-- <SmallTeam slug="conversations" /> is building the Business Knowledge product
-- <SmallTeam slug="support" /> can update and fix the docs using our system
+- It's a natural extension of the Business Knowledge product 
+- It will be integrated into our docs AEO experiments
 
 </details>
 
 <details>
-<summary>Measure and improve how well agents use PostHog docs </summary>
+<summary>Docs for robots continues: fact library (codename) </summary>
 
-**Driver:** <TeamMember name="Edwin Lim" photo /> <TeamMember name="John Waters" photo /> <TeamMember name="Sarah Sanders" photo />
+**Owner:** <TeamMember name="Vincent Ge" photo />
 
-**Motivation:** We want to continually improve how people's agents use the PostHog platform according to our docs. To do that, we'll need a benchmark. We want to measure and evaluate how agents interpret, consume, and execute our product docs. 
+**Motivation:** We need a foundational system for creating fact-based content for LLMs and agents at scale. We're building a library system that traces every claim about PostHog's technical product behavior back to a line in source code. We can use it to verify and generate sweeping changes across our entire website with more speed and agility. 
 
-**What we'll ship:** 
-- An automated evals suite that tests models, efforts, tools, and prompts against our docs
-- A qualitative or quantitative criteria for specific tasks like install and instrumentation
-- Eval configs for each docs page 
-- A trigger for the docs writer agent to make improvements based on eval results
+**What we'll ship:**
+- A fact library for public PostHog platform-wide features like HogQL, our SDKs, Dashboards, MCP, API, etc.
+- A fact library for highly prioritized PostHog products like AIO, Product Analytics, Data Warehouse, etc.
+- Agent-friendly skills built from the same fact library and tested against real PostHog instances
+- MCP tools for agents to create and update facts with attached proofs
+- An integration with Knowledge Writer, so a PR merge uncovers every docs page it affects
 
-**We'll know we're successful when:** 
-- We can evaluate new model releases and understand how well each use PostHog with and without our docs
-- Eval failures lead to docs improvements that increase agent success rates
-- We have an official benchmark for the wizard and all PostHog installation / getting started tasks
-- We have visibility into how agents use our docs in the wild
+**We'll know we're successful when:**
+- Cheap models with the fact library beat expensive models without it at catching stale docs
+- A steady stream of docs fixes through Knowledge Writer and other agents for the contradictions and gaps the fact library finds, product by product
+- Keeping the facts fresh stays cheap enough to run on every merge, with no big recrawls
+- We can automate fact-checks across all website content including blogs, tutorials, newsletters, etc.
 
-**Distribution ideas:**
-- Publish our eval results as a blog post or official benchmark for how well agents can use a product with only its public documentation as context.
+**How we distribute:**
+- Skills as CTAs across docs, blogs, newsletters, and landing pages
+- Skills published wherever agents shop for them, like third-party skill directories and Context7
+
+**Synergy:** 
+- Knowledge Writer uses the fact library to generate docs PRs
+- It will be integrated into our docs AEO experiments
+
+</details>
+
+<details>
+<summary>AIO marketing pod</summary>
+
+**Owner:** <TeamMember name="Sarah Sanders" photo />
+
+**Motivation:** Experiment with AIO as its own product within the PostHog brand and platform.
+
+**What we'll ship:**
+- Docs and resources are reorganized: new menus and use cases
+- Signup overhaul: better signup forms, growth hacking signup, wizard overhaul
+- Separate changelog: focused on agent data and what's new
+- 10x educational content: courses, videos, skills library, and interactive tools
+
+**We'll know we're successful when:**
+- High-quality top of funnel leads increase and more AI teams find us
+- More orgs send AIO events and move up the ladder
+
+**How we distribute:** 
+- Run a proper AIO launch with the marketing pod
+- Campaign content: video, social media, launch article, and customer story
+- Existing customer comms: email, in-app announcements, and nurture sequences
+
+**Synergy:** 
+- <SmallTeam slug="ai-observability"/> owns the product 
+- <TeamMember name="Juliana Meyer" photo /> is owning the proper launch and distribution
+- <TeamMember name="Adlet Smykov" photo /> is owning AIO awareness and credibility
+
+</details>
+
+<details>
+<summary>DeskHog 2.0</summary>
+
+**Owner:** <TeamMember name="Danilo Campos" photo />
+
+**Motivation:** Everyone loves DeskHog, the hackable peripheral of your dreams. But we can't produce volume from my basement, and guess what: the latest models make hardware even more achievable. Let's do an ambitious rev on DeskHog, creating the institutional capacity to pump them out by the thousands, and update the concept for the agent age. In the process, we can tell a great story about what's possible for next generation product engineering with the latest tools.
+
+**What we'll ship:** Hardware! But also, storytelling about how it's made and how developers can raise their own ambitions. Video definitely, probably some blogs.
+
+**We'll know we're successful when:**
+
+- DeskHog is in the hands of eager customers
+- Sales folks can gift it to customers to open conversations
+- People are hacking the firmware
+- Other folks are making their own hardware projects thanks to our inspiration
+
+**How we distribute:**
+
+- Hardware enthusiast communities (reddit and elsewhere?)
+- Light vlogs on Twitter and TikTok
+- Deeper documentary pieces
+- Merch store
+- Hogpatch
 
 **Synergy:**
-- <SmallTeam slug="growth" /> is running broader evals of agents using PostHog through MCP, CLI, and SDKs. 
+
+- <TeamMember name="Alex van Leeuwen" photo /> leading the documentary, helping craft the story and portray the change since the last go
 
 </details>
 
 <details>
-<summary>Turn docs into a skill library for robots</summary>
+<summary>The wizard gives back to your agent: "I am Gandalf the White"</summary>
 
-**Driver:** <TeamMember name="Vincent Ge" photo /> <TeamMember name="Edwin Lim" photo />
+**Owner:** <TeamMember name="Edwin Lim" photo />
 
-**Motivation:** Turn docs into context food for robots. We want to restructure the docs to basically be an instruction manual that's designed for agents. Our docs should be directly usable as micro-skills.
+**Motivation:** The wizard is entering its enlightened 3.0 phase. Now that its architecture is highly composable, we can customize the wizard's PostHog integration to match the user's agentic environment. Taking cues from Rex and Herdr, the wizard can utilize multi-session handoffs and our hog CLI to make *your agent* more capable and effective with an ideal PostHog data setup.
 
-**What we'll ship:** 
-- Rewrite and reorganize docs around task-based, reusable micro-skills
-- Rethink docs navigation and information architecture
-- Build new in-page components for structured prompts, skill downloads, etc.
-- Expose docs and skills through a website API for agents and external tools
-- Canonical tag and reference system of our docs for agents to use as a map
+**What we'll ship:**
+- A completely customizable, a-la-carte PostHog data-first integration 
+- A more polished UX and a new TUI that wows
+- A seamless handoff to the user's agent or MCP
+- Streamlining the wizard's tasks to be highly maintainable and reusable context packages
 
-**We'll know we're successful when:** 
-- Most docs pages are packageable as a skill
-- There's a feedback loop with both the evals project and RAG / docs writer project
-- We can effectively replace the context mill for the wizard
-- We see more agent usage and traffic with our docs
+**We'll know we're successful when:**
+- Increase in product events from wizard signups
+- Increase in MCP or CLI usage from wizard signups
+- More brand mentions of the new and improved wizard experience
 
-**Distribution ideas:**
-- We can use skills as an actionable CTA across blogs, newsletters, and landing pages
-- Run a suite of AEO experiments on the docs with <TeamMember name="Natalia Amorim" photo />
-- Publish our skills everywhere on open source, like third-party skill aggregators and MCPs like Context 7
-
-</details>
-
-<details>
-<summary>Create educational content people love</summary>
-
-**Driver:** <TeamMember name="Sarah Sanders" photo /> <SmallTeam slug="wizard-and-docs" />
-
-**Motivation:** We want to make the best educational content for people learning how to build products with PostHog. Our **Learn** content should focus on teaching humans the technical concepts, practical use cases, and value props of the PostHog platform.
-
-**What we'll ship:** 
-- Hands-on learning courses that teach end-to-end product development and data capture with PostHog
-- Interactive example apps where readers can explore real data, experiment, and learn by doing 
-- Reorganize Docs AI and Learn to make educational content easier to discover and navigate
-- New data-first content that teaches data capture and usage with PostHog platform
-
-**We'll know we're successful when:** 
-- Customer-facing teams regularly share Learn content with users and prospects
-- Developers and community members recommend our content because it's genuinely useful, even outside PostHog
-- We see organic mentions, positive feedback, and in-person praise for the quality of our technical content
-- Other PostHog teams teams re-use our content and components
-
-**Distribution ideas:**
-- Lots to draw from the content playbook: socials, book clubs with community, paid ads, blog, and emails.
+**How we distribute:** 
+- Agent instructions for specific, bespoke PostHog setups
+- More CTAs in the docs for specific, bespoke PostHog setups
 
 **Synergy:**
-- Align with <SmallTeam slug="developer-marketing" /> on products to prioritize. Create educational content that supports their upcoming marketing launches and campaigns.
+- Integration with <SmallTeam slug="growth" />'s hog CLI
+
+</details>
+
+<details>
+<summary>Learnity continues: Learn + Community</summary>
+
+**Owner**: <TeamMember name="Edwin Lim" photo /> <TeamMember name="Sarah Sanders" photo /> 
+
+**Motivation:** We're using our educational content to drive community engagement. We want a flywheel where users learn from PostHog, learn from each other, and then contribute back. Users should see the PostHog website as a trusted and credible source for discussing and learning about building products in the AI era with other people.
+
+**What we'll ship:**
+- More videos, lessons, and courses based on community feedback and requests
+- More integrations with digital community channels like forum and Discord
+- Improvements to Learn Studio, an agent-assisted tool for creating educational content  
+- Organize content and pages around product use cases
+
+**We'll know we're successful when:**
+- More traffic and engagement with educational content
+- Increase in community activity about or stemming from educational topics
+- More community signups from educational content
+
+**How we distribute:** 
+- Community discussions and coworking hours
+- Partnered creators
+
+**Synergy:**
+- Locked in with <TeamMember name="Brittany Joiner" photo />
+
+</details>
+
+## Sidequests 
+
+<details>
+<summary>Docs AEO experiments</summary>
+
+**Owner**: <TeamMember name="John Waters" photo /> <TeamMember name="Vincent Ge" photo />
+
+**Motivation:** Ship measurable, one-off AEO experiments to our docs frequently. These are tests that should help inform our ability to steer agent behavior with our technical content and docs instructions.
+
+**What we'll ship:**
+- Use-case evals: a Gauge or StuntHog eval per end goal an agent should reach, run on every release
+- Page experiments: structure, HTML hints, and error-style instructions on the pages agents actually hit, checked against the evals
+- Search: what agents get back from docs search and the MCP, measured the same way
+- Using error messages as agent instructions
+- Dynamically generated FAQs on every docs page
+- Solicit agent feedback for docs through various prompts and surveys
+
+</details>
+
+<details>
+<summary>Working in 2030</summary>
+
+**Owner**: <SmallTeam slug="wizard-and-docs" />
+
+**Motivation:** We want to work on the USS Enterprise. 
+
+**What we'll ship:**
+- A new agentic PR review system for our team 
+- A security audit system for our repos
+- A new standup system for our team
 
 </details>
