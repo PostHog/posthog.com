@@ -150,6 +150,6 @@ The benefit of the backend is that you donâ€™t have to call `reset()` when youâ€
 
 ## Next steps in group analytics
 
-This should give you a better understanding of how you need to implement frontend vs backend group analytics. From here, you can utilize your group analytics to [view groups and their properties](/manual/group-analytics#viewing-groups-and-their-properties), [analyze group insights](/manual/group-analytics#analyzing-group-insights), and [setup group feature flags](/manual/group-analytics#integrating-groups-with-feature-flags). 
+This should give you a better understanding of how you need to implement frontend vs backend group analytics. From here, you can utilize your group analytics to [view groups and their properties](/docs/product-analytics/group-analytics#view-individual-groups), [analyze group insights](/docs/product-analytics/group-analytics#analyze-insights-by-group-type), and [setup group feature flags](/docs/product-analytics/group-analytics#use-group-types-with-feature-flags). 
 
 <NewsletterForm />

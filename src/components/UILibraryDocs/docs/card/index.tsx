@@ -17,22 +17,29 @@ export const doc: ComponentDoc = {
     imports: [{ path: 'components/UI/Section', names: ['Section'] }],
     sourcePath: 'src/components/UI/Card',
     sourcePaths: ['src/components/UI/Section'],
-    apiNote:
-        'Card and Section are site components. Root, Header, and Footer accept div props. Title accepts h3 props. Description accepts p props.',
+    apiNote: 'Card and Section are site components. Card, Card.Footer, and Card.StatusBar accept div props.',
     examples: [
         {
             id: 'basic',
             title: 'Basic',
             description:
-                'Use a card for a small group of related content, such as a feature, a plan, a setting, or a stat. A header holds the title, and a footer holds the actions.',
+                'Use a card for a small group of related content, such as a feature, a plan, a setting, or a stat. Card takes a title, an icon, and a description. A Card.Footer holds the actions.',
             Component: Basic,
             source: basicSource,
+        },
+        {
+            id: 'bars',
+            title: 'Title and status bars',
+            description:
+                'Set title on Card to add a title bar. icon and meta go in that bar. The title bar and Card.StatusBar run to the card edges at every padding.',
+            Component: Bars,
+            source: barsSource,
         },
         {
             id: 'variants',
             title: 'Appearances',
             description:
-                'Use glass (the default) for most cards. Use solid when the wallpaper must not show through, such as behind dense data. Use dashed for a later or optional step, and say so in the text.',
+                'Use solid (the default) for most cards. Use glass when the wallpaper should show through. Use dashed for a later or optional step, and say so in the text.',
             Component: Variants,
             source: variantsSource,
         },
@@ -43,13 +50,6 @@ export const doc: ComponentDoc = {
                 'A card inside a card becomes an inset well, so nesting sets the level for you. Avoid a third level. Use a divider or white space instead.',
             Component: Levels,
             source: levelsSource,
-        },
-        {
-            id: 'bars',
-            title: 'Title and status bars',
-            description: 'Card.TitleBar and Card.StatusBar run to the card edges at every padding.',
-            Component: Bars,
-            source: barsSource,
         },
         {
             id: 'padding',
@@ -66,25 +66,30 @@ export const doc: ComponentDoc = {
     ],
     props: [
         {
-            component: 'Card.TitleBar',
+            component: 'Card',
             rows: [
-                { name: 'children', type: 'ReactNode', description: 'The title.' },
-                { name: 'icon', type: 'ReactNode', description: 'An icon before the title.' },
-                { name: 'meta', type: 'ReactNode', description: 'Short text on the right, in the code font.' },
-                { name: 'actions', type: 'ReactNode', description: 'Buttons on the right, after the meta text.' },
-            ],
-        },
-        {
-            component: 'Card.StatusBar',
-            rows: [{ name: 'children', type: 'ReactNode', description: 'Counts, status, or code for the footer bar.' }],
-        },
-        {
-            component: 'Card.Root',
-            rows: [
+                {
+                    name: 'title',
+                    type: 'ReactNode',
+                    description: 'Adds a title bar with this title. icon, meta, and actions go to that bar.',
+                },
+                { name: 'icon', type: 'ReactNode', description: 'An icon before the title. Needs title.' },
+                {
+                    name: 'meta',
+                    type: 'ReactNode',
+                    description: 'Short text on the right of the title bar, in the code font. Needs title.',
+                },
+                {
+                    name: 'actions',
+                    type: 'ReactNode',
+                    description: 'Buttons on the right of the title bar, after the meta text. Needs title.',
+                },
+                { name: 'description', type: 'ReactNode', description: 'Secondary text above the content.' },
+                { name: 'children', type: 'ReactNode', description: 'The content, after the description.' },
                 {
                     name: 'appearance',
                     type: "'glass' | 'solid' | 'dashed'",
-                    defaultValue: "'glass'; 'solid' inside solid cards",
+                    defaultValue: "'solid'; 'glass' inside glass cards",
                     description: 'Selects the material independently of level. A child can select its own appearance.',
                 },
                 {
@@ -98,9 +103,22 @@ export const doc: ComponentDoc = {
                     name: 'padding',
                     type: "'none' | 'sm' | 'md' | 'lg'",
                     defaultValue: "'md'",
-                    description: 'The inner padding (12, 16, or 24px) and the gap between parts (8, 12, or 16px).',
+                    description: 'The inner padding (12, 16, or 24px) and the gap between children (8, 12, or 16px).',
                 },
             ],
+        },
+        {
+            component: 'Card.TitleBar',
+            rows: [
+                { name: 'children', type: 'ReactNode', description: 'The title.' },
+                { name: 'icon', type: 'ReactNode', description: 'An icon before the title.' },
+                { name: 'meta', type: 'ReactNode', description: 'Short text on the right, in the code font.' },
+                { name: 'actions', type: 'ReactNode', description: 'Buttons on the right, after the meta text.' },
+            ],
+        },
+        {
+            component: 'Card.StatusBar',
+            rows: [{ name: 'children', type: 'ReactNode', description: 'Counts, status, or code for the footer bar.' }],
         },
         {
             component: 'Section.Root',

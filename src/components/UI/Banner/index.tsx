@@ -1,26 +1,33 @@
 import React from 'react'
 import { IconX } from '@posthog/icons'
 import { cn } from '../../../utils'
-import { IconButton } from '../Button'
-import type { IconButtonProps } from '../Button'
+import { Button } from '../Button'
+import type { ButtonProps } from '../Button'
 import { cardLevels, tintedHeaderEdge } from '../styles'
 import { wrapText } from '../truncation'
-import { colorHeader, colorIcon, colorText, resolveColor } from '../colors'
+import { colorHeader, colorIcon, colorText } from '../colors'
 import type { ColorOrStatus } from '../colors'
 import { statusIcon } from '../toneIcons'
-import { HEIGHT_CHANGE_MS, flattenFragments, motionEasing, mergeClassName, prefersReducedMotion } from '../utils'
+import {
+    HEIGHT_CHANGE_MS,
+    flattenFragments,
+    motionEasing,
+    mergeClassName,
+    prefersReducedMotion,
+    useSyncExternalStore,
+} from '../utils'
 
 export type BannerRootProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'color'> & { color?: ColorOrStatus }
-export type BannerCloseProps = Omit<IconButtonProps, 'icon' | 'onClick' | 'aria-label'> & {
+export type BannerCloseProps = Omit<ButtonProps, 'children' | 'icon' | 'onClick' | 'aria-label'> & {
     onDismiss: () => void
     'aria-label'?: string
 }
-const ColorContext = React.createContext<ColorOrStatus>('brand')
+const ColorContext = React.createContext<ColorOrStatus>('neutral')
 const InHeaderContext = React.createContext(false)
 const CollapseContext = React.createContext<(onCollapsed: () => void) => void>((onCollapsed) => onCollapsed())
 
 const Root = React.forwardRef<HTMLDivElement, BannerRootProps>(function BannerRoot(
-    { color = 'brand', children, className, ...props },
+    { color = 'neutral', children, className, ...props },
     ref
 ) {
     const parts = flattenFragments(children)
@@ -78,7 +85,7 @@ const Root = React.forwardRef<HTMLDivElement, BannerRootProps>(function BannerRo
                                     className={cn(
                                         'flex min-w-0 items-start gap-2 px-3 py-1.5',
                                         tintedHeaderEdge,
-                                        colorHeader[resolveColor(color)]
+                                        colorHeader[color]
                                     )}
                                 >
                                     {icon}
@@ -117,7 +124,7 @@ const Icon = React.forwardRef<HTMLSpanElement, React.HTMLAttributes<HTMLSpanElem
             ref={ref}
             {...props}
             aria-hidden
-            className={cn('flex h-5 shrink-0 items-center [&_svg]:size-4', colorIcon[resolveColor(color)], className)}
+            className={cn('flex h-5 shrink-0 items-center [&_svg]:size-4', colorIcon[color], className)}
         >
             {children === undefined ? <DefaultIcon /> : children}
         </span>
@@ -128,13 +135,7 @@ const Title = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivEleme
     ref
 ) {
     const color = React.useContext(ColorContext)
-    return (
-        <div
-            ref={ref}
-            {...props}
-            className={cn(wrapText, 'flex-1 font-semibold', colorText[resolveColor(color)], className)}
-        />
-    )
+    return <div ref={ref} {...props} className={cn(wrapText, 'flex-1 font-semibold', colorText[color], className)} />
 })
 const Content = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(function BannerContent(
     { className, ...props },
@@ -157,7 +158,7 @@ const Close = React.forwardRef<HTMLElement, BannerCloseProps>(function BannerClo
     const collapse = React.useContext(CollapseContext)
     const inHeader = React.useContext(InHeaderContext)
     return (
-        <IconButton
+        <Button
             appearance="flat"
             ref={ref}
             {...props}
@@ -169,4 +170,59 @@ const Close = React.forwardRef<HTMLElement, BannerCloseProps>(function BannerClo
         />
     )
 })
-export const Banner = { Root, Icon, Title, Content, Action, Close }
+export type BannerProps = Omit<BannerRootProps, 'title'> & {
+    title?: React.ReactNode
+    icon?: React.ReactNode | false
+    action?: React.ReactNode
+    onDismiss?: () => void
+    dismissKey?: string
+}
+
+const dismissalStorageKey = (dismissKey: string): string => `ui-banner-dismissed:${dismissKey}`
+
+const neverChanges = (): (() => void) => () => undefined
+
+function wasDismissed(dismissKey: string): boolean {
+    try {
+        return window.localStorage.getItem(dismissalStorageKey(dismissKey)) !== null
+    } catch {
+        return false
+    }
+}
+
+function rememberDismissal(dismissKey: string): void {
+    try {
+        window.localStorage.setItem(dismissalStorageKey(dismissKey), '1')
+    } catch {
+        return
+    }
+}
+
+const TitledBanner = React.forwardRef<HTMLDivElement, BannerProps>(function Banner(
+    { title, icon, action, onDismiss, dismissKey, children, ...props },
+    ref
+) {
+    const [closed, setClosed] = React.useState(false)
+    const dismissedBefore = useSyncExternalStore(
+        neverChanges,
+        () => dismissKey !== undefined && wasDismissed(dismissKey),
+        () => dismissKey !== undefined
+    )
+    if (closed || dismissedBefore) return null
+    const dismiss = (): void => {
+        setClosed(true)
+        if (dismissKey !== undefined) rememberDismissal(dismissKey)
+        onDismiss?.()
+    }
+    return (
+        <Root ref={ref} {...props}>
+            {icon !== false && <Icon>{icon}</Icon>}
+            {title && <Title>{title}</Title>}
+            <Content>{children}</Content>
+            {action && <Action>{action}</Action>}
+            {(onDismiss || dismissKey !== undefined) && <Close onDismiss={dismiss} />}
+        </Root>
+    )
+})
+
+export const Banner = Object.assign(TitledBanner, { Root, Icon, Title, Content, Action, Close })

@@ -17,11 +17,11 @@ You created a PostHog account and installed it on your site, but what’s next? 
 
 To get the best possible understanding of your product, you need as much data as possible. Capturing the most possible events helps you do this. PostHog makes it easy.
 
-Autocapture is enabled by default if you've installed either [the PostHog snippet](/docs/getting-started/install?tab=snippet) or [`posthog-js`](/docs/libraries/js). That means your product will send pageviews, button clicks, inputs, and more to PostHog automatically. 
+Autocapture is enabled by default if you've installed either [the PostHog snippet](/docs/libraries/js) or [`posthog-js`](/docs/libraries/js). That means your product will send pageviews, button clicks, inputs, and more to PostHog automatically. 
 
 > With either of these installed, you can also **enable session recordings** in “Project Settings”, under "Recordings.”
 
-If you are using [a different library](/docs/getting-started/install?tab=sdks) or the [API](/docs/api), you’ll need to implement event capture yourself. Luckily, our libraries make this easy, just a single call. Event capture calls look like this:
+If you are using [a different library](/docs/getting-started/install?tab=manual) or the [API](/docs/api), you’ll need to implement event capture yourself. Luckily, our libraries make this easy, just a single call. Event capture calls look like this:
 
 <MultiLanguage>
 
@@ -91,7 +91,7 @@ client.Enqueue(posthog.Capture{
 
 </MultiLanguage>
 
-To figure out which events you should capture, think about which areas have the biggest impact on your product or [north star metrics](/blog/north-star-metrics). As a minimum, we recommend capturing events such as: 
+To figure out which events you should capture, think about which areas have the biggest impact on your product or [north star metrics](/founders/north-star-metrics). As a minimum, we recommend capturing events such as: 
 
 - signups
 - logins
@@ -166,7 +166,7 @@ Experiments in PostHog help you test if changes improve your product in the ways
 
 Once created, PostHog creates feature flags for each variant (or you can run [experiments without them](/docs/experiments/running-experiments-without-feature-flags)). Once implemented and launched, PostHog will continuously analyze related event data to tell you if the changes are making a difference. At the end of the test, PostHog helps you decide if the experiment was successful and you can use feature flags to it roll out.
 
-Read more about setting up and using experiments in [our product manual](/manual/experimentation).
+Read more about setting up and using experiments in [our product manual](/docs/experiments).
 
 ## Further reading
 

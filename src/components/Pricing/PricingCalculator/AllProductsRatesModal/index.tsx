@@ -18,6 +18,7 @@ type RatesProduct = {
     startsAt?: string | number
     freeLimit?: number
     billedWith?: string
+    alwaysFree?: boolean
     freeAllocationText?: string
 }
 
@@ -83,6 +84,7 @@ export default function AllProductsRatesModal({
                                         startsAt,
                                         freeLimit,
                                         billedWith,
+                                        alwaysFree,
                                         freeAllocationText,
                                     }) => {
                                         const added = addedTypes.includes(type)
@@ -107,6 +109,8 @@ export default function AllProductsRatesModal({
                                                         <span className="text-secondary">
                                                             Billed with {billedWith.toLowerCase()}
                                                         </span>
+                                                    ) : alwaysFree ? (
+                                                        <span className="text-secondary">Free</span>
                                                     ) : unit && startsAt ? (
                                                         <span>
                                                             <span className="capitalize">{pluralizeUnit(unit, 2)}</span>{' '}
@@ -119,7 +123,7 @@ export default function AllProductsRatesModal({
                                                     )}
                                                 </td>
                                                 <td className="py-2.5 pr-4">
-                                                    {billedWith && freeAllocationText ? (
+                                                    {(billedWith || alwaysFree) && freeAllocationText ? (
                                                         <span className="text-secondary">{freeAllocationText}</span>
                                                     ) : billedWith ? (
                                                         <span className="text-secondary">—</span>

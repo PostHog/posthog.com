@@ -12,6 +12,8 @@ JS snippets enable you to easily add functionality to your site without extra co
 
 Head to the [**Web scripts** page](https://app.posthog.com/web-scripts). Here you can install official PostHog snippets by clicking **+ New Web script**.
 
+JS snippets run on your pages with the same access as your own code. Anyone who can edit web scripts in your project can change that code without a deploy. Leave `opt_in_site_apps` off on pages that handle payment details or other sensitive input. See [securely install the JavaScript SDK](/docs/libraries/js/security#pin-and-update-sdk-versions).
+
 ## Available JS snippets
 
 | Snippet | Description |

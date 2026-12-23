@@ -134,6 +134,12 @@ export const freeTierProducts: FreeTierProduct[] = [
         iconColor: 'text-blue',
     },
     {
+        name: 'Support',
+        allocation: 'Unlimited tickets and seats',
+        icon: Icons.IconSupport,
+        iconColor: 'text-blue',
+    },
+    {
         name: 'Workflows',
         allocation: '10K messages per channel',
         icon: Icons.IconDecisionTree,

@@ -219,6 +219,8 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       # "generated" draws the post title onto the featured image for the social card.
       # Absent: the featured image is the social card.
       ogImage: String
+      # Opt-out for the "About PostHog" blockquote that the blog template adds below each post.
+      hideAbout: Boolean
       sourceId: String
     }
     type TeamData {
@@ -481,23 +483,6 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       url: String
       localFile: File @link(from: "fields.localFile")
     }
-    type G2Review implements Node {
-      attributes: G2ReviewAttributes
-    }
-    type G2ReviewAttributes {
-      title: String
-      star_rating: Float
-      submitted_at: Date
-      comment_answers: G2ReviewCommentAnswers
-    }
-    type G2ReviewCommentAnswers {
-      love: G2ReviewCommentAnswer
-      hate: G2ReviewCommentAnswer
-      benefits: G2ReviewCommentAnswer
-    }
-    type G2ReviewCommentAnswer {
-      value: String
-    }
     type CloudinaryImage implements Node {
       folder: String
       secure_url: String
@@ -603,70 +588,6 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
       sync_methods: [String]
       incremental_fields: [String]
       primary_keys: [String]
-    }
-    type SdkReferences implements Node {
-      info: SdkReferencesInfo
-      referenceId: String
-      hogRef: String
-      id: String
-      categories: [String]
-      classes: [SdkReferencesClass]
-      types: [SdkReferencesType]
-      version: String
-    }
-    type SdkReferencesInfo {
-      description: String
-      id: String
-      specUrl: String
-      slugPrefix: String
-      title: String
-      version: String
-    }
-    type SdkReferencesClass {
-      description: String
-      functions: [SdkReferencesFunction]
-      id: String
-      title: String
-    }
-    type SdkReferencesFunction {
-      category: String
-      description: String
-      details: String
-      examples: [SdkReferencesFunctionExample]
-      id: String
-      params: [SdkReferencesFunctionParam]
-      path: String
-      releaseTag: String
-      showDocs: Boolean
-      returnType: SdkReferencesFunctionReturnType
-      title: String
-    }
-    type SdkReferencesFunctionExample {
-      code: String
-      name: String
-      id: String
-    }
-    type SdkReferencesFunctionParam {
-      description: String
-      isOptional: Boolean
-      name: String
-      type: String
-    }
-    type SdkReferencesFunctionReturnType {
-      id: String
-      name: String
-    }
-    type SdkReferencesType {
-      example: String
-      id: String
-      name: String
-      path: String
-      properties: [SdkReferencesTypeProperty]
-    }
-    type SdkReferencesTypeProperty {
-      description: String
-      name: String
-      type: String
     }
     type GitHubStats implements Node {
       owner: String
@@ -851,6 +772,7 @@ export const createSchemaCustomization: GatsbyNode['createSchemaCustomization'] 
         relativeDay: String!
         totals: ScaleTotals!
         logBytes: Float!
+        databaseQueries: Float!
         rowsReadSeries: [Float!]!
         queryDurations: ScaleQueryDurations!
         logOrgSizes: ScaleLogOrgSizes!

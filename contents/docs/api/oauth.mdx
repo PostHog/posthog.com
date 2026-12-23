@@ -6,7 +6,13 @@ showTitle: true
 
 import { CalloutBox } from 'components/Docs/CalloutBox'
 
-PostHog supports [OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749) for third-party applications to access PostHog on behalf of users. This page explains how to integrate with PostHog's OAuth system.
+Use [OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749) by default when your app needs to access PostHog on a user's behalf. The same flow works for new and existing users.
+
+For example, add a **Connect PostHog** button to your app. When someone clicks it, redirect them to PostHog to sign up or log in. Once they approve access, PostHog redirects them back to your app with an authorization code.
+
+Users choose how they sign in and can revoke your app's access later. You don't need to request provisioning access or create an account for them first.
+
+If your platform must create accounts without sending new users to PostHog during setup, see [who can request headless provisioning](/docs/integrate/provisioning).
 
 ## OAuth server endpoints
 
@@ -125,7 +131,9 @@ OAuth clients and MCP-style agents discover this endpoint automatically through 
 
 </CalloutBox>
 
-The scopes available through OAuth are listed in the `scopes_supported` field of the metadata document and mirror the scopes available for [personal API keys in our REST API](/docs/api). Request only the scopes your application actually needs – this is a security best practice and reduces friction for users on the authorization screen.
+Your app can request any scope on the [API scopes](/docs/api/scopes) page by name. To keep the metadata short, `scopes_supported` lists [scope groups](/docs/api/scopes#scope-groups) rather than every scope, and your app can request those too, as well as `all:read` and `all:write`.
+
+Request only the scopes your app needs. This is a security best practice, and it keeps the authorization screen short.
 
 ## Going live and getting verified
 
@@ -161,7 +169,9 @@ PostHog may remove verification if an app's scopes, branding, or behavior change
 
 ### Link your app to a PostHog organization
 
-We recommend adding a CIMD verification token to your metadata document. Create it in PostHog US under **Organization settings → CIMD verification tokens**, for an app in either region, and add it under the `com.posthog` namespace as `com.posthog.verification_token`. Linking your app to a PostHog organization raises your provisioning rate limits and surfaces the integration to that organization's admins. It is recommended but not required yet, and it doesn't affect the unverified notice on the authorization screen. See [Link your partner app to a PostHog organization](/docs/integrate/provisioning#link-your-partner-app-to-a-posthog-organization) for the full walkthrough.
+For standard OAuth apps, we recommend linking your app to a PostHog organization so its admins can see the integration. Linking is optional and doesn't remove the unverified notice.
+
+For either region, create a token in PostHog US under [**Organization settings** > **CIMD verification tokens**](https://us.posthog.com/settings/organization-cimd-verification-tokens). Add it to your metadata document as `com.posthog.verification_token`. Leave out `com.posthog.provisioning` unless you're [requesting provisioning access](/docs/integrate/provisioning#request-provisioning-access).
 
 ### Declare your scopes
 
@@ -179,6 +189,8 @@ Declare the OAuth scopes your app needs in the `com.posthog` namespace of your m
 Every scope in `scopes` is required. People who authorize your app see these scopes locked on the consent screen. Put scopes for features they can decline in `optional_scopes`. They can then authorize your app without those features.
 
 Both lists form the scope ceiling, which is the maximum set of scopes a token for your app can carry. Each scope still requires user consent. Check the scopes in the token response before using a feature that needs an optional scope.
+
+Both lists accept [scope group](/docs/api/scopes#scope-groups) names. PostHog replaces each group with the scopes it covers every time it reads your document.
 
 `optional_scopes` requires a non-empty `scopes` list. PostHog drops scopes that people can't grant to CIMD clients. If PostHog drops every entry in `scopes`, it rejects the metadata document. An `optional_scopes` list that becomes empty remains valid.
 
@@ -246,7 +258,7 @@ PostHog OAuth uses the following token prefixes:
 | Access token  | `pha_` | Short-lived token for API access             |
 | Refresh token | `phr_` | Long-lived token to obtain new access tokens |
 
-Both token types are automatically revoked if detected by [GitHub secret scanning](/docs/api#github-secret-scanning).
+Both token types are automatically revoked if detected by [GitHub secret scanning](/docs/api#github-secret-scanning). To revoke a leaked token yourself, see [revoke leaked API keys](/docs/api/leaked-api-keys).
 
 ## Further reading
 

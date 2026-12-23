@@ -18,13 +18,13 @@ Events are the bedrock of PostHog and can basically be summed up as ‘anything 
 
 When it comes to capturing events, autocapture is a great place to start. However, sooner or later, every team will want to capture events specific to their product and needs. Internally at PostHog, for example, we track _hundreds_ of such events, ranging from specific button presses to instance updates.
 
-There are two main ways to create new events, including creating them from any of [our libraries](/docs/integrate/libraries) or using [the data management suite](/manual/data-management) in your PostHog instance. However, the easiest way for many people is to use [the toolbar](/manual/toolbar). Using the toolbar enables you to create new [_actions_](/docs/data/actions), which consist of one or more events labelled in a specific way for use in PostHog. 
+There are two main ways to create new events, including creating them from any of [our libraries](/docs/integrate/libraries) or using [the data management suite](/docs/data) in your PostHog instance. However, the easiest way for many people is to use [the toolbar](/docs/toolbar). Using the toolbar enables you to create new [_actions_](/docs/data/actions), which consist of one or more events labelled in a specific way for use in PostHog. 
 
 ### Prerequisites
 To follow this tutorial you’ll need…
 
 - To have successful deployed PostHog. 
-- Have added [the PostHog snippet to your website](/docs/getting-started/install?tab=snippet) or product. 
+- Have added [the PostHog snippet to your website](/docs/libraries/js) or product. 
 
 Note that the toolbar is currently only available using [the JavaScript library](/docs/libraries/js). 
 
@@ -84,6 +84,6 @@ Next, select ‘_Select Element_’ and click the additional element you want to
 Congratulations, you just made a new calculated event using the PostHog toolbar. You can use this event in insights such as funnels, trends or paths — or you can check these tutorials for further inspiration. 
 
 - [The complete guide to event tracking](/tutorials/event-tracking-guide)
-- [How and why to build an AARRR pirate funnel in PostHog](/blog/aarrr-pirate-funnel)
+- [How and why to build an AARRR pirate funnel in PostHog](/product-engineers/aarrr-pirate-funnel)
 
 <NewsletterForm />

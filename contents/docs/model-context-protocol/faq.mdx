@@ -47,7 +47,11 @@ Yes. A single connection signs in as one account, so add a separate connection f
 
 ### Can my organization manage MCP access centrally through our IdP?
 
-Yes. If your organization has the Scale or Enterprise [platform add-on](/platform-packages), you can use [enterprise-managed authorization (ID-JAG)](/docs/model-context-protocol/enterprise-managed-authorization) to control MCP access through your identity provider (Okta, Entra ID, etc.) instead of per-user OAuth or API keys.
+Yes. If your organization has the Scale or Enterprise [platform add-on](/platform-packages), you can use [enterprise-managed authorization (ID-JAG)](/docs/model-context-protocol/enterprise-managed-authorization) to control MCP access through an identity provider that issues ID-JAGs, such as Okta, instead of per-user OAuth or API keys.
+
+### Which scopes does the MCP server ask for?
+
+The MCP server lists [scope groups](/docs/api/scopes#scope-groups), such as `group.session_replay:write`, instead of every individual scope. This keeps clients that request every listed scope under identity provider limits, such as Okta's 100 scopes per app. PostHog replaces each group with its individual scopes when it issues the token.
 
 ### Where is my data sent?
 

@@ -67,7 +67,7 @@ Nothing slows a growth team down like running and waiting for pointless experime
 
 To ensure their experiments [avoided common mistakes](/blog/ab-testing-mistakes) and followed [best practices](/docs/feature-flags/best-practices), their data scientist reviewed each experiment before launch – often pushing back on ones they thought would be too small or not yield significant insights.
 
-> **New to experiments and A/B tests?** Check out our [software engineer's guide to A/B testing](/blog/ab-testing-guide-for-engineers).
+> **New to experiments and A/B tests?** Check out our [software engineer's guide to A/B testing](/product-engineers/ab-testing-guide-for-engineers).
 
 ## 6. Successful growth teams define their values
 
@@ -113,8 +113,8 @@ Applying this in practice means reducing the scope of your changes *while still*
 
 ## Further reading
 
-- [When and how to run group-targeted A/B tests](/blog/running-group-targeted-ab-tests)
+- [When and how to run group-targeted A/B tests](/product-engineers/running-group-targeted-ab-tests)
 - [What is a growth engineer? (And why they're awesome)](/blog/what-is-a-growth-engineer)
-- [The most useful product health metrics](/blog/product-health-metrics)
+- [The most useful product health metrics](/product-engineers/product-health-metrics)
 
 <NewsletterForm />

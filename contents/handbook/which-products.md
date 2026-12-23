@@ -7,7 +7,7 @@ Providing all the tools in one is a core part of our strategy.
 
 ## Are we currently looking for new products to build?
 
-We currently feel like we have a wide spread of products that covers most of the needs for our customers and our mission. At the moment we are more interested in improving quality, scalability, and depth of our existing products, than we are in launching new product categories. Thus, the default answer for the question "should we build this as a new product?" is probably "no", but we are always interested in building new _features_.
+No, not right now. We have a wide spread of products that covers most of the needs for our customers and our mission, so at the moment we are focused on improving the quality, scalability, and depth of the products we already have. We will build new products again in the future. Until then, the answer to the question "should we build this as a new product?" is "not right now", but we are always interested in building new _features_.
 
 Many of the things that we think of as "products" would be thought of as features at other companies. This is probably worth a quick definition:
 
@@ -16,7 +16,9 @@ Many of the things that we think of as "products" would be thought of as feature
 
 If the thing you are thinking of is a feature, then go for it!
 
-If you're considering a truly new product, then you'll have to make a strong argument to your Blitzscale person, and should consider how you'll get to the quality, scalability, and depth of our existing products. You might do this through an [RFC](https://posthog.com/handbook/company/communication#requests-for-comment-rfcs) or prototype. 
+If you have an idea for a truly new product, you can still write it up in an [RFC](/handbook/company/communication#requests-for-comment-rfcs) or hack together a prototype. Talk to your Blitzscale person about it, and consider how you'll get to the quality, scalability, and depth of our existing products. Just know that we won't start building it full time until we pick up new products again.
+
+The rest of this page explains how we pick and build new products when we do build them.
 
 ## How we pick new products
 

@@ -11,16 +11,8 @@ export default function Colors(): JSX.Element {
             {colors.map((color) => (
                 <DemoRow key={color} label={color}>
                     <div className="grid w-full gap-4 @lg:grid-cols-2">
-                        <Progress.Root value={60} color={color} aria-label={`${color} progress`}>
-                            <Progress.Track>
-                                <Progress.Indicator />
-                            </Progress.Track>
-                        </Progress.Root>
-                        <Progress.Root value={null} color={color} aria-label={`${color} loading`}>
-                            <Progress.Track>
-                                <Progress.Indicator />
-                            </Progress.Track>
-                        </Progress.Root>
+                        <Progress value={60} color={color} aria-label={`${color} progress`} />
+                        <Progress color={color} aria-label={`${color} loading`} />
                     </div>
                 </DemoRow>
             ))}

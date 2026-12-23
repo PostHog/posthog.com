@@ -1,0 +1,17 @@
+/* The tape's handwritten label. Permanent Marker, Apache License 2.0 (art/PermanentMarker-LICENSE.txt). */
+@font-face {
+    font-family: 'Permanent Marker';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('./art/PermanentMarker-latin.woff2') format('woff2');
+}
+
+.learn-board-piece {
+    transition: filter 150ms ease-out;
+}
+
+.learn-board-piece:hover,
+.learn-board-piece:focus-visible {
+    filter: brightness(1.08) drop-shadow(0 0 20px rgb(255 255 255 / 0.7));
+}

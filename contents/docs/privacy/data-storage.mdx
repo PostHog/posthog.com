@@ -73,24 +73,24 @@ This allows you to enrich your events with location data or filter out bot traff
 | Referring Domain            | `$referring_domain`     | `www.google.com`           |
 | Active Feature Flags        | `$active_feature_flags` | `['beta_feature']`         |
 | Event Type                  | `$event_type`           | `click`                    |
-| UTM Source                  | `$utm_source`           | `newsletter`               |
-| UTM Medium                  | `$utm_medium`           | `email`                    |
-| UTM Campaign                | `$utm_campaign`         | `product_launch`           |
-| UTM Term                    | `$utm_term`             | `new+product`              |
-| UTM Content                 | `$utm_content`          | `logolink`                 |
-| Google Click ID             | `$gclid`                | `TeSter-123`               |
-| Google Ads Source           | `$gad_source`           | `google_ads`               |
-| Google Search Ads 360 Click | `$gclsrc`               | `dsa`                      |
-| Google DoubleClick Click ID | `$dclid`                | `testDclid123`             |
-| Google Web-to-app Measure   | `$wbraid`               | `testWbraid123`            |
-| Google App-to-web Measure   | `$gbraid`               | `testGbraid123`            |
-| Facebook Click ID           | `$fbclid`               | `testFbclid123`            |
-| Microsoft Click ID          | `$msclkid`              | `testMsclkid123`           |
-| Twitter Click ID            | `$twclid`               | `testTwclid123`            |
-| LinkedIn Ad Tracking ID     | `$la_fat_id`            | `testLaFatId123`           |
-| Mailchimp Campaign ID       | `$mc_cid`               | `testMcCid123`             |
-| Instagram Share Id          | `$igshid`               | `testIgshid123`            |
-| TikTok Click ID             | `$ttclid`               | `testTtclid123`            |
+| UTM Source                  | `utm_source`            | `newsletter`               |
+| UTM Medium                  | `utm_medium`            | `email`                    |
+| UTM Campaign                | `utm_campaign`          | `product_launch`           |
+| UTM Term                    | `utm_term`              | `new+product`              |
+| UTM Content                 | `utm_content`           | `logolink`                 |
+| Google Click ID             | `gclid`                 | `TeSter-123`               |
+| Google Ads Source           | `gad_source`            | `google_ads`               |
+| Google Search Ads 360 Click | `gclsrc`                | `dsa`                      |
+| Google DoubleClick Click ID | `dclid`                 | `testDclid123`             |
+| Google Web-to-app Measure   | `wbraid`                | `testWbraid123`            |
+| Google App-to-web Measure   | `gbraid`                | `testGbraid123`            |
+| Facebook Click ID           | `fbclid`                | `testFbclid123`            |
+| Microsoft Click ID          | `msclkid`               | `testMsclkid123`           |
+| Twitter Click ID            | `twclid`                | `testTwclid123`            |
+| LinkedIn Ad Tracking ID     | `li_fat_id`             | `testLiFatId123`           |
+| Mailchimp Campaign ID       | `mc_cid`                | `testMcCid123`             |
+| Instagram Share Id          | `igshid`                | `testIgshid123`            |
+| TikTok Click ID             | `ttclid`                | `testTtclid123`            |
 | Plugins Succeeded           | `$plugins_succeeded`    | `['GeoIP (56578)']`        |
 | Plugins Failed              | `$plugins_failed`       | `['plugin3']`              |
 | Plugins Deferred            | `$plugins_deferred`     | `['plugin4']`              |
@@ -224,7 +224,7 @@ print(response.json())
 
 </MultiLanguage>
 
-This request deletes all events of the person(s) captured before the deletion request. When `delete_recordings=true` is set, all session recordings for the person are permanently destroyed using crypto-shredding, which irreversibly deletes the encryption keys making recordings unreadable. This process cannot be undone.
+This request deletes all events of the person(s) that PostHog stored before the deletion request. When `delete_recordings=true` is set, all session recordings for the person are permanently destroyed using crypto-shredding, which irreversibly deletes the encryption keys making recordings unreadable. This process cannot be undone.
 
 #### Bulk delete response
 
@@ -318,13 +318,92 @@ Like other event deletions, the events are deleted [asynchronously](#asynchronou
 
 ### Deleting specific events
 
-To delete events that match more specific criteria, such as events from a specific date range or events with specific properties, [contact support](https://app.posthog.com/#panel=support) and include:
+To delete events that match specific criteria, such as an event name, a date range, or a property value, submit a deletion request with a [SQL query](/docs/sql) that selects them.
 
-- Your project ID
-- How to find the events, such as an event name, property filters, a date range, or a [SQL query](/docs/sql)
-- How many events you expect the deletion to match
+Organization admins and owners can submit deletion requests. If your plan includes [access control](/docs/settings/access-control), you can let other members submit them too. Give them **Editor** access to data deletions in your [project's access control settings](https://app.posthog.com/settings/project-access-control).
 
-Support can request the deletion for you, or turn on event deletion in the PostHog app for your organization. Like other event deletions, it runs [asynchronously](#asynchronous-data-deletion).
+1. Go to [**Settings** > **Project** > **Danger zone** > **Deletion requests**](https://app.posthog.com/settings/project-danger-zone#data-deletion-requests) and click **New deletion request**.
+2. Write a query that returns one column of event UUIDs. For example, this query selects pageviews from one week with a token in the URL:
+
+   ```sql
+   SELECT uuid
+   FROM events
+   WHERE event = '$pageview'
+       AND properties.$current_url LIKE '%token=%'
+       AND timestamp >= '2026-11-01'
+       AND timestamp < '2026-11-08'
+   ```
+
+3. Run the query to check the rows it returns, then click **Check matching events** to see how many events it matches.
+
+   If you get an error about `posthog.flag_evaluations`, your project stores some [feature flag calls](/docs/feature-flags/troubleshooting#where-does-posthog-store-flag-calls) in a separate table. Add this to the end of your query to leave those flag calls alone:
+
+   ```sql runInPostHog=false
+   UNION ALL
+   SELECT uuid
+   FROM posthog.flag_evaluations
+   WHERE false
+   ```
+
+   To delete matching flag calls too, replace `false` with the conditions from your query, but leave out the event name. Every row in this table is a `$feature_flag_called` event, so a condition like `event = '$pageview'` matches nothing.
+
+4. Type `delete events` to confirm, then click **Submit deletion request**.
+
+PostHog reviews each request before deleting anything. After approval, PostHog selects the matching events and deletes them in a weekly batch, which usually runs over the weekend. If your request is approved on a Friday or later, the events might not be deleted until the following weekend. You can't recover deleted events.
+
+Some things to know before you submit a request:
+
+- PostHog selects the matching events once, when it processes the request. To delete matching events that arrive later, submit a new request.
+- A request deletes events only. It doesn't delete person profiles or session recordings.
+- Each project can have up to five active requests at a time.
+
+The **Deletion requests** list shows the status of each request:
+
+| Status                  | What it means                                                       |
+| ----------------------- | ------------------------------------------------------------------- |
+| **In review**           | PostHog hasn't approved the request yet                             |
+| **Approved**            | PostHog approved the request and selects the matching events next   |
+| **Selecting events**    | PostHog is selecting the events that match your query               |
+| **Queued for deletion** | The matching events are waiting for the next weekend deletion batch |
+| **Completed**           | PostHog finished deleting the matching events                       |
+| **Failed**              | The request failed. Contact support to retry it                     |
+
+If you can't write a query for the events you want to delete, or a request fails, [contact support](https://app.posthog.com/#panel=support). Include your project ID, how to find the events, and how many events you expect to match.
+
+### Events that arrive after a deletion
+
+A deletion only covers events PostHog has already stored. Deleting a person covers the events stored when you make the request. A [deletion of specific events](#deleting-specific-events) covers the events stored when PostHog processes it. Neither removes events that arrive later, such as:
+
+- New events for the same distinct ID
+- Events captured earlier but sent late, for example events queued on a mobile device while it was offline, or events you import
+
+Stop sending the events first, then delete the person or request the event deletion. If more events arrive afterwards, [delete those specific events](#deleting-specific-events), even if you deleted the person the first time.
+
+### Removing properties from events
+
+There's no tool to remove a single property from events that are already stored. Instead, you can:
+
+- **Delete the events** that contain it. See [deleting specific events](#deleting-specific-events).
+- **Delete the events and import a cleaned copy**, if you need to keep the rest of the event data. [Contact support](https://app.posthog.com/#panel=support) before you start. You can't recover deleted events, and any event that your deletion query matches but your export missed is lost.
+
+If you import a cleaned copy:
+
+- Remove the property everywhere it's stored. Copies can also be inside `$set` and `$set_once`, and on the [person profile](/docs/product-analytics/person-properties#how-to-remove-person-properties), sometimes with an `$initial_` prefix. If the property stays on the profile, PostHog adds it back to the person properties of the events you import.
+- Wait until the deletion is complete before you import. If you import sooner, the deletion can remove your cleaned copy too.
+- Use the [batch capture API](/docs/api/capture#batch-events) with `historical_migration` set to `true`. Keep each event's original `timestamp` and `distinct_id`, but leave out the original `uuid`, so PostHog creates a new one. Otherwise, a later deletion might skip the event.
+
+If the data isn't sensitive, you can also replace events by sending them again with the same `uuid` and `timestamp`. See [event deduplication](/docs/data/events#event-deduplication). Don't use this to remove sensitive data, because PostHog doesn't guarantee that the original copies are removed.
+
+Events you import or send again go through ingestion, the same as new events:
+
+- **Recent events are billed again.** Product analytics events sent with `historical_migration` set to `true` aren't billed if they're at least 48 hours old when you import them. Newer events are billed as new events.
+- **`$set` and `$set_once` properties are applied again.** `$set` can overwrite current person properties with older values, and `$set_once` can add back properties you removed. Remove both from your copy unless you want to apply them again. Events like `$identify` and `$create_alias` also link distinct IDs again.
+- **Person properties on the events are taken from the person as it is now**, not as it was when the events were first captured.
+- **Your data pipelines run on them again.** [Transformations](/docs/data-pipelines/transformations) change them again, [destinations](/docs/data-pipelines/destinations) can send them to other tools again, and [batch exports](/docs/data-pipelines/batch-exports) can export them again. Pause or filter these if you don't want the events processed twice.
+
+Person properties copied onto events stay on those events after you change or remove them on the person profile. To remove them from events, use one of the options above, after you change the person profile.
+
+To stop collecting a property, remove it before it's stored. See [processing data before storage](#processing-data-before-storage).
 
 ### What deleting a person doesn't remove
 
@@ -345,7 +424,7 @@ Deleted events also stay in [backups](#backups) for about two weeks.
 
 ### Asynchronous data deletion
 
-While most data in PostHog is deleted instantly, event data is not. Instead, event data is cleared asynchronously during non-peak usage times (weekends on PostHog Cloud). The request cutoff time for each batch deletion is two days before the batch runs. Deletion requests that miss the cutoff time will be included in the batch after next.
+While most data in PostHog is deleted instantly, event data is not. Instead, event data is cleared asynchronously during non-peak usage times (weekends on PostHog Cloud). For person deletions, the request cutoff time for each batch deletion is two days before the batch runs. Deletion requests that miss the cutoff time will be included in the batch after next.
 
 This is done because data deletion in our warehouse is expensive and it can impact performance for other users.
 

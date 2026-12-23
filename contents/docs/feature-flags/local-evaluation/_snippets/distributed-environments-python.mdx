@@ -46,10 +46,15 @@ When the SDK fetches flag definitions from the API, it passes a `FlagDefinitionC
 
 ```python
 class FlagDefinitionCacheData(TypedDict):
-    flags: List[Dict[str, Any]]           # Feature flag definitions
-    group_type_mapping: Dict[str, str]    # Group type index to name mapping
-    cohorts: Dict[str, Any]               # Cohort definitions for local evaluation
+    flags: List[Dict[str, Any]]                   # Feature flag definitions
+    group_type_mapping: Dict[str, str]            # Group type index to name mapping
+    cohorts: Dict[str, Any]                       # Cohort definitions for local evaluation
+    minimal_flag_called_events: NotRequired[bool] # Whether to send minimal $feature_flag_called events
+    property_matching_version: NotRequired[int]   # Property matching rules the definitions use
+    timezone: NotRequired[str]                    # The project's timezone
 ```
+
+Store the whole dictionary and return it unchanged from `get_flag_definitions()`. Don't rebuild it from a subset of fields. If `property_matching_version` is dropped, instances that read the cache fall back to legacy property matching and can evaluate some flags differently.
 
 ### Method details
 
@@ -61,6 +66,8 @@ class FlagDefinitionCacheData(TypedDict):
 | `shutdown()` | Release locks, close connections, clean up resources. | `None`; async implementations return `None` after being awaited |
 
 > **Note:** It is safe for cache provider implementations to raise exceptions. The SDK catches provider exceptions and continues without re-raising them: `should_fetch_flag_definitions()` falls back to fetching, `get_flag_definitions()` falls back to the API, and `on_flag_definitions_received()` or `shutdown()` failures do not stop flag evaluation or shutdown.
+
+The Python SDK requires `secret_key` to use a cache provider. Instances without a key don't load definitions from the cache.
 
 ## Using your cache provider
 

@@ -32,7 +32,7 @@ Here is a overview that shows which of our PMs currently works with which team:
 -   <SmallTeam slug="data-modeling" />
 -   <SmallTeam slug="data-tools" />
 -   <SmallTeam slug="warehouse" />
--   <SmallTeam slug="warehouse-sources" />
+-   <SmallTeam slug="warehouse-pipelines" />
 
 </fieldset>
 
@@ -48,19 +48,8 @@ Here is a overview that shows which of our PMs currently works with which team:
 
 -   <SmallTeam slug="error-tracking" />
 -   <SmallTeam slug="replay" />
--   <SmallTeam slug="surveys" />
 -   <SmallTeam slug="website" />
 - Cross-product growth reviews
-
-
-</fieldset>
-
-<fieldset>
-<legend className="bg-transparent"><TeamMember name="Abe Basu" photo /></legend>
-
--   <SmallTeam slug="batch-exports" />
--   <SmallTeam slug="apm" />
--   <SmallTeam slug="workflows" />
 
 
 </fieldset>
@@ -69,7 +58,6 @@ Here is a overview that shows which of our PMs currently works with which team:
 <legend className="bg-transparent"><TeamMember name="Mike Warren" photo /></legend>
 
 -   <SmallTeam slug="query-performance" />
--   <SmallTeam slug="mcp-analytics" />
 -   <SmallTeam slug="analytics" />
 -   <SmallTeam slug="dashboards-and-charts" />
 
@@ -80,7 +68,7 @@ Here is a overview that shows which of our PMs currently works with which team:
 <legend className="bg-transparent"><TeamMember name="Marco Gancitano" photo /></legend>
 
 -   <SmallTeam slug="ai-observability" />
--   <SmallTeam slug="ai-gateway" />
+-   <SmallTeam slug="mcp-analytics" />
 
 
 </fieldset>
@@ -88,16 +76,19 @@ Here is a overview that shows which of our PMs currently works with which team:
 <fieldset>
 <legend className="bg-transparent"><TeamMember name="Ruby Childs" photo /></legend>
 
+-   <SmallTeam slug="conversations" />
 -   <SmallTeam slug="experiments" />
 -   <SmallTeam slug="feature-flags" />
 -   <SmallTeam slug="surfaces" />
+-   <SmallTeam slug="workflows" />
 
 </fieldset>
 
 <fieldset>
 <legend className="bg-transparent">Product teams with no PM currently</legend>
 
--   <SmallTeam slug="conversations" />
+-   <SmallTeam slug="batch-exports" />
+-   <SmallTeam slug="apm" />
 
 </fieldset>
 
@@ -112,20 +103,3 @@ The [quarterly per-product planning](/handbook/company/goal-setting) typically h
 To keep track of their projects across teams, PMs should track their personal quarterly goals transparently somewhere, for example in the [public PostHog Meta repo](https://github.com/PostHog/meta).
 
 As the PM team, we are usually also pursuing a couple of side projects each quarter with the goal of leveling up how we do Product at PostHog.
-
-In Q2 2026, we are working on the following themes:
-
-- Ensure our metrics definitions are mature enough for our scale (e.g. inconsistencies in activation & product intent) -> Annika
-    - Investigate ways to make updates to activation definitions sustainable & consistent -> Mike
-- Figure out information flows between product, growth and marketing, so that we get the right exposure for new and mature products -> Abe
-- Make sure our products & tracking are set up for a agent-first world
-    - Tracking human vs agent actions, and defining success for each -> every PM
-    - Make sure each product has use cases and a “reason for being” in an agent-first world -> every product team
-- Think about ideas how to fix the “accountability gap” in growth reviews -> Cory
-    - From product teams, expect more accountability
-    - From PMs, get growth reviews done early in the month
-
-“Business-as-usual” themes:
-
-- Make sure we standardise best practices & share knowledge as a group of 5 (soon to be 7) without central leadership, and without adding bureaucracy & friction
-- Use our PM brownbags to share how we use AI to be more effective

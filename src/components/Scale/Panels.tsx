@@ -3,7 +3,7 @@ import { IconArrowRight } from '@posthog/icons'
 import Link from 'components/Link'
 import { LineChart } from 'components/UI/Chart'
 import { Skeleton } from 'components/UI/Skeleton'
-import { IconButton } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Badge } from 'components/UI/Badge'
 import { Card } from 'components/UI/Card'
 import type { ColorName } from 'components/UI/colors'
@@ -197,7 +197,7 @@ function LatencyPanel({
         <div className="flex h-full flex-col gap-4">
             <PanelHeader title={title}>{children}</PanelHeader>
             <LineChart
-                className="min-h-56 flex-1 [--data-color-1:var(--scale-accent)] [--data-color-2:var(--scale-accent-2)]"
+                className="h-auto min-h-56 flex-1 [--data-color-1:var(--scale-accent)] [--data-color-2:var(--scale-accent-2)]"
                 labels={labels}
                 series={[
                     { key: 'median', label: `Median (${unit})`, data: median },
@@ -528,14 +528,17 @@ export default function Panels({
     next,
     swapClass,
     onNext,
+    dayInHeading = false,
 }: {
     shown: LineKey
     next: LineKey
     swapClass: string
     onNext: () => void
+    /** Start each narrow-layout heading with the day ("Yesterday, we…") when nothing above it names the day. */
+    dayInHeading?: boolean
 }): JSX.Element {
     const data = useScaleData()
-    const { totals } = data
+    const { totals, relativeDay } = data
     const { headingRef, stacked } = useStackedLayout()
     const tabpanel = stacked ? {} : { role: 'tabpanel', 'aria-labelledby': tabId(shown), tabIndex: 0 }
     const position = panelEntries.findIndex(([key]) => key === shown) + 1
@@ -559,7 +562,7 @@ export default function Panels({
                             className={`flex flex-col gap-1 pr-12 @3xl:hidden ${swap}`}
                         >
                             <h2 className="m-0 text-xl font-bold leading-snug">
-                                We {lineByKey[key].verb}{' '}
+                                {dayInHeading ? `${relativeDay}, we` : 'We'} {lineByKey[key].verb}{' '}
                                 <Emphasis>
                                     {formatCount(totals[key])} {lineByKey[key].noun}
                                 </Emphasis>
@@ -577,7 +580,7 @@ export default function Panels({
                 )
             })}
             <div className="absolute right-0 top-0 @3xl:hidden">
-                <IconButton
+                <Button
                     type="button"
                     icon={<IconArrowRight />}
                     aria-label={`Next: ${lineByKey[next].item}`}

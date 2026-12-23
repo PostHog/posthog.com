@@ -14,22 +14,16 @@ export default function Surfaces(): JSX.Element {
         <DemoRows>
             {appearances.map(({ appearance, label }) => (
                 <DemoRow key={appearance} label={label}>
-                    <Menubar.Root appearance={appearance} aria-label={`${appearance} insight commands`}>
-                        <Menu.Root>
-                            <Menubar.Trigger>Insight</Menubar.Trigger>
-                            <Menu.Popup>
-                                <Menu.Item>Save insight</Menu.Item>
-                                <Menu.Separator />
-                                <Menu.Item>Export results</Menu.Item>
-                            </Menu.Popup>
-                        </Menu.Root>
-                        <Menu.Root>
-                            <Menubar.Trigger>View</Menubar.Trigger>
-                            <Menu.Popup>
-                                <Menu.Item>Show dashboard</Menu.Item>
-                            </Menu.Popup>
-                        </Menu.Root>
-                    </Menubar.Root>
+                    <Menubar appearance={appearance} aria-label={`${appearance} insight commands`}>
+                        <Menubar.Menu label="Insight">
+                            <Menu.Item>Save insight</Menu.Item>
+                            <Menu.Separator />
+                            <Menu.Item>Export results</Menu.Item>
+                        </Menubar.Menu>
+                        <Menubar.Menu label="View">
+                            <Menu.Item>Show dashboard</Menu.Item>
+                        </Menubar.Menu>
+                    </Menubar>
                 </DemoRow>
             ))}
         </DemoRows>

@@ -44,7 +44,7 @@ Churn is a metric we associate closely with customer satisfaction but alone it i
 
 Your users are constantly providing feedback through their actions; which features they interact with, how they scroll, where their mouse hovers. By interpreting those actions, you’ll better understand what keeps them on your platform and be able to build more of what they need and love.
 
-Product engagement also makes a great [North Star Metric](https://posthog.com/blog/north-star-metrics), as it’s usually a reliable forecast for retention and can provide a strong foundation for product development.
+Product engagement also makes a great [North Star Metric](https://posthog.com/founders/north-star-metrics), as it’s usually a reliable forecast for retention and can provide a strong foundation for product development.
 
 ## What are product engagement metrics?
 The engagement metrics you need to track will depend on what your business looks like and what your product is.
@@ -95,7 +95,7 @@ Each new feature presents an opportunity for additional customer value. Low adop
 
 If users are paying for features they don’t use then it lowers the perceived value, so it’s essential to keep an eye on what isn’t working and rollback where necessary. That’s why PostHog offers tools like [feature flags](/docs/feature-flags/tutorials), which help you to incrementally roll out new features and key an eye on adoption progress. If something isn’t working, you can roll it back instantly. 
 
-[Flagging the use of specific features as a key event](/docs/user-guides/events) per user type will also help you to track adoption.whether you’re successfully reaching the users they were intended for.
+[Flagging the use of specific features as a key event](/docs/data/events) per user type will also help you to track adoption.whether you’re successfully reaching the users they were intended for.
 
 By comparing the values of these metrics against each other you can begin to get an idea of where you’re winning on product engagement, and where you might be losing out. 
 
@@ -104,17 +104,17 @@ By comparing the values of these metrics against each other you can begin to get
 ## What tools are good for tracking product engagement?
 Naturally, we think PostHog is the best tool for tracking product engagement. 
 
-This is because, in addition to tracking the metrics above, PostHog enables you to understand their context through tools such as  [Session Recording](/docs/user-guides/sessions), [Heatmaps](/docs/user-guides/toolbar#inspecting-elements), [Cohorts](/docs/user-guides/cohorts) and [Correlation analysis](/docs/user-guides/correlation). You can also [create dashboards](/templates) to monitor engagement continuously.
+This is because, in addition to tracking the metrics above, PostHog enables you to understand their context through tools such as  [Session Recording](/docs/session-replay), [Heatmaps](/docs/toolbar/heatmaps), [Cohorts](/docs/data/cohorts) and [Correlation analysis](/docs/product-analytics/funnels#find-what-drives-conversion). You can also [create dashboards](/templates) to monitor engagement continuously.
 
 Paying attention to engagement and building more of what your customers love is a sure way to turn them from regular users into fans and advocates. Stay on top of your user engagement, listen and respond, and you’ll turn casual customers into product champions.
 
 ## Further reading
 
-- [Finding your North Star metric and why it matters](/blog/north-star-metrics): Successful products need actionable metrics. Here's how to find them.
+- [Finding your North Star metric and why it matters](/founders/north-star-metrics): Successful products need actionable metrics. Here's how to find them.
 
 - [What is user segmentation?](/blog/how-to-do-user-segmentation): A quick guide to user segmentation and how to apply it to your business
 
-- [B2B Product Metrics 101:](/blog/b2b-saas-product-metrics): Everything you need to know about metrics for B2B SaaS products
+- [B2B Product Metrics 101:](/product-engineers/b2b-saas-product-metrics): Everything you need to know about metrics for B2B SaaS products
 
 <NewsletterForm />
 

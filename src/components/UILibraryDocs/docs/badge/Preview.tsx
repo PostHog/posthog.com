@@ -5,7 +5,7 @@ export default function BadgePreview(): JSX.Element {
     return (
         <div className="flex flex-wrap items-center gap-2">
             <Badge
-                href="/docs/feature-flags"
+                to="/docs/feature-flags"
                 color="blue"
                 preview={
                     <>

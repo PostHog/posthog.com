@@ -83,6 +83,8 @@ Once updated, we could get on with the work developing platform-specific proof-o
 
 ### 2. Performance
 
+> **Updated December 9, 2026:** Version 4.0 of `posthog-android` and `posthog-ios` removes wireframe mode. Mobile replay now records masked screenshots on all platforms. See the [mobile session replay docs](/docs/session-replay/mobile) for details.
+
 Not slowing down people's apps was core to our mission with session replay. 
 
 To do this, we initially focused on capturing wireframes instead of screenshots. Using wireframes enabled us to have better control over what and how we captured recordings. We could optimize performance-intensive components like images and animations.

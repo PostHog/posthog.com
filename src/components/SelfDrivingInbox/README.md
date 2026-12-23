@@ -42,21 +42,19 @@ takes name and description as separate form fields.
 ### When PostHog already ships this scout as a template
 
 Set `appTemplate: <key>` in the guide's `index.mdx` and **write no `SKILL.md` at all**. Keys are the
-template keys in the monorepo's `aiObservabilityScoutTemplates.ts` – today `daily-digest`,
-`costly-users`, `error-patterns`.
+ones in `SCOUT_SKILLS` in `gatsby/utils/fetchScoutSkills.ts` – today `daily-digest`, `costly-users`,
+`error-patterns`.
 
 Two things follow from that one line:
 
-- **Both CTAs point at that template in the app**
-  (`/ai-observability/self-driving#template=<key>`) instead of encoding a `SKILL.md` into a
-  `#createScout=` link. That matters because **the `#createScout=` payload is prefill-only: it
-  carries name, description, and body, and deliberately no config**. A scout created from the
-  encoded link gets the default schedule and none of the template's tags, so it never appears on
-  the AI observability tab the guide just taught. The app's own copy carries both.
-- **The scout file is fetched from the monorepo at build time**, by
-  `gatsby/utils/fetchScoutSkills.ts` (same shape as `fetchMCPTools.ts`: raw from `refs/heads/master`,
-  15s timeout, written to a gitignored `src/data/scout-skills.json`). The monorepo file at
-  `products/ai_observability/backend/scouts/<name>.md` is the only copy – the app imports it too.
+- **The build fetches the scout file from the monorepo.** Like the MCP tools, it uses
+  `GATSBY_POSTHOG_BRANCH` and defaults to `master`. `gatsby/utils/fetchScoutSkills.ts` uses a
+  15-second timeout and writes to the gitignored `src/data/scout-skills.json`. The monorepo file at
+  `products/ai_observability/backend/scouts/<name>.md` is the only copy.
+- **Both CTAs encode that file with its template settings.** The `#createScout=` link carries the
+  name, description and body like any guide's, plus a `config` with the schedule the app's template
+  used (daily at 9 a.m., writing to the inbox) and the file's `scout-tags`. A guide with its own
+  `SKILL.md` sends no `config`, so its scout gets the app's defaults.
 
 This is what stops a guide describing a scout the button doesn't create. Hand-writing a second copy
 here was tried and drifted within one sitting: different headings, a dropped section, and invented
@@ -231,7 +229,7 @@ and does not propose it again.
 | `ReportCard.tsx` | The report body. `variant: 'preview' \| 'page'` |
 | `ScoutFile.tsx` | The SKILL.md, shown verbatim as a code block |
 | `EnableScout.tsx` | The "add this scout" CTA, plus the book's pinned bottom bar |
-| `scoutDeepLink.ts` | Builds the CTA target: a `#createScout=` deep link, or an `appTemplate` link |
+| `scoutDeepLink.ts` | Builds the CTA target: a `#createScout=` deep link, with the template's config for an `appTemplate` guide |
 | `sources.ts` | Product-source metadata: icons, color tokens, install and docs links |
 | _(terms moved)_ | `<Term>` and its definitions now live in `components/Learn/PocketGuides/terms.tsx` – the vocabulary spans every volume, not just self-driving |
 | `FromOurInbox.tsx` | `useInboxExamples()` and the read-only inbox on `/docs/self-driving/from-our-inbox` |

@@ -175,7 +175,7 @@ export const cdp = {
                 'Get your source data into PostHog, then analyze it alongside your product data to unlock new insights and discover new user behaviors.',
         },
         {
-            slug: 'data-warehouse',
+            slug: 'warehouse',
             description:
                 'Build a data warehouse in PostHog and then pull in data from all your platforms to one place where it can be easily interrogated.',
         },

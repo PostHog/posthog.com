@@ -144,9 +144,9 @@ Due to the very high volume of network requests that some tools can make (for ex
 
 PostHog has to wrap `fetch` and `xhr` in order to capture network requests. If your application makes network requests before PostHog has had a chance to wrap them, then PostHog will not capture all information about the request.
 
-### PostHog truncated the request or response body
+### Request or response body too large to record
 
-In order to maintain service levels we truncate all request and response bodies at 1MB
+To maintain service levels, PostHog does not record request or response bodies larger than 1,000,000 bytes (about 1 MB). Rather than truncating the payload, the SDK replaces the body with a placeholder message (`[SessionReplay] Body too large to record (> 1000000 bytes)` or `[SessionRecording] Request/Response body too large to record (<N> bytes)`).
 
 ### A network request says it was redacted
 

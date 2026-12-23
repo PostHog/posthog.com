@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import type { annotate } from 'rough-notation'
 import { colorHighlight, colorStroke } from '../colors'
-import type { ColorName } from '../colors'
+import type { ColorOrStatus } from '../colors'
 import { usePrefersReducedMotion } from '../utils'
 
 export type AnnotationType = 'underline' | 'box' | 'circle' | 'highlight' | 'strike-through' | 'crossed-off' | 'bracket'
@@ -9,7 +9,7 @@ export type AnnotationType = 'underline' | 'box' | 'circle' | 'highlight' | 'str
 export interface RoughAnnotationProps {
     children: React.ReactNode
     type: AnnotationType
-    color?: ColorName
+    color?: ColorOrStatus
     strokeWidth?: number
     animationDuration?: number
     padding?: number | [number, number] | [number, number, number, number]

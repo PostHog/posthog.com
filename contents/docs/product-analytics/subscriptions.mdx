@@ -241,6 +241,26 @@ The analysis window is timezone-aware and uses your [project timezone](/docs/dat
 
 For period-over-period comparisons (like week-over-week trends), the AI automatically compares against the equivalent previous period based on your window selection.
 
+### Use a fixed report template
+
+If your prompt includes the exact lines you want back, with gaps for values, PostHog turns that layout into a template on the first delivery. Every delivery fills the gaps with query results and keeps the layout exactly as written – no added headings, bullets, or restyling.
+
+```
+Send this every Monday, filled in. Show the conversion rate with two decimal places.
+
+Signups this week: {signups}
+Paid conversion rate: {conversion_rate}%
+Top referrer: {top_referrer}
+```
+
+When writing a template:
+
+- Write a gap as `{name}`, `<name>`, `[N]`, `___`, or `XX`.
+- Write each templated line exactly as it should appear, with one number, date, or name per gap.
+- State how many decimal places a number needs, because trailing zeros are otherwise dropped. Numbers get thousands separators.
+- Don't ask for anything else in the output. A summary, commentary, or a gap that asks for prose (like "one line on what changed") means the AI writes the whole report instead.
+- If a template can't be filled, for example because a query returns several rows instead of one, the AI writes the report for that delivery. When the failure would repeat, later deliveries keep using the AI until you edit the prompt.
+
 ## Next delivery date
 
 Each subscription displays its next scheduled delivery date, so you can see exactly when the next report is sent. This date updates automatically after each delivery.

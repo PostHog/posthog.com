@@ -28,7 +28,7 @@ In this guide, we'll take a closer look at some of the best Rollbar alternatives
 
 ### 1. PostHog
 
-PostHog is a developer platform that goes far beyond just [error tracking](/error-tracking). It combines [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [A/B testing](/experiments), [LLM observability](/ai-observability), [surveys](/surveys), and more, giving developers visibility into what went wrong and why.
+PostHog is your product's context layer, and it goes far beyond just [error tracking](/error-tracking). It combines [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [A/B testing](/experiments), [LLM observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), and more, giving developers visibility into what went wrong and why.
 
 Instead of showing only stack traces, PostHog links errors to real user sessions. You can replay the exact actions that caused the issue, see what users did before the crash, and trace frontend behavior back to backend exceptions.
 
@@ -175,7 +175,7 @@ LogRocket doesn't cover backend or server-side error tracking, so you'll still n
 
 * LogRocket emphasizes frontend debugging with visual replays; Rollbar focuses on backend error tracking.  
 * LogRocket captures user interactions, network calls, and console logs; Rollbar tracks server exceptions.  
-* LogRocket's pricing is usage-based but not fully transparent; Rollbar provides tiered plans.
+* LogRocket's pricing is usage-based, and it only publishes prices for annual plans; Rollbar provides tiered plans.
 
 </details>
 
@@ -366,7 +366,7 @@ Airbrake lacks features like session replay or performance monitoring, but its s
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [error tracking](/error-tracking), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 

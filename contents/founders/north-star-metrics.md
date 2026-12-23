@@ -32,7 +32,7 @@ This article explores the different types of North Star metrics using examples f
 > - Set 14, 2022: Added how to subscribe to insights and dashboards
 
 ## What is a North Star metric?
-In its simplest form, a North Star is a metric which provides a singular focus for a company or product's growth and success. Every department should understand it and how they influence it – either directly or indirectly. It's something you should monitor regularly - perhaps by [adding it to a PostHog dashboard](/docs/user-guides/dashboards), for example. 
+In its simplest form, a North Star is a metric which provides a singular focus for a company or product's growth and success. Every department should understand it and how they influence it – either directly or indirectly. It's something you should monitor regularly - perhaps by [adding it to a PostHog dashboard](/docs/product-analytics/dashboards), for example. 
 
 North Star metrics can and should change over time. What makes sense for an early-stage start-up won't be the same for an established business, so it's a metric that should be interrogated frequently to ensure it's still the right one for you. North Star metrics are also a way to [measure product-market fit](/founders/measure-product-market-fit).
 
@@ -95,8 +95,8 @@ That's why we've chosen a user experience North Star metric: Discoveries.
 
 We define Discoveries as:
 
- 1. **Analyzing any insight** (e.g. [trends](/docs/user-guides/trends), [funnels](/docs/user-guides/funnels), [paths](/docs/user-guides/paths), and [lifecycle](/docs/user-guides/lifecycle) for 10 seconds or more
- 2. **Analyzing a [session recording](/docs/user-guides/recordings)** for 10 seconds or more.
+ 1. **Analyzing any insight** (e.g. [trends](/docs/product-analytics/trends/overview), [funnels](/docs/product-analytics/funnels), [paths](/docs/product-analytics/paths), and [lifecycle](/docs/product-analytics/lifecycle) for 10 seconds or more
+ 2. **Analyzing a [session recording](/docs/session-replay/installation)** for 10 seconds or more.
 
 ### Why did we choose a user experience metric?
 
@@ -112,7 +112,7 @@ We feel retaining users is the first step on the path to profitability and a met
 
 Needless to say, a developer platform like PostHog is essential for tracking any North Star metric. Tools like Google Analytics simply don't offer the [depth of insight needed](/customers/mention-me), which also rules out popular privacy-first alternatives like [Plausible](/compare/posthog-vs-plausible), [Fathom](/compare/best-fathom-alternatives), and Umami.
 
-**If you're already using PostHog**, we recommend creating a dashboard featuring your chosen North Star metric (plus other [key product metrics](/blog/b2b-saas-product-metrics)) and adding it to your PostHog project homepage. This ensures you and your team can keep an eye on progress each time you login. Better still, you can have regular updates on any insight or dashboard delivered to a Slack group on any schedule you choose – subscriptions are accessible via the '...' menu. Read our [product manual](/using-posthog) for guidance on the different types of insights you can create.
+**If you're already using PostHog**, we recommend creating a dashboard featuring your chosen North Star metric (plus other [key product metrics](/product-engineers/b2b-saas-product-metrics)) and adding it to your PostHog project homepage. This ensures you and your team can keep an eye on progress each time you login. Better still, you can have regular updates on any insight or dashboard delivered to a Slack group on any schedule you choose – subscriptions are accessible via the '...' menu. Read our [product manual](/using-posthog) for guidance on the different types of insights you can create.
 
 **If you're not a PostHog user**, we recommend silently contemplating the consequences of this grievous error, and then reading our [product detail pages](/product) or [sign up for PostHog Cloud](/signup). If you have questions, [book a demo](/demo) with our customer success team.
 
@@ -120,7 +120,7 @@ Needless to say, a developer platform like PostHog is essential for tracking any
 
 - [How to achieve B2B product market fit](/founders/product-market-fit-game): How to approach finding market fit for a B2B product
 
-- [Introduction to SaaS product metrics](/blog/b2b-saas-product-metrics): A guide to common B2B product metrics and how to measure them
+- [Introduction to SaaS product metrics](/product-engineers/b2b-saas-product-metrics): A guide to common B2B product metrics and how to measure them
 
 - [How to measure product engagement](/blog/how-to-measure-product-engagement): How to define engagement for your platform, and how to use analytics tools to measure and build on the results
 

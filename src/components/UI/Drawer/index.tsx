@@ -1,6 +1,7 @@
 import React from 'react'
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer'
 import { cn } from '../../../utils'
+import { asButton } from '../Button'
 import { Dialog, scrollBodyRoot, scrollBodyViewport } from '../Dialog'
 import { ScrollArea } from '../ScrollArea'
 import { dialogBackdrop, dialogSurface, overlayLayer } from '../styles'
@@ -93,21 +94,59 @@ const Content = React.forwardRef<HTMLDivElement, DrawerContentProps>(function Dr
     )
 })
 
-export const Drawer = {
+const Trigger = asButton<BaseDrawer.Trigger.Props>(BaseDrawer.Trigger, 'DrawerTrigger')
+
+const Close = asButton<BaseDrawer.Close.Props>(BaseDrawer.Close, 'DrawerClose')
+
+export type DrawerProps = Omit<BaseDrawer.Root.Props, 'children'> & {
+    trigger?: React.ReactElement
+    title: React.ReactNode
+    description?: React.ReactNode
+    footer?: React.ReactNode
+    className?: string
+    children?: React.ReactNode
+}
+
+function TitledDrawer({
+    trigger,
+    title,
+    description,
+    footer,
+    className,
+    children,
+    ...props
+}: DrawerProps): JSX.Element {
+    return (
+        <Root {...props}>
+            {trigger && <BaseDrawer.Trigger render={trigger} />}
+            <Popup className={className}>
+                <Dialog.Header>{title}</Dialog.Header>
+                <Content className="flex flex-col gap-3">
+                    {description && <Dialog.Description>{description}</Dialog.Description>}
+                    {children}
+                </Content>
+                {footer && <Dialog.Footer>{footer}</Dialog.Footer>}
+            </Popup>
+        </Root>
+    )
+}
+
+export const Drawer = Object.assign(TitledDrawer, {
     Provider: BaseDrawer.Provider,
     IndentBackground: BaseDrawer.IndentBackground,
     Indent: BaseDrawer.Indent,
     Root,
-    Trigger: BaseDrawer.Trigger,
+    Trigger,
     SwipeArea: BaseDrawer.SwipeArea,
     Popup,
+    Body: Content,
     Content,
     Header: Dialog.Header,
     Footer: Dialog.Footer,
     Title: Dialog.Title,
     Description: Dialog.Description,
-    Close: BaseDrawer.Close,
+    Close,
     VirtualKeyboardProvider: BaseDrawer.VirtualKeyboardProvider,
     createHandle: BaseDrawer.createHandle,
     Handle: BaseDrawer.Handle,
-}
+})

@@ -125,6 +125,17 @@ with posthog.start_span(
 
 </MultiLanguage>
 
+## Open the spans from an AI trace
+
+Once the trace IDs match, an AI trace in [AI Observability](/docs/ai-observability/traces) shows an **Open distributed trace** button when Distributed tracing has spans with the same trace ID:
+
+- **In the trace header.** The button appears when the trace's `$ai_trace_id` matches a trace in Distributed tracing. It also appears when `$trace_id` on one of the trace's events matches.
+- **On a step.** Select a step. The button appears when that step's event has a `$trace_id` that matches a trace in Distributed tracing. It opens the trace on the span in `$span_id`.
+
+PostHog doesn't add `$trace_id` and `$span_id` to LLM events for you. To get the button on each step, send them as event properties: the 32-character trace ID and the 16-character span ID of the span around the LLM call. With the Python SDK (version 7.44.0 and later), you can set `capture_trace_context=True` on the client instead. It adds both IDs from the active OpenTelemetry span. Without these properties, only the header button appears. This includes every LLM event sent through OpenTelemetry.
+
+The button only appears while Distributed tracing has spans for the trace. Spans stay for 14 days by default. You also need view access to Distributed tracing. Without it, the button doesn't appear, even when the spans exist.
+
 ## Query both products together
 
 Spans and LLM events live in different tables, and the tables store the trace ID in different encodings:
@@ -202,7 +213,6 @@ To read the prompts and the model responses, query the `posthog.ai_events` table
 - **One query cannot read both tables.** Spans and events sit on different clusters, so you must correlate in two steps.
 - **With a PostHog SDK, only the trace ID joins the two products.** `$ai_span_id` from an SDK identifies a generation or a span inside AI Observability. It does not match `posthog.trace_spans.span_id`. With OpenTelemetry, `$ai_span_id` is the span ID in hexadecimal, so `base64Encode(unhex(...))` converts it to a `span_id`.
 - **A trace can arrive without its root span.** If a process stops before the exporter sends the root span, the child spans still arrive. Do not filter on `is_root_span` alone when you collect trace IDs.
-- **PostHog does not link the two products in the UI.** A span does not show a button to its LLM trace, and an LLM trace does not show a button to its span.
 - **Spans and events expire at different times.** Spans stay for 14 days by default. Events in [Product Analytics](/docs/product-analytics) stay for much longer.
 
 ## Next steps

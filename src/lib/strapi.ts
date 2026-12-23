@@ -103,6 +103,7 @@ export type ProfileData = {
     company: string | null
     companyRole: string | null
     discord: string | null
+    discordId?: string | null
     github: string | null
     linkedin: string | null
     location: string | null

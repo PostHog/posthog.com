@@ -7,7 +7,7 @@ showTitle: true
 
 import { CalloutBox } from 'components/Docs/CalloutBox'
 
-ID-JAG (Identity Assertion JWT Authorization Grant, also called [XAA](https://xaa.dev)) lets your organization's identity provider (IdP), such as Okta, Microsoft Entra ID, or any OIDC-compliant SSO, grant programmatic access to PostHog. Instead of each user creating a [personal API key](/docs/api#authentication) or running an [OAuth](/docs/api/oauth) flow, your IdP issues an **ID-JAG** that a client exchanges with PostHog for a short-lived access token. You grant, scope, and revoke access centrally in your IdP.
+ID-JAG (Identity Assertion JWT Authorization Grant, also called [XAA](https://xaa.dev)) lets your organization's identity provider (IdP), such as Okta, grant programmatic access to PostHog. Instead of each user creating a [personal API key](/docs/api#authentication) or running an [OAuth](/docs/api/oauth) flow, your IdP issues an **ID-JAG** that a client exchanges with PostHog for a short-lived access token. You grant, scope, and revoke access centrally in your IdP.
 
 <CalloutBox icon="IconStar" title="Scale and Enterprise add-ons" type="action">
 
@@ -24,7 +24,7 @@ ID-JAG keeps authorization decisions in your IdP instead of spreading them acros
 - **Centralized revocation:** once your IdP stops issuing ID-JAGs for a user, clients can no longer get new access tokens for them.
 - **Scoped tokens:** the access token carries only the scopes your IdP granted, intersected with what the client requested.
 
-The most common use is connecting AI agents to the [PostHog MCP server](/docs/model-context-protocol) under central control. This page covers the PostHog side. For the MCP setup, see [enterprise-managed authorization](/docs/model-context-protocol/enterprise-managed-authorization). For a full walkthrough with Claude, see [Connect Claude](/docs/model-context-protocol/claude-managed-authorization).
+The most common use is connecting AI agents to the [PostHog MCP server](/docs/model-context-protocol) under central control. This page covers the PostHog side. For the MCP setup, see [enterprise-managed authorization](/docs/model-context-protocol/enterprise-managed-authorization). For full walkthroughs, see [Connect Claude](/docs/model-context-protocol/claude-managed-authorization) and [Connect ChatGPT](/docs/model-context-protocol/chatgpt-managed-authorization).
 
 ## How it works
 
@@ -63,7 +63,7 @@ sequenceDiagram
 - The **Scale or Enterprise platform add-on** on your PostHog organization.
 - A **verified domain** in PostHog for the email domain your users sign in with.
 - Users who are **already members** of your PostHog organization. PostHog does not create accounts from ID-JAGs, so provision users with [SCIM](/docs/settings/authentication/scim) or SSO first.
-- An **identity source that can issue ID-JAGs**, such as your IdP or an MCP client like Claude, that publishes its signing keys where PostHog can reach them over the internet.
+- An **identity source that can issue ID-JAGs**, such as your IdP or an MCP client like Claude or ChatGPT, that publishes its signing keys where PostHog can reach them over the internet.
 - A **client registered with PostHog**, such as an MCP client or your own app. Most MCP clients that support enterprise-managed authorization handle this for you.
 
 ## Setup
@@ -74,13 +74,21 @@ Go to [**Organization settings → Authentication**](https://app.posthog.com/set
 
 ### 2. Configure the trusted IdP
 
-On the same settings page, find **XAA authentication** and click **Configure**. You need to be an organization admin. Fill in:
+On the same settings page, find **XAA authentication** and click **Configure**. You need to be an organization admin.
+
+When you create a configuration, first choose the **Identity source**: **Claude** or **ChatGPT** if that client issues the ID-JAGs, or **Other identity provider** for your IdP. Then fill in:
 
 | Field | Required | Description |
 | --- | --- | --- |
-| **Identity provider issuer URL** | Yes | Your IdP's issuer URL, e.g. `https://idp.example.com`. Your IdP shows it in its OIDC or authorization server settings. |
+| **Identity provider issuer URL** | Yes | Your IdP's issuer URL, e.g. `https://idp.example.com`. Your IdP shows it in its OIDC or authorization server settings. For Okta, use your org URL, such as `https://acme.okta.com`, and not a custom authorization server, such as `/oauth2/default`. |
 | **JWKS URL (optional)** | No | Where PostHog fetches your IdP's public keys. Leave it empty unless your IdP publishes its keys somewhere other than its OIDC discovery document. |
 | **Allowed client IDs (optional)** | No | Limits which client apps can use this IdP. Leave it empty to allow any registered client. |
+
+If you choose **Claude** or **ChatGPT**:
+
+- PostHog names the configuration `Claude` or `ChatGPT`, unless you already gave it a different name.
+- PostHog hides **JWKS URL** and **Allowed client IDs** until you click **Show JWKS URL and allowed client IDs**.
+- PostHog shows a warning if the issuer URL doesn't start with the client's issuer prefix: `https://identity.anthropic.com/issuers/` for Claude, or `https://auth.openai.com/issuers/` for ChatGPT.
 
 Under **Domains**, choose **All domains** to cover every verified domain in your organization, or **Selected domains** to pick specific ones. Then click **Save configuration**.
 
@@ -92,7 +100,7 @@ Some MCP clients, such as Claude, can create the configuration for you after an 
 
 The client app needs a client ID that PostHog recognizes, and your IdP must issue ID-JAGs for that client ID.
 
-- **MCP clients:** follow the client's enterprise-managed authorization setup. For Claude, see [Connect Claude](/docs/model-context-protocol/claude-managed-authorization).
+- **MCP clients:** follow the client's enterprise-managed authorization setup. For Claude, see [Connect Claude](/docs/model-context-protocol/claude-managed-authorization). For ChatGPT, see [Connect ChatGPT](/docs/model-context-protocol/chatgpt-managed-authorization).
 - **Your own app:** register an [OAuth app](/docs/api/oauth) with PostHog, then see [how to exchange an ID-JAG yourself](#how-do-i-exchange-an-id-jag-myself).
 
 ### 4. Grant the required scopes in your IdP
@@ -276,6 +284,7 @@ The token endpoint returns standard OAuth errors ([RFC 6749 §5.2](https://www.r
 
 - [Enterprise-managed authorization for MCP](/docs/model-context-protocol/enterprise-managed-authorization)
 - [Connect Claude with enterprise-managed authorization](/docs/model-context-protocol/claude-managed-authorization)
+- [Connect ChatGPT with enterprise-managed authorization](/docs/model-context-protocol/chatgpt-managed-authorization)
 - [ID-JAG / XAA specification](https://xaa.dev)
 - [SSO](/docs/settings/authentication/sso)
 - [OAuth integration](/docs/api/oauth)

@@ -33,7 +33,7 @@ devolves into this...
 
 When a product is forming, data needs and collection is straightforward. A typical pre-product-market fit startup doesn't need many tools. We call this the MVP data stack.
 
-The goal of the MVP data stack is to get a signal that what you are [building is working](/blog/early-stage-analytics). Teams need quick and easy tools that give them data for:
+The goal of the MVP data stack is to get a signal that what you are [building is working](/founders/early-stage-analytics). Teams need quick and easy tools that give them data for:
 
 - Site visitors
 - Leads, signups
@@ -57,11 +57,11 @@ Your data needs start to spiral once you reach Seed stage – as does the comple
 - What features should we prioritize developing?
 - How do we best serve our [ideal customer](/newsletter/ideal-customer-profile-framework)?
 - How do we optimize our [conversion funnel](/docs/product-analytics/funnels)?
-- What channels should we [be advertising on](/blog/dev-marketing-for-startups)?
+- What channels should we [be advertising on](/founders/dev-marketing-for-startups)?
 
 To answer these questions, you need to pull data from a growing number of sources - product analytics, CRM, help desk, ad platform, payment processors, and more. You also begin to utilize more of the features of these sources, such as customer engagement and session recordings, generating even more data.
 
-This is where customer data platforms (CDPs) like Segment or RudderStack come in. [CDPs](/compare/best-customer-data-platforms-for-developers) make it easier to bring data together by collecting it from different sources and sending it to various destinations. For example, a CDP might collect product data from PostHog, advertising data from Google, and [revenue data from Stripe](/tutorials/stripe-reports), and send it back to those same tools or a [warehouse](/blog/cdp-vs-data-warehouse) for use with a [business intelligence tool](/blog/best-open-source-business-intelligence-tools) like Hex.
+This is where customer data platforms (CDPs) like Segment or RudderStack come in. [CDPs](/compare/best-customer-data-platforms-for-developers) make it easier to bring data together by collecting it from different sources and sending it to various destinations. For example, a CDP might collect product data from PostHog, advertising data from Google, and [revenue data from Stripe](/tutorials/stripe-reports), and send it back to those same tools or a [warehouse](/blog/cdp-vs-data-warehouse) for use with a [business intelligence tool](/compare/best-open-source-bi-tools) like Hex.
 
 ![Seed](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/modern-data-stack-sucks/seed.png)
 
@@ -102,7 +102,7 @@ The problem with the modern data stack is that it often fails the people it was 
 - Data security, safety, and privacy requirements.
 - Lack of knowledge of data available or how to use it.
 
-For example, engineers might need to write optimized SQL queries to understand customer feature usage. This requires an [understanding of SQL](/blog/sql-for-analytics), data availability, data structure, as well as access. All this does is slow down their work, blocking them from shipping new features and improvements efficiently.
+For example, engineers might need to write optimized SQL queries to understand customer feature usage. This requires an [understanding of SQL](/product-engineers/sql-for-analytics), data availability, data structure, as well as access. All this does is slow down their work, blocking them from shipping new features and improvements efficiently.
 
 ## How we are fixing the modern data stack
 
@@ -114,7 +114,7 @@ We want to make it easy to evaluate whether products are working or not. Key to 
 
 To change this, we are improving PostHog as a [customer data platform (CDP)](https://github.com/PostHog/posthog/issues/13126). We built the key functionality, such as the ability to:
 
-- Receive data from your app(s) and site(s) with our [SDKs](/docs/getting-started/install?tab=sdks)
+- Receive data from your app(s) and site(s) with our [SDKs](/docs/getting-started/install?tab=manual)
 - Receive data from sources like [Hubspot](/apps/hubspot-connector), [Intercom](/apps/intercom)
 - Export to destinations such as [Snowflake](/apps/snowflake-export), [BigQuery](/apps/bigquery-export), or [RedShift](/apps/redshift-export)
 
@@ -135,7 +135,7 @@ Integrating more of the startup data stack into PostHog enables engineers to con
 ## Further reading
 
 - [Our simpler goal: Help engineers to be better at product](/blog/helping-engineers-to-product)
-- [The 80/20 of early-stage startup analytics](/blog/early-stage-analytics)
+- [The 80/20 of early-stage startup analytics](/founders/early-stage-analytics)
 - [What is a product engineer (and why they're awesome)](/product-engineer/what-is-a-product-engineer)
 
 <NewsletterForm />

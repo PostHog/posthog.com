@@ -9,7 +9,7 @@ availability:
 sourceId: Coupa
 ---
 
-The Coupa connector syncs spend management data from your Coupa instance into PostHog, including invoices, purchase orders, requisitions, suppliers, contracts, expense reports, users, approvals, accounts, account types, commodities, departments, and receiving transactions.
+The Coupa connector syncs spend management data from your Coupa instance into PostHog, including invoices, purchase orders, requisitions, suppliers, contracts, expense reports, users, approvals, accounts, account types, commodities, departments, receiving transactions, items, supplier items, and Coupa Pay payments and statements.
 
 ## Prerequisites
 
@@ -23,10 +23,13 @@ Before linking Coupa, you need an OIDC client set up in your Coupa instance:
 | ---------------------- | ------------------------------- |
 | Invoices               | `core.invoice.read`             |
 | Purchase orders        | `core.purchase_order.read`      |
+| Purchase order lines   | `core.purchase_order.read`      |
+| Purchase order changes | `core.purchase_order.read`      |
 | Requisitions           | `core.requisition.read`         |
 | Suppliers              | `core.supplier.read`            |
 | Contracts              | `core.contract.read`            |
 | Expense reports        | `core.expense.read`             |
+| Expense lines          | `core.expense.read`             |
 | Users                  | `core.user.read`                |
 | Approvals              | `core.approval.read`            |
 | Accounts               | `core.accounting.read`          |
@@ -34,6 +37,10 @@ Before linking Coupa, you need an OIDC client set up in your Coupa instance:
 | Commodities            | `core.common.read`              |
 | Departments            | `core.common.read`              |
 | Receiving transactions | `core.inventory.receiving.read` |
+| Items                  | `core.item.read`                |
+| Supplier items         | `core.item.read`                |
+| Coupa Pay payments     | `core.pay.payments.read`        |
+| Coupa Pay statements   | `core.pay.statements.read`      |
 
 You only need to grant scopes for the tables you plan to sync. If your Coupa instance doesn't support per-object scopes, PostHog falls back to a scope-less token request that uses whichever scopes the admin granted the OIDC client.
 

@@ -189,10 +189,9 @@ Steps:
 -   Something seems off
 -   They've asked for multiple refunds lately
 -   The case doesn't match the simple cases above
--   It's a big customer (spending $1,667+ monthly), unless it's a small credit (see below)
 -   Need to create or modify an invoice for the correction. <SmallTeam slug="support">Support team</SmallTeam> should not create or modify invoices. Invoicing responsibilities will be handled by RevOps to maintain accuracy.
 
-A big customer on its own isn't a reason to escalate. If the credit is under $1,000, clearly fits one of the scenarios above, and nothing else on the list applies, use your judgement and issue it. Add a note with your calculation and a reference link so others can see why you gave it.
+Account size and credit size aren't reasons to escalate. If the credit clearly fits one of the scenarios above and nothing else on the list applies, use your judgement and issue it. Before you do, check the account for previous credits, since repeat incidents follow the rules above. Add a note with your calculation (the bill with and without the extra usage) and a reference link so others can see why you gave it. RevOps may review credits from these notes after the fact and ask any follow up questions.
 
 When you'd like to escalate: Post in <PrivateLink url="https://posthog.slack.com/archives/C0BSAUQENEA">#team-revops</PrivateLink> and tag the <SmallTeam slug="revops">RevOps team</SmallTeam> Slack group with what you checked, what you think we should do, and any other relevant context, and attach a private note to the ticket linking to the conversation. RevOps will review usage trends and customer lifecycle (e.g. new client, high-value account) to figure out next steps.
 

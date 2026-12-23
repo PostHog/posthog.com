@@ -8,13 +8,13 @@ showTitle: true
 
 ## Elevator pitch
 
-PostHog Feature Flags support boolean flags, multivariate variants, JSON payloads for config changes without deploys, and local evaluation for <50ms latency. Every flag is queryable alongside your analytics and session replay – filter any insight by which flag variant a user saw. And every flag PostHog Desktop ships is automatically wired into the analytics that measures whether it worked.
+PostHog Feature Flags support boolean flags, multivariate variants, JSON payloads for config changes without deploys, and local evaluation for <50ms latency. Every flag is queryable alongside your analytics and session replay – filter any insight by which flag variant a user saw. And every flag an agent ships is automatically wired into the analytics that measures whether it worked.
 
 LaunchDarkly manages flags. PostHog manages flags *and* shows you the impact of every rollout.
 
 ## The unique belief (in terms of feature flags)
 
-Feature flags started as deployment safety nets – a way to ship code slowly without exposing too much to users. In the [product autonomy loop](/blog/self-driving-product), they're the mechanism through which agents ship code safely. PostHog Desktop's `instrument-feature-flags` skill wraps relevant changes it opens in a flag by default. The enricher shows stale flags inline in your editor. When an agent ships a fix, the flag is the rollout control.
+Feature flags started as deployment safety nets – a way to ship code slowly without exposing too much to users. In the [product autonomy loop](/blog/self-driving-product), they're the mechanism through which agents ship code safely. An agent can wrap its change in a flag and find stale flags to clean up. When an agent ships a fix, the flag is the rollout control.
 
 **Flags aren't just for humans anymore. They're the guardrails that let agents work autonomously and safely.**
 
@@ -40,11 +40,10 @@ Without flags, agents can't ship incrementally. Without incremental shipping, ag
 
 **Problem:** Coding agents that ship without feature flags are unsafe. A bad change rolls out to 100% of users with no kill switch. Evaluating whether the change worked requires manually querying separate analytics.
 
-**Solution:** PostHog Desktop can add flags automatically to every PR it opens. The enricher detects existing flags in your codebase and shows rollout percentage, staleness status, and flag evaluation inline – without leaving your editor. Close the loop: agent ships with flag → analytics measures impact → agent evaluates → agent removes stale flag.
+**Solution:** An agent connected to the [PostHog MCP](/docs/model-context-protocol) finds existing flags in your codebase and checks their rollout percentage, staleness, and evaluation data – without leaving your editor. Close the loop: agent ships with flag → analytics measures impact → agent evaluates → agent removes stale flag.
 
 **Supporting features:**
-- PostHog Desktop `instrument-feature-flags` skill: adds flags to PRs automatically
-- Enricher: detects `isFeatureEnabled` calls and shows live rollout data inline
+- [PostHog MCP](/docs/model-context-protocol): gives agents live flag data, such as rollout percentage and staleness
 - Stale flag detection built into the enricher
 - MCP exposes flag state to any connected agent runtime
 
@@ -64,7 +63,7 @@ Without flags, agents can't ship incrementally. Without incremental shipping, ag
 
 **Problem:** Flags and experiments are managed in separate tools. You gate a feature with LaunchDarkly, then measure it in Amplitude, then run the A/B test in Optimizely. Three tools, three integrations, three contracts, three data models that don't talk to each other.
 
-**Solution:** PostHog Experiments are built on top of Feature Flags. Every experiment starts as a flag. Every flag can become an experiment. The same evaluation infrastructure serves both – both connect to the same analytics and session replay data, and both end up available to the MCP and PostHog Desktop. 
+**Solution:** PostHog Experiments are built on top of Feature Flags. Every experiment starts as a flag. Every flag can become an experiment. The same evaluation infrastructure serves both – both connect to the same analytics and session replay data, and both end up available to the MCP and self-driving. 
 
 **Supporting features:**
 - Experiments and flags share the same 1M/month free tier
@@ -81,7 +80,7 @@ Without flags, agents can't ship incrementally. Without incremental shipping, ag
 **Where PostHog wins:**
 - No per-developer pricing – typically 80-90% cheaper for equal team sizes
 - Native analytics and session replay – LaunchDarkly requires separate tools for impact measurement
-- PostHog Desktop integration – LaunchDarkly has no agent loop equivalent
+- Self-driving integration – LaunchDarkly has no agent loop equivalent
 - Sources are free in PostHog; every PostHog tool shares the same event stream
 
 ### vs GrowthBook
@@ -91,7 +90,7 @@ Without flags, agents can't ship incrementally. Without incremental shipping, ag
 **Where PostHog wins:**
 - Fully managed – no infrastructure to run (this is better, trust us)
 - Replay, analytics, error tracking included
-- PostHog Desktop integration
+- Self-driving integration
 - Still open source (MIT)
 
 ## Objections
@@ -108,7 +107,7 @@ Without flags, agents can't ship incrementally. Without incremental shipping, ag
 
 ### "We're already using flags in our codebase – migration is painful"
 
-**Answer:** PostHog Desktop's enricher detects existing `isFeatureEnabled` patterns in your codebase and surfaces flag data inline. You don't need to migrate on day one. Start by connecting PostHog analytics to measure flag impact, then migrate flags incrementally as they come up for review. The enricher makes the transition visible without forcing a flag-by-flag rewrite.
+**Answer:** An agent connected to the PostHog MCP finds existing `isFeatureEnabled` patterns in your codebase and pulls in the flag data for each one. You don't need to migrate on day one. Start by connecting PostHog analytics to measure flag impact, then migrate flags incrementally as they come up for review. The agent makes the transition visible without forcing a flag-by-flag rewrite.
 
 ## Selling to enterprise
 

@@ -32,7 +32,7 @@ To connect babelforce, you need:
 
 <SyncModes />
 
-The `calls`, `inbound_call_reports`, `outbound_call_reports`, and `dialer_call_reports` tables support incremental syncs using the call's `dateCreated` timestamp. All other tables, including `phonebook` and `conferences`, use full refresh.
+The `calls`, `inbound_call_reports`, `outbound_call_reports`, `dialer_call_reports`, and `audit_logs` tables support incremental syncs using the `dateCreated` timestamp of each call or audit log entry. The remaining tables, including `phonebook` and `conferences`, use full refresh.
 
 Call timing figures can change until a call and its wrap-up end, so the three call report tables default to a 2-hour incremental lookback. Each incremental merge sync re-reads rows created in the last 2 hours. You can change the lookback per table.
 
