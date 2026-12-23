@@ -142,7 +142,7 @@ export const query = graphql`
         crossposts: allMdx(
             filter: {
                 isFuture: { eq: false }
-                fields: { slug: { regex: "/^/newsletter/" } }
+                fields: { slug: { regex: "/^/(newsletter|product-engineers|founders)/" } }
                 frontmatter: { date: { ne: null }, crosspost: { in: ["Blog"] } }
             }
             sort: { order: DESC, fields: [frontmatter___date] }
