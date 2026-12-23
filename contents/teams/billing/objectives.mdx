@@ -1,74 +1,43 @@
-## Q4 2026 objectives
+## Q1 2027 objectives
 
-### Make revenue reporting trustworthy
+### 1. Launch the credit ledger, AI wallet, and new revenue model (lead: <TeamMember name="Pawel Cebula" />)
 
-_Theme: Finish reconciling discrepancies so we can use the new model for reporting and closing the books._
+We spent a good chunk of 2026 working on these three projects. We're close, and getting them live and working well is our first priority in Q1. That will eventually free up a lot of our time, though we expect plenty of follow-up work on all three.
 
-**1. Finish the move to the new revenue model (lead: <TeamMember name="Marce Coll" />)**
+**What we'll ship**
 
--   Close out the remaining material discrepancies, fixing them or explicitly accepting them.
--   Get Finance sign-off on the model.
--   Work with Mine and Finance to move routine ARR/MRR and investor reporting onto the model, and get its data flowing into Campfire.
+-   An in-house credit ledger supporting promotional and prepaid credit pools with product scoping. (<TeamMember name="Pawel Cebula" showOnlyFirstName />)
+-   A separate AI wallet with reservations against the credit ledger, integrated with the AI gateway. (<TeamMember name="Alexander Mays" showOnlyFirstName />)
+-   Switch our internal revenue updates, dashboards, and investor reporting to the new revenue model. (<TeamMember name="Marce Coll" showOnlyFirstName />)
+-   Adapt the new revenue model to read from the in-house credit ledger, incl. AI wallet (<TeamMember name="Pawel Cebula" showOnlyFirstName />)
 
-### Make billing the source of truth
+### 2. Report usage and enforce limits accurately and in near real time (lead: <TeamMember name="Alexander Mays" />)
 
-_Theme: Own credits, products, prices, and subscription behavior so billing can support PostHog's needs with fewer constraints from external providers._
+Customers want to see their usage while they can still do something about it. We should enforce a limit as soon as they hit it and lift it just as quickly when it resets.
 
-**2. Migrate all credits to the in-house ledger (lead: <TeamMember name="Pawel Cebula" />)**
+**What we'll ship**
 
--   Seed credit pools from the new revenue model and reconcile them with customer balances. Fix or explicitly accept differences before cutover.
--   Move all credits onto live ledger, applying promotional credits through discounts and prepurchased credits through customer balance, with the correct tax treatment.
--   Rebuild refunds around ledger transactions and ship the operational tooling needed to manage live credits.
--   Integrate credit ledger transactions into the new revenue model so credit usage and refunds are reflected correctly in revenue reporting.
+-   Improve limiting correctness by migrating to money-domain limiting. (<TeamMember name="Marce Coll" showOnlyFirstName />)
+-   Switch to the v2 usage reporting pipelines, reading from the real-time usage sources. (<TeamMember name="Alexander Mays" showOnlyFirstName />)
+-   Implement consistent limiting logic across limiting, invoicing and customer-facing billing API/UI. (<TeamMember name="Alexander Mays" showOnlyFirstName />)
 
-**3. Make the new product catalog the source of truth for products and prices (lead: <TeamMember name="Roy Cohen" />)**
+### 3. Make the new product catalog the source of truth for products and prices (lead: <TeamMember name="Roy Cohen" />)
 
--   Build a catalog with at least parity with today's product and pricing setup, with requirements checked with the teams that need it.
--   Sync the catalog to Stripe and integrate it wherever `billing` currently uses the old catalog.
--   Run existing pricing configurations through it in production without changing customers' billing unexpectedly. Integration with existing subscriptions can ship before the new subscription engine is ready.
+Make pricing changes faster and safer to ship, and unblock in-house subscriptions.
 
-**4. Run our own subscriptions in shadow mode for all Stripe subscriptions (lead: <TeamMember name="Daniel Snitkovskiy" />)**
+**What we'll ship**
 
--   Compare recurring billing, prorations, and invoice outcomes against Stripe for all subscriptions.
--   Define a migration plan, whether and how old and new subscriptions can coexist, and the cutover criteria.
+-   All of today's products and prices in the catalog, matching the current config (<TeamMember name="Roy Cohen" showOnlyFirstName />)
+-   All billing reads moved to the catalog, without changing customers' billing (<TeamMember name="Roy Cohen" showOnlyFirstName />)
+-   Stripe prices created from the catalog instead of by hand (<TeamMember name="Roy Cohen" showOnlyFirstName />)
 
-### Make usage reporting and limiting accurate and near real time
+### 4. Faster Safe Agentic Development (lead: <TeamMember name="Daniel Snitkovskiy" />)
 
-_Theme: Help PostHog and customers understand usage and control spend, with accurate reporting and limits that take effect in real time._
+I can generate code a lot faster than I can verify it. I want to automate enough of that verification that we can confidently ship changes with substantially less manual testing and review.
 
-**5. Make limiting correct and consistent (lead: <TeamMember name="Marce Coll" />)**
+**What we'll ship**
 
--   Put money-domain limiting into production.
--   Keep limiting decisions in `billing`, with `posthog` consuming the resulting state through the new endpoint.
-
-Rollout needs v2 or equivalent usage data to avoid a latency regression. Alex's reporting work supplies and improves that foundation. Real-time enforcement via counters is a separate objective under objective 6.
-
-**6. Ship real-time usage reporting and limiting (lead: <TeamMember name="Alexander Mays" />)**
-
--   Real-time usage reporting: Put the new usage feed into production and move reporting consumers to it. This also provides the usage-data foundation for Marce's money-domain limiting work.
--   Migrate existing consumers and define how the old reporting path will be retired.
--   Real-time limiting: Implement limit enforcement using Valkey counters and a new real-time usage service, and integrate it with the products that need it.
--   Disambiguate caps, limits, allowances, and allocations.
-
-### Control abuse and unpaid usage
-
-_Theme: Prevent abuse across AI products, and automate restrictions and recovery for unpaid invoices._
-
-**7. Enable credit reservations for AI workloads (lead: <TeamMember name="Alexander Mays" />)**
-
--   Reserve eligible credit before AI work starts, so spend stays within the available balance.
--   Settle against actual usage and return unused or expired reservations to the available balance.
-
-**8. Automate collections enforcement and recovery (lead: <TeamMember name="Daniel Snitkovskiy" />)**
-
--   Ship collections automation to restrict access for unpaid invoices and restore it when payment status permits.
--   Make decisions and actions inspectable, with the debugging and recovery support needed to explain and recover failed actions.
-
-### Make billing more reliable
-
-_Theme: Prevent, detect, and act on failures._
-
-**9. Detect and investigate billing failures before customers report them (lead: <TeamMember name="Roy Cohen" />)**
-
--   Add tracing across billing
--   Add actionable alerts for critical failures
+-   Write an RFC in January outlining how our testing approaches fit together and what guarantees each provides.
+-   Build realistic, shared fakes that agents can't bypass for Stripe, Vercel, Anrok and any other dependencies where the investment would meaningfully improve test reliability.
+-   Bring property-based and E2E tests, and DST into our PR workflow, with evidence of which scenarios were actually tested.
+-   Automate code quality improvements through stricter typing, dead code removal, coverage checks, mutation testing and flaky test detection.
