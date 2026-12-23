@@ -58,7 +58,7 @@ Markov chains need two things:
 1. **States**: The things that can happen.
 2. **Transition probabilities**: The odds of going from one state to the next.
 
-Markov's first example had two states of 0 and 1.[^1] At every step the chain either stays on the same number or switches to another. That means there are only four possible moves, each with its own odds (the transition probabilities):
+Markov's first example had two states, 0 and 1.[^1] At every step the chain either stays on the same number or switches to another. That means there are only four possible moves, each with its own odds (the transition probabilities):
 
 - **Switch from 0 to 1**: p
 - **Stay on 0**: 1 - p
@@ -67,38 +67,40 @@ Markov's first example had two states of 0 and 1.[^1] At every step the chain ei
 
 The variables p and q stand in for whatever the odds happen to be. The chain has to either stay or switch, so the two options for each number always add up to 100%.
 
-If you're on a 0, there are odds for staying on 0 and odds for switching to 1. If you're on a 1, there's a different set of odds for staying or switching. But whatever came before that doesn't matter.
+The odds only depend on whether you're on a 0 or a 1 right now. Whatever came before that doesn't matter.
 
 ### How this proved Nekrasov wrong
 
-These events are considered dependent, because the number you're on changes the odds of the next one. And in his 1906 paper, Markov found that these dependent events could still settle into a stable average. Because he used variables for the odds, Markov's proof worked for any odds as long as no move was impossible.
+These events are dependent because the number you're on changes the odds of the next one. In his 1906 paper, Markov found that these dependent events could still settle into a stable average. Because he used variables for the odds, Markov's proof worked for any odds as long as no move was impossible.
 
 Nekrasov had said that only independent events could do this, so one exception was enough to prove him wrong. Markov ended his paper by claiming that independence "does not constitute a necessary condition for existence of the law of large numbers."[^4]
 
-But so far, this was all only theory. There were no real odds and no real world application for this sophisticated math that Markov created. Six years later, Markov found both in a poem.
+But so far, this was only theory. There were no real odds and no real-world application for Markov's math. Seven years later, Markov found both in a poem.
 
 ## The birth of the first language model
 
 In 1913, Markov turned his chain system on Alexander Pushkin's poem, "Eugene Onegin." He ignored the story, the characters, and the rhythm, and paid attention only to vowels and consonants.
 
-He did the whole thing with pencil and paper: he copied down the first 20,000 letters of the poem and dropped every space or punctuation mark to create one long string. He then split that string into 200 blocks. Each block was a 10 x 10 grid of letters, which he counted the vowels and consonants of every row and column from.[^3] In doing this, Markov learned that language is not random. And if you know the letter you're on, you can easily guess whether the next one is a vowel or consonant.
+He did the whole thing with pencil and paper: he copied down the first 20,000 letters of the poem and dropped every space and punctuation mark to create one long string. He then split that string into 200 blocks. Each block was a 10 x 10 grid of letters, and he counted the vowels in every column.[^3] In doing this, Markov learned that language is not random. And if you know the letter you're on, you have a much better chance of guessing whether the next one is a vowel or consonant.
 
-He counted 8,638 vowels and 11,362 consonants, which equals about 43% vowels. If letters were independent, like coin flips, the odds of two vowels in a row would just be the odds of one vowel times the odds of another: 0.43 × 0.43, or about 19%. (It's the same math that gives you a 25% chance of flipping two heads in a row: 0.5 × 0.5.) Across 20,000 characters, that would be around 3,700 vowel + vowel pairs, Markov found less than a third of that. After a vowel, another vowel only showed up 13% of the time.
+He counted 8,638 vowels and 11,362 consonants, which equals about 43% vowels.
 
-He also found that vowels and consonants alternated and each letter depended on the one before it. And across the whole text, the vowel rate held steady. So, there were thousands of events that clearly depended on each other, settling into a stable average.
+If letters were independent, like coin flips, the odds of two vowels in a row would just be the odds of one vowel times the odds of another: 0.432 × 0.432, or about 19%. (It's the same math that gives you a 25% chance of flipping two heads in a row: 0.5 × 0.5.) Across 20,000 characters, that would be around 3,700 vowel + vowel pairs. Markov found less than a third of that. After a vowel, another vowel only showed up 13% of the time.
 
-Now Markov had real odds to apply to his chain. In this diagram, each state is a circle, and each arrow is a possible move that's labeled with its odds. Say you start with a consonant. There's a 66.3% chance that you'll get a vowel next. The arrow that loops from vowel back to vowel deigns that, if you're on a vowel, there's a 12.8% chance the next letter is a vowel too.
+He also found that vowels and consonants tended to alternate, and each letter depended on the one before it. And across the whole text, the vowel rate held steady. So, there were thousands of events that clearly depended on each other, settling into a stable average.
+
+Now Markov had real odds to apply to his chain. In this diagram, each state is a circle, and each arrow is a possible move labeled with its odds. Say you start with a consonant. There's a 66.3% chance that you'll get a vowel next. The arrow that loops from vowel back to vowel means that, if you're on a vowel, there's a 12.8% chance the next letter is a vowel too.
 
 ![Markov chain diagram](https://res.cloudinary.com/dmukukwp6/image/upload/Markov_chain_1x_7166bfcefc.png)
 
-You can write all of it as a table, or a transition matrix, where each row is where you are now and each column is where you could go next:
+You can write all of it as a table, called a transition matrix, where each row is where you are now and each column is where you could go next:
 
 |  | → Vowel | → Consonant |
 | :--- | :---: | :---: |
 | **Vowel** | 0.128 | 0.872 |
 | **Consonant** | 0.663 | 0.337 |
 
-That little table is the entire model. And these events are not independent, since each one depends on which row you're on to start. If you run this chain long enough your chance of landing on a vowel is roughly 43.2% and it stabilizes.
+That little table is the entire model. These events are not independent, since each one depends on which row you're on. If you run this chain long enough, your chance of landing on a vowel stabilizes at roughly 43.2%.
 
 This was a real-world application of what Markov's 1906 proof said, and in proving that stable averages don't need independence, Markov was able to bury Nekrasov's argument once and for all. 
 
@@ -108,15 +110,15 @@ Markov had done more than settle an argument here, though. By measuring how like
 
 ### But the feud didn't end there
 
-Even after all that work, Markov didn't exactly ease up on Nekrasov. In 1915, Nekrasov attempted to get probability to be taught in high schools *his* way. Naturally, Markov publicly criticized this.
+Even after all that work, Markov didn't exactly ease up on Nekrasov. In 1915, Nekrasov tried to get probability taught in high schools *his* way. Naturally, Markov publicly criticized this.
 
-Nekrasov got fed up, and he wrote to the Academy of Sciences to complain about the rude correspondences that Markov had written to him since 1898. The Academy responded that they couldn't be directly involved in members' private arguments.[^5] The Academy also approved a commission that Markov proposed to look into how math was taught in schools.
+Nekrasov got fed up and wrote to the Academy of Sciences to complain about the rude postcards Markov had written him since 1898. The Academy responded that they couldn't be directly involved in members' private arguments.[^5] The Academy also approved a commission that Markov proposed to look into how math was taught in schools.
 
 The next year, the commission put out a report on Nekrasov's plan, which said that his misuse of math would "irreparably damage education" if it ever made it into schools. Markov was one of its six authors, of course.[^5]
 
 ## From Markov chains to LLMs
 
-In 1948, in his paper that founded information theory, Claude Shannon ran Markov's experiment on English and kept widening how much the model could see before making a guess.[^6] While Markov used odds to study a text, Shannon used them to write.
+In 1948, in his paper that founded information theory, Claude Shannon applied Markov's idea to English and kept widening how much the model could see before making a guess.[^6] While Markov used odds to study a text, Shannon used them to write.
 
 His method might have made Markov proud, to be honest (Shannon did it by hand, too). To pick each new letter, he opened a book to a random page, read until he hit the last letter he'd written, and copied down whatever word came next, and repeat. For example:
 
@@ -129,17 +131,17 @@ And so on and so forth. It's a Markov chain, but with a book instead of a table.
 
 Picking the letters at random gave him nonsense, but picking each letter based on the one before it gave him word-ish strings. When he moved up to whole words using the same method, he got something that almost read like English:
 
-"The head and in frontal attack on an English writer that the character…"
+> "The head and in frontal attack on an English writer that the character…"
 
-The pairs of words kinda work, but the sentence has no idea where it's going because the model can only see the words it's currently on. Shannon found that the more context you give the model, the better the text output is.
+The pairs of words kinda work, but the sentence has no idea where it's going because the model can only see the word it's currently on. Shannon found that the more [context you give the model](/blog/wtf-is-context-engineering), the better the text output is.
 
-Researchers spent decades trying to find ways to look back even further to give the model more context, and they eventually swapped Markov chains for neural networks. But long story short, we now have LLMs, which, underneath it all, answer the same question that Markov chains do: What comes next?
+Researchers spent decades trying to find ways to look back even further to give the model more context, and they eventually swapped Markov chains for neural networks. Long story short, we now have LLMs, which answer the same question that Markov chains do: What comes next?
 
 Folks in the field [still argue](https://news.ycombinator.com/item?id=39217610) about whether LLMs are just giant Markov chains. For Markov, context was a single letter. For an LLM, it's a million tokens, run through a network that has learned which ones matter for the best possible output. Either way, if Markov could see what his pen and paper experiment influenced today in terms of language models, I think he'd be pretty impressed. Or knowing Markov, it'd just start another argument.
 
 [^1]: Gely P. Basharin, Amy N. Langville, and Valeriy A. Naumov, "The Life and Work of A. A. Markov," Linear Algebra and its Applications 386 (2004): 3 – 26, https://langvillea.people.charleston.edu/MarkovReprint.pdf.
 [^2]: Oscar Sheynin, "Why Markov Had Requested to Be Excommunicated from the Russian Orthodox Church?," https://gtfp.cs.rhul.ac.uk/sheynin/099_excomm_Russ_Engl.pdf.
 [^3]: Brian Hayes, "First Links in the Markov Chain," American Scientist 101, no. 2 (March – April 2013): 92 – 97, https://doi.org/10.1511/2013.101.92.
-[^4]: E. Seneta, "Andrei Andreevich Markov," Encyclopedia of Mathematics, https://encyclopediaofmath.org/images/4/4d/AndreiAndreevichMARKOV.pdf.
+[^4]: E. Seneta, "Andrei Andreevich Markov," Encyclopedia of Mathematics, https://assets.encyclopediaofmath.org/4/4d/AndreiAndreevichMARKOV.pdf.
 [^5]: P. A. Nekrasov, "Theory of Probability," trans. Oscar Sheynin (Berlin, 2004), PDF pp. 48 – 49 (letter) and 64 – 69 (report), https://gtfp.cs.rhul.ac.uk/sheynin/004_Nekrasov.pdf.
 [^6]: C. E. Shannon, "A Mathematical Theory of Communication," Bell System Technical Journal 27, no. 3 (July 1948): 379 – 423, https://people.csail.mit.edu/dmoshkov/courses/codes/shannon1948.pdf.
