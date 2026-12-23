@@ -17,25 +17,6 @@ crosspost:
   - Blog
 ---
 
----
-title: The first language model was built out of spite
-date: 2026-12-22
-author:
-  - sara-verdi
-featuredImage: >-
-  https://res.cloudinary.com/dmukukwp6/image/upload/how_a_feud_led_to_the_first_language_model_83b73947e0.png
-featuredImageType: full
-ogImage: generated
-tags:
-  - Engineering
-  - AI
-seo:
-    metaTitle: "How a feud led to the first language model"
-    metaDescription: "This post explains how we got from two feuding mathematicians to LLMs as we know them."
-crosspost:
-  - Blog
----
- 
 Can mathematics prove that humans have free will? In a paper published in 1902, Pavel Nekrasov claimed that the [Law of Large Numbers](https://www.britannica.com/science/law-of-large-numbers) could.
  
 This bothered Andrey Markov, another Russian mathematician, so much, he had to prove Nekrasov wrong. Fueled by spite, Markov, sat at his desk and copied out the first 20,000 letters of a famous poem by hand. He meticulously recorded each character, and came up with a new kind of math, now known as the Markov chain.
