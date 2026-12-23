@@ -170,6 +170,7 @@ export default function PromptLibrary(): JSX.Element {
                                     posthog?.capture('learn_prompt_copied', {
                                         volume,
                                         resource: prompt.resource,
+                                        prompt_title: prompt.title,
                                         surface: 'prompt_library',
                                     })
                                 }
