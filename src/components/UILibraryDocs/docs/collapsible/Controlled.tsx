@@ -10,12 +10,9 @@ export default function CollapsibleControlled(): JSX.Element {
             <Button size="sm" className="self-start" onClick={() => setOpen(!open)}>
                 {open ? 'Hide' : 'Show'} event properties
             </Button>
-            <Collapsible.Root open={open} onOpenChange={setOpen}>
-                <Collapsible.Trigger>Event properties</Collapsible.Trigger>
-                <Collapsible.Panel>
-                    <p>Each event has a timestamp, a distinct ID, and the properties that you send with it.</p>
-                </Collapsible.Panel>
-            </Collapsible.Root>
+            <Collapsible open={open} onOpenChange={setOpen} title="Event properties">
+                <p>Each event has a timestamp, a distinct ID, and the properties that you send with it.</p>
+            </Collapsible>
         </div>
     )
 }

@@ -27,7 +27,7 @@ Product surveys help you understand what users are thinking and feeling, but the
 
 ## Why are you running a product survey?
 
-It's tempting just to ask "What do you think of our product?" and go from there, but you won't get useful responses that way. Like [successful A/B tests](/blog/ab-testing-guide-for-engineers), product surveys need a goal, such as improving a feature, optimizing critical flows, or guiding your product roadmap.
+It's tempting just to ask "What do you think of our product?" and go from there, but you won't get useful responses that way. Like [successful A/B tests](/product-engineers/ab-testing-guide-for-engineers), product surveys need a goal, such as improving a feature, optimizing critical flows, or guiding your product roadmap.
 
 Unlike A/B tests, however, survey goals don’t need to be specific – i.e. improving a single metric. Surveys provide open, qualitative feedback from users, so it's more important to align your survey goal with your broader product or company goals.
 

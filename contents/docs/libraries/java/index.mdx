@@ -373,8 +373,12 @@ posthog.flush();
 
 ## Shutdown
 
-When you're done using PostHog, make sure to call `close()` to ensure all events are flushed before your application exits:
+When you're done using PostHog, call `close()` to send the queued events and shut down the client:
 
 ```java
 posthog.close();
 ```
+
+In `posthog-server` 2.32.0 and later, `close()` waits for a flush that is already running, then sends the rest of the queued events unless a flush fails. Calling `close()` directly has no 5-second timeout and waits on the HTTP client timeouts. If the calling thread is interrupted while waiting, `close()` stops waiting, logs a warning, keeps the interrupt flag set, and leaves the exit hook to try sending the remaining events when the JVM exits.
+
+If your application exits without calling `close()`, or while `close()` is still running, the SDK still tries to send the queued events (also available in `posthog-server` 2.32.0 and later). This works for a normal exit, `System.exit`, `SIGTERM`, `SIGINT`, and an uncaught exception that exits the JVM, and the exit code doesn't change. It doesn't run on `SIGKILL`, `Runtime.halt()`, or when a serverless platform freezes the runtime without exiting, so keep calling `posthog.flush()` after each request in serverless environments. On exit, the SDK stops waiting after 5 seconds if PostHog is unreachable or slow (up to 7 seconds after an uncaught crash with `captureUncaughtExceptions(true)`). If the client is opted out, it doesn't send the queued events on exit.

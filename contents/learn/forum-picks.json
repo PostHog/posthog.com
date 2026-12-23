@@ -1,0 +1,19 @@
+{
+    "month": "2026-12",
+    "debate": {
+        "permalink": "is-oss-dying",
+        "title": "Is OSS dying?",
+        "sides": [
+            {
+                "label": "Yes, sort of",
+                "replyId": 45930,
+                "quote": "I am personally more concerned about the practical death of open source software licenses."
+            },
+            {
+                "label": "Nope",
+                "replyId": 45928,
+                "quote": "No, I think it's quite the contrary. Some projects are just not going to want AI contributions at all, and it's pretty valid."
+            }
+        ]
+    }
+}

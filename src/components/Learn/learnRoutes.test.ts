@@ -99,7 +99,7 @@ test('all published chapters have unique static public routes and source identit
     }
 })
 
-test('only retired AIO chapters and moved hub parents redirect under Learn; current chapters stay generated', () => {
+test('only retired AIO chapters, retired Learn pages, and moved hub parents redirect under Learn; current chapters stay generated', () => {
     const retired = new Map([
         ['101', 'traces-and-conversations'],
         ['unexplained-answers', 'traces-and-conversations'],
@@ -109,6 +109,8 @@ test('only retired AIO chapters and moved hub parents redirect under Learn; curr
         ['prompts-and-offline-evaluations', 'offline-evaluations'],
         ['ai-cost', 'cost-and-performance'],
     ])
+    // Learn pages that were removed, and where they redirect
+    const retiredPages = new Map([['/learn/friends', '/learn']])
     const subpagedHubParents = new Map<string, string>()
     for (const volume of POCKET_GUIDE_VOLUMES) {
         if (!volume.learnPath?.startsWith('/learn/')) continue
@@ -121,6 +123,10 @@ test('only retired AIO chapters and moved hub parents redirect under Learn; curr
     }
     for (const { source, destination } of [...vercelConfig.redirects, ...vercelConfig.rewrites]) {
         if (!/^\/learn(?:\/|$)/.test(source)) continue
+        if (retiredPages.has(source)) {
+            assert.equal(destination, retiredPages.get(source))
+            continue
+        }
         if (subpagedHubParents.has(source)) {
             assert.equal(destination, subpagedHubParents.get(source))
             continue

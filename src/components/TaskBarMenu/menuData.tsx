@@ -19,6 +19,7 @@ import { IconChevronDown } from '@posthog/icons'
 import { navigate } from 'gatsby'
 import { PRODUCT_CATEGORIES, buildProductMenuItems } from 'constants/productNavigation'
 import { PRODUCT_COLORS } from 'constants/productColors'
+import { withLearnSidebar } from 'components/Learn/Home/LearnSidebar'
 
 interface DocsMenuItem {
     name: string
@@ -176,23 +177,10 @@ const docsMenuItems: MenuItemType[] = [
     { type: 'separator' },
     {
         type: 'item',
-        label: 'Playground',
-        link: '/learn/playground',
-        icon: <Icons.IconPlay className="size-4 text-orange" />,
-    },
-    {
-        type: 'item',
-        label: 'Pocket guides',
+        label: 'Learn',
         link: '/learn',
-        icon: <Icons.IconCompass className="size-4 text-blue" />,
+        icon: <Icons.IconGraduationCap className="size-4 text-blue" />,
     },
-    {
-        type: 'item',
-        label: 'Tutorials',
-        link: '/tutorials',
-        icon: <Icons.IconGraduationCap className="size-4 text-purple" />,
-    },
-    { type: 'item', label: 'Templates', link: '/templates', icon: <Icons.IconMagic className="size-4 text-green" /> },
 ]
 
 const docsProductIconFallbacks = {
@@ -292,6 +280,14 @@ export function useMenuData(): MenuType[] {
         {
             trigger: 'Community',
             items: [
+                // Home (the Learn home, the home of the community) sits on its own at the top, with no group label
+                {
+                    type: 'item',
+                    label: 'Home',
+                    link: '/learn',
+                    icon: <Icons.IconHome className="size-4 text-blue" />,
+                },
+                { type: 'separator' },
                 { type: 'label', label: 'Read' },
                 {
                     type: 'item',
@@ -316,8 +312,7 @@ export function useMenuData(): MenuType[] {
                 {
                     type: 'item',
                     label: 'Discord',
-                    link: 'https://discord.gg/t57vmkcm95',
-                    external: true,
+                    link: '/learn/discord',
                     // Stroke the filled brand path so it matches the outline icons around it
                     icon: (
                         <IconDiscord className="size-4 text-blue" fill="none" stroke="currentColor" strokeWidth={1.2} />
@@ -328,7 +323,7 @@ export function useMenuData(): MenuType[] {
                 {
                     type: 'item',
                     label: 'Events',
-                    link: '/events',
+                    link: withLearnSidebar('/events'),
                     icon: <Icons.IconCalendar className="size-4 text-red" />,
                 },
                 {
@@ -340,7 +335,7 @@ export function useMenuData(): MenuType[] {
                 {
                     type: 'item',
                     label: 'Students',
-                    link: '/students',
+                    link: withLearnSidebar('/students'),
                     icon: <Icons.IconGraduationCap className="size-4 text-blue" />,
                 },
                 {

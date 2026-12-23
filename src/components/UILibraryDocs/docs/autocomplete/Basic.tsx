@@ -1,7 +1,6 @@
 import React from 'react'
 import { IconSearch } from '@posthog/icons'
 import { Autocomplete } from 'components/UI/Autocomplete'
-import { Field } from 'components/UI/Field'
 
 const docsPages = [
     'Capture events',
@@ -16,25 +15,13 @@ const docsPages = [
 
 export default function AutocompleteBasic(): JSX.Element {
     return (
-        <Field.Root className="max-w-xs">
-            <Field.Label>Search the docs</Field.Label>
-            <Autocomplete.Root items={docsPages}>
-                <Autocomplete.InputGroup>
-                    <IconSearch className="ml-1.5 size-4 shrink-0 self-center text-secondary" />
-                    <Autocomplete.Input placeholder="e.g. funnel" />
-                    <Autocomplete.Clear />
-                </Autocomplete.InputGroup>
-                <Autocomplete.Popup>
-                    <Autocomplete.Empty>No pages found</Autocomplete.Empty>
-                    <Autocomplete.List>
-                        {(title: string) => (
-                            <Autocomplete.Item key={title} value={title}>
-                                {title}
-                            </Autocomplete.Item>
-                        )}
-                    </Autocomplete.List>
-                </Autocomplete.Popup>
-            </Autocomplete.Root>
-        </Field.Root>
+        <Autocomplete
+            className="max-w-xs"
+            label="Search the docs"
+            options={docsPages}
+            icon={<IconSearch />}
+            placeholder="e.g. funnel"
+            emptyText="No pages found"
+        />
     )
 }

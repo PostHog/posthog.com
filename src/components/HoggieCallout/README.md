@@ -176,6 +176,8 @@ When `interactive` is `true`:
 
 With `interactive={false}`, the hog is a plain image, and there is no button or bubble.
 
+`PokeableHoggie.tsx` holds these interactions. A page that needs the hog in a different box can render `PokeableHoggie` in a `relative` element with a set height (see `YourVideoHere` in `components/Learn/Home/LearnCreators.tsx`). Its `hoggieLinesOnly` prop makes the hog say only `hoggieLines`, without the standard lines.
+
 ### Standard lines
 
 The standard lines are in `lines.ts`:

@@ -7,7 +7,6 @@ This is the single waitlist mechanism on the site. It backs:
 
 - the **/roadmap** "Coming soon" cards (survey id comes from each Early Access Feature's
   `payload.survey_id`),
-- the **/code** waitlist (`WaitlistForm`),
 - the **managed-warehouse** waitlist (`DuckDBWaitlistSurvey`).
 
 Because every surface fires `survey sent` against the same survey, all sign-ups for a

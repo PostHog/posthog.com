@@ -227,11 +227,35 @@
             "destination": "/startups/[...slug]/index.html"
         },
         {
+            "source": "/calendar/discord.ics",
+            "destination": "/api/discord-sessions?format=ics"
+        },
+        {
             "source": "/:path(.*)\\.md",
             "destination": "/api/md-not-found?path=:path"
         }
     ],
     "redirects": [
+        {
+            "source": "/components/ui/button-link",
+            "destination": "/components/ui/button",
+            "statusCode": 301
+        },
+        {
+            "source": "/community",
+            "destination": "/learn",
+            "statusCode": 301
+        },
+        {
+            "source": "/pocket-guides",
+            "destination": "/learn/pocket-guides",
+            "statusCode": 301
+        },
+        {
+            "source": "/learn/friends",
+            "destination": "/learn",
+            "statusCode": 301
+        },
         {
             "source": "/docs/api/oidc:ext(\\.md)?",
             "destination": "/docs/workload-identity:ext?",
@@ -1978,6 +2002,14 @@
             "destination": "/self-driving"
         },
         {
+            "source": "/teams/demand-gen",
+            "destination": "/teams/growth-marketing"
+        },
+        {
+            "source": "/teams/demand-gen/:path*",
+            "destination": "/teams/growth-marketing/:path*"
+        },
+        {
             "source": "/teams/warehouse-sources",
             "destination": "/teams/warehouse-pipelines"
         },
@@ -2130,6 +2162,11 @@
         {
             "source": "/handbook/marketing/how-we-position-and-sell/logs",
             "destination": "/handbook/growth/sales/observability-positioning",
+            "statusCode": 301
+        },
+        {
+            "source": "/handbook/marketing/positioning/desktop:ext(\\.md)?",
+            "destination": "/handbook/marketing/positioning:ext?",
             "statusCode": 301
         },
         {
@@ -3085,6 +3122,10 @@
         {
             "source": "/docs/user-guides/organizations:ext(\\.md)?",
             "destination": "/docs/settings/projects:ext?"
+        },
+        {
+            "source": "/handbook/engineering/security",
+            "destination": "/handbook/engineering/security/best-practices"
         },
         {
             "source": "/handbook/engineering/enterprise-prioritization",
@@ -7818,6 +7859,11 @@
         {
             "source": "/blog/what-is-a-product-engineer",
             "destination": "/product-engineer/what-is-a-product-engineer"
+        },
+        {
+            "source": "/blog/semantic-layer:ext(\\.md)?",
+            "destination": "/blog/what-is-a-semantic-layer:ext?",
+            "statusCode": 301
         },
         {
             "source": "/blog/how-we-turned-clickhouse-into-our-eventmansion:ext(\\.md)?",

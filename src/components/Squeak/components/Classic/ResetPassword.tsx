@@ -75,7 +75,7 @@ const ResetPasswordForm: React.FC = () => {
                     if (appWindow) {
                         closeWindow(appWindow)
                     }
-                    navigate('/community')
+                    navigate('/learn')
                 }
             } catch (err) {
                 setErrorMessage('There was an error resetting your password. Please try again.')

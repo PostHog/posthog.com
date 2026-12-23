@@ -95,7 +95,7 @@ You, your agents, your colleagues, and their agents will assume they are right a
 
 This is why shared, verified [context](/blog/wtf-is-context-engineering) matters. It’s how you prevent these inaccuracies from happening. What does this look like?
 
-- **What are the events we actually care about?** We have collected 14 events and 72 sign up related actions, but only two are “approved” through [our semantic layer](/blog/semantic-layer).
+- **What are the events we actually care about?** We have collected 14 events and 72 sign up related actions, but only two are “approved” through [our semantic layer](/blog/what-is-a-semantic-layer).
 - **Are they accurate?** Replay [activation](/newsletter/wtf-is-activation) is an event we care about, and we saw it falling over the last four months, when we realized it didn’t account for [MCP](/mcp) users, so it needed rewriting.
 - **What does good look like?** A scorecard says gross revenue retention above 80% is healthy for mature products and monthly logo churn below 2.5% is green.
 - **Codifying definitions and gotchas.** [Skills](/newsletter/writing-agent-skills) and [our semantic layer](/docs/semantic-layer) is how we do this. For example, our revenue analysis skill mentions that “upcoming” invoices are full-period projections, not settled revenue and credited startups read $0 until credits run out.

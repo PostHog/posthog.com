@@ -185,6 +185,10 @@ The editor also shows warnings that do not block the save:
 
 **Run history** on a view's **Materialization** tab lists every run with its status, row count, and any error. Use it to confirm a view is refreshing on schedule and to read the error when one isn't.
 
+A run that uses windows processes its planned key range one window at a time. While the run is running, run history shows its window progress: how much of the planned key range is processed, the window in progress, and how much remains. It also shows how many windows completed this attempt. This count does not include retries.
+
+To see the window progress of a run that is not running, expand the run. If the run stopped during a window, that window shows as **Interrupted** and the rest of the range shows as **Not started**.
+
 To quickly find views by their run status, type `status:failed`, `status:running`, or `status:completed` in the search field of the SQL editor sidebar or the **Models** tab. You can combine status tokens with a name search, for example `revenue status:failed`.
 
 To test new data before PostHog publishes it, [block materialization on failing data quality checks](/docs/data-warehouse/data-quality/block-materialization).

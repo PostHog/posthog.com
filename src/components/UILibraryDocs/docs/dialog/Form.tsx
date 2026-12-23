@@ -1,37 +1,27 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Button } from 'components/UI/Button'
 import { Dialog } from 'components/UI/Dialog'
-import { Field } from 'components/UI/Field'
+import { Form } from 'components/UI/Form'
+import { Input } from 'components/UI/Input'
+
+const sendInvite = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 600))
 
 export default function DialogForm(): JSX.Element {
-    const [open, setOpen] = useState(false)
     return (
-        <Dialog.Root open={open} onOpenChange={setOpen}>
-            <Dialog.Trigger render={<Button appearance="raised" />}>Invite a teammate</Dialog.Trigger>
-            <Dialog.Popup className="max-w-md">
-                <Dialog.Header>Invite a teammate</Dialog.Header>
-                <form
-                    className="contents"
-                    onSubmit={(event) => {
-                        event.preventDefault()
-                        setOpen(false)
-                    }}
-                >
-                    <Dialog.Body>
-                        <Dialog.Description>They get access to every project in Hogflix.</Dialog.Description>
-                        <Field.Root>
-                            <Field.Label>Email</Field.Label>
-                            <Field.Control type="email" required placeholder="max@hogflix.com" />
-                        </Field.Root>
-                    </Dialog.Body>
-                    <Dialog.Footer>
-                        <Dialog.Close render={<Button />}>Cancel</Dialog.Close>
-                        <Button type="submit" appearance="raised" variant="primary">
-                            Send invite
-                        </Button>
-                    </Dialog.Footer>
-                </form>
-            </Dialog.Popup>
-        </Dialog.Root>
+        <Dialog
+            className="max-w-md"
+            trigger={<Button appearance="raised">Invite a teammate</Button>}
+            title="Invite a teammate"
+            description="They get access to every project in Hogflix."
+            onFormSubmit={sendInvite}
+            footer={
+                <>
+                    <Dialog.Close>Cancel</Dialog.Close>
+                    <Form.Submit>Send invite</Form.Submit>
+                </>
+            }
+        >
+            <Input label="Email" name="email" type="email" required placeholder="max@hogflix.com" />
+        </Dialog>
     )
 }

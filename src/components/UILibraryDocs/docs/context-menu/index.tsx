@@ -14,7 +14,8 @@ export const doc: ComponentDoc = {
         {
             id: 'basic',
             title: 'Basic context menu',
-            description: 'Right-click the area, or touch and hold it on a touch screen. The menu opens at the pointer.',
+            description:
+                'Right-click the area, or touch and hold it on a touch screen. The menu opens at the pointer. ContextMenu is the area, and items fills the menu.',
             Component: Basic,
             source: basicSource,
         },
@@ -28,12 +29,23 @@ export const doc: ComponentDoc = {
     ],
     props: [
         {
-            component: 'ContextMenu.Popup',
+            component: 'ContextMenu',
             rows: [
                 {
-                    name: 'container',
-                    type: 'HTMLElement | ShadowRoot | RefObject | null',
-                    description: 'The element that the menu renders into. The default is the document body.',
+                    name: 'items',
+                    type: 'readonly MenuEntry[]',
+                    description: (
+                        <>
+                            The menu entries. For the entry fields, see the items row of{' '}
+                            <Link to="/components/ui/menu">Menu</Link>. An entry with checked and onCheckedChange is a
+                            checkbox item. Required.
+                        </>
+                    ),
+                },
+                {
+                    name: 'children',
+                    type: 'ReactNode',
+                    description: 'The content of the area that the user right-clicks.',
                 },
             ],
         },

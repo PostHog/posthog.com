@@ -12,7 +12,18 @@ private val client = OkHttpClient.Builder()
     .build()
 ```
 
-> **Note:** Only metric-like data like speed, size, and response code are captured. No data is captured from the request or response body.
+> **Note:** Only request metadata is captured: the URL, method, response code, duration, and transfer size. No data is captured from headers or from the request or response body.
+
+## What gets recorded
+
+These behaviors require Android SDK `4.4.2` (core `7.4.12`) or higher unless noted otherwise. Upgrade older installations before relying on these guarantees.
+
+- **When recording starts** – Network capture must also be enabled in your [Session Replay settings](https://app.posthog.com/settings/project-replay#replay-network). Starting in Android SDK `4.4.1` (core `7.4.11`), requests on a first launch aren't recorded until the SDK loads that setting, and later launches use the cached value.
+- **Duration** – `duration` ends when your app finishes reading or closes the response body, or when the response headers arrive if there is no body to read (such as `HEAD`, `204`, `304`, or `0`-byte responses). If your app never reads or closes a response body, the request isn't recorded.
+- **Transfer size** – `transferSize` is omitted if your app closes the body early, a read fails mid-body, or the request or response length is unknown (such as chunked or transparently gzipped responses).
+- **URLs** – The interceptor removes username and password credentials from recorded URLs. Query strings and fragments are kept, so avoid putting secrets such as tokens or API keys in query parameters.
+- **Excluded requests** – The interceptor skips the SDK's own ingestion requests and WebSocket upgrades.
+- **Failed requests** – A request that fails with no response is recorded without a status code or transfer size.
 
 ## Add tracing headers
 

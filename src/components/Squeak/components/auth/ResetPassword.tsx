@@ -39,7 +39,7 @@ const ResetPassword: React.FC<ResetPasswordProps> = ({ setMessage, setParentView
                 email: user.email,
                 password: values.password,
             })
-            navigate('/community')
+            navigate('/learn')
         }
     }
 

@@ -57,7 +57,7 @@ With the file live, one call registers it:
 ```ts
 await fetch(`${HOST}/api/agentic/provisioning/client_registration`, {
   method: "POST",
-  headers: { "API-Version": "0.1d", "Content-Type": "application/json" },
+  headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ client_id: clientId }),
 })
 ```
@@ -106,7 +106,7 @@ If your app already runs without signing, switch it over in the [order the docs 
 
 ## Creating an account the farmer never sees
 
-With HogFarm registered, the first call creates the farmer's PostHog account. I request the account on their behalf and PostHog provisions it in the background. The API is pre-1.0, so every call pins the version with the `API-Version: 0.1d` header.
+With HogFarm registered, the first call creates the farmer's PostHog account. I request the account on their behalf and PostHog provisions it in the background.
 
 Besides the assertion, this call carries a PKCE challenge. I generate a random verifier and send only its SHA-256 hash now. The verifier gets replayed at token exchange.
 
@@ -120,7 +120,7 @@ Then the account request itself:
 ```ts
 await fetch(`${HOST}/api/agentic/provisioning/account_requests`, {
   method: "POST",
-  headers: { "API-Version": "0.1d", "Content-Type": "application/json" },
+  headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
     id: crypto.randomUUID(),
     email,
@@ -149,7 +149,7 @@ The account exists but it's empty. Two calls fix that: a signed one to trade the
 ```ts
 const res = await fetch(`${HOST}/api/agentic/oauth/token`, {
   method: "POST",
-  headers: { "API-Version": "0.1d", "Content-Type": "application/x-www-form-urlencoded" },
+  headers: { "Content-Type": "application/x-www-form-urlencoded" },
   body: new URLSearchParams({
     grant_type: "authorization_code",
     code,
@@ -166,7 +166,6 @@ The next call provisions a project:
 await fetch(`${HOST}/api/agentic/provisioning/resources`, {
   method: "POST",
   headers: {
-    "API-Version": "0.1d",
     "Content-Type": "application/json",
     Authorization: `Bearer ${accessToken}`,
   },

@@ -110,6 +110,8 @@ LLM-as-a-judge evaluations have a **Judge method** setting that controls how the
 
 The model picker filters to models that support the selected method. Some models support both methods and remain available regardless of your choice. Switching methods keeps a compatible model and its saved connection. If the current model doesn't support the new method, it's cleared without changing your prompt or output settings.
 
+Decision models need a provider API key from OpenAI, OpenRouter, or System One. On OpenAI and OpenRouter, only some models support decisions, and the model picker lists only those. If your project has no key from these providers, the **Decision model** method shows an **Add API key** button in place of the model picker. In [**Settings** > **AI Observability**](https://app.posthog.com/settings/environment-ai-observability#ai-observability-byok), keys from these providers show a **Decision models** tag.
+
 Existing evaluations without an explicit method selection continue using automatic routing until you choose a method.
 
 ### Setting a reasoning level

@@ -18,6 +18,7 @@ The `@posthog/nuxt` module provides:
 - Auto-imported composables for PostHog and feature flags
 - Automatic exception capture for error tracking
 - Source map configuration and upload for error tracking
+- Optional lazy loading of `posthog-js` in a separate chunk
 
 For server-side event capture, reuse the module's Node client as shown below.
 
@@ -103,7 +104,7 @@ posthog?.capture('button_clicked', { button_name: 'signup' })
 </script>
 ```
 
-> **Note:** `usePostHog()` returns `undefined` on the server side during SSR, so use optional chaining `?.` when calling methods.
+> **Note:** `usePostHog()` returns `undefined` on the server side during SSR. If you set `clientLoading` to `'lazy'`, it also returns `undefined` until `posthog-js` loads. Use optional chaining `?.` when calling methods.
 
 ### Lazy load the client
 
@@ -122,7 +123,7 @@ export default defineNuxtConfig({
 
 The trade-off is that PostHog misses anything that happens before `posthog-js` loads:
 
-- **Autocapture, exception autocapture, and Session Replay** start when `posthog-js` loads, so earlier clicks, errors, and page changes aren't captured. The first `$pageview` is captured at that point too.
+- **Autocapture, exception autocapture, and Session Replay** start when `posthog-js` loads, so earlier clicks, errors, and DOM changes aren't captured. The first `$pageview` is captured at that point too.
 - **`usePostHog()`** returns `undefined` until then, so calls like `posthog?.capture()` are skipped. Call `usePostHog()` when you need the client, such as inside an event handler, instead of storing the result during component setup.
 - **Feature flag composables** return `undefined` until then, and update once flags load. In route middleware and Nuxt plugins, they return the current value and don't update.
 
@@ -171,6 +172,50 @@ export default defineEventHandler((event) => {
 })
 ```
 
+### Cloudflare Workers
+
+On Workers, create a client per request instead of using `useServerPostHog()`. The shared client can stop sending events if a request ends while it's still sending.
+
+First, install `posthog-node`:
+
+import InstallNodePackageManagers from "../integrate/_snippets/install-node-package-managers.mdx"
+
+<InstallNodePackageManagers />
+
+Then create the client:
+
+```typescript file=server/utils/posthog-worker.ts
+import type { H3Event } from 'h3'
+import { PostHog } from 'posthog-node'
+
+export function createPostHogClient(event: H3Event) {
+  const { publicKey, host } = useRuntimeConfig(event).public.posthog
+  return new PostHog(publicKey, {
+    host,
+    flushAt: 1, // Send events immediately
+    flushInterval: 0,
+    waitUntil: (promise) => event.waitUntil(promise), // Send without delaying the response
+  })
+}
+```
+
+Use it in your server routes:
+
+```typescript file=server/api/example.ts
+export default defineEventHandler((event) => {
+  const posthog = createPostHogClient(event)
+
+  posthog.capture({
+    distinctId: 'user_123',
+    event: 'server_event',
+  })
+
+  return { success: true }
+})
+```
+
+Set `NUXT_PUBLIC_POSTHOG_KEY` and `NUXT_PUBLIC_POSTHOG_HOST` wherever your build runs, because the config above reads them at build time. See the [Cloudflare Workers docs](/docs/libraries/cloudflare-workers) for more on running PostHog in Workers.
+
 ### Request and span context
 
 This setup requires the Nuxt module release with `requestContext` and `getPostHogServerClient()`, plus the Node SDK release with the shared context bridge. Add the opt-in to your existing Nuxt configuration:
@@ -210,7 +255,7 @@ The Node setup covers Nitro 2's H3 handler and Nitro 3's fetch handler. Work tha
 
 ## Feature flags
 
-The module provides auto-imported composables for feature flags. All composables return reactive refs that automatically update when flags are loaded or changed.
+The module provides auto-imported composables for feature flags. All composables return reactive refs that automatically update when flags are loaded or changed. This also works when you call them in a Pinia store or another effect scope outside a component. Called outside a component or other Vue effect scope, such as in route middleware or a Nuxt plugin, they return the value at that moment and don't update.
 
 ```vue
 <script setup>

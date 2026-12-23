@@ -24,14 +24,15 @@ export const doc: ComponentDoc = {
         {
             id: 'basic',
             title: 'A file',
-            description: 'The header shows the file name, language, and copy action.',
+            description:
+                'Use this for one block of code. CodeBlock takes code, language, and fileName. The header shows the file name, the language, and the copy action.',
             Component: Basic,
             source: basicSource,
         },
         {
             id: 'files',
             title: 'Multiple files',
-            description: 'One tab per file. Set defaultValue to choose the first selected file.',
+            description: 'Pass snippets to show one tab per file. Set defaultValue to choose the first selected file.',
             Component: Files,
             source: filesSource,
         },
@@ -77,9 +78,25 @@ export const doc: ComponentDoc = {
             component: 'CodeBlock',
             rows: [
                 {
+                    name: 'code',
+                    type: 'string',
+                    description:
+                        'One snippet. Set language, fileName, and the line props next to it. Use snippets for more than one.',
+                },
+                {
+                    name: 'language / fileName / label',
+                    type: 'string',
+                    description: 'With code: the same fields as a CodeSnippet.',
+                },
+                {
+                    name: 'highlightedLines / addedLines / removedLines',
+                    type: 'readonly number[]',
+                    description: 'With code: the same fields as a CodeSnippet.',
+                },
+                {
                     name: 'snippets',
                     type: 'readonly CodeSnippet[]',
-                    description: 'The code files or language options.',
+                    description: 'The code files or language options, one tab for each. Use it in place of code.',
                 },
                 {
                     name: 'value / defaultValue',
@@ -90,8 +107,7 @@ export const doc: ComponentDoc = {
                 {
                     name: 'onValueChange',
                     type: '(id: string) => void',
-                    description:
-                        'Runs when the user selects a snippet. Returns its id, not the old LanguageOption object.',
+                    description: 'Runs when the user selects a snippet. It gets the id of the snippet.',
                 },
                 {
                     name: 'lineNumbers',

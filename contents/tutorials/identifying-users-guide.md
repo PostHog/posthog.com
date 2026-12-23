@@ -29,7 +29,7 @@ Anonymous IDs are a basic way to understand the user behind events. They lack pr
 
 If you installed `posthog-js`, you can use it to better identify users. Calling `posthog.identify()` with a distinct user ID connects all events from that user with that ID. You can choose what distinct user ID you want to identify users with. Email is the most popular (it’s what we use), but it could be anything from a username to a random string you generate.
 
-This JavaScript `identify` call links the anonymous user ID PostHog generates with the new ID you choose. This means all of the events a user generates when they weren’t identified connect to their new ID (if they happen with the “buffer,” which we explain in [our Identify docs](/docs/integrate/identifying-users#signup-flow-with-frontend-and-backend)).
+This JavaScript `identify` call links the anonymous user ID PostHog generates with the new ID you choose. This means all of the events a user generates when they weren’t identified connect to their new ID (if they happen with the “buffer,” which we explain in [our Identify docs](/docs/product-analytics/identify#signup-flow-with-frontend-and-backend)).
 
 For example, if a user browses your marketing site, then signs up and you call `posthog.identify()` on signup, their events from browsing the marketing site can connect with the new user ID.
 
@@ -66,7 +66,7 @@ You want to work **up** this list because it creates more accurate user stats. F
 
 ## Further reading
 
-- See our [docs on identifying users](/docs/integrate/identifying-users) for more details
+- See our [docs on identifying users](/docs/product-analytics/identify) for more details
 - [Understanding group analytics: frontend vs backend implementations](/tutorials/frontend-vs-backend-group-analytics)
 
 <NewsletterForm />

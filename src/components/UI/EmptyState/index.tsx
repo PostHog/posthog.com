@@ -54,4 +54,24 @@ const Description = withClassName('p', cn('m-0 max-w-[48ch] text-sm text-seconda
 
 const Actions = withClassName('div', 'mt-1 flex flex-wrap items-center justify-center gap-2')
 
-export const EmptyState = { Root, Icon, Title, Description, Actions }
+export type EmptyStateProps = Omit<EmptyStateRootProps, 'title'> & {
+    icon?: React.ReactNode
+    title?: React.ReactNode
+    description?: React.ReactNode
+}
+
+const TitledEmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(function EmptyState(
+    { icon, title, description, children, ...props },
+    ref
+) {
+    return (
+        <Root ref={ref} {...props}>
+            {icon && <Icon>{icon}</Icon>}
+            {title && <Title>{title}</Title>}
+            {description && <Description>{description}</Description>}
+            {children && <Actions>{children}</Actions>}
+        </Root>
+    )
+})
+
+export const EmptyState = Object.assign(TitledEmptyState, { Root, Icon, Title, Description, Actions })

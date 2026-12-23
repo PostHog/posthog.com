@@ -17,6 +17,43 @@ PostHogSDK.shared.capture("user_signed_up")
 PostHogSDK.shared.capture("user_signed_up", properties: ["login_type": "email"], userProperties: ["is_free_trial": true])
 ```
 
+## Capturing App Intents
+
+> **Note:** Requires `posthog-ios` 4.6.0 or later and iOS 16 or later.
+
+Siri, Shortcuts, Spotlight, and Apple Intelligence can run your app's actions through [App Intents](https://developer.apple.com/documentation/appintents) without opening your UI. PostHog can't capture these runs automatically, so wrap the body of each intent's `perform()` with `captureAppIntent`:
+
+```swift
+import AppIntents
+import PostHog
+
+struct OpenNoteIntent: AppIntent {
+    static let title: LocalizedStringResource = "Open Note"
+    @Parameter(title: "Note ID") var noteID: String
+
+    func perform() async throws -> some IntentResult {
+        try await PostHogSDK.shared.captureAppIntent(self, parameters: ["note_id": noteID]) {
+            try await NotesStore.shared.open(noteID)
+        }
+        return .result()
+    }
+}
+```
+
+Each run sends one `$app_action_invoked` event with the intent's name, its outcome (`success`, `error`, or `cancelled`), how long it took, and where it ran. Android sends the same event for App Functions, so one insight can cover both platforms.
+
+Parameter values aren't sent unless you pass them in `parameters`, because they can contain what the user typed or said.
+
+Intents can also run in an extension, such as when someone taps a button in a widget. Set up PostHog in each extension that runs intents:
+
+```swift
+let config = PostHogConfig(projectToken: "<ph_project_token>", host: "<ph_client_api_host>")
+config.appGroupIdentifier = "group.com.example.app" // Same as in your app, so events share its distinct ID
+config.captureApplicationLifecycleEvents = false
+config.preloadFeatureFlags = false
+PostHogSDK.shared.setup(config)
+```
+
 ## Autocapture
 
 <IOSAutocapture />

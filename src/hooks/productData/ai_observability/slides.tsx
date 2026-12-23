@@ -260,8 +260,8 @@ export const applications: CarouselSlide[] = [
         description: (
             <>
                 <p>
-                    The AI observability tabs cover the day-to-day: a ready-made dashboard, browsable generations and
-                    traces, and per-user roll-ups.
+                    The AI observability tabs cover the day-to-day: a ready-made dashboard, browsable traces and
+                    sessions, and per-user roll-ups.
                 </p>
                 <div className="@container">
                     <LabeledList
