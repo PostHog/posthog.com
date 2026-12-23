@@ -14,12 +14,12 @@ seo:
   metaDescription: "Roughly 1 in 500 TCSM candidates got an offer. Here's what our talent partner looks for in technical customer success managers, from CVs to interviews."
 ---
 
-Over the last two quarters, 4,345 people applied to our [Technical Customer Success Manager](/careers/technical-customer-success-manager-americas) roles (Americas + [EMEA](/careers/technical-customer-success-manager-emea)). We reached out to 1,702 more (thanks to our Sourcing Queen [Ellie](https://www.linkedin.com/in/eliana-brereton-18495a205/)). This led to:
+Over the last two quarters, 4,345 people applied to our [Technical Customer Success Manager](/careers) roles (Americas + [EMEA](/careers)). We reached out to 1,702 more (thanks to our Sourcing Queen [Ellie](https://www.linkedin.com/in/eliana-brereton-18495a205/)). This led to:
 
 - 479 first calls
 - 187 technical interviews
 - 83 culture and motivation interviews
-- 41 [superdays](/handbook/people/hiring-process#4-posthog-superday)
+- 41 [superdays](/handbook/people/hiring-process/interview-stages#4-posthog-superday)
 - 12 offers
 
 So roughly 1 in 500 people who we heard from or reached out to got an offer. For comparison, roughly 1 in 136 Product Engineer candidates we considered got an offer. 

@@ -22,13 +22,13 @@ Before we kick-off the hiring process for a role, we make sure to have everythin
 *   Ask investors for referrals
 *   Agree on salary benchmark and equity level - this usually doesn't fit in our compensation calculator
 *   Decide on interview process - this might be bespoke (see below)
-*   The People team will build a market map and share it with the leadership team, outreach ideally coming from the founders
+*   The Talent team will build a market map and share it with the leadership team, outreach ideally coming from the founders
 
 #### Interview process
 
 In order to ensure speed, we aim to finish the process within 5 working days (assuming the candidate has availability). This is a rough guide that can be adapted
 
-**Day 1: Candidate meets Coua -** _30-45 minutes_
+**Day 1: Candidate meets the Talent team -** _30-45 minutes_
 
 *   Culture
 *   Important information: time frame, salary expectations (base/equity/bonus/other), visa, other open processes
@@ -51,16 +51,16 @@ In order to ensure speed, we aim to finish the process within 5 working days (as
 *   Strategy and long term outlook
 *   Culture fit
 
-**Day 4: [SuperDay](/handbook/people/hiring-process#4-posthog-superday) (_optional_) or meet the team (standup or informal lunch)**
+**Day 4: [SuperDay](/handbook/people/hiring-process/interview-stages#4-posthog-superday) (_optional_) or meet the team (standup or informal lunch)**
 
 **Day 4: Wrap up call with James and/or Tim -** _30 minutes_
 
 *   Answer any open questions, potentially talk about offer details already
-*   Coua to follow up via email
+*   The <SmallTeam slug="talent">Talent team</SmallTeam> follows up via email
 
 **Day 5: Offer out**
 
-*   Coua to send official offer and comp sheet with James/Tim/Charles in CC
+*   Tim sends the official offer and comp sheet
 *   James/Tim/Charles to drop a quick message how excited they are
 *   🤞
 

@@ -41,14 +41,14 @@ Use the following product signals:
   - “Event spike yesterday - need help figuring it out?”
 
 - **General value offer (audit / review)**
-  - “Quick data audit from the Onboarding team”
+  - “Quick data audit from the Scaled Customer Success team”
   - “Tracking review: 3 improvements I’d make”
   - “Want me to sanity-check your events / funnels / flags?”
   - “Data audit: 3 tracking gaps I’d fix first”
   - “I recorded a 2-min walkthrough for your setup”
   - “A recommended dashboard for [their use case]”
   - “Worth a look before your next release”
-  - "Are you trying to do [goal]? (I can help)”
+  - “Are you trying to do [goal]? (I can help)”
 
 ### Content
 
@@ -61,7 +61,7 @@ Use the following product signals:
 **Good CTAs**
 - "Want to take a look together?"
 - "Want to compare notes on what's working?"
-- " Worth a look before your next renewal?"
+- "Worth a look before your next renewal?"
 - "Happy to help if the timing is right."
 
 **Vibe killers (never use)**
@@ -81,6 +81,8 @@ Mainly, help them get to an “aha” moment, and/or suggest one or two features
 PostHog features become more powerful when used together (e.g., funnels/error tracking + session replay + PostHog AI). Share a specific guide, an example, or a Loom video, so the customer doesn’t have to poke around to figure it out. You can take some inspiration from [Use Case Selling handbook pages](https://posthog.com/handbook/growth/use-case-selling/use-case-selling).
 
 A very powerful way to engage the customer and provide value is to run an account audit prompt on their account and save the findings as a notebook for them. The prompt creates a readable, easy-to-follow guide on the areas the customer might not have thought about before. This also works really well as an additional post-meeting resource!
+
+The onboarding email sequence already does this for the first and second outreach emails. Before each one, it runs an audit skill in the customer's project (`onboarding-setup-audit` for the first, `onboarding-value-audit` for the second) and links the notebook in the email if it's ready in time. You'll find the notebooks on the account, in the **Onboarding audit notebook 1** and **Onboarding audit notebook 2** properties. Use the prompt below when you want to run an audit yourself.
 
 <details>
 <summary>Account audit prompt</summary>
@@ -179,7 +181,7 @@ GROUP BY type ORDER BY interactions DESC
 
 </details>
 
-Lastly, if the customer is trending toward growth (usage, team expansion, increasing volume), it’s okay to mention pre-paid credits and the option of dedicated human support early. Framing it as “when you’re ready” gives them time to consider it and makes a future Sales handoff smoother.
+Lastly, if the customer is trending toward growth (usage, team expansion, increasing volume), it’s okay to mention prepaid credits and the option of dedicated human support early. Framing it as “when you’re ready” gives them time to consider it and makes a future Sales handoff smoother.
 
 ### No response?
 
@@ -198,9 +200,9 @@ You can also draw inspiration from the [Customer Success team's tactics](https:/
 
 **Start from a health check**
 
-Use Customer Analytics and [Metabase](https://posthog.com/handbook/onboarding/metabase-account-analysis) to understand the customer’s current setup. For easier access, you can pin the "Engagement Metric Dashboard" custom trait in Customer Analytics, where you can take a closer look at power users in the organization, the usage of AI or error tracking, and more. 
+Use Customer Analytics to understand the customer’s current setup. The **Usage dashboard** property on the account opens the customer usage breakdown dashboard in PostHog. The [Metabase primer](/handbook/onboarding/metabase-account-analysis) explains what to look for in each chart. The **Engagement metrics dashboard** property shows who the power users are and how the organization uses PostHog AI, error tracking, and more. 
 
-You can supplement Metabase analysis with the <PrivateLink url="https://github.com/PostHog/hogspy/releases/tag/v1.0.0">HogSpy extension</PrivateLink> to audit the implementation of identify, flags, and experiments.
+You can supplement this analysis with the <PrivateLink url="https://github.com/PostHog/hogspy/releases/tag/v1.0.0">HogSpy extension</PrivateLink> to audit the implementation of identify, flags, and experiments.
 
 Then zoom out to learn about their business, their product, and the rest of their stack. The better your context, the faster you’ll get to relevant recommendations.
 
@@ -210,7 +212,7 @@ Use the customer’s KPIs (usually captured in the booking form) to drive your p
 
 **Map the stack and spot opportunities**
 
-Check Wappalyzer (login details in 1Password). It’s not always perfectly accurate, but it’s usually good enough to understand the tools they rely on. Use it to identify integrations, suggest Sources/Destinations where it makes sense (e.g., HubSpot),
+Check Wappalyzer (login details in 1Password). It’s not always perfectly accurate, but it’s usually good enough to understand the tools they rely on. Use it to identify integrations, suggest Sources/Destinations where it makes sense (e.g., HubSpot).
 
 It might be a great moment to position PostHog as the place where multiple tools can connect under one hood.
 
@@ -220,63 +222,7 @@ Customers respond well when we’re proactive, especially when we show them a pa
 
 AI can help you sanity-check assumptions and surface ideas you might miss. Customer-facing teams at PostHog use PostHog AI, Claude (with PostHog MCP), Cursor, or Antigravity. Use it to generate questions, identify likely “aha” moments, and draft call checklists, then apply human judgment to keep it relevant.
 
-You can also run PostHog AI on the customer instance (visible only to us, no cost incurred) to do the account audit. Prompt below.
-
-<details><summary>PostHog AI prompt</summary>
-Analyze the organization across the following dimensions using the last 30 days of data.
-
-1. Instrumentation health
-- What SDKs are sending data? (web, mobile, server-side, etc.)
-- What's the ratio of auto-captured events vs. custom events?
-- Are there any custom events that appear to be duplicates or redundant?
-- Are there events with very low volume that might be broken or deprecated?
-- Are person profiles being created?
-- What's the identified vs. anonymous user ratio?
-
-2. Feature flag usage
-- How many feature flags exist?
-- How many are active vs. stale?
-- Which flags have the most evaluations?
-- Which have the fewest?
-- Are any flags being evaluated server-side vs. client-side?
-- Can you tell?
-- Are there flags that have been at 100% rollout for more than 30 days that could be cleaned up?
-
-3. Product usage patterns
-- What are the top 20 most frequent events?
-- What are the most common user paths? (entry point to key actions)
-- What does retention look like week over week?
-- Are there obvious drop-off points in any user flows?
-- What's the DAU/WAU ratio (stickiness)?
-
-4. Session replay
-- Is session replay active?
-- How many recordings were there in the last 30 days?
-- What's the average session duration?
-- Are there minimum duration filters set, or are very short sessions being recorded?
-- What's the rage click and dead click volume?
-
-5. Underutilized PostHog features
-- Are they using experiments?
-- If not, are there flags that look like they could be experiments?
-- Is web analytics enabled and collecting data?
-- Are surveys being used?
-- Is error tracking / exception capture active?
-- Are any data warehouse sources connected?
-- Are cohorts being used?
-- How many exist?
-
-6. Cost optimization
-- What products are driving the most usage? (events, recordings, flags)
-- Are there any quick wins to reduce noise? (short session filtering, dropping low-value events at ingestion, disabling stale flags)
-
-Summarize findings with a prioritized list of recommendations:
-- what's working well
-- what needs attention
-- what untapped opportunities exist
-
-Follow-up with: Now go look at their business and domain. What should they be doing to get more use and value out of PostHog?
-</details>
+You can also run PostHog AI on the customer instance (visible only to us, no cost incurred) to do the account audit. Use the account audit prompt from [Checking in](#checking-in).
 
 ## On the call
 

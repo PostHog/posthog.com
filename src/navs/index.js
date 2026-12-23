@@ -561,7 +561,11 @@ export const handbookSidebar = [
         name: 'Hiring',
         url: '',
         children: [
-            { name: 'Hiring process', url: '/handbook/people/hiring-process' },
+            { name: 'How we hire', url: '/handbook/people/hiring-process' },
+            { name: 'Interview stages', url: '/handbook/people/hiring-process/interview-stages' },
+            { name: 'Where we hire', url: '/handbook/people/hiring-process/where-we-hire' },
+            { name: 'Referrals', url: '/handbook/people/hiring-process/referrals' },
+            { name: 'Opening a role', url: '/handbook/people/hiring-process/opening-a-role' },
             { name: 'How to interview', url: '/handbook/people/hiring-process/how-to-interview' },
             { name: 'Engineering hiring', url: '/handbook/people/hiring-process/engineering-hiring' },
             { name: 'Marketing hiring', url: '/handbook/people/hiring-process/marketing-hiring' },
@@ -939,8 +943,18 @@ export const handbookSidebar = [
                 url: '/handbook/engineering/development-process',
             },
             {
-                name: 'Security best practices',
-                url: '/handbook/engineering/security',
+                name: 'Security',
+                url: '',
+                children: [
+                    {
+                        name: 'Best practices',
+                        url: '/handbook/engineering/security/best-practices',
+                    },
+                    {
+                        name: 'GitHub Apps',
+                        url: '/handbook/engineering/security/github-apps',
+                    },
+                ],
             },
             {
                 name: 'Setting up SSL locally',
@@ -1154,10 +1168,6 @@ export const handbookSidebar = [
                         name: 'PostHog AI',
                         url: '/handbook/marketing/positioning/posthog-ai',
                     },
-                    {
-                        name: 'PostHog Desktop',
-                        url: '/handbook/marketing/positioning/desktop',
-                    },
                 ],
             },
             {
@@ -1209,10 +1219,6 @@ export const handbookSidebar = [
                 url: '/handbook/people/finance',
             },
             {
-                name: 'Talent',
-                url: '/handbook/people/talent',
-            },
-            {
                 name: 'Hogpatch',
                 url: '/handbook/people/hogpatch',
             },
@@ -1223,6 +1229,32 @@ export const handbookSidebar = [
             {
                 name: 'Merch store',
                 url: '/handbook/company/merch-store',
+            },
+        ],
+    },
+    {
+        name: 'Talent',
+        url: '',
+        children: [
+            {
+                name: 'Overview',
+                url: '/handbook/people/talent',
+            },
+            {
+                name: 'Sourcing',
+                url: '/handbook/people/talent/sourcing',
+            },
+            {
+                name: 'Running the pipeline',
+                url: '/handbook/people/talent/running-the-pipeline',
+            },
+            {
+                name: 'Using Ashby',
+                url: '/handbook/people/talent/using-ashby',
+            },
+            {
+                name: 'Hiring post-mortems',
+                url: '/handbook/people/talent/hiring-post-mortems',
             },
         ],
     },
@@ -1538,6 +1570,9 @@ export const handbookSidebar = [
                         url: '/handbook/scaled-customer-success/scaled-customer-success-team',
                     },
                     {
+                        name: 'Onboarding',
+                    },
+                    {
                         name: 'Operations and processes',
                         url: '/handbook/scaled-customer-success/operations-and-processes',
                     },
@@ -1546,20 +1581,41 @@ export const handbookSidebar = [
                         url: '/handbook/scaled-customer-success/onboarding-program',
                     },
                     {
-                        name: 'Data',
-                        url: '/handbook/scaled-customer-success/data',
+                        name: 'Email sequence',
+                        url: '/handbook/scaled-customer-success/email-sequence',
                     },
                     {
                         name: 'Conversations playbook',
                         url: '/handbook/scaled-customer-success/conversations-playbook',
                     },
                     {
+                        name: 'Sales handover',
+                        url: '/handbook/scaled-customer-success/sales-handover',
+                    },
+                    {
+                        name: 'Scaled CS',
+                    },
+                    {
+                        name: 'Scaled CS intervention',
+                        url: '/handbook/scaled-customer-success/scaled-cs-intervention',
+                    },
+                    {
+                        name: 'Automation & data',
+                    },
+                    {
+                        name: 'Workflows',
+                        url: '/handbook/scaled-customer-success/workflows',
+                    },
+                    {
+                        name: 'Data',
+                        url: '/handbook/scaled-customer-success/data',
+                    },
+                    {
                         name: 'Skills',
                         url: '/handbook/scaled-customer-success/skills',
                     },
                     {
-                        name: 'Sales handover',
-                        url: '/handbook/scaled-customer-success/sales-handover',
+                        name: 'New starters',
                     },
                     {
                         name: 'New hire onboarding',
@@ -2002,6 +2058,10 @@ export const handbookSidebar = [
                         url: '/handbook/support/support-smes',
                     },
                     {
+                        name: 'Support squads',
+                        url: '/handbook/support/support-squads',
+                    },
+                    {
                         name: 'Support zero time',
                         url: '/handbook/support/support-zero',
                     },
@@ -2265,14 +2325,14 @@ export const productEngineerHandbookSidebar = [
 
 export const communityMenu = {
     name: 'Community',
-    url: '/community',
+    url: '/learn',
     icon: 'IconChat',
     children: [
         {
             name: 'News',
             icon: 'IconNewspaper',
             color: 'blue',
-            url: '/community',
+            url: '/learn',
         },
         {
             name: 'Posts',
@@ -2531,6 +2591,10 @@ const posthogMcpNav = [
         url: '/docs/model-context-protocol/faq',
     },
     {
+        name: 'Gateway tool policies',
+        url: '/docs/model-context-protocol/gateway-tool-policies',
+    },
+    {
         name: 'Enterprise-managed authorization',
         url: '/docs/model-context-protocol/enterprise-managed-authorization',
         children: [
@@ -2695,16 +2759,30 @@ export const docsMenu = {
                             url: '/docs/self-driving/scouts',
                         },
                         {
-                            name: 'Why run a scout?',
-                            url: '/docs/self-driving/why-run-a-scout',
-                        },
-                        {
                             name: 'Examples',
                             url: '/docs/self-driving/scout-examples',
                         },
                         {
-                            name: "What's in a scout",
+                            name: 'Why run a scout?',
+                            url: '/docs/self-driving/why-run-a-scout',
+                        },
+                        {
+                            name: "What's in a scout?",
                             url: '/docs/self-driving/whats-in-a-scout',
+                        },
+                        {
+                            name: 'Recipes',
+                            url: '/docs/self-driving/scout-recipes',
+                            children: [
+                                {
+                                    name: 'Overview',
+                                    url: '/docs/self-driving/scout-recipes',
+                                },
+                                {
+                                    name: 'Create a Jira issue',
+                                    url: '/docs/self-driving/scout-recipes/create-jira-issue',
+                                },
+                            ],
                         },
                     ],
                 },
@@ -3569,6 +3647,10 @@ export const docsMenu = {
                         {
                             name: 'API scopes',
                             url: '/docs/api/scopes',
+                        },
+                        {
+                            name: 'Revoke leaked API keys',
+                            url: '/docs/api/leaked-api-keys',
                         },
                         {
                             name: 'Removing state-dependent requests',
@@ -5318,10 +5400,24 @@ export const docsMenu = {
                     color: 'salmon',
                 },
                 {
-                    name: 'Mobile recording modes',
+                    name: 'Mobile recording',
                     url: '/docs/session-replay/mobile',
                     icon: 'IconPhone',
                     color: 'blue',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/session-replay/mobile',
+                        },
+                        {
+                            name: 'Store privacy details',
+                            url: '/docs/session-replay/store-privacy-details',
+                        },
+                        {
+                            name: 'Wireframe mode (deprecated)',
+                            url: '/docs/session-replay/wireframe-mode',
+                        },
+                    ],
                 },
                 {
                     name: 'Privacy and retention',
@@ -6193,6 +6289,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/installation/node',
                         },
                         {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/installation/bun',
+                        },
+                        {
                             name: '.NET',
                             url: '/docs/error-tracking/installation/dotnet',
                         },
@@ -6330,6 +6430,10 @@ export const docsMenu = {
                         {
                             name: 'Node.js',
                             url: '/docs/error-tracking/upload-source-maps/node',
+                        },
+                        {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/upload-source-maps/bun',
                         },
                         {
                             name: 'React Native',
@@ -7848,11 +7952,11 @@ export const docsMenu = {
                     color: 'purple',
                 },
                 {
-                    name: 'Clusters',
+                    name: 'Patterns',
                 },
                 {
-                    name: 'Clusters overview',
-                    url: '/docs/ai-observability/clusters',
+                    name: 'Patterns overview',
+                    url: '/docs/ai-observability/patterns',
                     icon: 'IconCompass',
                     color: 'salmon',
                 },

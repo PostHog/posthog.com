@@ -263,7 +263,7 @@ const TeamRow = React.memo(function TeamRow({ team, index, count, isActive, onSe
             )}
             {team.openRoles > 0 && (
                 <Badge
-                    href="#roles"
+                    to="#roles"
                     color="blue"
                     appearance="soft"
                     className="shrink-0"
@@ -283,13 +283,13 @@ const TeamRow = React.memo(function TeamRow({ team, index, count, isActive, onSe
 
 const TeamDetails = ({ team: { description, tagline, profiles }, visible }: { team: Team; visible: boolean }) => (
     <div
-        className={`absolute inset-x-0 z-10 grid gap-3 pl-[3.75rem] pr-4 transition-opacity ${
+        className={`@container absolute inset-x-0 z-10 grid gap-3 pl-[3.75rem] pr-4 transition-opacity ${
             visible ? 'opacity-100 duration-200' : 'pointer-events-none opacity-0 duration-100'
         }`}
         style={{ top: CARD_INSET + ROW_HEIGHT }}
     >
         {(description || tagline) && (
-            <span className="line-clamp-2 text-sm text-secondary">
+            <span className="line-clamp-1 text-sm text-secondary @xs:line-clamp-2">
                 {description ? stripHtml(description) : tagline}
             </span>
         )}

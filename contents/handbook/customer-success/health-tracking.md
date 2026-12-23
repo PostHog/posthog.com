@@ -142,7 +142,6 @@ Why some weights are set this way:
 - **Experiments has weight 1** because Experiments are billed as part of Feature Flags.
 - **AI Observability and Error Tracking have weight 2** because they are new and growing products.
 - **SQL counts as Product Analytics** because agents do analytics through SQL.
-- **PostHog Desktop is not measured yet.**
 
 ## Inner workings
 

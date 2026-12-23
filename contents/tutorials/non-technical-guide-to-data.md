@@ -73,7 +73,7 @@ Once you’ve done this, you’ve proved you can use the data, structures, and f
 
 One of the first actions you’ll want to take after building knowledge of data in PostHog is building visualizations (we call them **insights**). Luckily, we have many tutorials to help you with this. Here are some recommendations:
 
-- [Building an AARRR pirate funnel (how and why)](/blog/aarrr-pirate-funnel)
+- [Building an AARRR pirate funnel (how and why)](/product-engineers/aarrr-pirate-funnel)
 - [How to calculate and lower churn rate](/tutorials/churn-rate)
 - [Calculating average session duration, time on site, and other session-based metrics](/tutorials/session-metrics)
 

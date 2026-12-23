@@ -7,7 +7,7 @@ import {
     tagAppearancesDescription,
     tagColorRow,
     tagColorsDescription,
-    tagHrefRow,
+    tagLinkRows,
     tagPreviewNote,
     tagPreviewRow,
 } from '../../tagDocs'
@@ -32,7 +32,7 @@ export const doc: ComponentDoc = {
     importNames: ['Chip'],
     sourcePath: 'src/components/UI/Chip',
     apiNote:
-        'Chip is a site component, not a Base UI component. Without href, it takes all the props of a <span>. With href, it takes the props of the site Link.',
+        'Chip is a site component, not a Base UI component. Without to, it takes all the props of a <span>. With to, it takes the props of the site Link.',
     examples: [
         {
             id: 'content',
@@ -68,7 +68,7 @@ export const doc: ComponentDoc = {
             id: 'links',
             title: 'Links',
             description:
-                'Pass href to make the chip a link. Internal links open in the app window, like the site Link. A link chip cannot have a remove button.',
+                'Pass to to make the chip a link. Internal links open in the app window, like the site Link. Pass external to open the link in a new browser tab. A link chip cannot have a remove button.',
             Component: Links,
             source: linksSource,
         },
@@ -76,7 +76,7 @@ export const doc: ComponentDoc = {
             id: 'references',
             title: 'References with a preview',
             description:
-                'A chip that names a person, a team, or a post can show a preview card. Pass the card content in preview. With href, the chip uses PreviewCard, which opens on hover or keyboard focus. Without href, the chip is a button and uses Popover, which also opens on click and tap. The content mounts only when the card opens. This example reads a real profile and a real team from the community API. The chip and its card use the same request, so SWR sends it one time.',
+                'A chip that names a person, a team, or a post can show a preview card. Pass the card content in preview. With to, the chip uses PreviewCard, which opens on hover or keyboard focus. Without to, the chip is a button and uses Popover, which also opens on click and tap. The content mounts only when the card opens. This example reads a real profile and a real team from the community API. The chip and its card use the same request, so SWR sends it one time.',
             Component: References,
             source: referencesSource,
         },
@@ -103,12 +103,13 @@ export const doc: ComponentDoc = {
             component: 'Chip',
             rows: [
                 { name: 'children', type: 'ReactNode', description: 'The label. Required.' },
-                tagHrefRow('chip'),
+                ...tagLinkRows,
                 {
                     name: 'size',
-                    type: "'md' | 'inline'",
+                    type: "'sm' | 'md' | 'inline'",
                     defaultValue: "'md'",
-                    description: 'inline sizes the chip to the text around it, for use in a sentence.',
+                    description:
+                        'sm matches the height of a small Badge. inline sizes the chip to the text around it, for use in a sentence.',
                 },
                 tagColorRow,
                 tagAppearanceRow,
@@ -123,7 +124,7 @@ export const doc: ComponentDoc = {
                     name: 'onRemove',
                     type: '() => void',
                     description:
-                        'Adds a remove button. A click on the button calls this function. Not with href, preview, or the inline size.',
+                        'Adds a remove button. A click on the button calls this function. Not with to, preview, or the inline size.',
                 },
                 {
                     name: 'removeLabel',

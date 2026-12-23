@@ -111,25 +111,29 @@ function resolveRelativeLink(url?: string, href?: string) {
     return url
 }
 
-export default function Link({
-    to,
-    children,
-    className = '',
-    wrapperClassName = '',
-    disabled,
-    onClick,
-    disablePrefetch,
-    external,
-    externalNoIcon,
-    iconClasses = '',
-    state = {},
-    event = '',
-    href,
-    glossary,
-    contextMenu = true,
-    customMenuItems = [],
-    ...other
-}: Props): JSX.Element {
+const Link = React.forwardRef<HTMLElement, Props>(function Link(
+    {
+        to,
+        children,
+        className = '',
+        wrapperClassName = '',
+        disabled,
+        onClick,
+        disablePrefetch,
+        external,
+        externalNoIcon,
+        iconClasses = '',
+        state = {},
+        event = '',
+        href,
+        glossary,
+        contextMenu = true,
+        customMenuItems = [],
+        ...other
+    },
+    forwardedRef
+): JSX.Element {
+    const anchorRef = forwardedRef as React.Ref<HTMLAnchorElement>
     const { appWindow } = useWindow()
     const { posthogInstance, compact } = useAppSettings()
     const posthog = usePostHog()
@@ -197,7 +201,12 @@ export default function Link({
     return !contextMenu || !url ? (
         <>
             {onClick && !url ? (
-                <button onClick={handleClick} className={className} disabled={disabled}>
+                <button
+                    ref={forwardedRef as React.Ref<HTMLButtonElement>}
+                    onClick={handleClick}
+                    className={className}
+                    disabled={disabled}
+                >
                     {children}
                 </button>
             ) : internal ? (
@@ -217,18 +226,33 @@ export default function Link({
                             />
                         )}
                     >
-                        <GatsbyLink {...other} to={url} className={className} state={linkState} onClick={handleClick}>
+                        <GatsbyLink
+                            {...other}
+                            ref={anchorRef as never}
+                            to={url}
+                            className={className}
+                            state={linkState}
+                            onClick={handleClick}
+                        >
                             {children || null}
                         </GatsbyLink>
                     </Tooltip>
                 ) : (
-                    <GatsbyLink {...other} to={url} className={className} state={linkState} onClick={handleClick}>
+                    <GatsbyLink
+                        {...other}
+                        ref={anchorRef as never}
+                        to={url}
+                        className={className}
+                        state={linkState}
+                        onClick={handleClick}
+                    >
                         {children}
                     </GatsbyLink>
                 )
             ) : (
                 // eslint-disable-next-line react/jsx-no-target-blank -- externalLinkRel always sets noopener; the rule cannot read a computed rel
                 <a
+                    ref={anchorRef}
                     rel={externalLinkRel(url)}
                     onClick={handleClick}
                     {...other}
@@ -252,7 +276,12 @@ export default function Link({
     ) : (
         <MenuWrapper menuItems={menuItems} className={wrapperClassName}>
             {onClick && !url ? (
-                <button onClick={handleClick} className={className} disabled={disabled}>
+                <button
+                    ref={forwardedRef as React.Ref<HTMLButtonElement>}
+                    onClick={handleClick}
+                    className={className}
+                    disabled={disabled}
+                >
                     {children}
                 </button>
             ) : internal ? (
@@ -272,18 +301,33 @@ export default function Link({
                             />
                         )}
                     >
-                        <GatsbyLink {...other} to={url} className={className} state={linkState} onClick={handleClick}>
+                        <GatsbyLink
+                            {...other}
+                            ref={anchorRef as never}
+                            to={url}
+                            className={className}
+                            state={linkState}
+                            onClick={handleClick}
+                        >
                             {children || null}
                         </GatsbyLink>
                     </Tooltip>
                 ) : (
-                    <GatsbyLink {...other} to={url} className={className} state={linkState} onClick={handleClick}>
+                    <GatsbyLink
+                        {...other}
+                        ref={anchorRef as never}
+                        to={url}
+                        className={className}
+                        state={linkState}
+                        onClick={handleClick}
+                    >
                         {children}
                     </GatsbyLink>
                 )
             ) : (
                 // eslint-disable-next-line react/jsx-no-target-blank -- externalLinkRel always sets noopener; the rule cannot read a computed rel
                 <a
+                    ref={anchorRef}
                     rel={externalLinkRel(url)}
                     onClick={handleClick}
                     {...other}
@@ -305,4 +349,6 @@ export default function Link({
             )}
         </MenuWrapper>
     )
-}
+}) as React.ForwardRefExoticComponent<Props & React.RefAttributes<HTMLElement>>
+
+export default Link

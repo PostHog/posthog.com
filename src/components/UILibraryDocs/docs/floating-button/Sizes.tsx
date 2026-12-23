@@ -1,6 +1,6 @@
 import React from 'react'
 import { IconPlayFilled } from '@posthog/icons'
-import { FloatingButton, FloatingIconButton } from 'components/UI/FloatingButton'
+import { FloatingButton } from 'components/UI/FloatingButton'
 import { DemoLabel } from 'components/UILibraryDocs/DemoLayout'
 
 const imageLight =
@@ -14,7 +14,7 @@ const samples = [
     { label: 'lg', node: <FloatingButton size="lg">Play</FloatingButton> },
     {
         label: 'Icon',
-        node: <FloatingIconButton aria-label="Play" icon={<IconPlayFilled />} />,
+        node: <FloatingButton aria-label="Play" tooltip icon={<IconPlayFilled />} />,
     },
     { label: 'Disabled', node: <FloatingButton disabled>Play</FloatingButton> },
     { label: 'Loading', node: <FloatingButton loading>Ask Max</FloatingButton> },

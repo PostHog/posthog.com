@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { IconCircleDashed, IconCode, IconDay, IconNight, IconRefresh, IconSquare } from '@posthog/icons'
 import { Collapsible as BaseCollapsible } from '@base-ui/react/collapsible'
 import { Card, CardLevelBoundary } from 'components/UI/Card'
-import { Button, IconButton } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Toggle } from 'components/UI/Toggle'
 import { Tooltip } from 'components/UI/Tooltip'
 import { CodeBlock } from 'components/UI/CodeBlock'
@@ -50,7 +50,7 @@ export default function Example({ id, title, description, Component, source, rep
                             <Tooltip.Root>
                                 <Tooltip.Trigger
                                     render={
-                                        <IconButton
+                                        <Button
                                             appearance="flat"
                                             size="sm"
                                             aria-label={surfaceLabel}
@@ -64,7 +64,7 @@ export default function Example({ id, title, description, Component, source, rep
                             <Tooltip.Root>
                                 <Tooltip.Trigger
                                     render={
-                                        <IconButton
+                                        <Button
                                             appearance="flat"
                                             size="sm"
                                             aria-label={themeLabel}

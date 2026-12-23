@@ -8,39 +8,34 @@ export default function EdgeFades(): JSX.Element {
     return (
         <DemoColumns>
             <DemoColumn label="Vertical">
-                <ScrollArea.Root className="h-40 rounded border border-primary">
-                    <ScrollArea.Viewport edgeFades aria-label="Insight types">
-                        <ScrollArea.Content className="p-3">
-                            {insights.map((insight) => (
-                                <div key={insight} className="py-1.5 text-sm">
-                                    {insight}
-                                </div>
-                            ))}
-                        </ScrollArea.Content>
-                    </ScrollArea.Viewport>
-                    <ScrollArea.Scrollbar>
-                        <ScrollArea.Thumb />
-                    </ScrollArea.Scrollbar>
-                </ScrollArea.Root>
+                <ScrollArea edgeFades className="h-40 rounded border border-primary" aria-label="Insight types">
+                    <div className="p-3">
+                        {insights.map((insight) => (
+                            <div key={insight} className="py-1.5 text-sm">
+                                {insight}
+                            </div>
+                        ))}
+                    </div>
+                </ScrollArea>
             </DemoColumn>
             <DemoColumn label="Horizontal">
-                <ScrollArea.Root className="rounded border border-primary">
-                    <ScrollArea.Viewport edgeFades aria-label="Dashboard tabs">
-                        <ScrollArea.Content className="flex w-max gap-2 p-3">
-                            {[...insights, ...insights].map((insight, index) => (
-                                <span
-                                    key={`${insight}-${index}`}
-                                    className="whitespace-nowrap rounded border border-primary px-2 py-1 text-sm"
-                                >
-                                    {insight}
-                                </span>
-                            ))}
-                        </ScrollArea.Content>
-                    </ScrollArea.Viewport>
-                    <ScrollArea.Scrollbar orientation="horizontal">
-                        <ScrollArea.Thumb />
-                    </ScrollArea.Scrollbar>
-                </ScrollArea.Root>
+                <ScrollArea
+                    edgeFades
+                    orientation="horizontal"
+                    className="rounded border border-primary"
+                    aria-label="Dashboard tabs"
+                >
+                    <div className="flex w-max gap-2 p-3">
+                        {[...insights, ...insights].map((insight, index) => (
+                            <span
+                                key={`${insight}-${index}`}
+                                className="whitespace-nowrap rounded border border-primary px-2 py-1 text-sm"
+                            >
+                                {insight}
+                            </span>
+                        ))}
+                    </div>
+                </ScrollArea>
             </DemoColumn>
         </DemoColumns>
     )
