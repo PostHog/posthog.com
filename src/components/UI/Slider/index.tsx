@@ -9,6 +9,7 @@ import {
     trackSurface,
 } from '../styles'
 import { mergeClassName, withClassName } from '../utils'
+import { inNamedField } from '../Field'
 
 const RANGE_SEPARATOR = ' – '
 
@@ -88,4 +89,42 @@ const Thumb = withClassName(
     `${grainSurface} size-4 rounded-full border border-button bg-orange shadow-[0_1px_0_rgb(0_0_0/0.18)] dark:border-button-dark has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[rgb(var(--text-primary))]`
 )
 
-export const Slider = { Root, Label, Value, Control, Track, Indicator, Thumb }
+export type SliderProps = Omit<BaseSlider.Root.Props, 'children'> & {
+    label?: React.ReactNode
+    showValue?: boolean
+    formatValue?: BaseSlider.Value.Props['children']
+    thumbLabels?: readonly string[]
+}
+
+const thumbCount = (value: BaseSlider.Root.Props['value']): number => (Array.isArray(value) ? value.length : 1)
+
+function LabeledSlider({
+    label,
+    showValue = Boolean(label),
+    formatValue,
+    thumbLabels,
+    'aria-label': ariaLabel,
+    ...props
+}: SliderProps): JSX.Element {
+    return inNamedField(
+        props.name,
+        <Root {...props}>
+            {(label || showValue) && (
+                <div className="flex justify-between">
+                    {label && <Label>{label}</Label>}
+                    {showValue && <Value className="ml-auto">{formatValue ?? undefined}</Value>}
+                </div>
+            )}
+            <Control>
+                <Track>
+                    <Indicator />
+                    {Array.from({ length: thumbCount(props.value ?? props.defaultValue) }, (_, index) => (
+                        <Thumb key={index} index={index} aria-label={thumbLabels?.[index] ?? ariaLabel} />
+                    ))}
+                </Track>
+            </Control>
+        </Root>
+    )
+}
+
+export const Slider = Object.assign(LabeledSlider, { Root, Label, Value, Control, Track, Indicator, Thumb })

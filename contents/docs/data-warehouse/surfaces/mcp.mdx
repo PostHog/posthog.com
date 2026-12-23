@@ -18,7 +18,7 @@ This works in any MCP client – Claude Code, Codex, Grok Build, VS Code, and ot
 With MCP, your coding agent can:
 
 - **Run ad-hoc queries** – "How many `purchase_completed` events happened this week?" to quickly check data
-- **Explore your schema** – "What tables do I have?" or "Show me the columns in `stripe_charges`" to discover available data
+- **Explore your schema** – "What tables do I have?" or "Show me the columns in `stripe.charge`" to discover available data
 - **Generate queries from questions** – "Write a HogQL query to find the top users by event count" to get a query you can refine
 - **Query across sources** – Join PostHog events with Stripe, HubSpot, or any linked warehouse table
 - **Manage views** – Create, update, materialize, and delete saved views in your data warehouse programmatically
@@ -48,7 +48,7 @@ The MCP server also provides tools for managing [data warehouse views](/docs/dat
 | `view-materialize`   | Enable materialization for a view with a 24-hour refresh schedule.                                                                                                           |
 | `view-unmaterialize` | Revert a materialized view back to a virtual query.                                                                                                                          |
 | `view-run`           | Trigger a manual refresh of a materialized view. Set `direction` to `upstream` or `downstream` to include related views in dependency order.                                 |
-| `view-run-history`   | Get the last 5 materialization run statuses for a view.                                                                                                                      |
+| `view-run-history`   | Get the last 5 materialization run statuses for a view, with window progress for each run that uses windows.                                                                 |
 | `view-resume`        | Resume a suspended view whose materialization was paused after repeated failures. Set `engine` to `clickhouse` or `trino` to resume only that engine; omit it to resume all. |
 
 ## Source management tools
@@ -149,7 +149,7 @@ Try these with your MCP-enabled agent:
 
 - `Run a HogQL query to find the top 10 events by count today.`
 - `What tables are available in my data warehouse?`
-- `Write a query joining events with stripe_subscriptions to find revenue per user.`
+- `Write a query joining events with stripe.subscription to find revenue per user.`
 - `Generate a HogQL query to calculate weekly active users by cohort.`
 - `Show me 5 sample rows from the hubspot_contacts table.`
 - `What properties are available on the purchase_completed event?`
@@ -195,7 +195,7 @@ For source management:
 For column annotations:
 
 - `Add a description to my 'revenue_summary' view explaining it calculates monthly recurring revenue.`
-- `Describe the 'amount' column in my stripe_charges table as 'Transaction amount in cents'.`
+- `Describe the 'amount' column in my stripe.charge table as 'Transaction amount in cents'.`
 - `List all column descriptions for my user_metrics view.`
 - `What descriptions exist for my imported Stripe tables?`
 

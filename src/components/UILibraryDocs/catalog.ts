@@ -67,7 +67,6 @@ export const catalog: CatalogEntry[] = [
         description: 'A liquid glass button that floats over images, video, and content.',
         category: 'Actions',
     },
-    { slug: 'button-link', name: 'ButtonLink', description: 'A link that looks like a button.', category: 'Actions' },
     {
         slug: 'toggle',
         name: 'Toggle',

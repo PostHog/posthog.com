@@ -22,7 +22,7 @@ PostHog and Statsig both offer A/B testing and feature flags, but they're differ
 
 -   **Statsig** is a dedicated testing platform that offers advanced statistical methods for running tests. It's ideal for data scientists and growth teams in large enterprises who need to conduct complex A/B testing.
 
--   **PostHog** is an all-in-one platform for engineers and product teams who want a more straightforward approach to experimentation. In addition to A/B testing, it offers [feature flags](/feature-flags), advanced [product analytics](/product-analytics), [session replays](/docs/session-replay), [surveys](/surveys), and more.
+-   **PostHog** is your product's context layer, built for engineers and product teams who want a more straightforward approach to experimentation. In addition to A/B testing, it offers [feature flags](/feature-flags), advanced [product analytics](/product-analytics), [session replays](/docs/session-replay), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), [surveys](/surveys), and more.
 
 This post compares their platforms, experimentation features, pricing, and more.
 
@@ -93,7 +93,7 @@ Both tools enable you to run [A/B/n](/tutorials/abn-testing) and [multivariate](
 
 ### Feature management
 
-While both offer the core features you need, Statsig's feature flags are boolean-based, while PostHog supports [multivariate flags with JSON payloads](/docs/feature-flags/creating-feature-flags#served-value) _and_ boolean flags. This provides greater flexibility in testing and deploying different variations of a feature, making them more suitable for complex rollouts.
+While both offer the core features you need, Statsig's feature gates are boolean, with structured values handled separately through [Dynamic Config](https://docs.statsig.com/dynamic-config/overview), while PostHog supports [multivariate flags with JSON payloads](/docs/feature-flags/creating-feature-flags#served-value) _and_ boolean flags. This provides greater flexibility in testing and deploying different variations of a feature, making them more suitable for complex rollouts.
 
 <ProductComparisonTable
     competitors={['posthog', 'statsig']}
@@ -183,7 +183,7 @@ Both PostHog and Statsig enable companies to remain secure and compliant with pr
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [AI observability](/ai-observability), [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+It starts with context. A full suite of developer tools – [feature flags](/feature-flags), [experiments](/experiments), [product analytics](/product-analytics), [session replay](/session-replay), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
 
 From there, [Scouts](/blog/what-is-a-scout) read across all of it and sort what's worth knowing from what's just noise. What clears the bar becomes a report in your inbox: an agent picks it up, roots out the cause, and opens a PR. You review and merge.
 
@@ -213,7 +213,7 @@ Other products, like product analytics and session replay, have separate but sim
 
 ### How much does Statsig cost?
 
-Statsig is free up to 1M requests per month. Thereafter, it's $150 per month for up to 5 million metered events, and then $50 per every 1 million events thereafter.
+[Statsig's](https://www.statsig.com/pricing) free Developer plan includes 2M events per month and unlimited flag and config checks. Pro starts at $150 per month with 5M events included, then $0.05 per 1K events.
 
 ### Does PostHog offer discounts for nonprofits and startups?
 

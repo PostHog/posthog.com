@@ -18,7 +18,7 @@ tags:
 Want to know more about what we're up to? [Subscribe to our new newsletter](https://newsletter.posthog.com/subscribe), which we send once every two weeks!
 
 ## 1.41.0 update guide for self-hosted users
-Due to changes in this update, it is important check `alias` usage before [upgrading PostHog](/docs/self-host) to 1.41.0 on a self-hosted instance. Further [information is available in the docs](/docs/integrate/identifying-users#considerations), but for example, assuming `email` is used as the identified user id, then: 
+Due to changes in this update, it is important check `alias` usage before [upgrading PostHog](/docs/self-host) to 1.41.0 on a self-hosted instance. Further [information is available in the docs](/docs/product-analytics/identify#considerations), but for example, assuming `email` is used as the identified user id, then: 
 
 ```
 identify(email)                     # in the frontend
@@ -35,7 +35,7 @@ alias(backend_unique_id, email)     # in the backend - THIS WILL NOT WORK
 **Release highlights:**
 
 - [New: Persons on events on by default](#new-persons-on-events-on-by-default)
-- [New: Count of events per user](#new-counts-of-events-per-user)
+- [New: Count of events per user](#new-count-of-events-per-user)
 - [New: Text cards on dashboards](#new-text-cards-on-dashboards)
 - [New: Ingestion warnings](#new-ingestion-warnings)
 - [New: App metrics](#new-app-metrics)
@@ -69,7 +69,7 @@ Questions like these used to be hard to answer with PostHog, but no more! Use th
 
 We've heard feedback recently that session recording was incredibly useful, but didn't spark much joy for those who used it. So, we've overhauled the entire interface for session recordings to make it easier to use and to help you find relevant recordings faster. 
 
-We think session recording feels like an entirely new experience now, so check it out. Now's the perfect time to explore [the console log too](/manual/recordings#console-logs-recording)!
+We think session recording feels like an entirely new experience now, so check it out. Now's the perfect time to explore [the console log too](/docs/session-replay/console-log-recording)!
 
 ### New: Text cards on dashboards
 
@@ -180,8 +180,8 @@ Do you want to get involved in making PostHog better? Check out our [contributin
 ## Open roles at PostHog
 Want to join us in helping make more products successful? We're currently hiring for remote candidates in any of the following roles:
 
-- [Full Stack Engineer - Experimentation Team](/careers/full-stack-engineer-experimentation)
-- [Full Stack Engineer - Analytics Team](/careers/full-stack-engineer-product-analytics)
+- [Full Stack Engineer - Experimentation Team](/careers)
+- [Full Stack Engineer - Analytics Team](/careers)
 
 Curious about what it's like to work at PostHog? Check out our [careers page](https://posthog.com/careers) for more info about our all-remote team and transparent culture. Don’t see a specific role listed? That doesn't mean we won't have a spot for you. [Send us a speculative application!](mailto:careers@posthog.com)
 

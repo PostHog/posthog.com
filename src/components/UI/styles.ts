@@ -109,7 +109,7 @@ export const menuPopup = `${popupSurface} ${popupTransition} min-w-[180px] max-w
 export const menuPopupScroll = 'min-h-0 overflow-y-auto overscroll-contain rounded-[inherit] p-[5px]'
 
 export const menuItem =
-    'relative flex h-[25px] cursor-default select-none items-center gap-2 rounded px-2.5 [&>svg]:shrink-0 text-13 leading-none text-primary outline-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:data-[highlighted]:bg-transparent data-[disabled]:text-muted'
+    'relative flex h-[25px] cursor-default select-none items-center gap-2 rounded px-2.5 [&>svg]:shrink-0 text-13 leading-none text-primary outline-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:data-[highlighted]:bg-transparent data-[disabled]:text-muted [&[data-disabled]]:bg-hatch'
 
 export const menuItemWithIndicator = `${menuItem} pl-7`
 
@@ -139,10 +139,10 @@ export const controlSurface = `${controlBase} ${sunkenTopEdge} dark:[--ui-sunken
 export const fieldSurface = `${controlSurface} rounded-md transition-[border-color,box-shadow,background-color] duration-150 ease-out hover:border-[rgb(var(--text-primary)/0.36)] hover:border-t-[rgb(var(--text-primary)/var(--ui-sunken-top))] hover:[--ui-sunken-top:0.55] dark:hover:[--ui-sunken-top:0.36] motion-reduce:transition-none`
 
 export const fieldFocusVisible =
-    'focus-visible:border-orange focus-visible:bg-white/55 focus-visible:shadow-[0_0_0_3px_rgb(235_157_42/0.28)] dark:focus-visible:bg-white/[0.11] dark:focus-visible:shadow-[inset_0_1px_0_rgb(0_0_0/0.4),0_0_0_3px_rgb(235_157_42/0.3)]'
+    'focus-visible:border-[rgb(var(--text-primary)/0.6)] focus-visible:bg-white/55 focus-visible:shadow-[0_0_0_3px_rgb(var(--text-primary)/0.12)] dark:focus-visible:bg-white/[0.11] dark:focus-visible:shadow-[inset_0_1px_0_rgb(0_0_0/0.4),0_0_0_3px_rgb(var(--text-primary)/0.16)]'
 
 export const fieldFocusWithin =
-    'has-[:focus-visible]:border-orange has-[:focus-visible]:bg-white/55 has-[:focus-visible]:shadow-[0_0_0_3px_rgb(235_157_42/0.28)] dark:has-[:focus-visible]:bg-white/[0.11] dark:has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(0_0_0/0.4),0_0_0_3px_rgb(235_157_42/0.3)]'
+    'has-[:focus-visible]:border-[rgb(var(--text-primary)/0.6)] has-[:focus-visible]:bg-white/55 has-[:focus-visible]:shadow-[0_0_0_3px_rgb(var(--text-primary)/0.12)] dark:has-[:focus-visible]:bg-white/[0.11] dark:has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(0_0_0/0.4),0_0_0_3px_rgb(var(--text-primary)/0.16)]'
 
 export const disabledHatch = '[&[data-disabled]:not([aria-busy=true])]:bg-hatch'
 
@@ -174,12 +174,12 @@ const fieldAppearanceSurfaces: Record<FieldAppearance, string> = {
 
 const fieldAppearanceFocusVisible: Record<FieldAppearance, string> = {
     inset: fieldFocusVisible,
-    line: 'focus-visible:border-orange focus-visible:shadow-[0_1px_0_rgb(235_157_42)]',
+    line: 'focus-visible:border-[rgb(var(--text-primary)/0.6)] focus-visible:shadow-[0_1px_0_rgb(var(--text-primary))]',
 }
 
 const fieldAppearanceFocusWithin: Record<FieldAppearance, string> = {
     inset: fieldFocusWithin,
-    line: 'has-[:focus-visible]:border-orange has-[:focus-visible]:shadow-[0_1px_0_rgb(235_157_42)]',
+    line: 'has-[:focus-visible]:border-[rgb(var(--text-primary)/0.6)] has-[:focus-visible]:shadow-[0_1px_0_rgb(var(--text-primary))]',
 }
 
 export const fieldAppearanceShape: Record<FieldAppearance, string> = {
@@ -208,8 +208,8 @@ export const liquidGlassSurface = `bg-white/45 text-black backdrop-blur-xl backd
 export type SearchAppearance = FieldAppearance | 'pill' | 'floating'
 
 const searchRoundSurfaces: Record<'pill' | 'floating', string> = {
-    pill: `rounded-full border border-[rgb(var(--text-primary)/0.14)] bg-white/60 shadow-[0_1px_2px_rgb(0_0_0/0.05)] hover:border-[rgb(var(--text-primary)/0.28)] dark:bg-white/[0.08] dark:shadow-none ${fieldTransition} has-[:focus-visible]:border-orange has-[:focus-visible]:bg-white/80 has-[:focus-visible]:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_0_0_3px_rgb(235_157_42/0.22)] dark:has-[:focus-visible]:bg-white/[0.11] dark:has-[:focus-visible]:shadow-[0_0_0_3px_rgb(235_157_42/0.3)]`,
-    floating: `${grainSurface} rounded-full border-0 ${liquidGlassSurface} transition-[background-color,box-shadow] duration-150 ease-out hover:bg-white/55 has-[:focus-visible]:bg-white/65 has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(255_255_255/0.75),inset_0_0_0_1px_rgb(255_255_255/0.4),0_6px_18px_-6px_rgb(0_0_0/0.25),0_0_0_3px_rgb(235_157_42/0.35)] dark:hover:bg-black/40 dark:has-[:focus-visible]:bg-black/45 dark:has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(255_255_255/0.12),0_6px_18px_-6px_rgb(0_0_0/0.6),0_0_0_3px_rgb(235_157_42/0.4)] motion-reduce:transition-none`,
+    pill: `rounded-full border border-[rgb(var(--text-primary)/0.14)] bg-white/60 shadow-[0_1px_2px_rgb(0_0_0/0.05)] hover:border-[rgb(var(--text-primary)/0.28)] dark:bg-white/[0.08] dark:shadow-none ${fieldTransition} has-[:focus-visible]:border-[rgb(var(--text-primary)/0.6)] has-[:focus-visible]:bg-white/80 has-[:focus-visible]:shadow-[0_1px_2px_rgb(0_0_0/0.05),0_0_0_3px_rgb(var(--text-primary)/0.1)] dark:has-[:focus-visible]:bg-white/[0.11] dark:has-[:focus-visible]:shadow-[0_0_0_3px_rgb(var(--text-primary)/0.16)]`,
+    floating: `${grainSurface} rounded-full border-0 ${liquidGlassSurface} transition-[background-color,box-shadow] duration-150 ease-out hover:bg-white/55 has-[:focus-visible]:bg-white/65 has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(255_255_255/0.75),inset_0_0_0_1px_rgb(255_255_255/0.4),0_6px_18px_-6px_rgb(0_0_0/0.25),0_0_0_3px_rgb(var(--text-primary)/0.14)] dark:hover:bg-black/40 dark:has-[:focus-visible]:bg-black/45 dark:has-[:focus-visible]:shadow-[inset_0_1px_0_rgb(255_255_255/0.22),inset_0_0_0_1px_rgb(255_255_255/0.12),0_6px_18px_-6px_rgb(0_0_0/0.6),0_0_0_3px_rgb(var(--text-primary)/0.18)] motion-reduce:transition-none`,
 }
 
 export const searchGroupFor = (appearance: SearchAppearance): string =>
@@ -241,7 +241,7 @@ export const chipIcon = '-ml-0.5 flex size-3.5 shrink-0 items-center justify-cen
 export const chipRemove = `flex size-5 shrink-0 items-center justify-center rounded-full text-secondary ${neutralHover} hover:text-primary ${insetFocusRing}`
 
 export const listItem =
-    'min-h-[25px] cursor-default select-none items-center gap-2 rounded py-1 text-sm leading-none text-primary outline-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:data-[highlighted]:bg-transparent data-[disabled]:text-muted'
+    'min-h-[25px] cursor-default select-none items-center gap-2 rounded py-1 text-sm leading-none text-primary outline-none data-[highlighted]:bg-accent data-[disabled]:pointer-events-none data-[disabled]:data-[highlighted]:bg-transparent data-[disabled]:text-muted [&[data-disabled]]:bg-hatch'
 
 export const checkListItem = `grid grid-cols-[1rem_minmax(0,1fr)] pl-2 pr-4 data-[selected]:font-medium ${listItem}`
 
@@ -267,57 +267,11 @@ export const barTrack = `col-span-2 h-2 overflow-hidden rounded-full ${trackSurf
 
 export const barIndicator = `block h-full rounded-full bg-orange ${barForcedIndicator} transition-[width] duration-500 ease-out motion-reduce:transition-none`
 
-export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'brand'
+export const dangerText =
+    'text-[color:color-mix(in_srgb,theme(colors.salmon)_65%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.salmon)_75%,white)]'
 
 export const dangerFill =
     'bg-[color:color-mix(in_srgb,color-mix(in_srgb,theme(colors.salmon)_85%,theme(colors.red))_92%,black)]'
-
-export const toneFill: Record<Tone, string> = {
-    neutral: 'bg-[rgb(var(--text-primary)/0.06)]',
-    info: 'bg-blue/10',
-    success: 'bg-green/10',
-    warning: 'bg-yellow/10',
-    error: 'bg-salmon/10',
-    brand: 'bg-orange/10',
-}
-
-export const toneBorder: Record<Tone, string> = {
-    neutral: 'border-[rgb(var(--text-primary)/0.14)]',
-    info: 'border-blue/30',
-    success: 'border-green/30',
-    warning: 'border-yellow/35',
-    error: 'border-salmon/35',
-    brand: 'border-orange/35',
-}
-
-export const toneText: Record<Tone, string> = {
-    neutral: 'text-secondary',
-    info: 'text-[color:color-mix(in_srgb,theme(colors.blue)_70%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.blue)_65%,white)]',
-    success:
-        'text-[color:color-mix(in_srgb,theme(colors.green)_65%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.green)_70%,white)]',
-    warning:
-        'text-[color:color-mix(in_srgb,theme(colors.yellow)_55%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.yellow)_75%,white)]',
-    error: 'text-[color:color-mix(in_srgb,theme(colors.salmon)_65%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.salmon)_75%,white)]',
-    brand: 'text-[color:color-mix(in_srgb,theme(colors.orange)_55%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.orange)_75%,white)]',
-}
-
-export const toneSolid: Record<Tone, string> = {
-    neutral: 'bg-[rgb(var(--text-primary))] text-[rgb(var(--bg))]',
-    info: 'bg-blue text-white',
-    success: 'bg-green text-white',
-    warning: 'bg-yellow text-black',
-    error: `${dangerFill} text-white`,
-    brand: 'bg-orange text-black',
-}
-
-export const toneIcon: Record<Tone, string> = {
-    neutral: 'text-secondary',
-    info: 'text-blue',
-    success: 'text-green',
-    warning: 'text-yellow',
-    error: 'text-salmon',
-    brand: 'text-orange',
-}
 
 export type FieldSize = 'sm' | 'md' | 'lg'
 export const fieldSizes = {

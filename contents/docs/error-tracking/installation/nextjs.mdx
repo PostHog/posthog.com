@@ -14,6 +14,8 @@ import { ErrorTrackingNextJSInstallationWrapper } from './_snippets/et-installat
 
 import AgentIntegrationSection from "../../components/AgentIntegrationSection.mdx"
 
-<AgentIntegrationSection framework="Next.js" flagCommand={{ flag: 'error-tracking-new-wizard', command: 'error-tracking' }} />
+<AgentIntegrationSection framework="Next.js" product="error-tracking" />
+
+When you use `posthog-node` directly on a long-running Node.js server, reuse the client and [shut it down when the process exits](/docs/libraries/node#shut-down). For Vercel Functions, see [how to flush server-side exceptions before the invocation ends](/docs/libraries/vercel#error-tracking).
 
 <ErrorTrackingNextJSInstallationWrapper />

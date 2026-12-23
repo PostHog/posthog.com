@@ -45,4 +45,4 @@ This dashboard is a great starting point for understanding your LLM usage and pe
 
 For a real example, read how [Runable](/customers/runable) uses this dashboard to track cost, latency, and errors for its agent, then builds a dashboard for each failure mode to decide what to fix first.
 
-To dive into specific generation events, click on the [generations](https://app.posthog.com/ai-observability/generations), [traces](https://app.posthog.com/ai-observability/traces), or [sentiment](https://app.posthog.com/ai-observability/sentiment) tabs to explore your LLM data.
+To dive into specific traces and their generations, open [**Traces**](https://app.posthog.com/ai-observability/traces). Its [**Negative sentiment**](https://app.posthog.com/ai-observability/traces?view=negative_sentiment) view shows the traces where users were unhappy.

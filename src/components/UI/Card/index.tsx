@@ -18,13 +18,13 @@ export type CardAppearance = keyof typeof cardAppearances
 const MAX_LEVEL: CardLevel = 2
 
 const CardLevelContext = React.createContext<CardLevel | 0>(0)
-export const CardAppearanceContext = React.createContext<CardAppearance>('glass')
+export const CardAppearanceContext = React.createContext<CardAppearance | null>(null)
 const CardPaddingContext = React.createContext<CardPadding>('md')
 
 export function CardLevelBoundary({ children }: { children?: React.ReactNode }): JSX.Element {
     return (
         <CardLevelContext.Provider value={0}>
-            <CardAppearanceContext.Provider value="glass">{children}</CardAppearanceContext.Provider>
+            <CardAppearanceContext.Provider value={null}>{children}</CardAppearanceContext.Provider>
         </CardLevelContext.Provider>
     )
 }
@@ -58,7 +58,7 @@ const Root = React.forwardRef<HTMLDivElement, CardRootProps>(function CardRoot(
     const parentLevel = React.useContext(CardLevelContext)
     const parentAppearance = React.useContext(CardAppearanceContext)
     const resolvedLevel = level ?? (Math.min(parentLevel + 1, MAX_LEVEL) as CardLevel)
-    const resolvedAppearance = appearance ?? (parentAppearance === 'solid' ? 'solid' : 'glass')
+    const resolvedAppearance = appearance ?? (parentAppearance === 'glass' ? 'glass' : 'solid')
 
     return (
         <CardLevelContext.Provider value={resolvedLevel}>
@@ -152,4 +152,27 @@ const StatusBar = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>
     )
 }
 
-export const Card = { Root, Header, Title, Description, Footer, TitleBar, StatusBar }
+export type CardProps = Omit<CardRootProps, 'title'> &
+    Pick<CardTitleBarProps, 'icon' | 'meta' | 'actions'> & {
+        title?: React.ReactNode
+        description?: React.ReactNode
+    }
+
+const TitledCard = React.forwardRef<HTMLDivElement, CardProps>(function Card(
+    { title, icon, meta, actions, description, children, ...props },
+    ref
+) {
+    return (
+        <Root ref={ref} {...props}>
+            {title && (
+                <TitleBar icon={icon} meta={meta} actions={actions}>
+                    {title}
+                </TitleBar>
+            )}
+            {description && <Description>{description}</Description>}
+            {children}
+        </Root>
+    )
+})
+
+export const Card = Object.assign(TitledCard, { Root, Header, Title, Description, Footer, TitleBar, StatusBar })

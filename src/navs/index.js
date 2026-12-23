@@ -561,7 +561,11 @@ export const handbookSidebar = [
         name: 'Hiring',
         url: '',
         children: [
-            { name: 'Hiring process', url: '/handbook/people/hiring-process' },
+            { name: 'How we hire', url: '/handbook/people/hiring-process' },
+            { name: 'Interview stages', url: '/handbook/people/hiring-process/interview-stages' },
+            { name: 'Where we hire', url: '/handbook/people/hiring-process/where-we-hire' },
+            { name: 'Referrals', url: '/handbook/people/hiring-process/referrals' },
+            { name: 'Opening a role', url: '/handbook/people/hiring-process/opening-a-role' },
             { name: 'How to interview', url: '/handbook/people/hiring-process/how-to-interview' },
             { name: 'Engineering hiring', url: '/handbook/people/hiring-process/engineering-hiring' },
             { name: 'Marketing hiring', url: '/handbook/people/hiring-process/marketing-hiring' },
@@ -939,8 +943,18 @@ export const handbookSidebar = [
                 url: '/handbook/engineering/development-process',
             },
             {
-                name: 'Security best practices',
-                url: '/handbook/engineering/security',
+                name: 'Security',
+                url: '',
+                children: [
+                    {
+                        name: 'Best practices',
+                        url: '/handbook/engineering/security/best-practices',
+                    },
+                    {
+                        name: 'GitHub Apps',
+                        url: '/handbook/engineering/security/github-apps',
+                    },
+                ],
             },
             {
                 name: 'Setting up SSL locally',
@@ -1154,10 +1168,6 @@ export const handbookSidebar = [
                         name: 'PostHog AI',
                         url: '/handbook/marketing/positioning/posthog-ai',
                     },
-                    {
-                        name: 'PostHog Desktop',
-                        url: '/handbook/marketing/positioning/desktop',
-                    },
                 ],
             },
             {
@@ -1209,10 +1219,6 @@ export const handbookSidebar = [
                 url: '/handbook/people/finance',
             },
             {
-                name: 'Talent',
-                url: '/handbook/people/talent',
-            },
-            {
                 name: 'Hogpatch',
                 url: '/handbook/people/hogpatch',
             },
@@ -1223,6 +1229,32 @@ export const handbookSidebar = [
             {
                 name: 'Merch store',
                 url: '/handbook/company/merch-store',
+            },
+        ],
+    },
+    {
+        name: 'Talent',
+        url: '',
+        children: [
+            {
+                name: 'Overview',
+                url: '/handbook/people/talent',
+            },
+            {
+                name: 'Sourcing',
+                url: '/handbook/people/talent/sourcing',
+            },
+            {
+                name: 'Running the pipeline',
+                url: '/handbook/people/talent/running-the-pipeline',
+            },
+            {
+                name: 'Using Ashby',
+                url: '/handbook/people/talent/using-ashby',
+            },
+            {
+                name: 'Hiring post-mortems',
+                url: '/handbook/people/talent/hiring-post-mortems',
             },
         ],
     },
@@ -1257,6 +1289,10 @@ export const handbookSidebar = [
             {
                 name: 'Per-product cost & margin analysis',
                 url: '/handbook/product/per-product-cost-margin-analysis',
+            },
+            {
+                name: 'Product priorities',
+                url: '/handbook/product/product-priorities',
             },
             {
                 name: 'Prioritizing work for mature products',
@@ -1353,7 +1389,7 @@ export const handbookSidebar = [
         ],
     },
     {
-        name: 'Sales, CS & Onboarding',
+        name: 'Sales & Customer Success',
         url: '',
         children: [
             {
@@ -1367,6 +1403,10 @@ export const handbookSidebar = [
                     {
                         name: 'Overview',
                         url: '/handbook/growth/sales/overview',
+                    },
+                    {
+                        name: 'Customer journey and coverage model',
+                        url: '/handbook/growth/sales/customer-journey',
                     },
                     {
                         name: 'CSM and TAM dual coverage',
@@ -1411,10 +1451,6 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/running-trials',
                     },
                     {
-                        name: 'Selling and procuring via AWS Marketplace',
-                        url: '/handbook/growth/sales/selling-via-aws',
-                    },
-                    {
                         name: 'Utilization by business type',
                         url: '/handbook/growth/sales/utilization-by-business-type',
                     },
@@ -1437,36 +1473,20 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/how-we-work',
                     },
                     {
-                        name: 'Product-led sales',
-                        url: '/handbook/growth/sales/product-led-sales',
-                    },
-                    {
-                        name: 'PLG lead qualification',
-                        url: '/handbook/growth/sales/product-led-lead-qualification',
-                    },
-                    {
-                        name: 'How to pitch self-driving',
-                        url: '/handbook/growth/sales/how-to-pitch-self-driving',
-                    },
-                    {
-                        name: 'Reverse demo calls',
-                        url: '/handbook/growth/sales/reverse-demo-calls',
+                        name: 'TAM Excellence',
+                        url: '/handbook/growth/sales/tam-excellence',
                     },
                     {
                         name: 'Expansion, cross-sell & retention',
                         url: '/handbook/growth/sales/expansion-and-retention',
                     },
                     {
-                        name: 'Expansion strategies',
-                        url: '/handbook/growth/sales/expansion-strategies',
+                        name: 'Product-led sales',
+                        url: '/handbook/growth/sales/product-led-sales',
                     },
                     {
-                        name: "Evaluating an account's growth potential",
-                        url: '/handbook/growth/sales/evaluating-growth-potential',
-                    },
-                    {
-                        name: 'TAM Excellence',
-                        url: '/handbook/growth/sales/tam-excellence',
+                        name: 'PLG lead qualification',
+                        url: '/handbook/growth/sales/product-led-lead-qualification',
                     },
                     {
                         name: 'Getting people to talk to you',
@@ -1524,6 +1544,10 @@ export const handbookSidebar = [
                         name: 'Automation & AI',
                     },
                     {
+                        name: 'How we set up our agents',
+                        url: '/handbook/customer-success/how-we-set-up-our-agents',
+                    },
+                    {
                         name: 'How we use automation',
                         url: '/handbook/customer-success/how-we-use-automation',
                     },
@@ -1546,6 +1570,9 @@ export const handbookSidebar = [
                         url: '/handbook/scaled-customer-success/scaled-customer-success-team',
                     },
                     {
+                        name: 'Onboarding',
+                    },
+                    {
                         name: 'Operations and processes',
                         url: '/handbook/scaled-customer-success/operations-and-processes',
                     },
@@ -1554,20 +1581,41 @@ export const handbookSidebar = [
                         url: '/handbook/scaled-customer-success/onboarding-program',
                     },
                     {
-                        name: 'Data',
-                        url: '/handbook/scaled-customer-success/data',
+                        name: 'Email sequence',
+                        url: '/handbook/scaled-customer-success/email-sequence',
                     },
                     {
                         name: 'Conversations playbook',
                         url: '/handbook/scaled-customer-success/conversations-playbook',
                     },
                     {
+                        name: 'Sales handover',
+                        url: '/handbook/scaled-customer-success/sales-handover',
+                    },
+                    {
+                        name: 'Scaled CS',
+                    },
+                    {
+                        name: 'Scaled CS intervention',
+                        url: '/handbook/scaled-customer-success/scaled-cs-intervention',
+                    },
+                    {
+                        name: 'Automation & data',
+                    },
+                    {
+                        name: 'Workflows',
+                        url: '/handbook/scaled-customer-success/workflows',
+                    },
+                    {
+                        name: 'Data',
+                        url: '/handbook/scaled-customer-success/data',
+                    },
+                    {
                         name: 'Skills',
                         url: '/handbook/scaled-customer-success/skills',
                     },
                     {
-                        name: 'Sales handover',
-                        url: '/handbook/scaled-customer-success/sales-handover',
+                        name: 'New starters',
                     },
                     {
                         name: 'New hire onboarding',
@@ -1630,91 +1678,87 @@ export const handbookSidebar = [
                 ],
             },
             {
-                name: 'Shareable guides',
+                name: 'How we sell (shared)',
                 url: '',
                 children: [
                     {
-                        name: 'Designing events for per-entity metrics',
-                        url: '/handbook/customer-success/shareable-guides/designing-events-for-per-entity-metrics',
+                        name: 'Reverse demo calls',
+                        url: '/handbook/growth/sales/reverse-demo-calls',
                     },
                     {
-                        name: 'Instrumenting PostHog in the development process',
-                        url: '/handbook/customer-success/shareable-guides/instrumenting-posthog-in-the-development-process',
+                        name: 'Expansion strategies',
+                        url: '/handbook/growth/sales/expansion-strategies',
                     },
                     {
-                        name: 'LLM cost optimization',
-                        url: '/handbook/customer-success/shareable-guides/llm-cost-optimization',
+                        name: "Evaluating an account's growth potential",
+                        url: '/handbook/growth/sales/evaluating-growth-potential',
                     },
                     {
-                        name: 'Setting up Replay Vision scanners',
-                        url: '/handbook/customer-success/shareable-guides/replay-vision-scanners',
+                        name: 'Playbook for growing an account',
+                        url: '/handbook/growth/sales/grow-an-account',
+                    },
+                    {
+                        name: 'Use-case selling',
+                        url: '/handbook/growth/use-case-selling/use-case-selling',
+                        children: [
+                            {
+                                name: 'Product Intelligence',
+                                url: '/handbook/growth/use-case-selling/product-intelligence',
+                            },
+                            {
+                                name: 'Release Engineering',
+                                url: '/handbook/growth/use-case-selling/release-engineering',
+                            },
+                            {
+                                name: 'Observability',
+                                url: '/handbook/growth/use-case-selling/observability',
+                            },
+                            {
+                                name: 'Growth & Marketing',
+                                url: '/handbook/growth/use-case-selling/growth-and-marketing',
+                            },
+                            {
+                                name: 'AI/LLM Observability',
+                                url: '/handbook/growth/use-case-selling/ai-llm-observability',
+                            },
+                            {
+                                name: 'Data Infrastructure',
+                                url: '/handbook/growth/use-case-selling/data-infrastructure',
+                            },
+                            {
+                                name: 'Customer Experience',
+                                url: '/handbook/growth/use-case-selling/customer-experience',
+                            },
+                        ],
+                    },
+                    {
+                        name: 'Cross-selling',
+                        url: '',
+                        children: [
+                            {
+                                name: 'How we upsell and cross-sell',
+                                url: '/handbook/growth/cross-selling/how-we-upsell-and-cross-sell',
+                            },
+                            {
+                                name: 'Tracking cross sells',
+                                url: '/handbook/growth/cross-selling/tracking-cross-sells',
+                            },
+                            {
+                                name: 'Cross sell motions',
+                                url: '/handbook/growth/cross-selling/cross-sell-motions',
+                            },
+                            {
+                                name: 'Error Tracking cross-sell',
+                                url: '/handbook/growth/cross-selling/error-tracking-cross-sell',
+                            },
+                        ],
                     },
                 ],
             },
             {
-                name: 'Use-case selling',
-                url: '/handbook/growth/use-case-selling/use-case-selling',
-                children: [
-                    {
-                        name: 'Product Intelligence',
-                        url: '/handbook/growth/use-case-selling/product-intelligence',
-                    },
-                    {
-                        name: 'Release Engineering',
-                        url: '/handbook/growth/use-case-selling/release-engineering',
-                    },
-                    {
-                        name: 'Observability',
-                        url: '/handbook/growth/use-case-selling/observability',
-                    },
-                    {
-                        name: 'Growth & Marketing',
-                        url: '/handbook/growth/use-case-selling/growth-and-marketing',
-                    },
-                    {
-                        name: 'AI/LLM Observability',
-                        url: '/handbook/growth/use-case-selling/ai-llm-observability',
-                    },
-                    {
-                        name: 'Data Infrastructure',
-                        url: '/handbook/growth/use-case-selling/data-infrastructure',
-                    },
-                    {
-                        name: 'Customer Experience',
-                        url: '/handbook/growth/use-case-selling/customer-experience',
-                    },
-                ],
-            },
-            {
-                name: 'Cross-selling',
+                name: 'Managing customers (shared)',
                 url: '',
                 children: [
-                    {
-                        name: 'How we upsell and cross-sell',
-                        url: '/handbook/growth/cross-selling/how-we-upsell-and-cross-sell',
-                    },
-                    {
-                        name: 'Tracking cross sells',
-                        url: '/handbook/growth/cross-selling/tracking-cross-sells',
-                    },
-                    {
-                        name: 'Cross sell motions',
-                        url: '/handbook/growth/cross-selling/cross-sell-motions',
-                    },
-                    {
-                        name: 'Error Tracking cross-sell',
-                        url: '/handbook/growth/cross-selling/error-tracking-cross-sell',
-                    },
-                ],
-            },
-            {
-                name: 'Account management',
-                url: '',
-                children: [
-                    {
-                        name: 'Customer journey and coverage model',
-                        url: '/handbook/growth/sales/customer-journey',
-                    },
                     {
                         name: 'Allocating accounts',
                         url: '/handbook/growth/sales/account-allocation',
@@ -1740,13 +1784,23 @@ export const handbookSidebar = [
                         url: '/handbook/customer-success/handling-customer-issues',
                     },
                     {
+                        name: 'How to create a strong champion',
+                        url: '/handbook/account-management/how-to-create-a-strong-champion',
+                    },
+                    {
                         name: 'Getting people to talk to you',
                         url: '/handbook/account-management/getting-people-to-talk-to-you',
                     },
                     {
-                        name: 'Health tracking',
-                        url: '/handbook/customer-success/health-tracking',
+                        name: 'Tracking feature requests',
+                        url: '/handbook/customer-success/feature-requests',
                     },
+                ],
+            },
+            {
+                name: 'Churn and retention (shared)',
+                url: '',
+                children: [
                     {
                         name: 'Customer health checks',
                         url: '/handbook/customer-success/health-checks',
@@ -1756,24 +1810,20 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/risk-mitigation-and-churn-prevention',
                     },
                     {
-                        name: 'Learn from churn',
-                        url: '/handbook/customer-success/customer-churn-retros',
+                        name: 'When a champion leaves',
+                        url: '/handbook/customer-success/champion-leaves',
+                    },
+                    {
+                        name: 'Health tracking',
+                        url: '/handbook/customer-success/health-tracking',
                     },
                     {
                         name: 'Common churn reasons',
                         url: '/handbook/customer-success/churn-reasons',
                     },
                     {
-                        name: 'When a champion leaves',
-                        url: '/handbook/customer-success/champion-leaves',
-                    },
-                    {
-                        name: 'Tracking feature requests',
-                        url: '/handbook/customer-success/feature-requests',
-                    },
-                    {
-                        name: 'Playbook for growing an account',
-                        url: '/handbook/growth/sales/grow-an-account',
+                        name: 'Learn from churn',
+                        url: '/handbook/customer-success/customer-churn-retros',
                     },
                 ],
             },
@@ -1784,6 +1834,10 @@ export const handbookSidebar = [
                     {
                         name: 'Contract rules',
                         url: '/handbook/growth/sales/contract-rules',
+                    },
+                    {
+                        name: 'Selling and procuring via AWS Marketplace',
+                        url: '/handbook/growth/sales/selling-via-aws',
                     },
                     {
                         name: 'Creating contracts',
@@ -1832,10 +1886,6 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/automations',
                     },
                     {
-                        name: 'User event streams',
-                        url: '/handbook/growth/sales/user-event-streams',
-                    },
-                    {
                         name: 'Historical imports',
                         url: '/handbook/growth/sales/historical-import',
                     },
@@ -1843,16 +1893,38 @@ export const handbookSidebar = [
                         name: 'Metabase account analysis',
                         url: '/handbook/onboarding/metabase-account-analysis',
                     },
-                    {
-                        name: 'Creating sandboxes',
-                        url: '/handbook/growth/sales/sandboxes',
-                    },
                 ],
             },
             {
-                name: 'Enablement & resources',
+                name: 'Enablement & resources (shared)',
                 url: '',
                 children: [
+                    {
+                        name: 'Shareable guides',
+                        url: '',
+                        children: [
+                            {
+                                name: 'Debugging a Segment implementation',
+                                url: '/handbook/customer-success/shareable-guides/segment-implementation-debugging',
+                            },
+                            {
+                                name: 'Designing events for per-entity metrics',
+                                url: '/handbook/customer-success/shareable-guides/designing-events-for-per-entity-metrics',
+                            },
+                            {
+                                name: 'Instrumenting PostHog in the development process',
+                                url: '/handbook/customer-success/shareable-guides/instrumenting-posthog-in-the-development-process',
+                            },
+                            {
+                                name: 'LLM cost optimization',
+                                url: '/handbook/customer-success/shareable-guides/llm-cost-optimization',
+                            },
+                            {
+                                name: 'Setting up Replay Vision scanners',
+                                url: '/handbook/customer-success/shareable-guides/replay-vision-scanners',
+                            },
+                        ],
+                    },
                     {
                         name: 'Product enablement',
                         url: '/handbook/growth/sales/product-enablement',
@@ -1864,6 +1936,10 @@ export const handbookSidebar = [
                     {
                         name: 'Matching PostHog to a business type',
                         url: '/handbook/growth/sales/utilization-by-business-type',
+                    },
+                    {
+                        name: 'Creating sandboxes',
+                        url: '/handbook/growth/sales/sandboxes',
                     },
                     {
                         name: 'Customer industry segments',
@@ -1888,6 +1964,10 @@ export const handbookSidebar = [
                     {
                         name: 'Chrome extension billing case study',
                         url: '/handbook/onboarding/chrome-extension-billing-case-study-wildfire',
+                    },
+                    {
+                        name: 'How to pitch self-driving',
+                        url: '/handbook/growth/sales/how-to-pitch-self-driving',
                     },
                     {
                         name: 'Workflows enablement',
@@ -1930,16 +2010,6 @@ export const handbookSidebar = [
                                 url: '/handbook/growth/sales/observability-positioning',
                             },
                         ],
-                    },
-                ],
-            },
-            {
-                name: 'GTM engineering',
-                url: '/teams/gtm-engineering',
-                children: [
-                    {
-                        name: 'Overview',
-                        url: '/teams/gtm-engineering',
                     },
                 ],
             },
@@ -1988,6 +2058,10 @@ export const handbookSidebar = [
                         url: '/handbook/support/support-smes',
                     },
                     {
+                        name: 'Support squads',
+                        url: '/handbook/support/support-squads',
+                    },
+                    {
                         name: 'Support zero time',
                         url: '/handbook/support/support-zero',
                     },
@@ -2008,7 +2082,7 @@ export const handbookSidebar = [
                 url: '/handbook/engineering/posthog-com/overview',
             },
             {
-                name: 'Should I open an issue or a PR?',
+                name: 'Which website changes need approval?',
                 url: '/handbook/engineering/posthog-com/issue-or-pr',
             },
             {
@@ -2251,14 +2325,14 @@ export const productEngineerHandbookSidebar = [
 
 export const communityMenu = {
     name: 'Community',
-    url: '/community',
+    url: '/learn',
     icon: 'IconChat',
     children: [
         {
             name: 'News',
             icon: 'IconNewspaper',
             color: 'blue',
-            url: '/community',
+            url: '/learn',
         },
         {
             name: 'Posts',
@@ -2517,6 +2591,10 @@ const posthogMcpNav = [
         url: '/docs/model-context-protocol/faq',
     },
     {
+        name: 'Gateway tool policies',
+        url: '/docs/model-context-protocol/gateway-tool-policies',
+    },
+    {
         name: 'Enterprise-managed authorization',
         url: '/docs/model-context-protocol/enterprise-managed-authorization',
         children: [
@@ -2527,6 +2605,14 @@ const posthogMcpNav = [
             {
                 name: 'Claude',
                 url: '/docs/model-context-protocol/claude-managed-authorization',
+            },
+            {
+                name: 'ChatGPT',
+                url: '/docs/model-context-protocol/chatgpt-managed-authorization',
+            },
+            {
+                name: 'For client developers',
+                url: '/docs/model-context-protocol/enterprise-managed-authorization-for-clients',
             },
         ],
     },
@@ -2677,8 +2763,26 @@ export const docsMenu = {
                             url: '/docs/self-driving/scout-examples',
                         },
                         {
-                            name: "What's in a scout",
+                            name: 'Why run a scout?',
+                            url: '/docs/self-driving/why-run-a-scout',
+                        },
+                        {
+                            name: "What's in a scout?",
                             url: '/docs/self-driving/whats-in-a-scout',
+                        },
+                        {
+                            name: 'Recipes',
+                            url: '/docs/self-driving/scout-recipes',
+                            children: [
+                                {
+                                    name: 'Overview',
+                                    url: '/docs/self-driving/scout-recipes',
+                                },
+                                {
+                                    name: 'Create a Jira issue',
+                                    url: '/docs/self-driving/scout-recipes/create-jira-issue',
+                                },
+                            ],
                         },
                     ],
                 },
@@ -2878,10 +2982,6 @@ export const docsMenu = {
                                     url: '/docs/libraries/js/config',
                                 },
                                 {
-                                    name: 'Snippet versioning',
-                                    url: '/docs/libraries/js/snippet-versioning',
-                                },
-                                {
                                     name: 'Security',
                                     url: '/docs/libraries/js/security',
                                 },
@@ -2890,12 +2990,8 @@ export const docsMenu = {
                                     url: '/docs/libraries/js/persistence',
                                 },
                                 {
-                                    name: 'Types',
-                                    url: '/docs/libraries/js/types',
-                                },
-                                {
-                                    name: 'Reference',
-                                    url: '/docs/references/posthog-js',
+                                    name: 'Version 1.x.x',
+                                    url: '/docs/libraries/js/1.x.x',
                                 },
                             ],
                         },
@@ -3079,12 +3175,16 @@ export const docsMenu = {
                             },
                             children: [
                                 {
-                                    name: 'Setup and usage',
-                                    url: '/docs/libraries/react-native',
+                                    name: '5.x.x',
+                                    url: '/docs/libraries/react-native/5.x.x',
                                 },
                                 {
-                                    name: 'Reference',
-                                    url: '/docs/references/posthog-react-native',
+                                    name: '4.x.x',
+                                    url: '/docs/libraries/react-native/4.x.x',
+                                },
+                                {
+                                    name: 'Migration guide',
+                                    url: '/docs/libraries/react-native/migration',
                                 },
                             ],
                         },
@@ -3186,8 +3286,12 @@ export const docsMenu = {
                             url: '/docs/libraries/nestjs',
                         },
                         {
-                            name: 'Laravel',
-                            url: '/docs/libraries/laravel',
+                            name: 'Laravel (PHP)',
+                            url: '/docs/libraries/laravel-php',
+                        },
+                        {
+                            name: 'Laravel (Rust)',
+                            url: '/docs/libraries/laravel-rs',
                         },
                         {
                             name: 'Next.js',
@@ -3529,6 +3633,10 @@ export const docsMenu = {
                             url: '/docs/api/personal-api-keys',
                         },
                         {
+                            name: 'Service accounts',
+                            url: '/docs/api/service-accounts',
+                        },
+                        {
                             name: 'Project secret API keys',
                             url: '/docs/api/project-secret-api-keys',
                         },
@@ -3537,30 +3645,12 @@ export const docsMenu = {
                             url: '/docs/api/oauth',
                         },
                         {
-                            name: 'CI authentication with OIDC',
-                            url: '/docs/api/oidc',
-                            children: [
-                                {
-                                    name: 'Overview',
-                                    url: '/docs/api/oidc',
-                                },
-                                {
-                                    name: 'GitHub Actions',
-                                    url: '/docs/api/oidc/github-actions',
-                                },
-                                {
-                                    name: 'GitLab.com',
-                                    url: '/docs/api/oidc/gitlab',
-                                },
-                                {
-                                    name: 'Depot CI',
-                                    url: '/docs/api/oidc/depot',
-                                },
-                            ],
-                        },
-                        {
                             name: 'API scopes',
                             url: '/docs/api/scopes',
+                        },
+                        {
+                            name: 'Revoke leaked API keys',
+                            url: '/docs/api/leaked-api-keys',
                         },
                         {
                             name: 'Removing state-dependent requests',
@@ -3790,6 +3880,87 @@ export const docsMenu = {
             ],
         },
         {
+            name: 'Workload identity',
+            icon: 'IconShieldLock',
+            color: 'green',
+            url: '/docs/workload-identity',
+            description: 'Call PostHog from CI, servers and agents without a stored key',
+            children: [
+                {
+                    name: 'Workload identity',
+                    url: '/docs/workload-identity',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/workload-identity',
+                        },
+                        {
+                            name: 'Trusted workloads',
+                            url: '/docs/workload-identity/trusted-workloads',
+                        },
+                        {
+                            name: 'Token exchange',
+                            url: '/docs/workload-identity/token-exchange',
+                        },
+                    ],
+                },
+                {
+                    name: 'CI',
+                    url: '/docs/workload-identity/github-actions',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'GitHub Actions',
+                            url: '/docs/workload-identity/github-actions',
+                        },
+                        {
+                            name: 'GitLab.com',
+                            url: '/docs/workload-identity/gitlab',
+                        },
+                        {
+                            name: 'Depot CI',
+                            url: '/docs/workload-identity/depot',
+                        },
+                    ],
+                },
+                {
+                    name: 'Servers and SDKs',
+                    url: '/docs/workload-identity/server-sdks',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'Server SDKs',
+                            url: '/docs/workload-identity/server-sdks',
+                        },
+                        {
+                            name: 'Kubernetes',
+                            url: '/docs/workload-identity/kubernetes',
+                        },
+                        {
+                            name: 'Google Cloud',
+                            url: '/docs/workload-identity/google-cloud',
+                        },
+                    ],
+                },
+                {
+                    name: 'Agents and other issuers',
+                    url: '/docs/workload-identity/claude-managed-agents',
+                    icon: 'IconShieldLock',
+                    children: [
+                        {
+                            name: 'Claude Managed Agents',
+                            url: '/docs/workload-identity/claude-managed-agents',
+                        },
+                        {
+                            name: 'Custom OIDC issuer',
+                            url: '/docs/workload-identity/custom-issuer',
+                        },
+                    ],
+                },
+            ],
+        },
+        {
             name: 'Self-host & deploy',
             icon: 'IconStack',
             color: 'salmon',
@@ -3807,12 +3978,8 @@ export const docsMenu = {
                         },
                         {
                             name: 'Configure',
-                            url: '/docs/self-host/configure/instance-settings',
+                            url: '/docs/self-host/configure/environment-variables',
                             children: [
-                                {
-                                    name: 'Instance settings',
-                                    url: '/docs/self-host/configure/instance-settings',
-                                },
                                 {
                                     name: 'Environment variables',
                                     url: '/docs/self-host/configure/environment-variables',
@@ -4110,10 +4277,6 @@ export const docsMenu = {
                             url: '/docs/how-posthog-works/ingestion-pipeline',
                         },
                         {
-                            name: 'ClickHouse',
-                            url: '/docs/how-posthog-works/clickhouse',
-                        },
-                        {
                             name: 'Querying data',
                             url: '/docs/how-posthog-works/queries',
                         },
@@ -4373,7 +4536,7 @@ export const docsMenu = {
                                 },
                                 {
                                     name: 'Supported functions',
-                                    url: '/docs/sql/clickhouse-functions',
+                                    url: '/docs/sql/functions',
                                 },
                                 {
                                     name: 'Supported aggregations',
@@ -5237,10 +5400,24 @@ export const docsMenu = {
                     color: 'salmon',
                 },
                 {
-                    name: 'Mobile recording modes',
+                    name: 'Mobile recording',
                     url: '/docs/session-replay/mobile',
                     icon: 'IconPhone',
                     color: 'blue',
+                    children: [
+                        {
+                            name: 'Overview',
+                            url: '/docs/session-replay/mobile',
+                        },
+                        {
+                            name: 'Store privacy details',
+                            url: '/docs/session-replay/store-privacy-details',
+                        },
+                        {
+                            name: 'Wireframe mode (deprecated)',
+                            url: '/docs/session-replay/wireframe-mode',
+                        },
+                    ],
                 },
                 {
                     name: 'Privacy and retention',
@@ -6112,6 +6289,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/installation/node',
                         },
                         {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/installation/bun',
+                        },
+                        {
                             name: '.NET',
                             url: '/docs/error-tracking/installation/dotnet',
                         },
@@ -6190,6 +6371,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/installation/go',
                         },
                         {
+                            name: 'Java',
+                            url: '/docs/error-tracking/installation/java',
+                        },
+                        {
                             name: 'PHP',
                             url: '/docs/error-tracking/installation/php',
                         },
@@ -6247,6 +6432,10 @@ export const docsMenu = {
                             url: '/docs/error-tracking/upload-source-maps/node',
                         },
                         {
+                            name: 'Bun',
+                            url: '/docs/error-tracking/upload-source-maps/bun',
+                        },
+                        {
                             name: 'React Native',
                             url: '/docs/error-tracking/upload-source-maps/react-native',
                         },
@@ -6265,6 +6454,10 @@ export const docsMenu = {
                         {
                             name: 'iOS',
                             url: '/docs/error-tracking/upload-source-maps/ios',
+                        },
+                        {
+                            name: 'Java',
+                            url: '/docs/error-tracking/upload-source-maps/java',
                         },
                         {
                             name: 'Kotlin Multiplatform',
@@ -6462,7 +6655,7 @@ export const docsMenu = {
                     children: [
                         {
                             name: 'JavaScript web SDK',
-                            url: '/docs/references/posthog-js?filter=error-tracking',
+                            url: '/docs/libraries/js/1.x.x#error-tracking',
                         },
                         {
                             name: 'Node.js SDK',
@@ -7385,6 +7578,11 @@ export const docsMenu = {
                             platformLogo: 'ollama',
                         },
                         {
+                            name: 'Apple Foundation Models',
+                            url: '/docs/ai-observability/installation/apple-foundation-models',
+                            platformLogo: 'ios',
+                        },
+                        {
                             name: 'AWS Bedrock',
                             url: '/docs/ai-observability/installation/aws-bedrock',
                             platformLogo: 'awsBedrock',
@@ -7537,7 +7735,7 @@ export const docsMenu = {
                     ],
                 },
                 {
-                    name: 'Instrumentation best practices',
+                    name: 'Best practices',
                     url: '/docs/ai-observability/instrumentation',
                     icon: 'IconWrench',
                     color: 'orange',
@@ -7550,23 +7748,33 @@ export const docsMenu = {
                     featured: true,
                 },
                 {
-                    name: 'Tracking custom properties',
+                    name: 'Custom properties',
                     url: '/docs/ai-observability/custom-properties',
                     icon: 'IconGear',
                     color: 'purple',
                     featured: true,
                 },
                 {
-                    name: 'Link Session Replay',
+                    name: 'Link other products',
+                },
+                {
+                    name: 'Session Replay',
                     url: '/docs/ai-observability/link-session-replay',
                     icon: 'IconRewindPlay',
                     color: 'blue',
                 },
                 {
-                    name: 'Link Error Tracking',
+                    name: 'Error Tracking',
                     url: '/docs/ai-observability/link-error-tracking',
                     icon: 'IconWarning',
                     color: 'red',
+                },
+                {
+                    name: 'Distributed tracing',
+                    // #top opens the page at the top. Any hash keeps the page in the Distributed tracing sidebar (see activeMenu.test.ts)
+                    url: '/docs/distributed-tracing/link-ai-observability#top',
+                    icon: 'IconListTree',
+                    color: 'purple',
                 },
                 {
                     name: 'Tracing',
@@ -7684,6 +7892,12 @@ export const docsMenu = {
                     color: 'yellow',
                 },
                 {
+                    name: 'Multimodal',
+                    url: '/docs/ai-evals/multimodal',
+                    icon: 'IconEye',
+                    color: 'yellow',
+                },
+                {
                     name: 'Backfills',
                     url: '/docs/ai-evals/backfills',
                     icon: 'IconRewindPlay',
@@ -7738,11 +7952,11 @@ export const docsMenu = {
                     color: 'purple',
                 },
                 {
-                    name: 'Clusters',
+                    name: 'Patterns',
                 },
                 {
-                    name: 'Clusters overview',
-                    url: '/docs/ai-observability/clusters',
+                    name: 'Patterns overview',
+                    url: '/docs/ai-observability/patterns',
                     icon: 'IconCompass',
                     color: 'salmon',
                 },
@@ -8515,6 +8729,16 @@ export const docsMenu = {
                     ],
                 },
                 {
+                    name: 'Recipes',
+                    url: '/docs/workflows/recipes',
+                    icon: 'IconBook',
+                    color: 'orange',
+                    children: [
+                        { name: 'Overview', url: '/docs/workflows/recipes' },
+                        { name: 'Support tickets', url: '/docs/workflows/recipes/support' },
+                    ],
+                },
+                {
                     name: 'Move from another provider',
                     url: '/docs/workflows/migrate',
                     icon: 'IconShuffle',
@@ -8576,6 +8800,18 @@ export const docsMenu = {
                     url: '/docs/workflows/transactional/attachments',
                     icon: 'IconDocument',
                     color: 'orange',
+                },
+                {
+                    name: 'Schedule an email',
+                    url: '/docs/workflows/transactional/scheduling',
+                    icon: 'IconClock',
+                    color: 'blue',
+                },
+                {
+                    name: 'Send to many recipients',
+                    url: '/docs/workflows/transactional/batch',
+                    icon: 'IconPeople',
+                    color: 'green',
                 },
                 {
                     name: 'Status and troubleshooting',
@@ -8738,24 +8974,46 @@ export const docsMenu = {
                     name: 'Push notifications',
                 },
                 {
-                    name: 'Push overview',
+                    name: 'Overview',
                     url: '/docs/workflows/push/overview',
                     icon: 'IconBook',
                     color: 'blue',
                 },
                 {
-                    name: 'Set up push',
+                    name: 'Connect and send',
                     url: '/docs/workflows/push',
+                    icon: 'IconSend',
+                    color: 'blue',
+                },
+                {
+                    name: 'iOS',
+                    url: '/docs/workflows/push/ios',
                     icon: 'IconPhone',
                     color: 'blue',
-                    children: [
-                        { name: 'Connect and send', url: '/docs/workflows/push' },
-                        { name: 'iOS', url: '/docs/workflows/push/ios' },
-                        { name: 'Android', url: '/docs/workflows/push/android' },
-                        { name: 'React Native', url: '/docs/workflows/push/react-native' },
-                        { name: 'Flutter', url: '/docs/workflows/push/flutter' },
-                        { name: 'Import device tokens', url: '/docs/workflows/push/import-device-tokens' },
-                    ],
+                },
+                {
+                    name: 'Android',
+                    url: '/docs/workflows/push/android',
+                    icon: 'IconPhone',
+                    color: 'green',
+                },
+                {
+                    name: 'React Native',
+                    url: '/docs/workflows/push/react-native',
+                    icon: 'IconPhone',
+                    color: 'purple',
+                },
+                {
+                    name: 'Flutter',
+                    url: '/docs/workflows/push/flutter',
+                    icon: 'IconPhone',
+                    color: 'orange',
+                },
+                {
+                    name: 'Import device tokens',
+                    url: '/docs/workflows/push/import-device-tokens',
+                    icon: 'IconUpload',
+                    color: 'blue',
                 },
                 {
                     name: 'How it works',

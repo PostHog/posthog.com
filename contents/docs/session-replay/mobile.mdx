@@ -4,35 +4,30 @@ title: Mobile session replay
 
 > **Note:** Mobile session replay is generally available on [Android](/docs/session-replay/installation/android), [iOS](/docs/session-replay/installation/ios), [React Native](/docs/session-replay/installation/react-native), and [Flutter](/docs/session-replay/installation/flutter).
 
-Mobile session replay enables you to record user sessions in mobile apps. This includes screen recordings, network requests, logs, and touches. This data can then be used to understand how users are interacting with your app and to identify bugs and issues.
+Mobile session replay enables you to record user sessions in mobile apps. This includes snapshots of your app's screens, network requests, logs, and touches. This data can then be used to understand how users are interacting with your app and to identify bugs and issues.
 
 ## How it works
 
 We have taken our time to make sure we provide a useful and detailed recording experience whilst keeping the performance and security of your app as a top priority. By default, the configuration is restrictive with automatic masking.
 
-### Screenshot mode
-
 The SDK takes a screenshot of the screen when it changes and masks sensitive views before the image leaves the device. Text inputs and images are masked by default, and you can mask any other view yourself. Check your platform's page for the masking options.
 
 Screenshots show everything on screen that isn't masked, including custom-drawn views, maps, and video, so make sure you're masking all relevant views.
 
-A web view (`WebView` on Android, `WKWebView` on iOS) is masked whole when `maskAllTextInputs` or `maskAllImages` is on, and recorded in full when both are off.
+A web view (`WebView` on Android, `WKWebView` on iOS) is masked whole when `maskAllTextInputs` or `maskAllImages` is on, whether set in your app or in [project settings](/docs/session-replay/privacy#mobile-masking-in-project-settings), and recorded in full when neither is on.
 
-[Android](/docs/session-replay/installation/android) and [iOS](/docs/session-replay/installation/ios) record in screenshot mode from version 4.0, and [React Native](/docs/session-replay/installation/react-native) and [Flutter](/docs/session-replay/installation/flutter) in every version. This isn't configurable.
+Below is an example of a screen captured on Android:
 
-Below is an example of a screen captured in screenshot mode in Android:
+![Mobile replay screenshot on Android](https://res.cloudinary.com/dmukukwp6/image/upload/v1722436140/posthog.com/contents/Screenshot_2024-07-31_at_3.16.16_PM.png)
 
-![Screenshot mode in mobile replay](https://res.cloudinary.com/dmukukwp6/image/upload/v1722436140/posthog.com/contents/Screenshot_2024-07-31_at_3.16.16_PM.png)
+## App Store and Google Play requirements
 
-### Wireframe mode (Android and iOS before 4.0)
+<a id="fill-in-your-app-store-privacy-details" />
+<a id="fill-in-the-google-play-data-safety-form" />
+<a id="check-the-consent-rules" />
+<a id="record-only-after-a-user-agrees" />
 
-Versions of the native Android and iOS SDKs before 4.0 record in wireframe mode by default. The SDK reads the view hierarchy when the screen is drawn and sends it as JSON, which is rendered as an HTML [wireframe](https://www.figma.com/resource-library/what-is-wireframing/). The UI won't have the original look and feel, but it's close enough to see how people use your app. On iOS, wireframe mode doesn't record SwiftUI screens.
-
-To record screenshots on these versions, set `screenshot` (Android) or `screenshotMode` (iOS) to `true`. Version 4.0 removes wireframe mode and both options.
-
-Below is an example of a screen captured in wireframe mode in Android:
-
-![Wireframe mode in mobile replay](https://res.cloudinary.com/dmukukwp6/image/upload/v1722436140/posthog.com/contents/Screenshot_2024-07-31_at_3.27.44_PM.png)
+Before you release an app with session replay, check what Apple and Google ask for. See [store privacy details](/docs/session-replay/store-privacy-details) for how to fill in your App Store privacy details and Google Play Data safety form, and how to record only after a user agrees.
 
 ## Next steps
 
@@ -40,3 +35,5 @@ Below is an example of a screen captured in wireframe mode in Android:
 * [iOS session replay](/docs/session-replay/installation/ios)
 * [React Native session replay](/docs/session-replay/installation/react-native)
 * [Flutter session replay](/docs/session-replay/installation/flutter)
+* [Store privacy details](/docs/session-replay/store-privacy-details)
+* [Wireframe mode (deprecated)](/docs/session-replay/wireframe-mode), for version 3 of the Android and iOS SDKs

@@ -20,7 +20,7 @@ Events consist of:
 
 4. `properties`, which are additional data like `color` or `$current_url`. Properties starting with `$` are PostHog defaults.
 
-You can [capture custom events](/docs/product-analytics/capture-events) using any of [our SDKs](/docs/libraries) or [our API](/docs/api/capture). PostHog's client-side SDKs, like [JavaScript Web](/docs/libraries/js) and [React Native](/docs/libraries/react-native), can also [autocapture](/docs/data/autocapture) events for you.
+You can [capture custom events](/docs/product-analytics/capture-events) using any of [our SDKs](/docs/libraries) or [our API](/docs/api/capture). PostHog's client-side SDKs, like [JavaScript Web](/docs/libraries/js) and [React Native](/docs/libraries/react-native), can also [autocapture](/docs/product-analytics/autocapture) events for you.
 
 You can view recent events in your [activity tab](https://us.posthog.com/events), which automatically updates every 30 seconds for a live view of activity in your app.
 
@@ -96,24 +96,24 @@ Below is a list of some of the properties that PostHog captures by default in cl
 | Referring Domain            | `$referring_domain`     | `www.google.com`           |
 | Active Feature Flags        | `$active_feature_flags` | `['beta_feature']`         |
 | Event Type                  | `$event_type`           | `click`                    |
-| UTM Source                  | `$utm_source`           | `newsletter`               |
-| UTM Medium                  | `$utm_medium`           | `email`                    |
-| UTM Campaign                | `$utm_campaign`         | `product_launch`           |
-| UTM Term                    | `$utm_term`             | `new+product`              |
-| UTM Content                 | `$utm_content`          | `logolink`                 |
-| Google Click ID             | `$gclid`                | `TeSter-123`               |
-| Google Ads Source           | `$gad_source`           | `google_ads`               |
-| Google Search Ads 360 Click | `$gclsrc`               | `dsa`                      |
-| Google DoubleClick Click ID | `$dclid`                | `testDclid123`             |
-| Google Web-to-app Measure   | `$wbraid`               | `testWbraid123`            |
-| Google App-to-web Measure   | `$gbraid`               | `testGbraid123`            |
-| Facebook Click ID           | `$fbclid`               | `testFbclid123`            |
-| Microsoft Click ID          | `$msclkid`              | `testMsclkid123`           |
-| Twitter Click ID            | `$twclid`               | `testTwclid123`            |
-| LinkedIn Ad Tracking ID     | `$li_fat_id`            | `testLiFatId123`           |
-| Mailchimp Campaign ID       | `$mc_cid`               | `testMcCid123`             |
-| Instagram Share Id          | `$igshid`               | `testIgshid123`            |
-| TikTok Click ID             | `$ttclid`               | `testTtclid123`            |
+| UTM Source                  | `utm_source`            | `newsletter`               |
+| UTM Medium                  | `utm_medium`            | `email`                    |
+| UTM Campaign                | `utm_campaign`          | `product_launch`           |
+| UTM Term                    | `utm_term`              | `new+product`              |
+| UTM Content                 | `utm_content`           | `logolink`                 |
+| Google Click ID             | `gclid`                 | `TeSter-123`               |
+| Google Ads Source           | `gad_source`            | `google_ads`               |
+| Google Search Ads 360 Click | `gclsrc`                | `dsa`                      |
+| Google DoubleClick Click ID | `dclid`                 | `testDclid123`             |
+| Google Web-to-app Measure   | `wbraid`                | `testWbraid123`            |
+| Google App-to-web Measure   | `gbraid`                | `testGbraid123`            |
+| Facebook Click ID           | `fbclid`                | `testFbclid123`            |
+| Microsoft Click ID          | `msclkid`               | `testMsclkid123`           |
+| Twitter Click ID            | `twclid`                | `testTwclid123`            |
+| LinkedIn Ad Tracking ID     | `li_fat_id`             | `testLiFatId123`           |
+| Mailchimp Campaign ID       | `mc_cid`                | `testMcCid123`             |
+| Instagram Share Id          | `igshid`                | `testIgshid123`            |
+| TikTok Click ID             | `ttclid`                | `testTtclid123`            |
 | Plugins Succeeded           | `$plugins_succeeded`    | `['GeoIP (56578)']`        |
 | Plugins Failed              | `$plugins_failed`       | `['plugin3']`              |
 | Plugins Deferred            | `$plugins_deferred`     | `['plugin4']`              |
@@ -187,7 +187,7 @@ On [capture v1](/docs/api/capture-v1#event-uuids), every event must have its own
 
 Most of the time you don't need to think about this. PostHog generates a `uuid` for each event, and client-side SDKs like [JavaScript Web](/docs/libraries/js) set one automatically, so retried events are de-duplicated for you.
 
-You can rely on deduplication to modify events, for example if some events were missing required properties. Sending an event with a `uuid`, `event` name, and `distinct_id` that match an already-ingested event, and a `timestamp` on the same UTC day, lets you upsert it. De-duplication is eventual, as it happens during background [ClickHouse](/docs/how-posthog-works/clickhouse) merges, so duplicates may persist for a while before they're merged. When the modified event is re-ingested, it completely replaces the original. You must therefore include **all** properties you want to be present on the final event.
+You can rely on deduplication to modify events, for example if some events were missing required properties. Sending an event with a `uuid`, `event` name, and `distinct_id` that match an already-ingested event, and a `timestamp` on the same UTC day, lets you upsert it. De-duplication is eventual, as it happens during background warehouse merges, so duplicates may persist for a while before they're merged. When the modified event is re-ingested, it completely replaces the original. You must therefore include **all** properties you want to be present on the final event.
 
 <CalloutBox icon="IconWarning" title="Things to know when modifying events" type="caution">
 

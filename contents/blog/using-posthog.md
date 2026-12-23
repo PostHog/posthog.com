@@ -46,7 +46,7 @@ AARRR (Acquisition, Activation, Retention, Revenue, Referral) is a classic frame
 
 What metrics you choose will depend on the business and it's fine to have more than one metric for each category. What's vital, however, is that they're easy to understand, actionable and comparable.
 
-Read our complete guide to [building a pirate metrics funnel](/blog/aarrr-pirate-funnel) for more on this.
+Read our complete guide to [building a pirate metrics funnel](/product-engineers/aarrr-pirate-funnel) for more on this.
 
 ## 3. Discover who your power users are
 
@@ -82,7 +82,7 @@ To do so, go to 'Advanced Options' on any Trends insight and enter any custom fo
 
 For example, you could track your conversion rate by dividing `users signed up` by `website pageviews` and multiplying by 100, or new user activation by dividing `new users who completed key action` by `total number of new users` and multiplying by 100.
 
-Our guide to [B2B product metrics](/blog/b2b-saas-product-metrics) will give you some ideas for what to track.
+Our guide to [B2B product metrics](/product-engineers/b2b-saas-product-metrics) will give you some ideas for what to track.
 
 ## 6. Identify users who are at risk of churning
 
@@ -122,11 +122,11 @@ PostHog's Experimentation suite is built atop our Feature Flag functionality, so
 
 We then run a Bayesian analysis on the data to give a probability for each variant being the best, a graph of how things are looking for each variant, and whether the results are statistically significant or not.
 
-For more info, you can read the [Experimentation user guide](/docs/user-guides/experimentation) and our [guide to running effective A/B tests](/blog/experiments).
+For more info, you can read the [Experimentation user guide](/docs/experiments) and our [guide to running effective A/B tests](/blog/experiments).
 
 ## 8. Use feature flags as kill switches
 
-[Feature flags](/docs/user-guides/feature-flags) are often used to turn new features on under certain conditions, so that you can test things with a certain [cohort](/docs/user-guides/cohorts) or user segment. But you can also use them globally, then leverage the flag as a kill switch to turn features off in the event of an emergency. 
+[Feature flags](/docs/feature-flags) are often used to turn new features on under certain conditions, so that you can test things with a certain [cohort](/docs/data/cohorts) or user segment. But you can also use them globally, then leverage the flag as a kill switch to turn features off in the event of an emergency. 
 
 When [Phantom](/customers/phantom) started using PostHog, it couldn't deploy new updates or features to all users instantly. In Phantom's case this was because the product was a browser extension. Using Feature Flags as kill switches gave them a degree of control not normally available to such products. 
 
@@ -142,13 +142,13 @@ Quoting [Pry CEO and co-founder Andy Su](https://posthog.com/customers/pry):
 
 ![correlation analysis posthog](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/using-posthog/correlation-analysis.png)
 
-Accessible via Funnel insights, [Correlation Analysis](/docs/user-guides/correlation) shows you the events and person properties that your converting users have in common. Is there an industry that really loves your product that you don't event know about? Correlation Analysis helps surface insights like these, which can change your product strategy completely.
+Accessible via Funnel insights, [Correlation Analysis](/docs/product-analytics/funnels#find-what-drives-conversion) shows you the events and person properties that your converting users have in common. Is there an industry that really loves your product that you don't event know about? Correlation Analysis helps surface insights like these, which can change your product strategy completely.
 
 It's also great for marketing and website teams. For example, we know visitors complete a specific user journey on our website are 5.0x more likely to perform the 'clicked calculate scale price' event, 8x more likely to have used docs search, and 2.9x more likely to have arrived via Google.
 
 ## 11. Track errors as events
 
-You can track any sort of event in PostHog, including failures or other sorts of errors. All you need to do is put an [action](/docs/data/actions) or [event](/docs/user-guides/events) next to the error, find some other unique identifier you can use - such as views of a /404 page.
+You can track any sort of event in PostHog, including failures or other sorts of errors. All you need to do is put an [action](/docs/data/actions) or [event](/docs/data/events) next to the error, find some other unique identifier you can use - such as views of a /404 page.
 
 Tracking errors can be enormously useful for deciding where to invest engineering time, or when to prioritize areas of your product. [Phantom](https://posthog.com/customers/phantom), for example, used this to prioritize updates to their infrastructure by tracking failure rates for payments across their platform.
 
@@ -208,7 +208,7 @@ We ask everyone who books a PostHog demo this question using a free text box –
 
 Whether you want to understand how long it takes to onboard a new organization, or how long it takes for customers to complete a purchase, the [Event Sequence Timer](/apps/event-sequence-timer) lets you define a series of events in order and track the time to complete them all. 
 
-Once you're tracking this metric you can then make changes to improve the process and examine the difference, positive or negative. Improving processes like onboarding can have a big impact on customer satisfaction and other important downline metrics, like [new user activation](/blog/b2b-saas-product-metrics#new-user-activation).
+Once you're tracking this metric you can then make changes to improve the process and examine the difference, positive or negative. Improving processes like onboarding can have a big impact on customer satisfaction and other important downline metrics, like [new user activation](/product-engineers/b2b-saas-product-metrics#new-user-activation).
 
 ## 19. Organize your custom events in Notion
 

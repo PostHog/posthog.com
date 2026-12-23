@@ -24,12 +24,10 @@ The component owns its own visibility and its own wrapper element — callers ne
 
 ## Where the markdown comes from
 
-`.md` files are generated at build time in `onPostBuild`, from two separate code paths in
-`gatsby/rawMarkdownUtils.ts`:
-
-- `generateRawMarkdownPages` — every MDX page under `MARKDOWN_CONTENT_PATHS`
-  (`/docs`, `/handbook`, `/blog`, `/newsletter`), minus an `excludeTerms` list.
-- `generateSdkReferencesMarkdown` — `/docs/references/<id>`, which are **not** MDX.
+`.md` files are generated at build time in `onPostBuild`, by `generateRawMarkdownPages` in
+`gatsby/rawMarkdownUtils.ts`. It covers every MDX page under `MARKDOWN_CONTENT_PATHS`
+(`/docs`, `/handbook`, `/blog`, `/newsletter`), minus an `excludeTerms` list, and the SDK reference
+pages at `/docs/libraries/<sdk>`, which come from Strapi as Markdown and are **not** MDX.
 
 Everything else under `/docs` (API endpoint pages, CDP destinations, warehouse sources, the hand-written
 `src/pages/docs/*.tsx` pages) has no `.md` at all.

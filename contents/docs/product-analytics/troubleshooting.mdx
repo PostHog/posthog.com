@@ -12,8 +12,8 @@ This page covers troubleshooting for Product Analytics and event capture. For se
 
 This is the most common reason events don't appear. To debug this, you can try sending events to `https://webhook.site/`. Make sure to not use sensitive data while debugging using third-party tools.
 
-1. Visit [webhook.site](https://webhook.site/) and copy “Your unique URL”.
-2. In your PostHog [initialization code](/docs/product-analytics/installation), replace "https://us.i.posthog.com" or "https://eu.i.posthog.com" if using the EU Cloud) with the URL you copied from webhook.site. For example:
+1. Visit [webhook.site](https://webhook.site/) and copy "Your unique URL".
+2. In your PostHog [initialization code](/docs/product-analytics/installation), replace "https://us.i.posthog.com" (or "https://eu.i.posthog.com" if using the EU Cloud) with the URL you copied from webhook.site. For example:
 
 <MultiLanguage>
 
@@ -30,22 +30,22 @@ const client = new PostHog(
 ```
 
 ```react
-// src/index.js
+// src/main.jsx
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
+import App from './App.jsx';
 
 import { PostHogProvider} from '@posthog/react'
 
 const options = {
-  api_host: '<https://webhook.site/843c9506-b845-4ce4-af46-d04022279393>' } // Replace with the URL you copied from webhook.site
+  api_host: '<https://webhook.site/843c9506-b845-4ce4-af46-d04022279393>', // Replace with the URL you copied from webhook.site
 }
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <PostHogProvider
-      apiKey={process.env.REACT_APP_PUBLIC_POSTHOG_PROJECT_TOKEN}
+      apiKey={import.meta.env.VITE_POSTHOG_PROJECT_TOKEN}
       options={options}
     >
       <App />
@@ -281,7 +281,7 @@ It's not possible to rename events in PostHog. Renaming is very resource intensi
 
 ### How do I speed up my insights and queries?
 
-PostHog dedicates huge amounts of infrastructure to running your insight and queries. We also use a specialized database called an OLAP database (Clickhouse in our case) which is optimized for running analytics queries quickly.
+PostHog dedicates huge amounts of infrastructure to running your insight and queries. We also use a specialized database called an OLAP database (our warehouse) which is optimized for running analytics queries quickly.
 
 Sometimes, insights and queries can still be slow. Here are some things you can do to speed them up:
 

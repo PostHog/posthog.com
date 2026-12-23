@@ -42,9 +42,45 @@ We will always proactively reach out to affected users in the event of an adviso
 
 ## Current advisories
 
-### No active advisories
+<details id="PSA-2026-00003" open>
+  <summary>December 11, 2026 / PSA-2026-00003 <AdvisoryAnchor id="PSA-2026-00003" /></summary>
 
-Currently, there are no active security advisories or CVEs. All is well. 
+  <p><strong>Date:</strong> December 11, 2026<br />
+  <strong>Advisory:</strong> PSA-2026-00003<br />
+  <strong>Severity:</strong> Critical<br />
+  <strong>Status:</strong> Fixed</p>
+
+  <p><strong>We emailed every affected user directly. If we emailed you, follow the steps in that email. Read <a href="/blog/posthog-attack-dec-2026">the full write-up</a></strong> for more information.</p>
+
+  <h4>Description</h4>
+  <p>Between December 6 and December 8, 2026, an attacker chained several vulnerabilities in PostHog, starting with a bug in our MCP server, to get into our internal systems. They searched those systems for secrets, mostly third-party AI provider keys that were sent to PostHog in plain text, such as in LLM traces, AI chats, and SQL queries.</p>
+
+  <h4>Affected users</h4>
+  <ul>
+    <li>The attacker took <strong>329 third-party AI provider keys</strong> from plain-text data. We worked with each provider to revoke them.</li>
+    <li>The attacker viewed <strong>names and email addresses for 321 customers</strong> with elevated account access.</li>
+    <li>In total, this affected fewer than 0.5% of organizations that use PostHog.</li>
+    <li>We have no evidence that the attacker downloaded any customer's analytics events, session recordings, or other product data.</li>
+  </ul>
+
+  <h4>Resolution</h4>
+  <ul>
+    <li>We fixed every bug we know the attacker used, signed everyone out of PostHog in the US and the EU, revoked connected app tokens, and rotated our internal secrets.</li>
+    <li>We emailed everyone who must take action, including owners and admins of organizations that saved AI provider keys in AI Observability settings. We can't revoke these keys ourselves.</li>
+    <li>Everyone should examine their personal API keys, organization members, and connected services, and never put a secret in a prompt, an event, or a trace. See <a href="/blog/posthog-attack-dec-2026#what-you-should-do">what you should do</a> for details.</li>
+  </ul>
+
+  <h4>Timeline</h4>
+  <ul>
+    <li><strong>First successful request by the attacker:</strong> December 6, 2026, 19:35 UTC</li>
+    <li><strong>Last successful request by the attacker:</strong> December 8, 2026, 05:56 UTC</li>
+    <li><strong>Attack routes closed and all users signed out:</strong> December 8, 2026</li>
+    <li><strong>Disclosed:</strong> December 11, 2026</li>
+  </ul>
+
+  <p>The <a href="/blog/posthog-attack-dec-2026">blog post</a> has the full timeline, what data was exposed, and what we're changing next.</p>
+
+</details>
 
 ## Past advisories
 
@@ -165,6 +201,74 @@ Currently, there are no active security advisories or CVEs. All is well.
     <li><strong>Initial status page update published:</strong> May 30, 2026, 01:04 UTC</li>
     <li><strong>Researcher confirmed exploit path:</strong> May 30, 2026, 01:37 UTC</li>
     <li><strong>Initial fix deployed (Chromium/Playwright update):</strong> May 30, 2026, 02:40 UTC</li>
+  </ul>
+
+</details>
+
+<details id="PSA-2025-00002">
+  <summary>November 26, 2025 / PSA-2025-00002 <AdvisoryAnchor id="PSA-2025-00002" /></summary>
+
+  <p><strong>Date:</strong> November 26, 2025<br />
+  <strong>Advisory:</strong> PSA-2025-00002<br />
+  <strong>Severity:</strong> Critical<br />
+  <strong>Status:</strong> Resolved</p>
+
+  <p><strong>If you installed one of the affected npm package versions, follow the steps in <a href="/blog/nov-24-shai-hulud-attack-post-mortem#what-should-you-do">what should you do</a>. Read <a href="/blog/nov-24-shai-hulud-attack-post-mortem">the full post-mortem</a></strong> for more information.</p>
+
+  <h4>Description</h4>
+  <p>On November 24, 2025, an attacker used a stolen PostHog npm token to publish malicious versions of some of our JavaScript SDKs and packages. These versions contained the <a href="https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack">Shai-Hulud 2.0</a> self-replicating worm. Its <code>preinstall</code> script searched the install environment for credentials, published them to a new public GitHub repository, and used any npm credentials it found to publish more malicious packages.</p>
+  <p>The attacker got the npm token through a GitHub Actions workflow that used the <code>pull_request_target</code> trigger and ran a script from the pull request head. A pull request from a fork changed this script to send the workflow secrets to the attacker, which included a bot GitHub Personal Access Token with broad write access. The attacker then used this token to run a modified workflow that sent all our GitHub Actions secrets to them, including the npm token.</p>
+
+  <h4>Affected users</h4>
+  <ul>
+    <li>Users who installed an affected npm package version were affected. The most used affected versions are:
+      <ul>
+        <li><code>posthog-node</code> 4.18.1, 5.11.3, and 5.13.3</li>
+        <li><code>posthog-js</code> 1.297.3</li>
+        <li><code>posthog-react-native</code> 4.11.1 and 4.12.5</li>
+        <li><code>@posthog/core</code> 1.5.6</li>
+        <li><code>@posthog/nextjs-config</code> 1.5.1</li>
+        <li><code>@posthog/nuxt</code> 1.2.9</li>
+        <li><code>@posthog/nextjs</code> 0.0.3</li>
+        <li><code>@posthog/wizard</code> 1.18.1</li>
+        <li><code>posthog-docusaurus</code> 2.0.6</li>
+        <li><code>posthog-react-native-session-replay</code> 1.2.2</li>
+        <li><code>@posthog/agent</code> 1.24.1</li>
+        <li><code>@posthog/ai</code> 7.1.2</li>
+        <li><code>@posthog/cli</code> 0.5.15</li>
+      </ul>
+    </li>
+    <li>This list is not complete. The attacker also published malicious versions of other, less used packages in the <code>@posthog</code> npm scope and of <code>posthog-plugin-hello-world</code>.</li>
+    <li>The malicious code ran on the machines that installed these packages, such as development machines, CI runners, and build servers. It did not run in the browsers of your users.</li>
+    <li>Users who load PostHog with the <code>script</code> snippet were not affected.</li>
+    <li>SDKs that we do not publish to npm were not affected.</li>
+  </ul>
+
+  <h4>Resolution</h4>
+  <ul>
+    <li>We deleted the malicious package versions from npm, revoked the tokens the attacker used, and rotated all credentials that could have been exposed.</li>
+    <li>The latest versions of all our packages, published after we found the attack, are known-good.</li>
+    <li>If you installed an affected version, look for the malicious files, check your npm logs, delete cached dependencies, pin to a known-good version, and rotate any credentials on the affected machines. See <a href="/blog/nov-24-shai-hulud-attack-post-mortem#what-should-you-do">what should you do</a> for the commands.</li>
+    <li>We moved our package releases to the npm trusted publisher model and changed to pnpm 10 to disable install scripts and use <code>minimumReleaseAge</code>.</li>
+    <li>Changes to workflow files now need a review from a member of our <SmallTeam slug="security">security team</SmallTeam>.</li>
+  </ul>
+
+  <h4>What we learned</h4>
+  <ul>
+    <li><code>pull_request_target</code> only makes sure the workflow definition comes from the target branch. The checkout step controls which code runs. A workflow that checks out the pull request head and runs code from it lets the pull request author run code with the workflow secrets.</li>
+    <li>A static analysis tool flagged this workflow change before we merged it, but we dismissed the alert because we thought our usage was safe. Alerts about workflow security need review by the security team.</li>
+    <li>Long-lived tokens with broad permissions increase the impact of a leak. We now use trusted publishing for releases and reworked how we manage GitHub secrets so that we can rotate them faster.</li>
+    <li>Setting <code>minimumReleaseAge</code> in your package manager gives researchers and maintainers time to remove malicious packages before you install them.</li>
+  </ul>
+
+  <h4>Timeline</h4>
+  <ul>
+    <li><strong>Vulnerable workflow change merged:</strong> September 11, 2025</li>
+    <li><strong>Attacker pull request stole the bot token:</strong> November 18, 2025</li>
+    <li><strong>Attacker workflow run stole the GitHub Actions secrets:</strong> November 23, 2025, 15:45 UTC</li>
+    <li><strong>Malicious packages published to npm:</strong> November 24, 2025, 04:11 UTC</li>
+    <li><strong>Malicious packages deleted and tokens revoked:</strong> November 24, 2025, 09:30 UTC</li>
+    <li><strong>Disclosed:</strong> November 26, 2025</li>
   </ul>
 
 </details>

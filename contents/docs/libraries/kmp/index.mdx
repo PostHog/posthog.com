@@ -652,7 +652,7 @@ Session replay records masked screenshots of your app. Text inputs and images ar
 
 On iOS, session replay masks content by finding UIKit views, such as text fields and image views. Compose Multiplatform draws its whole UI into a few views, so the SDK can't mask the text fields, text, or images inside them one by one. Android isn't affected: it masks Compose content.
 
-From `posthog-kmp` 0.12.0, iOS records Compose Multiplatform screens. While `maskAllTextInputs` or `maskAllImages` is on, as they are by default, the SDK masks those views whole, so a Compose screen is recorded as one masked block. You can still see the session's events, network requests, and logs. Before 0.12.0, iOS didn't record Compose Multiplatform screens at all.
+From `posthog-kmp` 0.12.0, iOS records Compose Multiplatform screens. While `maskAllTextInputs` or `maskAllImages` is on, as they are by default, or while your [project settings](/docs/session-replay/privacy#mobile-masking-in-project-settings) turn on text or image masking, the SDK masks those views whole, so a Compose screen is recorded as one masked block. You can still see the session's events, network requests, and logs. Before 0.12.0, iOS didn't record Compose Multiplatform screens at all.
 
 To show a Compose screen in recordings, set `ph-no-mask` as the accessibility identifier of the view controller's view where you create it, usually in your Swift app code. The recording then also shows what users type, so only do this for screens that can't show sensitive content:
 
@@ -844,8 +844,8 @@ Set these in the `sessionReplay { }` block. Defaults match the native Android an
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
 | `enabled` | `Boolean` | `true` | Enables session replay. |
-| `maskAllTextInputs` | `Boolean` | `true` | Masks all text input values. |
-| `maskAllImages` | `Boolean` | `true` | Masks all images. |
+| `maskAllTextInputs` | `Boolean` | `true` | Masks all text and text inputs on Android and iOS, and text input values on web. [Project settings](/docs/session-replay/privacy#mobile-masking-in-project-settings) can turn it on for Android and iOS but never off. |
+| `maskAllImages` | `Boolean` | `true` | Masks all images on Android and iOS. Web ignores it. [Project settings](/docs/session-replay/privacy#mobile-masking-in-project-settings) can turn it on for Android and iOS but never off. |
 | `captureNetworkTelemetry` | `Boolean` | `true` | Includes network requests in the recording. |
 | `captureLogs` | `Boolean` | `false` | Captures console and system logs (iOS and web). |
 | `captureLogcat` | `Boolean` | `true` | Captures Android logcat output (Android only). |

@@ -1,22 +1,19 @@
 import path from 'path'
 import fs from 'fs'
+import { getPostHogRawUrl } from '../utils'
 
 /**
- * Scout templates PostHog ships in the app. The `SKILL.md` in the monorepo is the only copy: the
- * app imports it to prefill its create-scout modal, and the pocket guides render the same file, so
- * a guide can never describe a scout the button doesn't create.
+ * Scout templates PostHog ships. The `SKILL.md` in the monorepo is the only copy: the pocket guides
+ * render it and encode it into their `#createScout=` link, so a guide can never describe a scout the
+ * button doesn't create.
  *
- * Keys match the template keys in the monorepo's `aiObservabilityScoutTemplates.ts`, which are also
- * the `#template=` values a guide's CTA links to.
+ * Keys are the `appTemplate` values guides set in their frontmatter.
  */
 const SCOUT_SKILLS: Record<string, string> = {
     'daily-digest': 'signals-scout-ai-observability-daily-digest',
     'costly-users': 'signals-scout-ai-observability-costly-users',
     'error-patterns': 'signals-scout-ai-observability-error-patterns',
 }
-
-const SCOUTS_BASE_URL =
-    'https://raw.githubusercontent.com/PostHog/posthog/refs/heads/master/products/ai_observability/backend/scouts'
 
 const FETCH_TIMEOUT_MS = 15000
 
@@ -29,6 +26,8 @@ export interface ScoutSkill {
     description: string
     /** The whole file including frontmatter, so the page shows the file rather than a copy. */
     raw: string
+    /** The scout's config tags, from the frontmatter's `scout-tags` list. Empty when it has none. */
+    tags: string[]
 }
 
 export interface ScoutSkillsData {
@@ -38,10 +37,10 @@ export interface ScoutSkillsData {
 }
 
 /**
- * Pulls `name` and `description` out of the frontmatter. Deliberately not a YAML parse: these two
- * scalar fields are the whole contract, and a dependency-free reader can't fail on unrelated keys.
+ * Pulls `name`, `description` and `scout-tags` out of the frontmatter. Deliberately not a YAML parse:
+ * these fields are the whole contract, and a dependency-free reader can't fail on unrelated keys.
  */
-function readFrontmatterFields(raw: string): { name: string; description: string } | null {
+function readFrontmatterFields(raw: string): { name: string; description: string; tags: string[] } | null {
     const match = raw.match(FRONTMATTER_BLOCK)
     if (!match) {
         return null
@@ -57,16 +56,21 @@ function readFrontmatterFields(raw: string): { name: string; description: string
     if (!name || !description) {
         return null
     }
-    return { name, description }
+    const tags = (match[1].match(/^scout-tags:[ \t]*\n((?:[ \t]*-.*\n?)+)/m)?.[1] ?? '')
+        .split('\n')
+        .map((line) => line.replace(/^[ \t]*-[ \t]*/, '').trim())
+        .filter(Boolean)
+    return { name, description, tags }
 }
 
 export async function fetchScoutSkills(): Promise<ScoutSkillsData> {
+    const scoutsUrl = getPostHogRawUrl('products/ai_observability/backend/scouts')
     try {
         const entries = await Promise.all(
             Object.entries(SCOUT_SKILLS).map(async ([key, name]) => {
                 const controller = new AbortController()
                 const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS)
-                const response = await fetch(`${SCOUTS_BASE_URL}/${name}.md`, {
+                const response = await fetch(`${scoutsUrl}/${name}.md`, {
                     signal: controller.signal as any,
                 })
                 clearTimeout(timeoutId)

@@ -20,9 +20,9 @@ defmodule MyApp.PostHogDefinitionCache do
 end
 ```
 
-`get_flag_definitions/1` must return `nil` when the cache is empty or a map that contains `flags`, `group_type_mapping`, and `cohorts`. The map can use string or atom keys. Store the complete map passed to `on_flag_definitions_received/2` so other instances can read it without changing its shape.
+`get_flag_definitions/1` must return `nil` when the cache is empty or a map that contains `flags`, `group_type_mapping`, and `cohorts`. The map can use string or atom keys. The map passed to `on_flag_definitions_received/2` also contains `property_matching_version` and `minimal_flag_called_events`. Store the complete map so other instances can read it without changing its shape. If `property_matching_version` is dropped, instances that read the cache fall back to legacy property matching and can evaluate some flags differently.
 
-Use `should_fetch_flag_definitions/1` to coordinate which instance fetches definitions from PostHog. Return `true` from the instance that owns the distributed lock and `false` from instances that should read the shared cache.
+Use `should_fetch_flag_definitions/1` to coordinate which instance fetches definitions from PostHog. Return `true` from the instance that owns the distributed lock and `false` from instances that should read the shared cache. The SDK only calls it when `secret_key` is configured.
 
 ## Configure the provider
 
@@ -37,4 +37,8 @@ config :posthog,
   flag_definition_cache_provider_timeout_ms: 5_000
 ```
 
-The SDK limits each provider callback to `flag_definition_cache_provider_timeout_ms`, which defaults to 5,000 milliseconds. If the initial cache read fails or returns `nil`, the SDK fetches definitions from PostHog. After definitions load, a cache read failure keeps the current in-memory definitions. Provider write and shutdown failures don't stop flag evaluation.
+The SDK limits each provider callback to `flag_definition_cache_provider_timeout_ms`, which defaults to 5,000 milliseconds. If a cache read fails or returns `nil` before any definitions are loaded, the SDK fetches definitions from PostHog when `secret_key` is configured. After definitions load, a cache read failure keeps the current in-memory definitions. Provider write and shutdown failures don't stop flag evaluation.
+
+### Read-only instances
+
+In posthog-elixir 2.16.3 and later, you can configure a cache provider without `secret_key`. The instance then only reads from the cache on each refresh. It never calls `should_fetch_flag_definitions/1` or `on_flag_definitions_received/2`, and never fetches definitions from PostHog. Run at least one instance with `secret_key` to write definitions to the cache. Setting `enable_local_evaluation: false` still turns off local evaluation when a provider is configured.

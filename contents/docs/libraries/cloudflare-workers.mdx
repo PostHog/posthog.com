@@ -24,29 +24,39 @@ Afterwards, set up your project token and host in your `wrangler.jsonc` (or `wra
   "observability": {
     "enabled": true
   },
-  "vars": { 
+  "vars": {
     "POSTHOG_PROJECT_TOKEN": "<ph_project_token>",
-    "POSTHOG_HOST": "<ph_client_api_host>",
-  },
+    "POSTHOG_HOST": "<ph_client_api_host>"
+  }
 }
 ```
 
-Next, set up the PostHog helper to create a PostHog client. We set `flushAt` to `1` and `flushInterval` to `0` to send captured data without batching. Batched data is sent asynchronously and Cloudflare Workers can terminate before it's sent causing data loss.
+Set these values in your config even if they're already in `.env`. Wrangler reads `.env` during local development but doesn't deploy it, so a Worker that relies on `.env` has no project token in production.
+
+Our [Next.js](/docs/libraries/next-js#cloudflare-workers) and [Nuxt](/docs/libraries/nuxt-js#cloudflare-workers) guides use `NEXT_PUBLIC_` and `NUXT_PUBLIC_` variables instead. Those are read at build time, so set them wherever your build runs. Any other variable your Worker reads at runtime, including through `getCloudflareContext().env`, still needs to be set on your Worker, in `vars` or as a secret.
+
+- **Named environments:** `vars` [aren't inherited](https://developers.cloudflare.com/workers/wrangler/configuration/#non-inheritable-keys). If you deploy with `--env production`, repeat both values under `env.production.vars`.
+- **`cloudflare.config.ts`:** If your project uses this file instead of a Wrangler config, add both values to `worker.env` with [`bindings.text()`](https://developers.cloudflare.com/cf/projects/cloudflare-config/).
+
+Next, set up the PostHog helper to create a PostHog client. A Worker can stop as soon as it responds, which loses events that are still being sent. The [experimental](#event-flushing) `waitUntil` option keeps the Worker running until they're sent, without delaying the response.
 
 ```jsx
 // src/posthog.js
 import { PostHog } from 'posthog-node'
 
-export function createPostHogClient(env) {
+export function createPostHogClient(env, ctx) {
 
   const posthog = new PostHog(env.POSTHOG_PROJECT_TOKEN, {
     host: env.POSTHOG_HOST,
     flushAt: 1, // Send events immediately in edge environment
     flushInterval: 0, // Don't wait for interval
+    waitUntil: ctx.waitUntil.bind(ctx), // Keep the Worker running until events are sent
   })
   return posthog
 }
 ```
+
+Keep the `.bind(ctx)`. Without it, `waitUntil` fails silently and events are lost. The same applies when your framework gives you the context object, as listed in [event flushing](#event-flushing).
 
 ## Usage
 
@@ -58,24 +68,19 @@ import { createPostHogClient } from './posthog.js';
 
 export default {
   async fetch(request, env, ctx) {
-    const posthog = createPostHogClient(env);
+    const posthog = createPostHogClient(env, ctx);
     const distinctId = 'ian@posthog.com' // replace with actual user ID
 
-    ctx.waitUntil(
-      posthog.captureImmediate({
-        distinctId: distinctId,
-        event: 'hello_world_request',
-        properties: {
-          $current_url: request.url
-        }
-      })
-    );
-    
-    const flag = await posthog.isFeatureEnabled('test_flag', distinctId) || false
+    posthog.capture({
+      distinctId: distinctId,
+      event: 'hello_world_request',
+      properties: {
+        $current_url: request.url
+      }
+    });
 
-    ctx.waitUntil(
-      posthog.shutdown()
-    );
+    const flags = await posthog.evaluateFlags(distinctId)
+    const flag = flags.isEnabled('test_flag')
 
     return new Response('Hello World! ' + flag);
   },
@@ -84,8 +89,10 @@ export default {
 
 You'll notice two different usage patterns here:
 
-1. We use `ctx.waitUntil()` with `captureImmediate()` to capture an event. This doesn't block the **response**, but does ensure data is captured before the worker shuts down.
+1. We call `capture()` without awaiting it. This doesn't block the **response**, and the client's `waitUntil` option keeps the Worker running until the event is sent.
 2. We `await` flags which blocks the response until we get the [feature flag](/docs/feature-flags) data we need.
+
+To check that it works, run `npx wrangler dev`, open the URL it prints, and look for `hello_world_request` in your [activity feed](https://app.posthog.com/activity/explore).
 
 ### Error tracking
 
@@ -108,22 +115,16 @@ function tracingId(value) {
 
 export default {
   async fetch(request, env, ctx) {
-    const posthog = createPostHogClient(env);
+    const posthog = createPostHogClient(env, ctx);
     const distinctId = tracingId(request.headers.get('x-posthog-distinct-id'));
     const sessionId = tracingId(request.headers.get('x-posthog-session-id'));
     const properties = sessionId ? { $session_id: sessionId } : {};
 
-    ctx.waitUntil((async () => {
-      try {
-        await posthog.captureImmediate({
-          distinctId,
-          event: 'request_received',
-          properties,
-        });
-      } finally {
-        await posthog.shutdown();
-      }
-    })());
+    posthog.capture({
+      distinctId,
+      event: 'request_received',
+      properties,
+    });
 
     return new Response('OK');
   },
@@ -132,7 +133,7 @@ export default {
 
 Without a distinct ID, each capture gets a new SDK-generated anonymous ID. Those captures do not share person context. Without a session ID, they have no browser session link. Use a verified application ID when you need related captures to share a person.
 
-For an error, pass the same explicit values to `posthog.captureException(error, { distinctId, properties })` and keep the flush or shutdown promise in `ctx.waitUntil()`. Values in these callbacks come from the current request's local variables. Keep request IDs out of global variables. [waitUntil](https://developers.cloudflare.com/workers/runtime-apis/context/#waituntil) extends execution for the registered promise; it does not add identity context to other work.
+For an error, pass the same explicit values to `posthog.captureException(error, { distinctId, properties })`. These values come from the current request's local variables. Keep request IDs out of global variables. [waitUntil](https://developers.cloudflare.com/workers/runtime-apis/context/#waituntil) extends execution for the registered promise; it does not add identity context to other work.
 
 Cloudflare has its own [native custom spans API](https://developers.cloudflare.com/workers/observability/traces/custom-spans/). The shared Node processor does not connect to it. The native span API has no documented attribute reader for filling only missing IDs. Automatic missing-attribute enrichment, preservation of pre-existing native attributes, and SDK exception links to native trace IDs are therefore outside this setup. An application can set `posthogDistinctId` and `sessionId` when it creates its own custom spans, using explicit IDs on each span that needs them. Platform-created child spans receive no automatic PostHog ID propagation from the edge client.
 
@@ -153,31 +154,57 @@ How you access environment variables depends on your framework:
 | Framework | Server-side env access |
 |-----------|----------------------|
 | React Router 7 | `context.cloudflare.env.VAR_NAME` (in loaders, actions, middleware) |
-| SvelteKit | `platform.env.VAR_NAME` (in hooks and server routes) |
+| Next.js (OpenNext) | `getCloudflareContext().env.VAR_NAME` from `@opennextjs/cloudflare`, or `process.env.VAR_NAME` |
+| TanStack Start | `import { env } from 'cloudflare:workers'` |
+| SvelteKit 2 | `platform.env.VAR_NAME` (in hooks and server routes) |
+| SvelteKit 3 | `import { env } from 'cloudflare:workers'` (`platform` was removed) |
 | Nuxt | `process.env` works via `unenv` polyfill — but **only inside event handlers**, not at top-level. Prefer `useRuntimeConfig(event)` |
 | Astro 5 | `Astro.locals.runtime.env.VAR_NAME` (in SSR pages and API routes) |
 | Astro 6+ | `import { env } from 'cloudflare:workers'` (direct import; `Astro.locals.runtime` was removed) |
-| Hono | `env.VAR_NAME` from the fetch handler's `env` parameter |
+| Hono | `c.env.VAR_NAME` |
 | Raw Workers | `env.VAR_NAME` from the fetch handler's `env` parameter |
 
-Define variables in `wrangler.toml` under `[vars]` (non-secret) or via `wrangler secret put` (secret).
+Define variables in your Wrangler config under `vars` (non-secret) or via `wrangler secret put` (secret).
 
 ## Event flushing
 
-Workers isolates are stateless — they may be reused across requests on the same edge location, but have no guaranteed longevity. Use `ctx.waitUntil()` to flush after the response is sent. The `ctx` / `waitUntil` source depends on your framework:
+Workers isolates are stateless – they may be reused across requests on the same edge location, but have no guaranteed longevity. Pass `waitUntil` to the PostHog client to send events after the response. Where you get it depends on your framework:
 
 | Framework | waitUntil access |
 |-----------|-----------------|
 | React Router 7 | `context.cloudflare.ctx.waitUntil()` |
-| SvelteKit | `platform.ctx.waitUntil()` |
+| Next.js (OpenNext) | [`after()`](/docs/libraries/next-js#cloudflare-workers), or `getCloudflareContext().ctx.waitUntil()` in dynamic routes |
+| TanStack Start | `import { waitUntil } from 'cloudflare:workers'` |
+| SvelteKit 2 | `platform.ctx.waitUntil()` |
+| SvelteKit 3 | `import { waitUntil } from 'cloudflare:workers'` |
+| Nuxt | `event.waitUntil()`, using the [Nuxt helper](/docs/libraries/nuxt-js#cloudflare-workers) |
 | Astro 5 | `Astro.locals.runtime.ctx.waitUntil()` |
 | Astro 6+ | `Astro.locals.cfContext.waitUntil()` |
 | Hono | `c.executionCtx.waitUntil()` |
 | Raw Workers | `ctx.waitUntil()` (the `ExecutionContext` directly) |
 
-As a framework-agnostic alternative, you can `import { waitUntil } from 'cloudflare:workers'` and call it from anywhere.
+Pass the object before `.waitUntil()` as `ctx` to `createPostHogClient(env, ctx)`. Nuxt needs its own helper because it keeps the token and host in its runtime config.
 
-We recommend creating a new PostHog client per request. Workers may reuse globals across requests on the same isolate, but the shutdown/flush lifecycle makes per-request instantiation safer.
+For frameworks without a `ctx` parameter, import both values from `cloudflare:workers`. This `waitUntil` doesn't need `.bind()`:
+
+```js
+// src/posthog.js
+import { env, waitUntil } from 'cloudflare:workers'
+import { PostHog } from 'posthog-node'
+
+export function createPostHogClient() {
+  return new PostHog(env.POSTHOG_PROJECT_TOKEN, {
+    host: env.POSTHOG_HOST,
+    flushAt: 1,
+    flushInterval: 0,
+    waitUntil,
+  })
+}
+```
+
+Create a new PostHog client per request. Workers may reuse globals across requests on the same isolate, and a client that's shared between requests can stop sending events.
+
+The `waitUntil` option is experimental and may change in a minor release. To use only stable APIs, leave it out and call `ctx.waitUntil(posthog.shutdown())` after your last capture, including when your handler throws.
 
 ## Durable Objects and local evaluation
 

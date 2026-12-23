@@ -22,7 +22,7 @@ Once a day, the check samples the SDK name (`$lib`) and version (`$lib_version`)
 
 It deliberately avoids noise from frequent releases – a version is only flagged when it's meaningfully out of date.
 
-**Severity:** A single outdated SDK is a **warning**. When most of a project's SDKs are outdated, it escalates to **critical**.
+**Severity:** A single outdated SDK is a **warning**. When most of a project's SDKs are outdated, or a version in use needs a [critical update](#critical-updates), it escalates to **critical**.
 
 ### How a version is evaluated
 
@@ -33,6 +33,14 @@ The check tries to reduce noise from our frequent releases, but still lets you k
 - **Minor versions**: Flagged if 3+ minor versions behind, or more than 6 months old.
 - **Patch versions**: Never flagged.
 
+### Critical updates
+
+We keep a list of SDK versions that have a security issue or a severe bug, such as a release that crashes apps or silently drops events. If your events come from one of these versions, the check flags it as a **critical update**, even when the version is recent or sends only a small share of your events. On web and server SDKs, the version needs at least 0.1% of that SDK's events. On mobile SDKs it needs at least 2%, since people keep old app versions installed long after you ship a fix.
+
+A critical update opens its own critical issue for the SDK, and the SDK health page shows what's wrong with the version and a link to the details. You can't snooze the update warning on the SDK health page while a critical update is open.
+
+Upgrade the SDK to its latest version, then read the linked details: some critical updates need more than an upgrade, such as rotating credentials after a compromised release.
+
 The check also notifies you if your SDK version isn't officially "outdated", but is old enough that an update is recommended. For mobile SDKs, you'll see a warning if the version is more than 6 months old. For all other SDKs, the threshold is 4 months. Mobile SDKs get a more lenient threshold on purpose, since your users control when they update their apps – so it's normal to see older versions in mobile event data well after you've released an update.
 
 ### Status badges
@@ -42,6 +50,7 @@ Each SDK is labelled with a badge so you can see its status at a glance:
 - 🟢 **Current**: SDK version is up to date.
 - 🟢 **Recent**: SDK version is slightly behind, but within acceptable thresholds.
 - 🔴 **Outdated**: SDK version is significantly behind and really should be updated.
+- 🔴 **Critical update**: SDK version has a security issue or a severe bug. Upgrade it first.
 - **Unavailable**: SDK version information couldn't be retrieved from GitHub (check the provided link for available versions).
 
 ## Supported SDKs
@@ -59,7 +68,7 @@ The check currently monitors 13 PostHog SDKs:
 | **Android**      | `posthog-android`      | [Android](/docs/libraries/android)           |
 | **Go**           | `posthog-go`           | [Go](/docs/libraries/go)                     |
 | **PHP**          | `posthog-php`          | [PHP](/docs/libraries/php)                   |
-| **Laravel**      | `posthog-laravel`      | [Laravel](/docs/libraries/laravel)           |
+| **Laravel**      | `posthog-laravel`      | [Laravel](/docs/libraries/laravel-php)           |
 | **Ruby**         | `posthog-ruby`         | [Ruby](/docs/libraries/ruby)                 |
 | **Elixir**       | `posthog-elixir`       | [Elixir](/docs/libraries/elixir)             |
 | **.NET**         | `posthog-dotnet`       | [.NET](/docs/libraries/dotnet)               |
@@ -71,9 +80,10 @@ Outdated SDKs miss bug fixes, performance improvements, and new features, and ma
 ## Fix it manually
 
 1. Open the **SDK health** page (in the Health section of the app). It lists every SDK you're sending events from, the versions in use, the latest available version, and how far behind each one is.
-2. For each outdated SDK, bump the dependency in your package manager – `npm`/`yarn`/`pnpm`/`bun`, `pip`/`poetry`, `gem`, `go get`, etc. – and redeploy.
-3. For browser-snippet installs, make sure you're loading the latest snippet.
-4. Check the SDK's changelog for any breaking changes before upgrading.
+2. Start with any version marked **Critical update**, and follow the steps in its details link.
+3. For each outdated SDK, bump the dependency in your package manager – `npm`/`yarn`/`pnpm`/`bun`, `pip`/`poetry`, `gem`, `go get`, etc. – and redeploy.
+4. For browser-snippet installs, make sure you're loading the latest snippet.
+5. Check the SDK's changelog for any breaking changes before upgrading.
 
 See [keeping SDKs current](/docs/health-checks/keeping-sdks-current) for strategies to stay up to date automatically.
 
@@ -84,7 +94,7 @@ Click on any version number in the SDK health table to open a dropdown with two 
 - **Events on Activity page** – Opens the [Activity page](/docs/data/events) with filters pre-configured for the SDK type, version, and events from the last 7 days. Useful if you prefer a visual interface over writing queries.
 - **SQL query** – Opens the [SQL editor](/docs/sql) with a HogQL query showing events for that SDK version. Useful if you want to customize the query or export data.
 
-## Fix it automatically with the Inbox and PostHog Desktop
+## Fix it automatically with the Inbox
 
 If you've connected your repository to PostHog, enable health checks as a [signal source](/docs/self-driving/inbox/sources) and the agent will:
 
@@ -112,6 +122,10 @@ This means events have been detected from multiple SDK versions within the last 
 ### What happens when I update an SDK?
 
 Once you deploy an updated SDK and it starts sending events, the new version is detected within 24 hours and the issue clears on the next check run.
+
+### Why is a recent version flagged as a critical update?
+
+The age and version rules don't apply to critical updates. A version gets this label because we found a security issue or a severe bug in it, so it's flagged however new it is. Its details link explains the problem.
 
 ### Does this check affect my event ingestion?
 

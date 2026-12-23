@@ -8,7 +8,7 @@ Part of our strategy is to provide all the tools in one for evaluating feature s
 
 ## Speed
 
-This means we need to ship a _lot_ of products into one platform. We can see a need for at least 20. That's a lot of engineering work.
+This means we need to ship a _lot_ of products into one platform. We can see a need for at least 20. That's a lot of engineering work. Right now we are focused on making our existing products better rather than adding new ones, but we will build more products in the future (see [deciding which products we build](/handbook/which-products)).
 
 After we'd started hiring, we asked ourselves a question – how could we structure the company to optimize for speed above everything else? 
 

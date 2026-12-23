@@ -149,6 +149,10 @@ export function getPostHogClient() {
 }
 ```
 
+### Cloudflare Workers
+
+The singleton above loses events on Cloudflare Workers, because a Worker can stop before they're sent. Create a client per request with `waitUntil` instead. See [event flushing](/docs/libraries/cloudflare-workers#event-flushing) in the Cloudflare Workers docs.
+
 ## Capture events on the server
 
 Use the server client in TanStack Start API routes to capture events server-side. Server-side capture is useful for tracking events that shouldn't be spoofable from the client, like purchases or authentication:

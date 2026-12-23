@@ -12,6 +12,8 @@ These events come from shared components, so every Learn hub sends them with its
 reader window active, and the reader reaching the chapter's end; it is an engagement signal,
 not proof of comprehension.
 These events include the volume and a short resource, section, or chapter key, without prompt text.
+The agent prompt copy and the Open in Claude Code and Open in Codex buttons also send `prompt_title`, the
+prompt's title as the reader sees it, such as "Events and properties". It is not the prompt text.
 Agent and Twig selections measure the choice to open a resource, not successful use inside it.
 The copyable Twig link is the plain Twig URL. Clicking or pressing Enter on Explore Twig
 passes the website visitor ID and current session, when available, in a URL fragment only after
@@ -24,3 +26,22 @@ events to the website project under the same ID. Twig's own project continues to
 usual events.
 Existing `$pageview`, `reader_tab_click`, and `pocket_guide_interaction` events cover entry and
 in-chapter actions.
+
+## Community and playground actions
+
+These clicks are buttons, not links, so they send their own events:
+
+- `learn_community_action` with an `action`:
+  - `create_profile_click`: the "Create community profile" step on the Learn home corkboard. It opens sign in.
+  - `calendar_subscribe`, with `calendar` set to `google`, `apple_outlook`, or `ics_download`: the Discord sessions calendar menu on `/learn/discord`.
+  - `discord_channel_filter`, with the `channel` name or `all`: the channel pills in Recent convos. A click on the active pill sends nothing.
+  - `hogpatch_photos_expanded`: "See all photos" on Hogpatch. Closing the photos sends nothing.
+  - `events_tab_changed`, with `tab`: Upcoming or Past on `/events?sidenav=learn`.
+  - `event_opened`, with the event `name` and the `tab`: an event in that list.
+- `learn_playground_interaction` with an `action`:
+  - `exhibit_reset`: the Reset button on an interactive exhibit, in a guide or a Live playground page.
+  - `evals_advance` (with the `step` it moves to), `evals_start_over`, and `evals_close_loop`: the online and offline evals playground.
+- `pocket_guide_interaction` gets two new `kind` values: `stack_frame_expanded` (a stack frame opened in an exhibit) and `next_lesson_click` (the next lesson button, with its `destination`).
+- `learn_resource_selected` with `surface: 'pocket_guide_next_steps'`, `resource: 'agent_example'`, and `option` set to `posthog_ai`, `claude_code`, or `codex`: the "Build with PostHog AI", "Open in Claude Code", and "Open in Codex" buttons at the end of the product analytics dashboards chapter.
+
+The forum (`squeak *` events), sign in, sign up, and profile edits (`squeak profile update`) already send their own events. A profile view is a `$pageview` of `/community/profiles/<id>`.

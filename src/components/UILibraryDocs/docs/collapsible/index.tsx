@@ -17,7 +17,7 @@ export const doc: ComponentDoc = {
             id: 'basic',
             title: 'Basic',
             description:
-                'Use this for one region that you show or hide, such as advanced options. Click the trigger to open and close the panel.',
+                'Use this for one region that you show or hide, such as advanced options. title is the trigger text, and the content goes inside. Click the trigger to open and close the panel.',
             Component: Basic,
             source: basicSource,
         },
@@ -34,5 +34,26 @@ export const doc: ComponentDoc = {
         <>
             For a list of sections, such as an FAQ, use <Link to="/components/ui/accordion">Accordion</Link>.
         </>,
+    ],
+    props: [
+        {
+            component: 'Collapsible',
+            rows: [
+                { name: 'title', type: 'ReactNode', description: 'The trigger text. Required.' },
+                { name: 'children', type: 'ReactNode', description: 'The content of the panel.' },
+                {
+                    name: 'defaultOpen',
+                    type: 'boolean',
+                    defaultValue: 'false',
+                    description: 'Opens the panel at first. This is a Base UI prop.',
+                },
+                { name: 'open', type: 'boolean', description: 'Controls the panel. This is a Base UI prop.' },
+                {
+                    name: 'onOpenChange',
+                    type: '(open, eventDetails) => void',
+                    description: 'Receives the new state and Base UI event details. This is a Base UI prop.',
+                },
+            ],
+        },
     ],
 }

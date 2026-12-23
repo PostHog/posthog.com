@@ -1,0 +1,117 @@
+---
+title: How the token exchange works
+sidebar: Docs
+showTitle: true
+---
+
+A workload sends its OIDC token and the project to PostHog's token endpoint, `/oauth/token/`. This is an [RFC 8693](https://datatracker.ietf.org/doc/html/rfc8693) token exchange. PostHog checks the token, finds the matching trust policy, and returns a PostHog access token with the policy's scopes. The token works for at most 10 minutes. In CI, hog does all of this for you. See [How hog exchanges tokens](#how-hog-exchanges-tokens). The [server SDKs](/docs/workload-identity/server-sdks) that support workload identity do it too.
+
+To send the exchange yourself: You don't need client credentials:
+
+```bash
+curl -X POST "https://us.posthog.com/oauth/token/" \
+  -d "grant_type=urn:ietf:params:oauth:grant-type:token-exchange" \
+  -d "subject_token_type=urn:ietf:params:oauth:token-type:id_token" \
+  -d "subject_token=$OIDC_TOKEN" \
+  -d "resource=https://us.posthog.com/api/projects/<project_id>"
+```
+
+The response has the PostHog token in `access_token`, and also `token_type`, `expires_in` and `scope`. Send the token as `Authorization: Bearer <access_token>`. The OIDC token's audience must be the same PostHog address. In this example, that's `https://us.posthog.com`.
+
+The PostHog token never expires after the OIDC token it came from. There is no refresh token.
+
+## Missing scopes
+
+When a call needs a scope the policy doesn't have, the API returns a `403`. The `WWW-Authenticate` header names the scopes the call needs, and the body has `missing_scopes`. Ask an admin to add them to the policy. If no trust policy can grant that scope, the `403` says so. Use a personal API key for that call.
+
+## Rate limits
+
+The exchange has two rate limits. When you go over either one, PostHog returns a `429`, a `Retry-After` header, and the [`workload_rate_limited`](#workload_rate_limited) error.
+
+- **Per policy**: each trust policy can make 2,000 exchanges at once, and gets 10 more each second. Workloads that another policy covers don't use this budget.
+- **Per IP address**: before PostHog checks a token, it allows 3,000 exchange attempts a minute and 12,000 an hour from one IP address. CI runners and server SDKs often send their exchanges from one shared IP address, so these limits leave room for many of them.
+
+## How hog exchanges tokens
+
+hog does the exchange for you:
+
+- It reads the project ID from `projectId` in `posthog.json`, or from `HOG_PROJECT_ID`. If both are set, it uses the environment variable.
+- It sends the token to one PostHog host: `HOG_HOST`, or a PostHog Cloud host in `posthog.json`, or `https://us.posthog.com`.
+- On GitHub Actions and Depot CI, it gets an OIDC token from the provider, with that host as the audience. On GitLab.com, it reads the ID token from `HOG_ID_TOKEN`. You set its audience in the job.
+- It reads a host from `posthog.json` only when the host is PostHog Cloud. This stops a change to the file from sending the job's token to another host. A self-hosted PostHog needs `HOG_HOST`. If `posthog.json` names another host and `HOG_HOST` isn't set, hog stops with a `workload_host_not_allowed` error.
+- It sends the RFC 8693 exchange to `/oauth/token/`. It keeps the PostHog token in memory and never writes it to disk.
+- If PostHog returns a redirect, hog stops with `workload_exchange_redirected`. It doesn't send the OIDC token to the new address.
+- It exchanges again when the token is close to its expiry, or when the API returns a `401`.
+- When the exchange is rate limited, it waits for the time PostHog gives, plus a random time up to the same length. It tries again up to three times, while the total wait stays within 60 seconds.
+- It selects credentials in this order: `HOG_PERSONAL_API_KEY`, then a key from `HOG_DOTENV_FILE`, then the workload token, then a stored login. Delete `HOG_PERSONAL_API_KEY` from the job's environment, or hog uses it instead of the workload token. Never put the key in `posthog.json`.
+- Its usage analytics from a job with a workload token have an ID made from a hash of the provider and the repository. They also have the provider's name and your organization. They aren't linked to a person. To turn them off, set `HOG_NO_TELEMETRY=1`.
+
+## Errors
+
+A refused exchange returns an OAuth error body. The body has an `error_code`, and an `error_uri` that links to the matching entry below. When PostHog has a temporary problem, the exchange returns a `503` with `temporarily_unavailable` and no `error_code`. Try again later.
+
+<h3 id="workload_invalid_request">workload_invalid_request</h3>
+
+The request has a problem. It has no `subject_token`, it uses an unsupported `subject_token_type`, or `resource` isn't a project URL on this PostHog instance.
+
+<h3 id="workload_issuer_not_allowed">workload_issuer_not_allowed</h3>
+
+PostHog doesn't trust the issuer of the OIDC token. PostHog trusts only the [supported providers](/docs/workload-identity#where-it-works), and any [custom OIDC issuer](/docs/workload-identity/custom-issuer) that an enabled policy in the project names.
+
+A custom issuer's token gets this error for every refusal before PostHog looks for a matching policy. This includes a token that:
+
+- Isn't signed by one of the issuer's signing keys.
+- Is expired.
+- Has another audience.
+- Doesn't have a claim PostHog needs.
+
+It also includes an issuer whose discovery document or keys PostHog can't read. A custom issuer's token never gets `workload_token_invalid` or `workload_audience_mismatch`. This stops the exchange from showing which projects trust an issuer, or which subjects their policies name.
+
+<h3 id="workload_token_invalid">workload_token_invalid</h3>
+
+PostHog can't check the OIDC token. One of these is true:
+
+- The token isn't a readable JWT.
+- The token is expired.
+- The signature isn't valid.
+- The token doesn't have a claim PostHog needs, such as the subject or the name.
+
+On GitLab.com, PostHog also refuses a token from a job in a different project than the project the token names. In this case, `job_project_id` and `project_id` are different.
+
+<h3 id="workload_audience_mismatch">workload_audience_mismatch</h3>
+
+The token's `aud` isn't the site URL of this PostHog instance. The error names the audience PostHog expects. Get a token with that audience from your provider. With hog, put the address you open PostHog at in `posthog.json` as `host`, or set `HOG_HOST`.
+
+<h3 id="workload_provider_unavailable">workload_provider_unavailable</h3>
+
+PostHog couldn't get the provider's signing keys. Try again in a minute.
+
+<h3 id="workload_no_matching_policy">workload_no_matching_policy</h3>
+
+No enabled trust policy in the project matches the token's subject, name, and conditions. A project or environment ID that doesn't exist gets the same error. This stops the exchange from showing which projects exist.
+
+The error lists the claims the job sent, so you can compare them with the policy. To ask for a policy that matches, run `hog ci setup` in the repository.
+
+<h3 id="workload_policy_request_pending">workload_policy_request_pending</h3>
+
+No policy matches yet, but a request for one is waiting for an admin. The error has the request's approval link.
+
+<h3 id="workload_no_usable_scopes">workload_no_usable_scopes</h3>
+
+The matching policy grants only scopes that a workload token can't use. Ask an admin to edit the policy.
+
+<h3 id="workload_rate_limited">workload_rate_limited</h3>
+
+The exchange went over a rate limit. The trust policy used its 2,000 exchanges, which refill at 10 each second, or too many attempts came from one IP address. The response has a `429` status and a `Retry-After` header with the seconds to wait. hog tries again while its total wait stays within 60 seconds. If not, run the job again later. A server SDK tries again after the `Retry-After` time.
+
+<h3 id="workload_service_account_unavailable">workload_service_account_unavailable</h3>
+
+The matching policy's service account is disabled, deleted, or not in the organization. The response has a `403` status. Ask an admin to enable the account, or to edit the policy and select another one.
+
+<h3 id="workload_no_owner">workload_no_owner</h3>
+
+The matching policy has no service account, and the project's organization has no active owner for workload tokens to act as. Ask an admin to edit the policy and select a service account.
+
+<h3 id="workload_not_configured">workload_not_configured</h3>
+
+This PostHog instance isn't set up to issue workload tokens.

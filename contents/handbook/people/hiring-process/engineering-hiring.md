@@ -7,7 +7,7 @@ hideAnchor: true
 
 ## Engineering hiring at PostHog
 
-Engineers make up around 60% of our team, and we are almost always hiring for Engineering roles. This page provides internal documentation on our engineering hiring process, including roles and best practices for interviewers. You can find all open roles at PostHog on our [careers page](https://posthog.com/careers), in case you want to [refer](https://posthog.com/handbook/people/hiring-process#referrals) someone.
+Engineers make up around 60% of our team, and we are almost always hiring for Engineering roles. This page provides internal documentation on our engineering hiring process, including roles and best practices for interviewers. You can find all open roles at PostHog on our [careers page](https://posthog.com/careers), in case you want to [refer](https://posthog.com/handbook/people/hiring-process/referrals) someone.
 
 ### What we are looking for in engineering hires
 
@@ -37,9 +37,7 @@ The culture screen is handled by the <SmallTeam slug="talent">Talent team</Small
 
 #### Technical screen
 
-The [technical interview](/handbook/people/hiring-process#2-technical-interview-with-the-hiring-manager) is an hour-long technical interview with one of our engineers. This might be architecture design or diving more into past technical experiences in more of a workshop style. No whiteboarding or brain teasers. We share our [guide to preparing for the technical screen](/handbook/people/hiring-process/engineering-tech-screen) with candidates so they know what mindset to bring.
-
-Sometimes when you get part of the way into a technical interview it becomes clear that the person is not a fit. Because rejecting candidates needs to be done in a specific way, please continue the interview as usual and do not reject on the call. It's okay to end the interview a bit early - interviews often don't take the entire time, and it's okay to give this caveat ahead of every technical interview.
+The [technical interview](/handbook/people/hiring-process/interview-stages#2-technical-interview-with-the-hiring-team-lead) is an hour-long technical interview with one of our engineers. This might be architecture design or diving more into past technical experiences in more of a workshop style. No whiteboarding or brain teasers. We share our [guide to preparing for the technical screen](/handbook/people/hiring-process/engineering-tech-screen) with candidates so they know what mindset to bring.
 
 You should use <PrivateLink url="[https://github.com/Posthog-Interviews/superday-interview-test/blob/main/technical-exercise/rubric.md]">the technical exercise guide</PrivateLink> when evaluating candidates at this stage.
 
@@ -51,7 +49,7 @@ A member of our <SmallTeam slug="blitzscale">Blitzscale</SmallTeam> team – Raq
 
 #### Engineering SuperDay
 
-The final stage of our interview process is the PostHog [SuperDay](/handbook/people/hiring-process#4-posthog-superday). This is a paid full day of work, which we can flexibly arrange around the candidate's schedule. We share our [guide to preparing for the engineering SuperDay](/handbook/people/hiring-process/engineering-superday) with candidates so they know what to expect.
+The final stage of our interview process is the PostHog [SuperDay](/handbook/people/hiring-process/interview-stages#4-posthog-superday). This is a paid full day of work, which we can flexibly arrange around the candidate's schedule. We share our [guide to preparing for the engineering SuperDay](/handbook/people/hiring-process/engineering-superday) with candidates so they know what to expect.
 
 For full-stack roles, the task involves building a small web service (both backend and frontend) over a full day. The task is designed to be _too much_ work for one person to complete in a day, in order to get a sense of their ability to prioritize (and ship!). 
 
