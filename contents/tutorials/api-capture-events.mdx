@@ -856,7 +856,7 @@ AI Observability uses 4 types of events:
 | Traces       | `$ai_trace`       | [What are traces?](/docs/ai-observability/traces)            |
 | Embeddings   | `$ai_embedding`   | [What are embeddings?](/docs/ai-observability/embeddings)    |
 
-You can find more information in our [manual capture guide](/docs/ai-observability/installation/manual-capture). Send AI events to `/i/v1/ai/events` instead of `/i/v1/analytics/events`, with the same headers and body. This endpoint accepts larger events, up to 8MB each, and drops any event whose name doesn't start with `$ai_`. See [capturing large AI events](/docs/ai-observability/large-events).
+You can find more information in our [manual capture guide](/docs/ai-observability/installation/manual-capture). Send AI events to `/i/v1/ai/events` instead of `/i/v1/analytics/events`, with the same headers and body. This endpoint accepts larger events, up to 12MB each by default, and drops any event whose name doesn't start with `$ai_`. See [capturing large AI events](/docs/ai-observability/large-events).
 
 ## Further reading
 

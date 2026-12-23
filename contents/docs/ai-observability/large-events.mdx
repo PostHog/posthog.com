@@ -182,23 +182,26 @@ processors:
 
 Set both values: the collector refuses to start if `send_batch_max_size` is below `send_batch_size`, which defaults to 8192. Both settings count spans rather than bytes, so a batch of a few very large spans can pass the count and still exceed 4MB. Pick values that match your span sizes. Keep `send_batch_max_size` at or below 100: the endpoint also rejects any export containing more than 100 AI spans. For a single span that is too large on its own, capture it with [`capture_ai`](#calling-capture_ai-directly) instead.
 
-If you send spans with the `PostHogSpanProcessor` or `PostHogTraceExporter` from `posthog.ai.otel` in posthog-python, the SDK handles the export cap for you:
+If you send spans with the `PostHogSpanProcessor` or `PostHogTraceExporter` from `posthog.ai.otel` in posthog-python 8.17.10+ or from `@posthog/ai/otel` in `@posthog/ai` 8.25.0+, the SDK handles the export cap for you:
 
-- **Requests are split by size.** The SDK splits requests by size as well as by span count, so one large span no longer fails the others.
+- **Requests are split by size.** The SDK splits requests by size as well as by span count, so one large span doesn't fail the others.
 - **Content is removed from a span too large for one request.** The span is sent without its content instead of failing the whole request. The SDK removes the same content as [privacy mode](/docs/ai-observability/privacy-mode), and tool definitions too, but keeps metadata such as the model and token counts. It sets `$ai_content_removal_reason` to `event_too_large` and `$ai_event_bytes_before_removal` to the span's estimated size before removal.
 - **A span still too large is dropped.** If the span is still too large without its content, the SDK drops it with a warning.
 
 ## Limits
 
-Each project has its own size limit for AI events. PostHog sends it in the `PostHog-Max-Event-Bytes` response header. The SDKs drop larger events before sending them, and log or report the drop instead.
+Each project has its own size limit for AI events, **12MB** (12000000 bytes) by default. On `/i/v1/ai/events`, PostHog returns it in the `PostHog-Max-Event-Bytes` response header and measures each event by its `properties`.
 
-In posthog-node, `captureAi()` checks each event against your project's limit, in bytes of its `properties`. In posthog-go, `EnqueueAI` checks the whole event, so it allows 64 KiB more than your project's limit for the rest of the event. posthog-go also learns the limit from the `limit` that PostHog returns with an `ai_event_too_big` refusal. Until PostHog sends the limit, the SDK uses 12000000 bytes. When an event is over the limit:
+These SDK versions read your project's limit from PostHog's responses, and use 12000000 bytes until the first one: posthog-python 8.18.0+, posthog-node 6.13.0+, posthog-go v2.24.0+, the Rust SDK 1.23.0+, posthog-react-native 5.6.0+, posthog-ios 4.7.0+, and posthog-android 4.5.0+. Earlier versions with an AI capture method use a fixed limit of about 8MB, and some of them drop a larger event instead of removing its content.
 
-- **Its content is removed.** The SDK sends the event without `$ai_input`, `$ai_output`, `$ai_output_choices`, `$ai_input_state`, `$ai_output_state`, and `$ai_tools`. It sets `$ai_content_removal_reason` to `event_too_large` and `$ai_event_bytes_before_removal` to the size before removal.
-- **An event still too large is dropped.** If the event is still over the limit without its content, or has none of these properties, the SDK drops it.
+When an event is over the limit:
+
+- **Its content is removed.** The SDK sends the event without `$ai_input`, `$ai_output`, `$ai_output_choices`, `$ai_input_state`, `$ai_output_state`, and `$ai_tools`. It sets `$ai_content_removal_reason` to `event_too_large` and `$ai_event_bytes_before_removal` to the size before removal. The model, token counts, and the rest of the event still reach PostHog.
+- **An event still too large is dropped.** If the event is still over the limit without its content, or has none of these properties, the SDK drops it and logs or reports the drop.
 - **A refused event is sent once more.** If PostHog refuses an event as too large, the SDK sends it one more time without its content, if it then fits the limit.
-- **posthog-go also handles a 413 this way.** If PostHog rejects a request that holds one AI event with HTTP 413, posthog-go sends that event once more without its content, if it then fits the limit. The resend doesn't use a retry. `Callback.Success` reports an event sent without its content as delivered.
 
-To use a lower limit, set `captureAiMaxEventBytes` in posthog-node or `CaptureAIMaxEventBytes` in posthog-go, in bytes of `properties`, from 1 to 48000000. The SDK uses the lower of this value and your project's limit, and logs one warning if your project's limit is lower. In posthog-node, a value above 48000000 uses 48000000, and a value below 1 uses the default. In posthog-go, `Validate` rejects a negative value or a value above 48000000, and 0 uses the default.
+In posthog-go, `EnqueueAI` checks the whole event, so it allows 64 KiB more than your project's limit for the rest of the event. `Callback.Success` reports an event sent without its content as delivered.
+
+To use a lower limit, set `capture_ai_max_event_bytes` in posthog-python, `captureAiMaxEventBytes` in posthog-node, or `CaptureAIMaxEventBytes` in posthog-go, in bytes of `properties`, from 1 to 48000000. The SDK uses the lower of this value and your project's limit, and logs one warning if your project's limit is lower. In posthog-node, a value above 48000000 uses 48000000, and a value below 1 uses the default. In posthog-go, `Validate` rejects a negative value or a value above 48000000, and 0 uses the default. posthog-python raises a `ValueError` for a value outside this range.
 
 Over [OpenTelemetry](#sending-over-opentelemetry), a lower **4MB** per-export cap also applies: an export over it is rejected with HTTP 413, while a span whose event exceeds your project's limit is dropped without an application error.

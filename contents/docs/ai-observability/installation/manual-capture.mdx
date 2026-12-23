@@ -54,5 +54,3 @@ In Python, large events sent with `capture()` are dropped: posthog-python `7.x.x
 ```python
 posthog.capture_ai("$ai_generation", distinct_id="user_123", properties={...})
 ```
-
-In posthog-node, `captureAiMaxEventBytes` sets a lower size limit for `captureAi()` events, in bytes of `properties`, from 1 to 48000000.
