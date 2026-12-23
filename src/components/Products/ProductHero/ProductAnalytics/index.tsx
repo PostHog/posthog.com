@@ -31,7 +31,7 @@ export default function ProductAnalyticsVisual(): JSX.Element {
 
     return (
         <div
-            className="pointer-events-none relative mt-8 h-48 @3xl:absolute @3xl:inset-x-0 @3xl:top-16 @3xl:bottom-36 @3xl:mt-0 @3xl:h-auto"
+            className="pointer-events-none relative mt-8 h-52 @3xl:absolute @3xl:inset-x-0 @3xl:top-16 @3xl:bottom-36 @3xl:mt-0"
             aria-hidden
         >
             <div className="absolute inset-y-0 left-0 right-40">

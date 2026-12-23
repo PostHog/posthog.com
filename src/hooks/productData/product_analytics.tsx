@@ -143,9 +143,9 @@ export const productAnalytics = {
     ],
     hero: {
         title: (
-            <>
+            <span className="@3xl:whitespace-nowrap @3xl:!text-3xl @5xl:!text-4xl">
                 Measure <Emphasis>everything users do</Emphasis> in your product
-            </>
+            </span>
         ),
         description:
             'Product Analytics tracks your key metrics, conversion, retention, and trends, so you never have to guess again.',
