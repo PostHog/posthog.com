@@ -24,7 +24,7 @@ More than a century later, LLMs answer the same question that Markov chains do: 
 
 ## The feud
 
-On paper, Nekrasov and Markov had a lot in common: both were prominent Russian mathematicians working in probability. But they held completely different political and religious views, which had led them to butt heads since in the past. 
+On paper, Nekrasov and Markov had a lot in common: both were prominent Russian mathematicians working in probability. But they held completely different political and religious views, which had led them to butt heads in the past. 
 
 Before Nekrasov became a math man, he trained at a theological seminary. He taught at Moscow University and was a royalist who backed both the tsar and the church. His circle was full of mathematicians who were devout members of the Russian Orthodox Church. Many of them, Nekrasov included, saw mathematics as a way to support faith.[^1]
 
@@ -34,7 +34,7 @@ Markov existed on the other end of the spectrum. He was an atheist and an anti-m
 
 Markov was also particularly outspoken. He sent so many letters to newspapers that the press nicknamed him "Andrew the Furious."[^1] When the Orthodox church excommunicated Leo Tolstoy, Markov later wrote to the church and asked to be excommunicated too. They wouldn't grant it; apparently they'd determined he had already left on his own and an excommunication "would be too honourable."[^2] And when the government held celebrations for the 300th anniversary of Romanov rule, he threw a rival party to celebrate the 200th birthday of the Law of Large Numbers[^3].
 
-The two had been fighting since 1898, when Nekrasov published a probability paper with no proofs and dedicated it to Chebyshev, Markov's own mentor[^4]. So, when a devout, monarchist mathematician from Moscow used probability to argue free will, Markov was, of course, going to fight back.
+The two had been fighting since 1898, when Nekrasov published a probability paper with no proofs and dedicated it to Chebyshev, Markov's own mentor[^4]. So, when a devout, monarchist mathematician from Moscow used probability to argue for free will, Markov was, of course, going to fight back.
 
 ### Nekrasov's argument
 
@@ -42,7 +42,7 @@ According to the Law of Large Numbers, if you flip a coin ten times, you might l
 
 Coin flips are independent events, meaning one flip has no effect on the next. Nekrasov claimed the law only worked on independent events, and he used that to argue for free will. His logic can be broken down like this:
 
-- Things like crime rates have stable averages, so the decisions behind them (like whether commit a crime) must be independent.
+- Things like crime rates have stable averages, so the decisions behind them (like whether to commit a crime) must be independent.
 - If a decision is independent, nothing that came before it caused it. The person chose to do it, and that demonstrates free will.
 
 That may seem like a perfectly fine, solid argument. But Markov saw it as an abuse of mathematics – doctrine dressed up as logic. Plenty of events are dependent, meaning what just happened influenced what happens next, e.g. if it rains today, it is more likely to rain tomorrow. 
@@ -67,11 +67,11 @@ Markov's first example had two states, 0 and 1.[^1] At every step the chain eith
 
 The variables p and q stand in for whatever the odds happen to be. The chain has to either stay or switch, so the two options for each number always add up to 100%.
 
-The odds only depend on whether the current state is 0 or a 1. Whatever came before that doesn't matter.
+The odds only depend on whether the current state is a 0 or a 1. Whatever came before that doesn't matter.
 
 ### How this proved Nekrasov wrong
 
-Each step in the chain is a dependent event, because the current state changes the odds of the next one. And if you run the chain long enough, it still settles into a stable average. In his 1906 paper, Markov proved that this happens no matter what numbers you plug in for p and q, as long as every transition is possible (meaning none of the odds are 0%)
+Each step in the chain is a dependent event, because the current state changes the odds of the next one. And if you run the chain long enough, it still settles into a stable average. In his 1906 paper, Markov proved that this happens no matter what numbers you plug in for p and q, as long as every transition is possible (meaning none of the odds are 0%).
 
 Nekrasov had said that only independent events could do this, so one exception was enough to prove him wrong. But so far, this was only theory. There were no real odds and no real-world application for Markov's math. Seven years later, Markov found both in a poem.
 
@@ -118,7 +118,7 @@ The next year, the commission put out a report on Nekrasov's plan, which said th
 
 In 1948, in his paper that founded information theory, Claude Shannon applied Markov's idea to English and kept widening how much the model could see before making a guess.[^6] While Markov used odds to study a text, Shannon used them to write.
 
-His method might have made Markov proud, to be honest (Shannon did it by hand, too). To pick each new letter, he opened a book to a random page, read until he hit the last letter he'd written, and copied down whatever word came next, and repeat. For example:
+His method might have made Markov proud, to be honest (Shannon did it by hand, too). To pick each new letter, he opened a book to a random page, read until he hit the last letter he'd written, copied down whatever word came next, and repeated. For example:
 
 - If he starts with the letter "t" 
 - He would read until he found the next "t," which might be in "the." 
