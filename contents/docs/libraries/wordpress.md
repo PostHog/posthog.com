@@ -106,7 +106,9 @@ WordPress fires an action for most of them:
 |-------|-------------|
 | A comment is posted | `comment_post` |
 | A user registers | `user_register` |
-| A WooCommerce order completes | `woocommerce_thankyou` |
+| A WooCommerce order is paid online | `woocommerce_payment_complete` |
+| A WooCommerce order is marked as completed | `woocommerce_order_status_completed` |
+| A WooCommerce order is refunded | `woocommerce_order_refunded` |
 
 WooCommerce is where this matters most. Autocapture sees the click on **Place order** and the pageview of the confirmation page, but it [deliberately doesn't capture form values](/docs/product-analytics/autocapture#sending-custom-properties-with-autocaptured-form-submissions), so those events carry no revenue and no line items. Subscription renewals, refunds, and the moment a bank transfer order is actually paid happen with no browser open at all. Server-side capture is the only way to record any of it.
 
@@ -157,7 +159,8 @@ function posthog_events_track_comment(int $comment_id, $comment_approved, array 
     }
 
     PostHog::capture([
-        'distinctId' => $comment_data['comment_author_email'] ?? 'anonymous',
+        // Without an email, PostHog captures the event with no person attached
+        'distinctId' => $comment_data['comment_author_email'] ?? null,
         'event' => 'comment_posted',
         'properties' => [
             'comment_id' => $comment_id,
@@ -172,11 +175,15 @@ add_action('comment_post', 'posthog_events_track_comment', 10, 3);
 
 Install the SDK inside the plugin folder with `composer require posthog/posthog-php`, then activate the plugin from your WordPress admin.
 
-For WooCommerce, the same pattern on `woocommerce_thankyou` captures the full order – call `wc_get_order($order_id)` in the hook and send the total, currency, and item count as properties.
+For WooCommerce, use the same pattern on `woocommerce_payment_complete`. Call `wc_get_order($order_id)` in the hook and send the total, currency, and item count as properties.
+
+Bank transfer, check, and cash on delivery orders usually skip that hook, because you confirm their payment by changing the order status. To capture them, also hook `woocommerce_order_status_completed`. Online orders reach that status too, so check `$order->get_payment_method()` for `bacs`, `cheque`, or `cod` to avoid counting them twice.
+
+Don't use `woocommerce_thankyou` to track revenue. It runs each time the confirmation page loads, so it counts refreshes and failed orders, and misses payments that happen without a browser.
 
 Three details matter here:
 
-- **Call `PostHog::flush()` after capturing.** The PHP SDK queues events and sends them when the client is destroyed, but a web request has no single exit point the way a CLI script does. Flush where you capture, or events can be lost when the request ends.
+- **`PostHog::flush()` sends events right away.** The PHP SDK queues events and sends them when the request ends, so calling it is optional in a normal web request. It's more useful in long-running processes, like WP-CLI commands, where the request doesn't end soon after you capture.
 - **Guard the entry file.** `if (!defined('ABSPATH')) { exit; }` before any other code stops the file from running outside WordPress.
 - **Keep pageviews on the client.** The snippet already captures them, along with everything else that happens in the browser. Reserve `PostHog::capture()` for events the browser never sees.
 
