@@ -4,10 +4,10 @@ platformLogo: nodejs
 showStepsToc: true
 ---
 
-import { Steps, Step } from 'components/Docs/Steps'
-import MetricsNextSteps from './_snippets/metrics-next-steps.mdx'
+import { Steps, Step } from "components/Docs/Steps";
+import MetricsNextSteps from "./_snippets/metrics-next-steps.mdx";
 
-> **Note:** Metrics is in open alpha. Any team can turn it on — open [Metrics](https://app.posthog.com/metrics) and select **Enable metrics** in the onboarding view. Setup details may change before general availability.
+> **Note:** Metrics is in open alpha and available to every project with no opt-in – open [Metrics](https://app.posthog.com/metrics) to get started. Setup details may change before general availability.
 
 The [posthog-node](/docs/libraries/node) SDK includes the `posthog.metrics` API, so you can record metrics with the same client you use for events and feature flags.
 
@@ -28,12 +28,12 @@ Metrics requires `posthog-node@5.43.0` or later, so upgrade if you're on an olde
 Set a service name so metrics from different systems stay easy to tell apart. It's attached to every series and used by the Metrics UI for filtering.
 
 ```js
-import { PostHog } from 'posthog-node'
+import { PostHog } from "posthog-node";
 
-const posthog = new PostHog('<ph_project_token>', {
-    host: '<ph_client_api_host>',
-    metrics: { serviceName: 'billing-worker' },
-})
+const posthog = new PostHog("<ph_project_token>", {
+  host: "<ph_client_api_host>",
+  metrics: { serviceName: "billing-worker" },
+});
 ```
 
 Use your **project token** (the same one you use for capturing events), not a [personal API key](/docs/api#authentication).
@@ -46,13 +46,13 @@ Use the metric type that matches what you're measuring:
 
 ```js
 // Counters only go up: things you count
-posthog.metrics.count('jobs.processed', 1, { attributes: { queue: 'default' } })
+posthog.metrics.count("jobs.processed", 1, { attributes: { queue: "default" } });
 
 // Gauges go up and down: current values
-posthog.metrics.gauge('queue.depth', 7)
+posthog.metrics.gauge("queue.depth", 7);
 
 // Histograms record distributions: durations, sizes
-posthog.metrics.histogram('job.duration', 42, { unit: 'ms' })
+posthog.metrics.histogram("job.duration", 42, { unit: "ms" });
 ```
 
 Samples aggregate in memory and flush as one OTLP data point per series every few seconds, so recording in hot paths is cheap. A burst of 10k `count()` calls costs one data point on the wire.
@@ -72,9 +72,9 @@ If your service already records metrics with Prometheus, StatsD, or another syst
 For short-lived processes (cron jobs, CLIs, serverless functions), flush before exiting so the last aggregation window isn't lost:
 
 ```js
-await posthog.metrics.flush()
+await posthog.metrics.flush();
 // or, when tearing down the whole client:
-await posthog.shutdown()
+await posthog.shutdown();
 ```
 
 </Step>
@@ -86,7 +86,7 @@ await posthog.shutdown()
 3. Data points should appear within a minute of sending
 
 <CallToAction type="primary" to="https://app.posthog.com/metrics">
-View your metrics in PostHog
+  View your metrics in PostHog
 </CallToAction>
 
 </Step>
