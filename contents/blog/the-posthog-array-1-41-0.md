@@ -180,8 +180,8 @@ Do you want to get involved in making PostHog better? Check out our [contributin
 ## Open roles at PostHog
 Want to join us in helping make more products successful? We're currently hiring for remote candidates in any of the following roles:
 
-- [Full Stack Engineer - Experimentation Team](/careers/full-stack-engineer-experimentation)
-- [Full Stack Engineer - Analytics Team](/careers/full-stack-engineer-product-analytics)
+- [Full Stack Engineer - Experimentation Team](/careers)
+- [Full Stack Engineer - Analytics Team](/careers)
 
 Curious about what it's like to work at PostHog? Check out our [careers page](https://posthog.com/careers) for more info about our all-remote team and transparent culture. Don’t see a specific role listed? That doesn't mean we won't have a spot for you. [Send us a speculative application!](mailto:careers@posthog.com)
 
