@@ -24,6 +24,7 @@ export interface LearnPromptSet {
      * explaining, and hints instead of answers. The starter asks what the reader knows and has them predict.
      */
     askFirst?: boolean
+    wizard?: { title: string; text: string; command: string }
 }
 
 /** The `askFirst` instructions for topic and example prompts. */
@@ -260,6 +261,47 @@ Then help me pick one for a real need in my product. Help me write a filter that
     ],
 }
 
+export const WORKFLOWS_PROMPTS: LearnPromptSet = {
+    productHandle: 'workflows_emails',
+    productName: 'Workflows',
+    docsSlug: 'workflows',
+    focus: 'receipts, invites, reminders, and other emails, whichever tool sends them today',
+    askFirst: true,
+    wizard: {
+        title: 'Add email to your app',
+        text: "Run the setup wizard in your server's project. It sets up the PostHog SDK and adds your first transactional email to your code.",
+        command: 'email',
+    },
+    chapterPrompts: [
+        {
+            title: 'Transactional email',
+            prompt: `Teach me where to send a transactional email from in my own backend. Find one place where a customer expects an email from us, like a receipt or an invite, and show me two spots in the code where I could send it with PostHog. Have me work out which one would still send the email if the action itself failed.
+
+Then help me choose an idempotency key for that email. Test my choice against two cases: my code retries the same send, and the same customer does the same thing again tomorrow. If you can't see my code, make up a small booking app and use that. When I've got it, offer to add the send to my code and test it with an email to myself.`,
+        },
+        {
+            title: 'Retries and delivery',
+            prompt: `Teach me how to find out what happened to a transactional email that a customer says never arrived. Make up the customer and the email, and start with a request to PostHog that timed out, so I don't know whether it was sent. Give me one clue at a time, including a lookup by idempotency key that returns 404 at first, an email that's queued, and one that's delivered. For each clue, have me say what it proves and what it doesn't.
+
+If you can see my code, look at how it sends email today. Show me what it does when a request times out, and whether a customer could get the same email twice. Last, show me where to find a real email in the Transactional Log, but don't read anyone's messages yourself. If we haven't sent any with PostHog yet, help me send one to myself and find that.`,
+        },
+        {
+            title: 'Marketing email',
+            prompt: `Teach me when to use a PostHog automation and when to use a broadcast, with a marketing email I'd like to send. An automation reacts to what each person does. A broadcast sends one email to a whole audience, either once or on a schedule. Ask me what the email is for, and help me pick one.
+
+If it's an automation, use my events to choose what starts it and what should stop it. Then walk four made-up people through a two-day wait, with the default trigger frequency and no frequency cap: one who reaches the goal on the first day, one who unsubscribes, one who triggers it six times in an evening, and one who does nothing else. Have me say who gets an email, and how many. Then have me find the setting that gets the person with six triggers down to one email.
+
+If it's a broadcast, help me describe the audience. Then give me three made-up customers and have me say who should get it. After that, walk me through what to check before it goes out: the verified domain, my daily sending limit, the audience size, the message category, the unsubscribe link, the send time, and a test email to myself.`,
+        },
+        {
+            title: 'Holdouts',
+            prompt: `Teach me how to find out whether a marketing email changes what people do. Start with a made-up campaign where many people open the email and some of them buy. Have me explain why that doesn't show that the email worked. Then show me how a holdout, a random group that doesn't get the email, answers the question.
+
+Then help me plan one for an email of mine: the random split, the event to capture on both paths, and the funnel that compares the groups. Ask me what the smallest improvement is that would make the email worth sending. To estimate how long the test has to run, use that, the number of people who would reach the split each week, and how many of them convert today within the test's time window. If you can't measure the last one, ask me for a guess. Leave time for the last people in the test to finish their window, and tell me what you assumed. Leave transactional email out of the test, because people need those.`,
+        },
+    ],
+}
+
 /** Every product with an agent prompts page, in the order the `/learn/prompts` library lists them. */
 export const LEARN_PROMPT_SETS: LearnPromptSet[] = [
     PRODUCT_ANALYTICS_PROMPTS,
@@ -268,4 +310,5 @@ export const LEARN_PROMPT_SETS: LearnPromptSet[] = [
     FEATURE_FLAGS_PROMPTS,
     ERROR_TRACKING_PROMPTS,
     DATA_PIPELINES_PROMPTS,
+    WORKFLOWS_PROMPTS,
 ]

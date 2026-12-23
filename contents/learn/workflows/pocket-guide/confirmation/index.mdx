@@ -1,0 +1,65 @@
+---
+title: Send a booking confirmation
+shortTitle: Send a confirmation
+subtitle: One guest, one booking, and one call from Twig's server.
+pocketGuideOrder: 1
+---
+
+<RightPage>
+
+# Send a booking confirmation
+
+Edgar just booked a cabin on Twig. He can find the address in his Twig account, but he'd rather have it in his inbox, next to his train ticket.
+
+So Twig's engineers want to email him a confirmation as soon as he books, with the cabin address and his check-in and checkout dates. An email like this is called a <Term name="transactional email" />. Edgar's booking triggers it, and it gives him the details he needs for his stay.
+
+## Ask PostHog to send it
+
+Twig's server already uses the PostHog SDK to capture <Term name="event">events</Term>. The same SDK can send email:
+
+```js
+await posthog.emails.send({
+    to: "edgar@example.com",
+    subject: "Your stay is confirmed",
+    html: confirmationHtml,
+    templateKey: "booking-confirmation",
+})
+```
+
+The first three lines are the email: who gets it, the subject, and the content that Twig has built. The `templateKey` is a name for this kind of email. PostHog uses it to group all of Twig's booking confirmations.
+
+Two things have to be in place first. The server needs a [project secret API key](/docs/workflows/transactional/send-from-code#create-an-api-key), which stays on the server and never goes to the browser. And to email its guests, Twig has [verified its domain](/docs/workflows/domain).
+
+## Send it after the booking is saved
+
+Now the engineers need a place for that call. In Twig's code, it comes right after the booking:
+
+```js
+const booking = await saveBooking(request)
+
+const { data, error } = await posthog.emails.send({
+    to: booking.guestEmail,
+    subject: "Your stay is confirmed",
+    html: confirmationHtml,
+    templateKey: "booking-confirmation",
+})
+```
+
+Saving a booking can fail, for example because someone else took the cabin a second earlier. Then the code stops at the first line, and nobody gets a confirmation for a stay they don't have.
+
+## See what comes back
+
+Edgar's booking is saved, so Twig asks PostHog to send his confirmation. PostHog checks it, puts it in a queue, and answers with a message ID, `data.id`. If something goes wrong, the code gets an `error` instead. PostHog answers before it sends the email, so Edgar sees "You're booked!" almost at once.
+
+The ID means that PostHog has the email. It doesn't mean that Edgar has it. Twig's code is done, and his inbox is still empty. So where's his email?
+
+<LessonFooter
+    nextLabel="Follow it to the inbox"
+    nextHref="/learn/workflows/pocket-guide/delivery"
+>
+
+<a href="/docs/workflows/transactional/send-from-code">Send email from your code</a> · <a href="/docs/workflows/installation/quick-start">Set up your SDK</a> · <a href="/learn/product-analytics/pocket-guide/trends-and-funnels">Twig's booking funnel</a>
+
+</LessonFooter>
+
+</RightPage>

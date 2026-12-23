@@ -1,0 +1,83 @@
+---
+title: Send it again, safely
+shortTitle: Send it again, safely
+subtitle: Retry an email without sending it twice.
+pocketGuideOrder: 3
+---
+
+<RightPage>
+
+# Send it again, safely
+
+Edgar liked the cabin, so he books a beach house for next month. The booking is saved, but this time Twig's code gets an error instead of a message ID. The SDK returns `network_error`. Twig knows it didn't get an answer, but it can't tell whether PostHog received the request.
+
+Does Edgar have his confirmation? There are two ways this can happen:
+
+- **The request got lost.** PostHog never heard about the email, so Edgar gets nothing.
+- **Only the answer got lost.** PostHog has the email, and it's already on its way.
+
+The code gets the same error both times.
+
+So if the engineers do nothing, Edgar may never get his confirmation. If they send it again, Edgar might get two confirmations and wonder whether he booked the beach house twice.
+
+This time, they look in the Log. His email is there, so they leave it alone. But they don't want to do that every time a connection drops.
+
+## Name the email before you send it
+
+There's a better way, and it starts before the first try. Twig gives each confirmation a name of its own. The `templateKey` can't be that name, because every booking confirmation has the same one.
+
+The name is called an <Term name="idempotency key" />, and Twig makes it from the ID of the booking:
+
+```js
+const { data, error } = await posthog.emails.send({
+    to: booking.guestEmail,
+    subject: "Your stay is confirmed",
+    html: confirmationHtml,
+    templateKey: "booking-confirmation",
+    distinctId: booking.guestId,
+    idempotencyKey: `booking-confirmation-${booking.id}`, // new
+})
+```
+
+The beach house is booking B18, so the name of its confirmation is `booking-confirmation-B18`.
+
+From now on, every confirmation goes out with a name like that. The connection can still drop, and the code still gets the same error. But now it can send the same email again without knowing what happened the first time. If PostHog already queued the same request, it returns the original message ID. If the first request never arrived, the retry can queue it. Twig can recover from a lost response without queuing a second copy.
+
+## Pick a name that lasts
+
+The name has to stay the same when Twig retries, and change when it's a different email. Here are three ways to build it:
+
+| The name ends with | When Twig retries after a lost answer | When Edgar books another stay |
+| --- | --- | --- |
+| The booking's ID | Same name, so he gets one copy | New name, so he gets a new email |
+| The time | New name, so he gets a second copy | New name, so he gets a new email |
+| Edgar's guest ID | Same name, so he gets one copy | Same name, so PostHog refuses it |
+
+Only the booking's ID gets both right.
+
+Think of Ana, too, whose confirmation bounced. An email to her new address is a different email, so it needs a new name. The engineers add `-2` to the old one.
+
+## Know when to stop
+
+The PostHog SDK already retries by itself, up to two times, and those retries always share a key. If the connection is still down after that, Twig puts the email in a job queue and tries again later with the same content. That's a new call, so it needs Twig's own key to tell PostHog that it's the same email. PostHog keeps the key for seven days after accepting the original request. Once the key expires, a retry can queue another copy, so Twig stops retrying before then.
+
+Some errors won't go away. When a guest's address ends in `.con`, PostHog refuses the email with `recipient_unreachable`, and it will refuse it tomorrow, too. The engineers don't retry those. They ask the guest for the right address. The docs list [which errors to retry](/docs/workflows/transactional/retries-and-errors#what-to-retry).
+
+## Send one to yourself
+
+That's a complete booking confirmation, and it's a good time to try it with your own inbox. You don't need a domain yet. Until you add one, PostHog only sends to members of your organization, so you can't email a customer by accident.
+
+<CTA to="/docs/workflows/tutorials/first-transactional-email" external={false}>Send your first email</CTA>
+
+Every guest who books now gets one confirmation. Next, the engineers turn to the guests who save a stay and never book it.
+
+<LessonFooter
+    nextLabel="Remind the guests who didn't book"
+    nextHref="/learn/workflows/pocket-guide/reminders"
+>
+
+<a href="/docs/workflows/transactional/retries-and-errors">Retries and errors</a> · <a href="/docs/workflows/concepts/reliable-delivery">How PostHog delivers email reliably</a> · <a href="/docs/workflows/transactional/examples">Sign-in codes, invites, and receipts</a>
+
+</LessonFooter>
+
+</RightPage>
