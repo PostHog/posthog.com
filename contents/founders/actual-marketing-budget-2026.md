@@ -94,7 +94,7 @@ Our general framework for any new marketing channel is, broadly:
 
 We've also shifted our budget more broadly from 80/20 conversion/awareness focus to 60/40. The line between the two buckets is blurry, but generally marketing designed to get folks to sign up to PostHog directly we consider to be conversion-focused, whereas stuff that is purely to make people aware that PostHog exists we call... awareness. 
 
-For the second half of 2026, we also shuffled budget around a bit to invest more heavily in the stuff that is really working. We're doubling down on influencer marketing and merch in particular, and have also added a new line for [do more weird](/handbook/company/do-more-weird) which _anyone_ at PostHog can use. This will hopefully help us keep things fresh and not accidentally creep into the pure-ROI-based marketing that sucks the life out of companies as they scale. 
+For the second half of 2026, we also shuffled budget around a bit to invest more heavily in the stuff that is really working. We're doubling down on [influencer marketing](/blog/influencer-marketing-in-saas) and merch in particular, and have also added a new line for [do more weird](/handbook/company/do-more-weird) which _anyone_ at PostHog can use. This will hopefully help us keep things fresh and not accidentally creep into the pure-ROI-based marketing that sucks the life out of companies as they scale. 
 
 > Oh and did you know we're hiring? Probably only 3-4 more people into marketing this year, but keep an eye out on our [careers page](/careers)!
 

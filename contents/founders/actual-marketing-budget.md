@@ -98,7 +98,7 @@ Reduce:
 
 Increase:
 
-- Spend on developer influencers, as we’ve been running some small experiments here that are looking promising.
+- Spend on [developer influencers](/blog/influencer-marketing-in-saas), as we’ve been running some small experiments here that are looking promising.
 
 - Start doing events. We’re not sure what this looks like yet.
 
