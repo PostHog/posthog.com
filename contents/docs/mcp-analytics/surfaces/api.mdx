@@ -19,6 +19,8 @@ For raw events, use the [query API](/docs/api/query). See [sample HogQL queries]
 
 List MCP sessions. Select a session to retrieve its tool calls. You can also generate session summaries, retrieve an intent digest, and request an activity overview.
 
+Get one MCP session by its exact ID, whatever its age. Sessions whose events are past the project's data retention return a 404. Pass the optional `timestamp` query parameter, an absolute ISO timestamp of any moment during the session such as its `session_start`, to narrow the event scan. A missing, unparseable, or wrong value only makes the lookup slower.
+
 **Intent clusters**
 
 Retrieve clustered agent intents with their tool distribution and error rates, or trigger a recompute after you capture new data. These endpoints work only in projects where intent clustering has rolled out. Other projects get a permission error.

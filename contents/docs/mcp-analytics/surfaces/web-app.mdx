@@ -27,6 +27,8 @@ The activity feed shows tool calls as they arrive. Use it to check instrumentati
 
 The sessions view lists MCP sessions, newest first by default. Open a session to read its tool calls, intents, and errors in order. This is similar to [Session Replay](/docs/session-replay) for agents. Apply filters to create a playlist, then move between sessions in the detail view.
 
+Each session has a permanent link. Copy it from the session to share it. The link opens the session on its own page, whatever its age. If no retained `$mcp_tool_call` event has the session ID, for example because its events are past your project's data retention, the page shows that the session is not found.
+
 ### Tool quality
 
 Per-tool stats: call volume, error rate, latency, and the failure modes behind them. Select a tool to inspect its failed calls and error details.
