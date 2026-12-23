@@ -61,10 +61,11 @@ const STEPS: HowItWorksStep[] = [
 ]
 
 export default function HowItWorks(): JSX.Element {
-    const steps: HowItWorksStep[] = useCurrentProduct()?.howItWorks ?? STEPS
+    const { name, howItWorks } = useCurrentProduct() ?? {}
+    const steps: HowItWorksStep[] = howItWorks ?? STEPS
     return (
         <>
-            <SectionHeading>How it works</SectionHeading>
+            <SectionHeading>How {name} works</SectionHeading>
             <div className="@container">
                 <div
                     className="grid gap-4 @3xl:grid-cols-[repeat(var(--steps),minmax(0,1fr))]"

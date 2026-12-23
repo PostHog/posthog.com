@@ -38,7 +38,9 @@ import {
     TrendChart,
 } from 'components/Products/AskPostHog/ProductAnalytics'
 import { getTool } from '../../data/tools'
+import { Emphasis } from 'components/UI/Emphasis'
 import { StepLink } from 'components/Products/HowItWorks'
+import { SOURCES_URL } from 'components/Home/DataStory/sourceCount'
 import { PRODUCT_COLORS } from 'constants/productColors'
 import hedgehogChartPng from 'hoggies/chart.png'
 import hedgehogIpadPng from 'hoggies/ipad.png'
@@ -140,7 +142,13 @@ export const productAnalytics = {
         { slug: 'pricing-cta', name: 'Get started', hideFromNav: true },
     ],
     hero: {
-        description: 'Analyze data from your product or anywhere in your stack using AI, pre-built tools, or SQL.',
+        title: (
+            <span className="@3xl:whitespace-nowrap @3xl:!text-3xl @5xl:!text-4xl">
+                Measure <Emphasis>everything users do</Emphasis> in your product
+            </span>
+        ),
+        description:
+            'Product Analytics tracks your key metrics, conversion, retention, and trends, so you never have to guess again.',
         visual: <ProductAnalyticsVisual />,
     },
     webDemo: <ProductAnalyticsWebDemo />,
@@ -186,12 +194,12 @@ export const productAnalytics = {
         },
     ],
     opinions: [
-        'Insights should help your agents ship',
-        "Product data alone isn't enough",
-        'Auto capture. Auto on. By default',
-        "It's your data. It's not ours, Obviously",
-        'Building should be fun, not expensive',
-        'Sessions: every bit as valuable as events',
+        'Product context in one place',
+        'No more flying blind',
+        'Ask PostHog anything',
+        'No sales call needed to see pricing',
+        'One tool replaces dozens',
+        'Only pay for what you use',
     ],
     overview: {
         title: 'Product analytics with autocapture',
@@ -518,7 +526,12 @@ export const productAnalytics = {
         ],
         // "Ask PostHog" section on /product-analytics.
         examples: {
-            intro: "Find out what's changing in your product using data from any source.",
+            intro: (
+                <>
+                    Find out what's changing in your product using data from{' '}
+                    <StepLink to={SOURCES_URL}>1,400+ sources</StepLink>.
+                </>
+            ),
             chats: [
                 {
                     topic: 'funnels',

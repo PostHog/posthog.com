@@ -31,7 +31,7 @@ export interface AskPostHogChat {
 
 interface AskPostHogProps {
     /** Sentence at the top of the card. */
-    intro: string
+    intro: React.ReactNode
     chats: AskPostHogChat[]
 }
 

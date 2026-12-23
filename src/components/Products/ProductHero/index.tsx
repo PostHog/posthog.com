@@ -14,10 +14,10 @@ export default function ProductHero({ color = 'blue' }: ProductHeroProps): JSX.E
     const { name, wizardCommand, hero } = useCurrentProduct() ?? {}
     return (
         <div className="@container relative @3xl:min-h-[24rem]">
-            <div className="relative z-10 max-w-md space-y-6 @3xl:space-y-36">
+            <div className="relative z-10 max-w-xl space-y-6 @3xl:space-y-36">
                 <div className="space-y-4">
                     <h1 className={`${PRODUCT_SURFACE_H1} m-0`}>
-                        <Emphasis color={color}>{name}</Emphasis>
+                        {hero?.title ?? <Emphasis color={color}>{name}</Emphasis>}
                     </h1>
                     <p className="m-0 text-lg leading-relaxed">{hero?.description}</p>
                 </div>
