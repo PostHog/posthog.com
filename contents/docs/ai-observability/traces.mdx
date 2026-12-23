@@ -45,7 +45,7 @@ The waterfall also appears in the session view's steps drawer when inspecting a 
 
 ### View a step's recording
 
-When you select a step in the trace, its details show a **View recording** button if the step's event has a `$session_id` property. The `$session_id` names the browser session the event was captured in, so the button takes you to that session's recording. To send `$session_id` with your LLM events, see [Link session replay](/docs/ai-observability/link-session-replay).
+When you select a step in the trace, its details show a **View recording** button if the step's event has a `$session_id` property. The `$session_id` is the ID of the frontend session the LLM call belongs to, not the `$ai_session_id` that groups traces. The button takes you to that session's recording, and is disabled if the session has no recording. To send `$session_id` with your LLM events, see [Link session replay](/docs/ai-observability/link-session-replay).
 
 ## Conversation display options
 
