@@ -118,7 +118,7 @@ If you receive an application via email or some other non-Ashby channel like Sla
 
 **Schedule interviews through Ashby itself.** Do not use Google Calendar, otherwise the event won't be populated with useful candidate info, and we won't have a record of the meeting anywhere.
 
-When we book a meeting, we have the option of selecting a Google Meet or Zoom call which Meet should be the default.
+When we book a meeting, we have the option of selecting a Google Meet or Zoom call. Meet should be the default.
 
 If you are involved in interviewing it is important to keep your calendar up to date. Candidates can book directly into your calendar so having your calendar blocked when you are not available to interview is important. This includes things like personal appointments, travelling, attending off-sites etc.
 
