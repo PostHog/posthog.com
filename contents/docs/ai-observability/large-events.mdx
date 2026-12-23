@@ -186,7 +186,7 @@ Set both values: the collector refuses to start if `send_batch_max_size` is belo
 
 Each project has an AI event cap: 12,000,000 bytes (12MB) by default. PostHog can raise a project's cap up to 48,000,000 bytes. On `/i/v1/ai/events`, PostHog measures an event as the size of its serialized `properties`, and every response has the project's cap in its `PostHog-Max-Event-Bytes` header. See [capture v1](/docs/api/capture-v1#ai-event-size-limit).
 
-These SDK versions read the cap from that header: `posthog-python` 8.18.0+, `posthog-node` 6.13.0+, `posthog-go` v2.24.0+, the Rust SDK 1.23.0+, `posthog-ios` 4.7.0+, and `posthog-android` 4.5.0+. `posthog-react-native` and `posthog_flutter` on Windows and Linux get it in their next releases. In these versions, the AI capture method:
+These SDK versions read the cap from that header: `posthog-python` 8.18.0+, `posthog-node` 6.13.0+, `posthog-go` v2.24.0+, the Rust SDK 1.23.0+, `posthog-ios` 4.7.0+, `posthog-android` 4.5.0+, `posthog-react-native` 5.6.0+, and `posthog_flutter` 6.7.0+ on Windows and Linux. In these versions, the AI capture method:
 
 - Starts with a limit of 12,000,000 bytes, then uses the cap PostHog reports for your project. Client SDKs keep the cap between app launches.
 - Sends an event that's over the limit without its content: `$ai_input`, `$ai_output`, `$ai_output_choices`, `$ai_input_state`, `$ai_output_state`, and `$ai_tools`. The event gets `$ai_content_removal_reason` set to `event_too_large`, and `$ai_event_bytes_before_removal` with its size before the content was removed. The SDK drops the event only if it's still over the limit without that content.
