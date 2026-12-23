@@ -156,7 +156,7 @@ All of them are important for a good user experience! However, you may decide to
 
 - For an e-commerce site with a checkout form with many input fields and complex validation, a high INP means that the form is slow to respond to user input.
  
-- For a personal finance app, DOM Interactive shows how quickly the page structure is ready. However, LCP is a better guide to when users see their charts and graphs, since these usually depend on data from an API.
+- For a personal finance app, DOM Interactive shows how quickly the page structure is ready. However, it doesn't tell you when users see their charts and graphs, since these usually depend on data from an API. LCP doesn't either, as it ignores charts drawn with `<canvas>` or SVG shapes. Instead, [capture a custom event](/docs/product-analytics/capture-events) with the time taken when your charts finish rendering.
 
 ## Optimization cheat sheet
 If you're looking to improve any of the above metrics, here is a handy cheat sheet for where to look for opportunities. Each value in the table indicates how likely the metrics are to be affected.
