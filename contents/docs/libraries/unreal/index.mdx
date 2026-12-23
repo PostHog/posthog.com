@@ -279,7 +279,7 @@ By default, events captured before `Identify` don't create a [person profile](/d
 
 - `IdentifiedOnly` (default) – Processes person profiles after `Identify`.
 - `Always` – Processes person profiles for anonymous events too.
-- `Never` – Doesn't process person profiles.
+- `Never` – Doesn't process person profiles. The SDK also ignores `Identify`, `Alias`, `SetPersonProperties`, `Group`, and `GroupIdentify`.
 
 `Never` doesn't stop event collection. Use [opt-out](#opt-out-of-data-capture) to stop collection.
 
@@ -501,7 +501,7 @@ The setters reload flags by default. Pass `false` as the last argument to make s
 
 ## Modifying events before sending
 
-`FPostHogConfig::BeforeSend` receives each complete event as an `FJsonObject` after the SDK assembles it. Return `false` to drop the event. Set it on the native configuration and call `SetupWithConfig`, which is available only in C++:
+`FPostHogConfig::BeforeSend` receives each complete event as an `FJsonObject` after the SDK assembles it. Return `false` to drop the event. Set it on the native configuration and call `SetupWithConfig`, which is available only in C++. [Disable automatic setup](#game-instance-setup) first. Otherwise, `SetupWithConfig` returns `false` and the hook never runs:
 
 ```cpp
 FPostHogOptions Options;
