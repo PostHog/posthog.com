@@ -19,7 +19,7 @@ Not sure what data is available? Ask PostHog AI to list your tables, describe th
 Example prompts for schema exploration:
 
 - "What tables do I have?"
-- "What columns are in the `stripe_subscriptions` table?"
+- "What columns are in the `stripe.subscription` table?"
 - "Show me 5 sample rows from `hubspot_contacts`"
 
 You can also query `system.information_schema` tables directly for programmatic schema discovery — useful when you want to filter, join, or search across your full catalog:
@@ -42,7 +42,7 @@ Select a prompt to try it out in the PostHog app:
 
 ## Tips for better results
 
-- **Reference table names** – If you know the table (e.g. `stripe_charges` or `events`), include it in your prompt
+- **Reference table names** – If you know the table (e.g. `stripe.charge` or `events`), include it in your prompt
 - **Describe the output shape** – "Group by day and show a count" or "Return the top 10 by revenue" helps PostHog AI structure the query
 - **Ask about your schema first** – Exploring your tables before querying helps you write better prompts
 - **Iterate on results** – "Add a filter for paid users" or "Break this down by country" refines the query without starting over
