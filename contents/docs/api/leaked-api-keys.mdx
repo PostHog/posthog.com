@@ -1,0 +1,67 @@
+---
+title: Revoke leaked API keys
+sidebar: Docs
+showTitle: true
+seo:
+  metaTitle: Revoke a leaked or exposed PostHog API key - PostHog
+  metaDescription: Found a leaked PostHog API key or token in a public repo, log, or breach? Send it to our public revocation endpoint. We revoke it and email the owner. No PostHog account needed.
+---
+
+If a PostHog API key or token leaks, you can revoke it at once, even if it isn't yours and you don't have a PostHog account. We revoke the key and email its owner, so they can replace it.
+
+This works for:
+
+- Security researchers who find a PostHog key in a public repo, a paste site, or a log
+- Companies that had a breach and need to revoke the PostHog keys their customers stored with them
+- PostHog users who leaked a key and can't log in to rotate it
+
+## Revoke a leaked key with the API
+
+Send the leaked key to the public [revoke leaked key endpoint](/docs/api/revoke-leaked-key). It needs no authentication.
+
+```bash
+curl -X POST https://us.posthog.com/api/revoke_leaked_key/ \
+  -H "Content-Type: application/json" \
+  -d '{"token": "<leaked_key>"}'
+```
+
+If the key matches a real PostHog credential, the response is:
+
+```json
+{
+  "found": true,
+  "type": "personal_api_key"
+}
+```
+
+If no key matches, `found` is `false` and `type` is `null`.
+
+> **Check both regions.** The endpoint only checks keys in the region that gets the request. If `found` is `false` and you don't know which region issued the key, send it to both `https://us.posthog.com/api/revoke_leaked_key/` and `https://eu.posthog.com/api/revoke_leaked_key/`.
+
+The endpoint has a limit of 10 requests per minute for each IP address. If you have a large list of keys to revoke, email [security@posthog.com](mailto:security@posthog.com) and we'll help.
+
+## What we revoke
+
+| Key type | Prefix | What happens |
+|---|---|---|
+| Personal API key | `phx_` | We roll the key and email the user who owns it. |
+| Project secret API key | `phs_` | We roll the key and email the project admins and owners. |
+| Feature flags secure API key (legacy) | `phs_` | We roll the key like a project secret API key and email the project admins and owners. |
+| OAuth access token | `pha_` | We revoke the token and its refresh token, and email the user. |
+| OAuth refresh token | `phr_` | We revoke the token and its access token, and email the user. |
+
+Your **project token** (starts with `phc_`) is not a secret. It's safe for it to be public, so you don't need to revoke it. See [is it ok for my API key to be exposed and public?](/docs/privacy#is-it-ok-for-my-api-key-to-be-exposed-and-public)
+
+## GitHub secret scanning
+
+PostHog partners with GitHub to automatically detect exposed API keys in public repositories. When GitHub finds a leaked PostHog key, it sends the key to us, and we revoke it the same way as the API above. You don't need to do anything.
+
+## After a key is revoked
+
+If you own the key, make a new one and replace the old key in your code and secrets store:
+
+- [Personal API keys](/docs/api/personal-api-keys)
+- [Project secret API keys](/docs/api/project-secret-api-keys)
+- [OAuth integration](/docs/api/oauth)
+
+To prevent leaks, never commit API keys to version control, keep them in environment variables or a secrets manager, and give each key only the [scopes](/docs/api/scopes) it needs.

@@ -94,4 +94,4 @@ And this comes in a few flavors. At a previous company I started as an engineer,
 
 Oh also, if you sell more, they pay you more.
 
-If you like the sound of any of this, you should consider applying to one of our Technical Customer Success roles. We’re hiring in [Europe](/careers/technical-customer-success-manager-emea) and [North America](/careers/technical-customer-success-manager-americas).
+If you like the sound of any of this, you should consider applying to one of our Technical Customer Success roles. We’re hiring in [Europe](/careers) and [North America](/careers).

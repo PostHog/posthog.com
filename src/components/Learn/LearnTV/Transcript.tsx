@@ -11,6 +11,8 @@ interface TranscriptProps {
     playFrom: (seconds: number) => void
     /** The .vtt file, for the download link. */
     captionsUrl: string
+    /** Called when the reader clicks the download link. */
+    onCaptionsDownload?: () => void
     /** The captions could not load. */
     failed?: boolean
     /** Sets the height of the scrolling list. */
@@ -26,6 +28,7 @@ export default function Transcript({
     activeIds,
     playFrom,
     captionsUrl,
+    onCaptionsDownload,
     failed = false,
     listClassName = 'max-h-56',
 }: TranscriptProps): JSX.Element {
@@ -50,7 +53,12 @@ export default function Transcript({
                 <h2 id={headingId} className="m-0 text-[13px] font-bold text-primary">
                     Transcript
                 </h2>
-                <a href={captionsUrl} download className="text-xs text-secondary hover:text-primary">
+                <a
+                    href={captionsUrl}
+                    download
+                    onClick={onCaptionsDownload}
+                    className="text-xs text-secondary hover:text-primary"
+                >
                     Download captions (.vtt)
                 </a>
             </div>

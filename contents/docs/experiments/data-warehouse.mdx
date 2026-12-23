@@ -192,25 +192,25 @@ This ensures Data Warehouse metrics follow the same [exposure logic](/docs/exper
 
 ## Example: Measuring revenue impact
 
-Here's a complete example of measuring how a pricing page redesign affects subscription revenue:
+Here's a complete example of measuring how a pricing page redesign affects invoiced revenue from Stripe:
 
 ### Setup
 
-**Data Warehouse table:** `stripe_subscriptions`
-- Columns: `subscription_id`, `customer_id`, `created_at`, `plan_amount`
+**Data Warehouse table:** `stripe.invoice`
+- Columns: `id`, `customer_id`, `created_at`, `amount_paid`
 
 **PostHog events:** Include `properties.$user_id` matching Stripe's `customer_id`
 
 ### Metric configuration
 
 1. Create a new mean metric
-2. Select **Data Warehouse tables** → `stripe_subscriptions`
+2. Select **Data Warehouse tables** → `stripe.invoice`
 3. Configure join keys:
    - **Timestamp field:** `created_at`
    - **Data Warehouse join key:** `customer_id`
    - **Events join key:** `properties.$user_id`
-4. Set math to **Sum** and math property to `plan_amount`
+4. Set math to **Sum** and math property to `amount_paid`
 
 ### Result
 
-PostHog measures total subscription revenue per variant, attributing each Stripe subscription to the variant you saw when you visited your pricing page.
+PostHog measures total invoiced revenue per variant, attributing each Stripe invoice to the variant the customer saw when they visited your pricing page. Stripe stores amounts in the smallest currency unit, so `amount_paid` is in cents for USD.

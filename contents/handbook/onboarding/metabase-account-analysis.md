@@ -4,17 +4,17 @@ sidebar: Handbook
 showTitle: true
 ---
 
+To check an account's usage, open **Usage dashboard** in the account properties in Customer Analytics. That link works for US and EU accounts and opens **Customer usage breakdown** with the right organization and projects selected. You can pin it in the left sidebar. Don't click **Save filters**, because that saves this customer's IDs for everyone. For US accounts, the **Scaled CS: product usage** tab on the account also shows usage.
+
+The screenshots below show Metabase. You can also use the [checklist](#what-to-pay-attention-to) with the PostHog dashboard, which includes member activity and billing limit changes.
+
 ### Summary
 
 Metabase dashboards mirror a customer’s PostHog usage so we can diagnose billing, implementation quality, and quick-win optimizations. For audio and video learners:
 
 - <PrivateLink url="https://app.buildbetter.app/call/314774">Metabase overview recording</PrivateLink>
 
-While checking the account in Vitally, you can access a dedicated Metabase dashboard for this account directly from the sidebar:
-
-![Vitally Dashboard Usage Link](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/1_Usage_Dashboard_Link_in_Vitally_646e7b1b21.png)
-
-(Note that you may need to configure your properties first to see that by clicking on the "+" button next to properties)
+On an account in Customer Analytics, the **Metabase url** property opens the Metabase dashboard for that organization, in the right region and filtered to its projects.
 
 There are two Metabase instances, US and EU, that correspond with the PostHog instance that the customer is on. There might be some visual differences, but accessible data should be roughly the same:
 
@@ -36,9 +36,7 @@ Refunds are also visible with a red bar:
 
 ![Refunds as they would appear in Metabase](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/5_Refunded_amount_as_shown_in_metabase_0ae83dc8c8.png)
 
-The forecast corresponds with the forecasted MRR that you can see in Vitally’s sidebar, while if you’re interested in how much has been incurred so far, it’s something you can check directly in Stripe’s invoice:
-
-![Vitally forecasted MRR and Stripe links](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/4_Vitally_Forecasted_MRR_and_Stripe_Link_9e95af927c.png)
+The **Forecasted MRR** property on the account in Customer Analytics shows this month's forecast. To see how much has been incurred so far, open the customer in Stripe from the **Stripe url** property and check the current invoice.
 
 
 #### 2. Forecasted bill breakdown by product (all projects)
@@ -52,42 +50,42 @@ Check the highest % to see if we can share some recommendations on how to reduce
 #### 3. Billing limits
 The default limit for the data warehouse is $500, and $150 for PostHog AI, so that’s something you may see quite often. Seeing other billing limits added might be an indication that someone could benefit from a more long-term solution and a cost-cutting strategy, as once the limit is hit, the data is not ingested anymore and is lost forever. Billing limits are just a temporary patch, but not a solid solution.
 
-![Metabse billing limits](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/7_Metabase_billing_limits_6755b78beb.png)
+![Metabase billing limits](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/7_Metabase_billing_limits_6755b78beb.png)
 
 #### 4. Projects for the organization
 This is where you can see whether any Session Replay controls have been implemented (minimum duration, sampling, feature flags). Any URL/event triggers won't be visible here.
 
-If controls are missing but usage is high, recommend applying them before scaling replay usage. Most users should at least have minimum session duration enabled as most < 2 second recordings are not valuable but still racks up usage and billing.
+If controls are missing but usage is high, recommend applying them before scaling replay usage. Most users should at least have minimum session duration enabled as most < 2 second recordings are not valuable but still rack up usage and billing.
 
-![Metabse session replay controls](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/7_Metabse_session_replay_controls_485e85aec1.png)
+![Metabase session replay controls](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/7_Metabse_session_replay_controls_485e85aec1.png)
 
 Session replay controls must be added for each project separately.
 
 #### 5. Org membership permission level
 
-We use `all_admins_owners` to send our outreach emails on the <SmallTeam slug="scaled-customer-success">onboarding team</SmallTeam>. You can copy all of them for your first email, and if the list gets too long, you can compare it with the list of active users in Vitally to see who might see your email. After a while, if you haven’t heard back, next time you can experiment with emailing recently active users from Vitally as well.
+We use `all_admins_owners` to send our outreach emails on the <SmallTeam slug="scaled-customer-success">Scaled Customer Success team</SmallTeam>. You can copy all of them for your first email. If the list gets too long, compare it with the **Admins by activity** property on the account in Customer Analytics. It lists the admins and owners, most active in the last 30 days first, so you can see who is likely to read your email. If you haven't heard back after a while, try recently active users too. The **Power users by activity** property lists the account's five most active users over the last 30 days.
 
 ![Metabase admin owner member emails](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/9_Metabase_admin_and_owner_emails_a97b599cef.png)
 
 #### 6. Key event volume (all projects)
 The heart of our analysis. You can see the % of the most used event types. You can see whether they’re using Autocapture, custom events, or when they have an unusual spike in $pageleave events. If you see a high ratio of autocapture events, but 0 Actions in the “Actions (by type)” graph, you can assume that they may not take enough value from it.
 
-![Metabse key event volume for all projects](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/10_Metabase_key_event_volume_63a8d915dc.png)
+![Metabase key event volume for all projects](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/10_Metabase_key_event_volume_63a8d915dc.png)
 
 
 #### 7. Total event counts (all projects)
 
 A supplementary chart to the “Key event volume”. Both should be reviewed together. The area chart shows the most used events, and potential unexpected spikes. Events marked by the $ sign are the default PostHog events.
 
-![Metabse total event counts for all projects](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/11_Metabsae_total_event_counts_7af33bf810.png)
+![Metabase total event counts for all projects](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/11_Metabsae_total_event_counts_7af33bf810.png)
 
-This graph corresponds with “<PrivateLink url="https://us.posthog.com/project/2/insights/SQwq1F4U?dashboard=366120&variables_override=%7B%7D">Billable usage insight</PrivateLink>” insight within the “My PostHog billable usage” [dashboard template](https://posthog.com/templates/posthog-billable-usage). It’s a good idea to show it to users, so that they can keep an eye on their usage and decide if everything they see there is needed for their tracking.
+This graph corresponds with “<PrivateLink url="https://us.posthog.com/project/2/insights/SQwq1F4U?dashboard=366120&variables_override=%7B%7D">Billable usage insight</PrivateLink>” within the “My PostHog billable usage” [dashboard template](https://posthog.com/templates/posthog-billable-usage). It’s a good idea to show it to users, so that they can keep an eye on their usage and decide if everything they see there is needed for their tracking.
 
 #### 8. Event ratios per person or session (implementation error check)
 
 If you see an unnatural spike in $set or $identify events in the two previous charts, here you can see whether their implementation is correct. Usually, 1-3 calls per session are alright, and things may get tricky if it’s more than 4. If they are using group analytics, pay attention to the `groupidentify` calls per session as well. Feature flag calls per session can also help indicate further troubleshooting may be needed if it's too high:
 
-![Metabse event ratio checks for implementation errors](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/12_Metabse_event_ratios_a16d6db9cf.png)
+![Metabase event ratio checks for implementation errors](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/12_Metabse_event_ratios_a16d6db9cf.png)
 
 
 #### 9. Hog Destinations
@@ -99,11 +97,9 @@ You should also check whether they are using batch exports or [data warehouse](h
 
 ### Billing Deep Dive dashboard
 
-The link is already available in our Daily view in Vitally, but make sure you also have it handy in the Account’s sidebar as well. Go to Properties > PostgreSQL> Billing Deep Dive Dash, and click on a pin icon:
+Open it from the **Billing deep dive (onboarding)** property on the account in Customer Analytics. The link is already filtered to that organization and always opens in the US Metabase instance, for EU organizations too. Not every account has this property.
 
-![Metabase billing deep dive dashboard from within vitally](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/14_Metabase_billing_deep_dive_0bb5dce08d.png)
-
-This dashboard is extremely helpful to dive deeper into the usage of Feature Flags and Session Replay, which is not that clear and easily accessible in the default Metabase dashboard. It gives you more insight into mobile vs. standard web reply, or decide vs. local evaluation requests for feature flags.
+This dashboard is extremely helpful to dive deeper into the usage of Feature Flags and Session Replay, which is not that clear and easily accessible in the default Metabase dashboard. It gives you more insight into mobile vs. standard web replay, or decide vs. local evaluation requests for feature flags.
 
 It’s really handy when you want to investigate a spike in usage (e.g., due to an error in the implementation) and for how long it lasted. Some users struggling with their config may ask you about it specifically.
 
@@ -120,7 +116,7 @@ The breakdown by “product x team_id” helps understand the usage per project 
 ### Operational billing actions
 
 #### Re-authenticate the billing admin
-Go to <PrivateLink url="https://billing.posthog.com/">billing.posthog.com</PrivateLink> with your PostHog Gmail, then <PrivateLink url="https://billing.posthog.com/admin/">billing.posthog.com/admin</PrivateLink> should load again after login.
+Connect to Tailscale and go to <PrivateLink url="https://billing.posthog.com/admin/">billing.posthog.com/admin</PrivateLink>. It redirects to the billing admin on our tailnet, which sends you to the Google login if your session has expired. Sign in with your PostHog Gmail.
 
 #### Adding credits
 Watch this video: <PrivateLink url="https://www.loom.com/share/d60dcd23c0e547ed972efe95554bc565">How to add credits (Loom)</PrivateLink>
@@ -136,7 +132,7 @@ After adding the credits, return to Stripe to ensure the changes were applied co
 
 
 #### Rectifying a failed invoice
-Watch this video <PrivateLink url="https://www.loom.com/share/9b79a7d8af5c4ef8b9dc6868a8d61837?sid=02debdf4-bdf3-4eb6-b3ef-f92fd1a6c707">Issuing a credit note (Loom)</PrivateLink>
+Watch this video: <PrivateLink url="https://www.loom.com/share/9b79a7d8af5c4ef8b9dc6868a8d61837?sid=02debdf4-bdf3-4eb6-b3ef-f92fd1a6c707">Issuing a credit note (Loom)</PrivateLink>
 
 Sometimes, you may notice that a customer has deliberately not paid their invoice due to an unexpected spike in product usage or because the bill exceeded their planned budget. In some cases, they haven’t reached out to us for help before the bill was renewed.
 

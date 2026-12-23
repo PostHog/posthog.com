@@ -40,11 +40,14 @@ import WizardSection from './_snippets/wizard-section.mdx'
           releaseName: 'my-application', // (optional) Release name
           releaseVersion: '1.0.0', // (optional) Release version
           deleteAfterUpload: true, // (optional) Delete sourcemaps after upload, defaults to true
+          failOnError: true, // (optional) Fail the build when sourcemap upload fails, defaults to true
         },
       }),
     ],
   })
   ```
+
+  If the source map upload fails, the plugin fails the build. When `deleteAfterUpload` is enabled, the plugin first deletes the source maps so they don't ship. To log the error and continue the build instead, set `sourcemaps.failOnError` to `false`. Watch builds always log the error and keep running.
 
   Set the following environment variables:
 

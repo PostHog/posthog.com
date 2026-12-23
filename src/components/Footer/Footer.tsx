@@ -171,7 +171,7 @@ const linklist: IProps[] = [
             },
             {
                 title: 'Pocket guides',
-                url: '/pocket-guides',
+                url: '/learn/pocket-guides',
             },
             {
                 title: 'Integrations',
@@ -241,7 +241,7 @@ const linklist: IProps[] = [
             },
             {
                 title: 'Team structure',
-                url: '/handbook/team-structure',
+                url: '/handbook/company/small-teams',
             },
             {
                 title: 'Engineering',

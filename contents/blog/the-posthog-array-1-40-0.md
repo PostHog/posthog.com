@@ -25,7 +25,7 @@ Want to know more about what we're up to? [Subscribe to our new newsletter](http
 
 - New: [Redesigned calendar and date components](#new-redesigned-calendar-and-date-components)
 - New: [Overhauled annotations](#new-overhauled-annotations)
-- New: [Revamped persons modals](#new-revamped-persons-modal)
+- New: [Revamped persons modals](#new-revamped-persons-modals)
 - New: [Recordings domain settings](#new-recordings-domain-settings)
 - Improved: [Retention insight update](#improved-retention-insight-update)
 
@@ -39,7 +39,7 @@ The 1.40.0 update is all about visual polish, and we're starting with new cal
 
 ![annotation](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/array/1-40-0-annotation-modal.png)
 
-We've overhauled [annotations](/manual/annotations) with a new look and interface. This change resolves several layout and interaction issues that had previously been impacting annotations. We've also touched up the annotations page to highlight important information better!
+We've overhauled [annotations](/docs/data/annotations) with a new look and interface. This change resolves several layout and interaction issues that had previously been impacting annotations. We've also touched up the annotations page to highlight important information better!
 
 ### New: Revamped persons modals
 
@@ -85,10 +85,10 @@ Do you want to get involved in making PostHog better? Check out our [contributin
 ## Open roles at PostHog
 Want to join us in helping make more products successful? We're currently hiring for remote candidates in any of the following roles:
 
-- [Product Designer](https://posthog.com/careers/product-designer)
-- [Senior Data Engineer](https://posthog.com/careers/senior-data-engineer)
-- [Site Reliability Engineer - Kubernetes](https://posthog.com/careers/site-reliability-engineer-kubernetes)
-- [Full Stack Engineer](https://posthog.com/careers/full-stack-engineer)
+- [Product Designer](/careers)
+- [Senior Data Engineer](/careers)
+- [Site Reliability Engineer (US - Pacific/Mountain time)](/careers/site-reliability-engineer-(us-pacificmountain-time))
+- [Full Stack Engineer](/careers)
 
 Curious about what it's like to work at PostHog? Check out our [careers page](https://posthog.com/careers) for more info about our all-remote team and transparent culture. Don’t see a specific role listed? That doesn't mean we won't have a spot for you. [Send us a speculative application!](mailto:careers@posthog.com)
 

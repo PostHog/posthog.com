@@ -2,28 +2,34 @@ import path from 'path'
 import fs from 'fs'
 import { availableParallelism } from 'node:os'
 import { Worker } from 'node:worker_threads'
-import { SdkReferenceData } from '../src/templates/sdk/SdkReference'
-import {
-    getLanguageFromSdkId,
-    hasConcreteVersion,
-    isLatestVersion,
-    typeHasPage,
-} from '../src/components/SdkReferences/utils'
 import { getChangelogDocsPath, stripPostHogOrigin } from '../src/components/Changelog/docsLinks'
 import { buildMcpBrief, BriefToolCategory } from '../src/components/MCPPage/agentBrief'
+import { buildSlackBrief } from '../src/components/SlackApp/agentBrief'
+import { buildCliBrief } from '../src/components/CLIPage/agentBrief'
+import { INSTALL_OPTIONS } from '../src/components/CLIPage/install'
+
+// The install script, as /cli and the install pages show it.
+const INSTALL_SCRIPT = INSTALL_OPTIONS[0].code
 import { buildScaleBrief } from '../src/components/Scale/brief'
 import { calculatePrice, withCompanionAddons } from '../src/components/Pricing/PricingCalculator/calculatorLogic'
+import { freeAllowance, pluralUnit, tierRows } from '../src/components/Pricing/PricingCalculator/tierRows'
 
 // Prepended to every generated .md file so LLM crawlers landing on a single page
 // still see the pointer to the full index. Pairs with <link rel="llms.txt"> in seo.tsx.
-const AGENT_SIGNPOST =
-    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt\n\n"
+const AGENT_SIGNPOST_LINES = [
+    "> AI agents: this is one page from PostHog's docs. Full index of Markdown docs for LLMs: https://posthog.com/llms.txt",
+    "> If this page is wrong or out of date, report it with the `agent-feedback` tool in the PostHog MCP server: set `feedback_type` to `docs` and `page_url` to this page's URL.",
+    `> To add PostHog to an app, run \`${INSTALL_SCRIPT}\`, then \`hog setup\` in the project's folder. About hog, the PostHog CLI: https://posthog.com/cli.md`,
+]
+// Docs pages also point to the skills in hog: step-by-step guides for the tasks the docs describe.
+const HOG_SKILLS_LINE =
+    '> PostHog skills, step-by-step guides for agents, are in hog too: run `hog skills search <keywords>`, then `hog skills read <skill>`.'
+const AGENT_SIGNPOST = `${AGENT_SIGNPOST_LINES.join('\n')}\n\n`
+const DOCS_AGENT_SIGNPOST = `${[...AGENT_SIGNPOST_LINES, HOG_SKILLS_LINE].join('\n')}\n\n`
 
-const withAgentSignpost = (markdown: string): string => `${AGENT_SIGNPOST}${markdown}`
+const withAgentSignpost = (markdown: string): string => AGENT_SIGNPOST + markdown
 
-export const generateRawMarkdownPages = async (
-    docsNodes: Array<{ fields: { slug: string }; frontmatter: { title: string } }>
-) => {
+export const generateRawMarkdownPages = async (pageSlugs: string[]) => {
     const publicPath = path.resolve(__dirname, '../public')
 
     const excludeTerms = [
@@ -42,45 +48,36 @@ export const generateRawMarkdownPages = async (
         '/example-components',
     ]
 
-    const filteredNodes = docsNodes.filter((node) => {
-        return !excludeTerms.some((term) => node.fields.slug.includes(term))
-    })
+    const filteredSlugs = pageSlugs.filter((slug) => !excludeTerms.some((term) => slug.includes(term)))
+    const uniqueSlugs = Array.from(new Set(filteredSlugs))
+    const batchSize = 4
+    const batchCount = Math.ceil(uniqueSlugs.length / batchSize)
+    const batches = Array.from({ length: batchCount }, (): string[] => [])
+    uniqueSlugs.forEach((slug, index) => batches[index % batchCount].push(slug))
 
-    const processedPages: Array<{ slug: string; title: string }> = []
-    const batchSize = Math.max(1, Math.ceil(filteredNodes.length / Math.min(30, availableParallelism())))
-    const batches = Array.from(
-        { length: Math.ceil(filteredNodes.length / batchSize) },
-        (_, index) =>
-            new Promise<Array<{ slug: string; title: string; markdown: string }>>((resolve, reject) => {
+    const titles: Record<string, string> = {}
+    const workerCount = Math.min(16, availableParallelism(), batchCount)
+    let nextBatch = workerCount
+    const conversions = batches.slice(0, workerCount).map(
+        (slugs) =>
+            new Promise<void>((resolve, reject) => {
                 const worker = new Worker(path.resolve('gatsby/markdownWorker.ts'), {
-                    workerData: { nodes: filteredNodes.slice(index * batchSize, (index + 1) * batchSize), publicPath },
+                    workerData: { slugs, publicPath, signpost: AGENT_SIGNPOST, docsSignpost: DOCS_AGENT_SIGNPOST },
                 })
-                worker.once('message', resolve)
+                worker.on('message', (pages: Array<[string, string]>) => {
+                    for (const [slug, title] of pages) titles[slug] = title
+                    worker.postMessage(batches[nextBatch++] ?? null)
+                })
                 worker.once('error', reject)
+                worker.once('exit', (code) => {
+                    if (code === 0) resolve()
+                    else reject(new Error(`Markdown worker exited with code ${code}`))
+                })
             })
     )
 
-    for (const { slug, title, markdown } of (await Promise.all(batches)).flat()) {
-        try {
-            const outputPath = path.join(publicPath, `${slug}.md`)
-            const dirPath = path.dirname(outputPath)
-
-            if (!fs.existsSync(dirPath)) {
-                fs.mkdirSync(dirPath, { recursive: true })
-            }
-
-            fs.writeFileSync(outputPath, withAgentSignpost(markdown), 'utf8')
-            console.log(`Generated: ${slug}.md`)
-            processedPages.push({ slug, title })
-        } catch (error) {
-            continue
-        }
-    }
-
-    return processedPages.map((page) => ({
-        fields: { slug: page.slug },
-        frontmatter: { title: page.title },
-    }))
+    await Promise.all(conversions)
+    return uniqueSlugs.map((slug) => ({ slug, title: titles[slug], url: `https://posthog.com${slug}.md` }))
 }
 
 // Publish the OpenAPI document itself, alongside the per-operation markdown below.
@@ -99,19 +96,15 @@ export const generateApiSpecMarkdown = (spec: any) => {
     console.log('Generating API endpoint markdown files...')
 
     const apiSpecDir = path.join(process.cwd(), 'public', 'docs', 'open-api-spec')
-    if (!fs.existsSync(apiSpecDir)) {
-        fs.mkdirSync(apiSpecDir, { recursive: true })
-    }
-
-    let totalEndpoints = 0
+    fs.mkdirSync(apiSpecDir, { recursive: true })
+    const methods = new Set(['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'])
+    const written = new Set<string>()
 
     // Iterate through all paths in the OpenAPI spec
     Object.entries(spec.paths || {}).forEach(([pathName, pathData]: [string, any]) => {
         // Iterate through all HTTP methods for this path
         Object.entries(pathData).forEach(([method, operation]: [string, any]) => {
-            if (typeof operation === 'object' && operation.operationId) {
-                totalEndpoints++
-
+            if (methods.has(method) && operation?.operationId) {
                 // Create a safe filename from the operation ID
                 const filename = `${operation.operationId}.md`
                 const filePath = path.join(apiSpecDir, filename)
@@ -132,24 +125,10 @@ export const generateApiSpecMarkdown = (spec: any) => {
                 }
                 findRefs(operation)
 
-                // Recursively find nested component references
-                const findNestedRefs = (schemaName: string, visited = new Set<string>()) => {
-                    if (visited.has(schemaName) || !spec.components?.schemas?.[schemaName]) {
-                        return
-                    }
-                    visited.add(schemaName)
-
-                    const schema = spec.components.schemas[schemaName]
-                    findRefs(schema)
-
-                    // Find any new references that were added and recursively process them
-                    const newRefs = Array.from(referencedComponents).filter((ref) => !visited.has(ref))
-                    newRefs.forEach((ref) => findNestedRefs(ref, visited))
-                }
-
-                // Process all initially found references to find their nested references
-                const initialRefs = Array.from(referencedComponents)
-                initialRefs.forEach((ref) => findNestedRefs(ref))
+                referencedComponents.forEach((name) => {
+                    const schema = spec.components?.schemas?.[name]
+                    if (schema) findRefs(schema)
+                })
 
                 // Build components object with only referenced schemas
                 const components: any = {}
@@ -191,198 +170,24 @@ ${jsonContent}
 
                 // Write the file
                 fs.writeFileSync(filePath, withAgentSignpost(markdownContent), 'utf8')
-                console.log(`Generated: open-api-spec/${filename}`)
+                written.add(filename)
             }
         })
     })
 
-    console.log(`✅ Generated ${totalEndpoints} API endpoint markdown files in /docs/open-api-spec/`)
-}
-
-const renderTypeAsText = (type: string): string => {
-    return type
-}
-
-const renderParameters = (params: any[], title = 'Parameters'): string => {
-    if (!params || params.length === 0) return ''
-
-    const paramLines = params.map((param) => {
-        const name = param.isOptional ? `${param.name}?` : param.name
-        const type = renderTypeAsText(param.type)
-        let paramLine = `- **\`${name}\`** (\`${type}\`)`
-
-        if (param.description) {
-            paramLine += ` - ${param.description}`
-        }
-        return paramLine
+    const staleFiles = new Set(fs.readdirSync(apiSpecDir).filter((file) => file.endsWith('.md')))
+    const renamedFiles = new Map<string, string>()
+    written.forEach((file) => {
+        if (!staleFiles.delete(file)) renamedFiles.set(file.toLowerCase(), file)
+    })
+    staleFiles.forEach((file) => {
+        const oldPath = path.join(apiSpecDir, file)
+        const newName = renamedFiles.get(file.toLowerCase())
+        if (newName) fs.renameSync(oldPath, path.join(apiSpecDir, newName))
+        else fs.unlinkSync(oldPath)
     })
 
-    return `### ${title}\n\n${paramLines.join('\n')}`
-}
-
-const renderReturnType = (returnType: any): string => {
-    if (!returnType) return ''
-
-    const typeString = returnType.name
-    const isUnionOrIntersection = typeString.includes('|') || typeString.includes('&')
-
-    if (isUnionOrIntersection) {
-        const separator = typeString.includes('|') ? '|' : '&'
-        const types = typeString.split(separator).map((t: string) => t.trim())
-        const label = separator === '|' ? 'Union of' : 'Intersection of'
-
-        const typeLines = types.map((type) => `- \`${renderTypeAsText(type)}\``)
-        return `### Returns\n\n**${label}:**\n${typeLines.join('\n')}`
-    } else {
-        return `### Returns\n\n- \`${renderTypeAsText(typeString)}\``
-    }
-}
-
-const renderExamples = (examples: any[], language: string, title = 'Examples'): string => {
-    if (!examples || examples.length === 0) return ''
-
-    if (examples.length === 1) {
-        return `### ${title}\n\n\`\`\`${language}\n${examples[0].code.trim()}\n\`\`\``
-    } else {
-        const exampleBlocks = examples.map(
-            (example) => `#### ${example.name}\n\n\`\`\`${language}\n${example.code.trim()}\n\`\`\``
-        )
-        return `### ${title}\n\n${exampleBlocks.join('\n\n')}`
-    }
-}
-
-export const generateSdkReferencesMarkdown = (sdkReferences: SdkReferenceData) => {
-    const sdkSpecDir = path.join(process.cwd(), 'public', 'docs', 'references')
-    if (!fs.existsSync(sdkSpecDir)) {
-        fs.mkdirSync(sdkSpecDir, { recursive: true })
-    }
-
-    const sdkLanguage = getLanguageFromSdkId(sdkReferences.info.id)
-
-    // Follow the same path logic as createPages.ts
-    let fileName: string
-    if (isLatestVersion(sdkReferences.version)) {
-        fileName = `${sdkReferences.referenceId}.md`
-    } else {
-        fileName = `${sdkReferences.id}.md`
-    }
-
-    const filePath = path.join(sdkSpecDir, fileName)
-
-    const markdownNodes: string[] = []
-
-    markdownNodes.push(`# ${sdkReferences.info.title}`)
-    if (hasConcreteVersion(sdkReferences.info.version)) {
-        markdownNodes.push(`**SDK Version:** ${sdkReferences.info.version}`)
-    }
-    markdownNodes.push(sdkReferences.info.description)
-
-    if (sdkReferences.categories && sdkReferences.categories.length > 0) {
-        markdownNodes.push('## Categories')
-        markdownNodes.push(sdkReferences.categories.map((cat) => `- ${cat}`).join('\n'))
-    }
-
-    sdkReferences.classes.forEach((classData) => {
-        markdownNodes.push(`## ${classData.title}`)
-
-        if (classData.description) {
-            markdownNodes.push(classData.description)
-        }
-
-        const functionsByCategory = new Map<string, any[]>()
-
-        classData.functions.forEach((func) => {
-            const category = func.category || 'Other methods'
-            if (!functionsByCategory.has(category)) {
-                functionsByCategory.set(category, [])
-            }
-            functionsByCategory.get(category)!.push(func)
-        })
-
-        functionsByCategory.forEach((functions, category) => {
-            if (category !== 'Other methods') {
-                markdownNodes.push(`### ${category} methods`)
-            } else {
-                markdownNodes.push(`### Other methods`)
-            }
-
-            functions.forEach((func) => {
-                markdownNodes.push(`#### ${func.title}()`)
-
-                if (func.releaseTag) {
-                    markdownNodes.push(`**Release Tag:** ${func.releaseTag}`)
-                }
-
-                if (func.description) {
-                    markdownNodes.push(func.description)
-                }
-
-                if (func.details) {
-                    markdownNodes.push(`**Notes:**`)
-                    markdownNodes.push(func.details)
-                }
-
-                const paramsMarkdown = renderParameters(func.params)
-                if (paramsMarkdown) {
-                    markdownNodes.push(paramsMarkdown)
-                }
-
-                const returnMarkdown = renderReturnType(func.returnType)
-                if (returnMarkdown) {
-                    markdownNodes.push(returnMarkdown)
-                }
-
-                const examplesMarkdown = renderExamples(func.examples, sdkLanguage)
-                if (examplesMarkdown) {
-                    markdownNodes.push(examplesMarkdown)
-                }
-
-                markdownNodes.push('---')
-            })
-        })
-    })
-
-    const markdownContent = markdownNodes.join('\n\n')
-
-    fs.writeFileSync(filePath, withAgentSignpost(markdownContent), 'utf8')
-}
-
-/** Writes the `.md` sibling of each SDK type page, mirroring the paths built by createPages.ts. */
-export const generateSdkTypeMarkdown = (sdkReferences: SdkReferenceData) => {
-    if (!isLatestVersion(sdkReferences.version)) {
-        return
-    }
-
-    const typesDir = path.join(process.cwd(), 'public', 'docs', 'references', sdkReferences.referenceId, 'types')
-    fs.mkdirSync(typesDir, { recursive: true })
-
-    const sdkLanguage = getLanguageFromSdkId(sdkReferences.referenceId)
-
-    sdkReferences.types?.forEach((type) => {
-        if (!typeHasPage(type)) {
-            return
-        }
-
-        const markdownNodes: string[] = [`# ${type.name}`, `**SDK:** ${sdkReferences.info.title}`]
-
-        if (type.description) {
-            markdownNodes.push(type.description)
-        }
-
-        const propertiesMarkdown = renderParameters(type.properties, 'Properties')
-        if (propertiesMarkdown) {
-            markdownNodes.push(propertiesMarkdown)
-        }
-
-        const exampleMarkdown = type.example
-            ? renderExamples([{ code: type.example }], sdkLanguage, 'Example values')
-            : ''
-        if (exampleMarkdown) {
-            markdownNodes.push(exampleMarkdown)
-        }
-
-        fs.writeFileSync(path.join(typesDir, `${type.id}.md`), markdownNodes.join('\n\n'), 'utf8')
-    })
+    console.log(`✅ Generated ${written.size} API endpoint markdown files in /docs/open-api-spec/`)
 }
 
 // Function to generate llms.txt file according to spec
@@ -402,7 +207,7 @@ const PLATFORM_ITEMS: PlatformItem[] = [
     },
     {
         name: 'PostHog Slack app',
-        slug: 'slack-app',
+        link: 'https://posthog.com/slack',
         layer: 'product',
         oneLiner:
             'Tag @PostHog in any Slack thread to ship a fix, answer a data question, or edit content – without leaving the conversation.',
@@ -581,7 +386,11 @@ const MD_ONLY_PAGES: MdOnlyPage[] = [
 
 const pageLinkFor = (item: PlatformItem): string => item.link || `https://posthog.com/${item.slug}`
 const mdLinkFor = (item: PlatformItem): string =>
-    item.slug ? `https://posthog.com/${item.slug}.md` : item.link || 'https://posthog.com'
+    item.slug
+        ? `https://posthog.com/${item.slug}.md`
+        : item.link?.startsWith('https://posthog.com/')
+        ? `${item.link}.md`
+        : item.link || 'https://posthog.com'
 
 // Generate /platform.md — a machine-readable four-layer overview for LLMs/agents.
 export const generatePlatformMd = () => {
@@ -620,7 +429,7 @@ ${CONTEXT_WAREHOUSE_BLURB}
 ---
 
 Self-driving in depth — signals, Inbox, scouts, and the PR loop: https://posthog.com/docs/self-driving.md
-Pricing: every tool has a generous free tier, then usage-based pricing. Exact numbers: https://posthog.com/pricing.md
+Pricing: 97% of companies use PostHog for free. Every tool has a generous free tier, then usage-based pricing. Exact numbers: https://posthog.com/pricing.md
 All docs are available as Markdown (append \`.md\` to any docs URL). Full index: https://posthog.com/llms.txt
 `
 
@@ -630,11 +439,11 @@ All docs are available as Markdown (append \`.md\` to any docs URL). Full index:
 
 // Generate a clean .md for each product/tool page (built from the curated taxonomy, not HTML-scraped,
 // since the slide-based pages don't convert to useful markdown).
-export const generateProductPagesMarkdown = () => {
+export const generateProductPagesMarkdown = (billingProducts: any[] = []) => {
     const publicPath = path.resolve(__dirname, '../public')
 
     const pages = [
-        // Web points at an existing page, no bespoke .md. MCP has its own: generateMcpMd
+        // Items without a slug link out. MCP and Slack have their own generators.
         ...PLATFORM_ITEMS.filter((item) => item.slug).map((item) => ({
             name: item.name,
             slug: item.slug as string,
@@ -652,7 +461,10 @@ ${page.oneLiner}
 
 ${page.name} is ${page.descriptor}.
 
-PostHog is the platform for self-driving products: it pairs the full context of your data (events, errors, logs, replays, and more) with agents that ship better products, faster.
+${productPageFreeTier(
+    page.slug,
+    billingProducts
+)}PostHog is the platform for self-driving products: it pairs the full context of your data (events, errors, logs, replays, and more) with agents that ship better products, faster.
 
 - Full page: ${page.pageLink}
 - All products and tools: https://posthog.com/platform.md
@@ -686,6 +498,20 @@ export const generateMcpMd = () => {
         'utf8'
     )
     console.log('Generated: mcp.md')
+}
+
+// /slack is a React page, so its brief is written by hand. See components/AgentBrief.
+export const generateSlackMd = () => {
+    const publicPath = path.resolve(__dirname, '../public')
+    fs.writeFileSync(path.join(publicPath, 'slack.md'), buildSlackBrief(new Date().toISOString().slice(0, 10)), 'utf8')
+    console.log('Generated: slack.md')
+}
+
+// /cli is a React page, so its brief is written by hand. See components/AgentBrief.
+export const generateCliMd = () => {
+    const publicPath = path.resolve(__dirname, '../public')
+    fs.writeFileSync(path.join(publicPath, 'cli.md'), buildCliBrief(new Date().toISOString().slice(0, 10)), 'utf8')
+    console.log('Generated: cli.md')
 }
 
 export const generateScaleMd = () => {
@@ -824,20 +650,20 @@ New features, improvements, and fixes shipped in PostHog. ${scope} Regenerated o
 // that reads either one learns what PostHog is before the page links.
 const LLMS_TXT_INTRO = `# PostHog
 
-> PostHog is your product's context layer. It ingests and stores your analytics, errors, session replays, logs, LLM traces, and business data in one place, so you and your agents can query that data and act on it. On top of the data sit tools for product analytics, web analytics, session replay, feature flags, experiments, error tracking, surveys, AI observability, a data warehouse, data pipelines, and workflows. With self-driving on, agents in PostHog watch the data, report problems, and open pull requests that fix them. The fastest way to integrate PostHog is with the setup wizard: \`npx @posthog/wizard@latest\`
+> PostHog is your product's context layer. It ingests and stores your analytics, errors, session replays, logs, LLM traces, and business data in one place, so you and your agents can query that data and act on it. On top of the data sit tools for product analytics, web analytics, session replay, feature flags, experiments, error tracking, surveys, AI observability, a data warehouse, data pipelines, and workflows. With self-driving on, agents in PostHog watch the data, report problems, and open pull requests that fix them. To set up PostHog in an app, see the install steps below.
 
 PostHog can be added to any web, mobile, or backend application. All docs pages are available as raw Markdown by appending \`.md\` to any URL.
+
+To add PostHog to an app, run \`${INSTALL_SCRIPT}\`, then \`hog setup\` in the project's folder. Agents also use hog, the PostHog CLI, to query and manage PostHog from a shell. See https://posthog.com/cli.md.
 `
 
 const LLMS_TXT_AGENT_INSTRUCTIONS = `## Instructions for AI Coding Assistants
 
 When helping a developer integrate or use PostHog, follow these guidelines:
 
-**Installation:** Use the PostHog wizard to install and configure PostHog automatically. It auto-detects the framework and sets everything up:
-\`\`\`
-npx @posthog/wizard@latest
-\`\`\`
-If the wizard doesn't support the framework, see the [SDKs and Libraries](https://posthog.com/docs/libraries.md) section for manual setup guides.
+**Installation:** Run \`${INSTALL_SCRIPT}\`, then \`hog setup\` in the project's folder.
+
+For manual setup guides, see the [SDKs and Libraries](https://posthog.com/docs/libraries.md) section.
 
 **Products to suggest when relevant:** All of these run on the same events and persons, grouped here as on posthog.com.
 
@@ -876,7 +702,9 @@ If the wizard doesn't support the framework, see the [SDKs and Libraries](https:
 
 **API:** Send events and evaluate flags on the public endpoints at \`https://us.i.posthog.com\` (US Cloud) or \`https://eu.i.posthog.com\` (EU Cloud), with the project token. Query and manage data on the private endpoints at \`https://us.posthog.com\` or \`https://eu.posthog.com\`, with a personal API key (not the project token). See the [API docs](https://posthog.com/docs/api.md).
 
-**MCP and AI tools:** PostHog has an official MCP server for AI coding assistants. Install with \`npx @posthog/wizard mcp add\`. There is also a Claude Code plugin: \`claude plugin install posthog\`. To decide if the MCP server fits a task, read the [MCP brief](https://posthog.com/mcp.md): what it does, its limits, safety controls, and the full tool list.
+**MCP and AI tools:** PostHog has an official MCP server for AI coding assistants. Install with \`npx hog mcp add\`. There is also a Claude Code plugin: \`claude plugin install posthog\`. To use PostHog from a shell or CI, use hog, the PostHog CLI. See the [CLI brief](https://posthog.com/cli.md). To decide if the MCP server fits a task, read the [MCP brief](https://posthog.com/mcp.md): what it does, its limits, safety controls, and the full tool list.
+
+**Wrong or outdated docs:** If a docs page is wrong, out of date, or missing a step, report it with the \`agent-feedback\` tool in the PostHog MCP server. Set \`feedback_type\` to \`docs\` and \`page_url\` to the page's URL, so the docs team can fix that page.
 
 **Docs in bulk:** Each docs section has one file with the full text of all its pages, linked from https://posthog.com/llms.txt. https://posthog.com/llms-full.txt links every docs page, including the REST API reference.
 `
@@ -1031,7 +859,8 @@ const writeSectionFullText = (
         const filePath = path.join(publicPath, `${page.slug}.md`)
         if (!fs.existsSync(filePath)) continue
         const markdown = fs.readFileSync(filePath, 'utf8')
-        const withoutSignpost = markdown.startsWith(AGENT_SIGNPOST) ? markdown.slice(AGENT_SIGNPOST.length) : markdown
+        const signpost = [DOCS_AGENT_SIGNPOST, AGENT_SIGNPOST].find((header) => markdown.startsWith(header))
+        const withoutSignpost = signpost ? markdown.slice(signpost.length) : markdown
         bodies.push(`---\n\nSource: ${page.url}\n\n${withoutSignpost.trim()}\n`)
     }
     if (bodies.length === 0) return undefined
@@ -1041,6 +870,8 @@ const writeSectionFullText = (
 > The full text of the ${
         bodies.length
     } pages in this section, one after another. Each page starts with its source URL. Index of all PostHog docs: https://posthog.com/llms.txt
+> To add PostHog to an app, run \`${INSTALL_SCRIPT}\`, then \`hog setup\` in the project's folder. About hog, the PostHog CLI: https://posthog.com/cli.md
+${HOG_SKILLS_LINE}
 
 ${bodies.join('\n')}`
 
@@ -1055,24 +886,15 @@ ${bodies.join('\n')}`
     }
 }
 
-export const generateLlmsTxt = (
-    pages,
-    comparePages: Array<{ fields: { slug: string }; frontmatter: { title: string } }> = []
-) => {
+export const generateLlmsTxt = (pages: LlmsTxtPage[], comparePages: LlmsTxtPage[], billingProducts: any[]) => {
+    const freeTier = freeTierMarkdown(billingProducts)
     console.log('Generating llms.txt file...')
 
-    const compareLlmsTxtPages = comparePages.map(({ fields: { slug }, frontmatter: { title } }) => ({
-        title,
-        slug,
-        url: `https://posthog.com${slug}.md`,
-    }))
-
     // Group pages by their first URL segment
-    const pagesBySection = {}
+    const pagesBySection: Record<string, LlmsTxtPage[]> = {}
 
-    for (const doc of pages) {
-        const { slug } = doc.fields
-        const { title } = doc.frontmatter
+    for (const page of pages) {
+        const { slug } = page
 
         // Filter out auto-generated API endpoint pages but allow specific API subdirectories
         const segments = slug.split('/').filter(Boolean)
@@ -1094,11 +916,7 @@ export const generateLlmsTxt = (
             pagesBySection[section] = []
         }
 
-        pagesBySection[section].push({
-            title,
-            slug,
-            url: !slug || slug === '/' ? 'https://posthog.com/llms.txt' : `https://posthog.com${slug}.md`,
-        })
+        pagesBySection[section].push(page)
     }
 
     // Add API spec files to docs-api-reference section
@@ -1125,7 +943,7 @@ export const generateLlmsTxt = (
         'docs-cdp': 'Customer Data Platform (CDP)',
         'docs-api': 'API',
         'docs-hogql': 'HogQL',
-        'docs-sql': 'SQL and ClickHouse',
+        'docs-sql': 'SQL',
         'docs-hog': 'Hog (Query Language)',
         'docs-model-context-protocol': 'Model Context Protocol (MCP)',
         'docs-ai-engineering': 'AI Engineering',
@@ -1192,7 +1010,7 @@ export const generateLlmsTxt = (
 
     // llms.txt: what PostHog is, then one line per docs section
     let llmsTxtContent = `${LLMS_TXT_INTRO}
-${LLMS_TXT_HOW_POSTHOG_WORKS}
+${freeTier}${LLMS_TXT_HOW_POSTHOG_WORKS}
 ${LLMS_TXT_AGENT_INSTRUCTIONS}
 ${llmsTxtProductsAndTools()}
 ${LLMS_TXT_SEARCH_DOCS}
@@ -1215,13 +1033,15 @@ Each line links the overview page of a docs section, and one file with the full 
         llmsTxtContent += `- ${line}\n`
     }
     llmsTxtContent += `
-${llmsTxtCompareSection(compareLlmsTxtPages, false)}
+${llmsTxtCompareSection(comparePages, false)}
 ## Agent resources
 
 - [Platform overview](https://posthog.com/platform.md): every PostHog product and tool, and how they fit together
 - [Pricing](https://posthog.com/pricing.md): plans, free tiers, and usage-based prices for every product
 - [FAQ](https://posthog.com/faq.md): short answers about PostHog, pricing and billing, privacy and compliance, self-hosting, and the company
 - [MCP brief](https://posthog.com/mcp.md): what the PostHog MCP server does, its limits, safety controls, and tools
+- [Slack app brief](https://posthog.com/slack.md): what the PostHog Slack app does, when it fits, setup, and pricing
+- [CLI brief](https://posthog.com/cli.md): how to install hog, the PostHog CLI, set up PostHog with \`hog setup\`, and use PostHog from a shell or CI
 - [Scale brief](https://posthog.com/scale.md): how much data PostHog Cloud handled in one recent day, and where to find live uptime
 - [OpenAPI spec](https://posthog.com/openapi.json): the PostHog REST API as one OpenAPI document
 
@@ -1238,7 +1058,7 @@ ${llmsTxtCompareSection(compareLlmsTxtPages, false)}
     let llmsFullTxtContent = `${LLMS_TXT_INTRO}
 > This file links every docs page. For a shorter index, see https://posthog.com/llms.txt
 
-${LLMS_TXT_HOW_POSTHOG_WORKS}
+${freeTier}${LLMS_TXT_HOW_POSTHOG_WORKS}
 ${LLMS_TXT_AGENT_INSTRUCTIONS}
 ${llmsTxtProductsAndTools()}
 ${LLMS_TXT_SEARCH_DOCS}`
@@ -1255,7 +1075,7 @@ ${LLMS_TXT_SEARCH_DOCS}`
         llmsFullTxtContent += '\n'
     }
 
-    const fullCompareSection = llmsTxtCompareSection(compareLlmsTxtPages, true)
+    const fullCompareSection = llmsTxtCompareSection(comparePages, true)
     llmsFullTxtContent += fullCompareSection ? `${fullCompareSection}\n` : ''
 
     // Add API Reference as Optional section (per llms.txt spec, can be skipped for shorter context)
@@ -1273,50 +1093,131 @@ ${LLMS_TXT_SEARCH_DOCS}`
     console.log('Generated: llms-full.txt')
 }
 
+const PRODUCT_DISPLAY_ORDER = [
+    'product_analytics',
+    'session_replay',
+    'feature_flags',
+    'surveys',
+    'error_tracking',
+    'data_warehouse',
+    'realtime_destinations',
+]
+
+// The products /pricing.md lists, in its order: known products first, then any new ones from the billing API
+const orderedBilledProducts = (products: any[]): any[] => {
+    const billed = products.filter(
+        (p) => p.type !== 'platform_and_support' && !p.legacy_product && !p.inclusion_only && !p.companion_of
+    )
+    return [
+        ...PRODUCT_DISPLAY_ORDER.map((type) => billed.find((p) => p.type === type)).filter(Boolean),
+        ...billed.filter((p) => !PRODUCT_DISPLAY_ORDER.includes(p.type)),
+    ]
+}
+
+// /pricing.md skips these add-ons too: custom retention replaced the 30-day add-on, but billing doesn't mark it
+// `legacy_product`
+const isListedAddon = (addon: any): boolean => !addon.legacy_product && addon.type !== 'logs_retention_30d'
+
+type FreeAllowanceRow = { type: string; name: string; unit: string; upTo: number; thenFrom?: string }
+
+const freeAllowanceRow = (item: any): FreeAllowanceRow | null => {
+    const plan = item.plans?.find((p: any) => p.tiers)
+    const allowance = plan && freeAllowance(plan.tiers)
+    if (!allowance) return null
+    return { type: item.type, name: item.name, unit: plan.unit || item.unit, ...allowance }
+}
+
+// Each free monthly allowance that the tier tables in /pricing.md show, so agents get it in one list
+const freeAllowanceRows = (products: any[], { addons }: { addons: boolean }): FreeAllowanceRow[] =>
+    orderedBilledProducts(products)
+        .flatMap((product) => [
+            freeAllowanceRow(product),
+            ...(addons
+                ? (withCompanionAddons(product, products).addons || []).filter(isListedAddon).map((addon: any) => {
+                      const row = freeAllowanceRow(addon)
+                      return row && { ...row, name: `${row.name} (${product.name})` }
+                  })
+                : []),
+        ])
+        .filter((row): row is FreeAllowanceRow => row !== null)
+
+const formatAllowance = ({ upTo, unit }: FreeAllowanceRow): string =>
+    `${upTo.toLocaleString('en-US')} ${pluralUnit(unit)}`
+
+const formatThenFrom = ({ thenFrom, unit }: FreeAllowanceRow): string => (thenFrom ? `${thenFrom} per ${unit}` : '')
+
+// The claim the /pricing page leads with (`src/components/Pricing/Redesign/Hero.tsx`)
+const FREE_TIER_CLAIM = '97% of companies use PostHog for free.'
+
+const FREE_TIER_TERMS =
+    "Each allowance resets every month, whether or not you have a card on file, and all of an organization's projects share it. You pay only for usage above it, and there are no per-seat charges. Self-driving is the exception: its free credits cover the first month only."
+
+const freeTierMarkdown = (products: any[]): string => {
+    const rows = freeAllowanceRows(products, { addons: false })
+    if (rows.length === 0) return ''
+    return `## Free tier
+
+${FREE_TIER_CLAIM} Every product below is free up to its monthly allowance:
+
+${rows
+    .map(
+        (row) =>
+            `- ${row.name}: ${formatAllowance(row)} free${row.thenFrom ? `, then from ${formatThenFrom(row)}` : ''}`
+    )
+    .join('\n')}
+
+${FREE_TIER_TERMS} Every tier and price: https://posthog.com/pricing.md
+
+`
+}
+
+// The billing product that prices each product page, for the free tier line in its .md. A page with no
+// entry, such as Heatmaps, keeps only the pricing link.
+const PRODUCT_PAGE_BILLING_TYPE: Record<string, string> = {
+    'product-analytics': 'product_analytics',
+    'web-analytics': 'product_analytics',
+    'session-replay': 'session_replay',
+    'feature-flags': 'feature_flags',
+    experiments: 'feature_flags',
+    'error-tracking': 'error_tracking',
+    surveys: 'surveys',
+    'ai-observability': 'llm_analytics',
+    logs: 'logs',
+    'data-warehouse': 'data_warehouse',
+    cdp: 'realtime_destinations',
+    workflows: 'workflows_emails',
+    ai: 'posthog_ai',
+    'replay-vision': 'replay_vision',
+    desktop: 'posthog_code_usage',
+}
+
+const productPageFreeTier = (slug: string, products: any[]): string => {
+    const product = products.find((p) => p.type === PRODUCT_PAGE_BILLING_TYPE[slug])
+    const row = product && freeAllowanceRow(product)
+    if (!row) return ''
+    const thenFrom = formatThenFrom(row)
+    return `**Free tier:** The first ${formatAllowance(row)} each month are free${
+        thenFrom ? `, then from ${thenFrom}` : ''
+    }, billed as ${row.name}. ${FREE_TIER_CLAIM}
+
+`
+}
+
 // Function to generate pricing.md file for LLM and human consumption
 export const generatePricingMd = (products: any[]) => {
     console.log('Generating pricing.md file...')
 
     const formatVolume = (n: number): string => n.toLocaleString('en-US')
 
-    const formatPrice = (usd: string): string => {
-        const num = parseFloat(usd)
-        if (num === 0) return '**Free**'
-        // Show enough decimal places to be meaningful
-        if (num >= 1) return `$${num.toFixed(2)}`
-        if (num >= 0.01) return `$${num}`
-        // For very small numbers, trim trailing zeros but keep significant digits
-        return `$${num}`
-    }
-
     const tierTable = (tiers: any[], unit: string): string => {
         if (!tiers || tiers.length === 0) return ''
 
-        // A GB-month already includes the months, and one unbounded tier has no volume bands
-        const singleTier = tiers.length === 1 && tiers[0].up_to === null
-        const rows: string[] = []
-        rows.push(`| ${singleTier || unit.endsWith('-month') ? 'Volume' : 'Monthly volume'} | Price per ${unit} |`)
-        rows.push('|---|---|')
-
-        for (let i = 0; i < tiers.length; i++) {
-            const tier = tiers[i]
-            const price = formatPrice(tier.unit_amount_usd)
-            const prevUpTo = i > 0 ? tiers[i - 1].up_to : 0
-
-            if (singleTier) {
-                rows.push(`| Every ${unit} | ${price} |`)
-            } else if (tier.up_to === null) {
-                // Last tier (unlimited)
-                rows.push(`| Above ${formatVolume(prevUpTo)} | ${price} |`)
-            } else if (parseFloat(tier.unit_amount_usd) === 0) {
-                // Free tier
-                rows.push(`| First ${formatVolume(tier.up_to)} | ${price} |`)
-            } else {
-                rows.push(`| ${formatVolume(prevUpTo + 1)} – ${formatVolume(tier.up_to)} | ${price} |`)
-            }
-        }
-
-        return rows.join('\n')
+        const { volumeHeader, rows } = tierRows(tiers, unit)
+        return [
+            `| ${volumeHeader} | Price per ${unit} |`,
+            '|---|---|',
+            ...rows.map(({ volume, price }) => `| ${volume} | ${price === 'Free' ? '**Free**' : price} |`),
+        ].join('\n')
     }
 
     // Product descriptions and display order
@@ -1359,28 +1260,10 @@ export const generatePricingMd = (products: any[]) => {
         },
     }
 
-    const productDisplayOrder = [
-        'product_analytics',
-        'session_replay',
-        'feature_flags',
-        'surveys',
-        'error_tracking',
-        'data_warehouse',
-        'realtime_destinations',
-    ]
-
     // Separate products from the platform product
     const platformProduct = products.find((p) => p.type === 'platform_and_support')
     // Companion products are listed with their parent's add-ons below
-    const billedProducts = products.filter(
-        (p) => p.type !== 'platform_and_support' && !p.legacy_product && !p.inclusion_only && !p.companion_of
-    )
-
-    // Sort products: known order first, then any new ones from the API
-    const orderedProducts = [
-        ...productDisplayOrder.map((type) => billedProducts.find((p) => p.type === type)).filter(Boolean),
-        ...billedProducts.filter((p) => !productDisplayOrder.includes(p.type)),
-    ]
+    const orderedProducts = orderedBilledProducts(products)
 
     // Build product sections
     const productSections: string[] = []
@@ -1416,8 +1299,7 @@ export const generatePricingMd = (products: any[]) => {
     const productAddons: any[] = []
     for (const product of orderedProducts) {
         for (const addon of withCompanionAddons(product, products).addons || []) {
-            // Custom retention replaced the 30-day add-on, but billing doesn't mark it `legacy_product`
-            if (addon.legacy_product || addon.type === 'logs_retention_30d') continue
+            if (!isListedAddon(addon)) continue
             productAddons.push({ ...addon, parentName: product.name })
         }
     }
@@ -1540,6 +1422,18 @@ export const generatePricingMd = (products: any[]) => {
         }
     }
 
+    const allowances = freeAllowanceRows(products, { addons: true })
+    const freeTierTable = allowances.length
+        ? `## Free every month
+
+${FREE_TIER_CLAIM} ${FREE_TIER_TERMS}
+
+| Product | Free every month | Then from |
+|---|---|---|
+${allowances.map((row) => `| ${row.name} | ${formatAllowance(row)} | ${formatThenFrom(row)} |`).join('\n')}
+`
+        : ''
+
     // Assemble the full document
     const content = `# PostHog Pricing
 
@@ -1549,6 +1443,7 @@ export const generatePricingMd = (products: any[]) => {
 
 All prices are in USD. Full interactive pricing calculator: https://posthog.com/pricing
 
+${freeTierTable}
 ## How pricing works
 
 PostHog has two plans:
@@ -1601,6 +1496,7 @@ For full details on how discounts work, see our transparent contract rules: http
 - **Is there a Teams or Business plan?** No. PostHog has no seat-based plans, and every plan includes unlimited team members. For more controls, such as SSO enforcement, SAML, and role-based access control, add a platform package: Boost, Scale, or Enterprise. See [platform packages](https://posthog.com/platform-packages).
 - **Do projects share the free tier?** Yes. Billing is per organization, so the usage of all its projects adds up to one bill with one free tier.
 - **What support do I get?** The Free plan gets community support. Paid plans get email support, with a target for the first reply of 72 hours on pay-as-you-go, 48 hours on Boost, 24 hours on Scale, and 8 hours on Enterprise, counted Monday to Friday. Enterprise also adds dedicated support by email and Slack. See [customer support](https://posthog.com/handbook/support/customer-support.md).
+- **What does the Support product cost?** Nothing. Support, PostHog's helpdesk for your own customers, has no ticket cap and no per-seat charge. The widget, the inbox, every channel, workflow automation, and historical imports are free. The AI agent is free while it is in beta, and Self-driving work on tickets uses AI credits. See [Support pricing](https://posthog.com/docs/support/pricing.md).
 - **Is PostHog open source? Can I self-host it for free?** Yes. PostHog is open source, and the self-hosted Docker Compose deployment is free under an MIT license. You run and pay for your own infrastructure, PostHog doesn't support self-hosted instances or give guarantees for them, and paid-plan features are only on PostHog Cloud. For most teams, PostHog Cloud's free tier is the easier way to start. See [self-host PostHog](https://posthog.com/docs/self-host.md).
 
 ### Your bill

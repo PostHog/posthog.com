@@ -18,7 +18,7 @@ features:
     logs: true
 ---
 
-> **Note:** This doc refers to our [posthog-js](https://github.com/PostHog/posthog-js) library for use on the browser. For server-side JavaScript, see our [Node SDK](/docs/libraries/node).
+> **Browser only.** `posthog-js` runs in the browser. For server-side JavaScript, use the [Node.js SDK](/docs/libraries/node).
 
 ## Installation
 
@@ -26,76 +26,27 @@ import JSInstall from '../../integrate/_snippets/install-web.mdx'
 
 <JSInstall />
 
-> **Using Google Tag Manager?** You can install and configure PostHog from Google Tag Manager with our tag template, without a custom HTML tag. See the [Google Tag Manager docs](/docs/libraries/google-tag-manager).
+> **Using Google Tag Manager?** Use the [Google Tag Manager template](/docs/libraries/google-tag-manager) rather than a custom HTML tag.
 
-## Identifying users
+## Pass this to your agent
 
-import IdentifyFrontendCallout from '../../_snippets/identify-frontend-callout.mdx'
+Give your agent the [markdown version of the JavaScript SDK reference](https://posthog.com/docs/libraries/js/1.x.x.md).
 
-<IdentifyFrontendCallout />
+## What the SDK does
 
-If your app already knows the signed-in user when PostHog initializes, you can [call `identify` from the `loaded` callback](/docs/getting-started/identify-users#identify-users-when-the-web-sdk-loads) to identify them as soon as the web SDK loads.
+After setup, the SDK captures pageviews, clicks, form interactions, and sessions automatically:
 
-Once you've installed PostHog, see our [usage doc](/docs/libraries/js/usage) for more information about what you can do with it. You can also install the [PostHog VS Code extension](/docs/vscode-extension) to see live analytics, flag status, and session replay links inline in your code.
+- **Anonymous-to-identified profiles.** Events start under a generated anonymous ID with no person profile (`person_profiles: 'identified_only'` by default). Calling [identify](/docs/libraries/js/1.x.x#posthogidentify) links that history to the user's profile. If you already know who signed in on page load, see [identifying users](/docs/getting-started/identify-users#identify-users-when-the-web-sdk-loads).
+- <span id="track-across-marketing-website--app" /> **Cross-subdomain tracking.** Default storage pairs `localStorage` with a shared cookie, so PostHog keeps identity and sessions across subdomains like `example.com` and `app.example.com`. See [Persistence](/docs/libraries/js/persistence) for storage modes or [cross-domain tracking](/tutorials/cross-domain-tracking) for separate root domains.
+- <span id="opt-out-of-data-capture" /> **Consent and opt-out.** You can start opted out or run cookieless by default, then update consent at runtime with [opt_in_capturing](/docs/libraries/js/1.x.x#posthogopt_in_capturing) and [opt_out_capturing](/docs/libraries/js/1.x.x#posthogopt_out_capturing). See [Privacy and consent](/docs/libraries/js/1.x.x#privacy-and-consent) for every consent method.
+- **Named instances and debugging.** Pass a name string as the third argument to [init](/docs/libraries/js/1.x.x#posthoginit) to create an isolated secondary instance. Disable autocapture on it, so you don't capture duplicate events.
 
-### Track across marketing website &amp; app
+## Next steps
 
-We recommend putting PostHog both on your homepage and your application if applicable. That means you'll be able to follow a user from the moment they come onto your website, all the way through signup and actually using your product.
-
-> PostHog automatically sets a cross-domain cookie, so if your website is `yourapp.com` and your app is on `app.yourapp.com` users will be followed when they go from one to the other. See our tutorial on [cross-website tracking](/tutorials/cross-domain-tracking) if you need to track users across different domains.
-
-### Replay triggers
-
-You can configure "replay triggers" in your [project settings](https://app.posthog.com/project/settings). You can configure triggers to enable or pause session recording when the user visit a page that matches the URL(s) you configure.
-
-You are also able to setup "event triggers". Session recording will be started immediately before PostHog queues any of these events to be sent to the backend.
-
-## Opt out of data capture
-
-You can completely opt-out users from data capture. To do this, there are two options:
-
-1. Opt users out by default by setting `opt_out_capturing_by_default` to `true` in your [PostHog config](/docs/libraries/js/config).
-
-```js-web
-posthog.init('<ph_project_token>', {
-    opt_out_capturing_by_default: true,
-});
-```
-
-2. Opt users out on a per-person basis by calling `posthog.opt_out_capturing()`.
-
-Similarly, you can opt users in:
-
-```js-web
-posthog.opt_in_capturing()
-```
-
-To check if a user is opted out:
-
-```js-web
-posthog.has_opted_out_capturing()
-```
-
-## Running more than one instance of PostHog at the same time
-
-While not a first-class citizen, PostHog allows you to run more than one instance of PostHog at the same time if you, for example, want to track different events in different posthog instances/projects.
-
-`posthog.init` accepts a third parameter that can be used to create named instances.
-
-```ts
-posthog.init('<ph_project_token>', {}, 'project1')
-posthog.init('<ph_project_token>', {}, 'project2')
-```
-
-You can then call these different instances by accessing it on the global `posthog` object
-
-```ts
-posthog.project1.capture('some_event')
-posthog.project2.capture('other_event')
-```
-
-> **Note:** You'll probably want to disable autocapture (and some other events) to avoid them from being sent to both instances. Check all of our [config options](/docs/libraries/js/config) to better understand that.
-
-## Development
-
-For instructions on how to run `posthog-js` locally and setup your development environment, please checkout the README on the [posthog-js](https://github.com/PostHog/posthog-js#README) repository.
+| Guide | Covers |
+| --- | --- |
+| [Usage](/docs/libraries/js/usage) | SDK lifecycle across events, identity, feature flags, surveys, replay, and filtering |
+| [Configuration](/docs/libraries/js/config) | Interactive config builder, where settings apply, proxy paths, and snippet pins |
+| [Security](/docs/libraries/js/security) | Version pinning, Subresource Integrity (SRI), CSP, nonces, and no-external bundles |
+| [Persistence](/docs/libraries/js/persistence) | Browser storage modes, subdomain cookies, and consent storage separation |
+| [Version 1.x.x](/docs/libraries/js/1.x.x) | Full generated API signatures, config options, and TypeScript types |

@@ -29,7 +29,7 @@ From the inbox you:
 
 Nothing ships without you. The inbox is where you stay in control of what self-driving does.
 
-A resolved report stays resolved. If the same problem returns later, self-driving files a new report. It does not reopen the old one. The same applies to dismissed reports, unless you dismissed the report as **Won't fix - intentional behavior** or **Not relevant to this project** – see [when a report is done](/docs/self-driving/reports#when-a-report-is-done). Dismissed reports stay available in the `Dismissed` view, so you can review them or restore one.
+A resolved report stays resolved. If the same problem returns later, self-driving files a new report. It does not reopen the old one. The same applies to dismissed reports, unless you dismissed the report as **Won't fix - intentional behavior** or **Not relevant to this project** – see [when a report is done](/docs/self-driving/reports#when-a-report-is-done). Dismissed reports stay available in the `Dismissed` view, so you can review them or restore one. With [**Close inactive reports**](/docs/self-driving/reports#inactive-reports) turned on in [**Self-driving > Settings**](https://app.posthog.com/inbox/settings), PostHog also dismisses reports that have no activity for 14 days, and closes the PRs it opened for them. It's on by default for projects created on or after December 1, 2026 – older projects need to turn it on.
 
 Triage is also how you teach the loop. When you dismiss or snooze a report and say why, that note is [forwarded to the scout that filed it](/docs/self-driving/scouts#your-inbox-feedback-steers-scouts-too), so later runs read it before deciding what to surface. Explaining a bad report is the cheapest way to stop getting it.
 
@@ -37,13 +37,21 @@ Triage is also how you teach the loop. When you dismiss or snooze a report and s
 
 The inbox is available across surfaces – the [web app](/docs/self-driving/web) and Slack – so you can review and act on work wherever you are. It's the same inbox everywhere; only the way you open it changes.
 
-Project-wide Inbox notifications can be filtered by priority. In **Self-driving > Settings**, choose a **Min. priority** for the team Slack channel to receive only reports at that priority or higher. Leave it unset to receive all eligible report notifications. This setting applies to the project-wide channel and does not change a scout's own Slack destination.
+Project-wide Inbox notifications can be filtered by priority. In [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-notifications), under **Notifications**, choose a **Min. priority** for the team Slack channel to receive only reports at that priority or higher. Leave it unset to receive all eligible report notifications. This setting applies to the project-wide channel and does not change a scout's own Slack destination.
 
-When a report notification arrives in Slack, reply in that thread and mention `@PostHog` to continue the work on that report. PostHog links the task to the report, so the follow-up stays with the original finding instead of starting as unrelated work. See the [Slack app docs](/docs/slack) for the other things you can do from a mention.
+When a report notification arrives in Slack, reply in that thread and mention `@PostHog` to continue the work on that report. PostHog links the task to the report, so the follow-up stays with the original finding instead of starting as unrelated work.
+
+To file a new report from Slack, mention `@PostHog` and ask it to create an Inbox report. This also works in a report thread, if you ask for a new report instead of a follow-up. The agent replies with a link to the report it created.
+
+```
+@PostHog file an Inbox report: the export button on the billing page times out for large accounts
+```
+
+See the [Slack app docs](/docs/slack) for the other things you can do from a mention.
 
 Each report notification shows the priority of the report, from P0 to P4. The notification also has an **Implement** button when the report is **Actionable** and no fix exists or is in progress. Click **Implement** to start an [implementation agent](/docs/self-driving/inbox/implementation) from Slack. The agent works in the thread of the notification and opens a pull request. After the agent starts, PostHog removes the button from the message. To use the button, you need access to the PostHog project and editor access to tasks.
 
-Self-driving is one shared setup, not a separate one per surface. Your [signal sources](/docs/self-driving/inbox/sources), [scouts](/docs/self-driving/scouts), [reports](/docs/self-driving/reports), and inbox state are the same whether you open PostHog Desktop or the web app – connect a source or tune a scout in one place and it takes effect everywhere.
+Self-driving is one shared setup, not a separate one per surface. Your [signal sources](/docs/self-driving/inbox/sources), [scouts](/docs/self-driving/scouts), [reports](/docs/self-driving/reports), and inbox state are the same wherever you open them, such as the web app or Slack – connect a source or tune a scout in one place and it takes effect everywhere.
 
 To start filling it, connect your [signal sources](/docs/self-driving/inbox/sources).
 

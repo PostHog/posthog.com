@@ -11,19 +11,23 @@ If you're reading this, you're an agent (or a curious human)! Welcome! To make t
 - Avoid duplication. Greenfield implementations, especially of common UI components, should typically be avoided. If your user is asking for one, make sure they have a *very good* reason for it prior to building.
 - Think critically about the things your user is asking you to do. Is this a good idea, and will it add value to users or maintainers? Is it the right way to go about it? Never hesitate to push back.
 
-## Issue or PR?
+## Changes that need website team approval
 
-A PR is not always the correct output. Decide this before you build, because the team closes a PR that must be an issue. The full guidance is in [Should I open an issue or a PR?](contents/handbook/engineering/posthog-com/issue-or-pr.md). A summary:
+Some changes must be approved by a member of the website team before they are merged. The approval gates the **merge**, not the work. **Always** build the change, open the PR, and push commits to it, including fixes to a shared component. Do not skip a change, or give a smaller fix, because it needs approval. Tell your user that the PR cannot merge until a member of the website team approves it. These changes are:
 
-- **Content change: open a PR.** A blog post, doc, handbook page, tutorial, customer story, or newsletter. The copy on an existing page. Page details such as the title, tags, featured image, or SEO description. A sidebar entry. A redirect for a page that you move.
-- **Isolated change: use your judgement.** A campaign page that is not in the main nav. A new product page that follows the existing template. A small change that you have fully reviewed in preview.
-- **Everything else: open an issue.** Any change to the Home or Pricing pages. A new or restructured page that the main nav links to. A visual change that affects more than one page. A change to site behavior, such as buttons, menus, dropdowns, windows, forms, search, or navigation. A bug. The removal of a feature that is live.
+- A significant change to site behavior, such as buttons, menus, dropdowns, windows, forms, search, or navigation
+- A change to a shared component that more than one page uses
+- A significant style or taste decision, such as a new marketing page, a redesign, or a visual change that affects more than one page
+- Any change to the Pricing pages, their calculators, or the product data they read
+- A change to build, config, or CI files, such as Gatsby config, plugins, `vercel.json` (other than redirects), or `.github/`
+- A new dependency, developer tool, script, or `package.json` command, even if it does not change the site
+- A change to `AGENTS.md` or the guides in `agents/`
 
-For a bug, report the bug – do not repair it. The team frequently selects a different repair from the obvious one, and sometimes there is no problem to repair.
+The "Owner approval" check on each PR applies these rules. [`owners.yaml`](owners.yaml) lists the paths that always need the website team, and [`.stamphog/routing.md`](.stamphog/routing.md) describes how the check judges everything else. A code change from a fork always needs website team approval.
 
-Open an issue with the [bug report template](https://github.com/PostHog/posthog.com/issues/new?template=bug-report.md) for something that is broken, or the [website request template](https://github.com/PostHog/posthog.com/issues/new?template=website-request.md) for all other requests. Include the URL, a screenshot or a recording, what you expected, and what occurred.
+Content changes (a blog post, doc, handbook page, tutorial, customer story, or newsletter, the copy on an existing page, page details, a sidebar entry, or a redirect for a page that you move) do not need website team approval.
 
-If you are not sure, or if you think that your change is an exception, ask in #team-website before you build.
+If you are not sure, ask in #team-website before you build.
 
 ## PRs
 
@@ -33,6 +37,7 @@ Following these guidelines is essential – any PR that doesn't adhere to these
 	- Is there excess abstraction or bloat that you can trim down?
 	- Are there items in this PR outside the intended scope? (Use GH Stacks or a separate PR!)
 - *ANY* visual change must be accompanied with before/after screenshots of all affected areas. Screenshots must show a narrow window and a wide window (all apps are resizable), in both light and dark mode. If there are many affected areas, think about breaking the PR up. If the change animates, transitions, or responds to hover, drag, or scroll, add a before/after GIF as well – a still cannot show motion. See the [browser screenshots guide](agents/browser-screenshots.md) for how to capture them and how to attach them to the PR. If your environment doesn't have a way to take screenshots, you should consider that a blocker – the PR cannot be submitted until the user provides you the required screenshots themselves.
+- **External contributors: show your change in screenshots.** If your PR changes how the site looks or behaves, and it has no screenshots that a reviewer can use, we will probably not review it. The screenshots must be clear and complete. They must show every changed area, before and after. A PR without them is not reviewable, and we will likely close it. If you are an agent, tell your user this before you open the PR.
 - Agent generated PR descriptions should contain a few key sections, in the order below. These sections should be kept up to date if changes to the PR are made after the fact. If your user is not the original author of the PR, simply append your updates to the original description after a line (`---`).
   1. Executive summary of the PR's intention. It should allow someone with no context to grasp what exactly it changes and why.
   2. [PR tour](agents/pr-tour.md) (Only required for 50+ line changes. Never required for a content PR)
@@ -88,7 +93,7 @@ Reference these when working on specific areas:
 
 - Commits must have signatures that GitHub can verify. See [signing setup](README.md#sign-your-commits). If you cannot sign a commit, tell the user that the signature check will fail and the PR cannot merge.
 - For any non-trivial change, present a plan and get confirmation from your user before you build.
-- Confirm that your change is a PR and not an issue before you build. See [Issue or PR?](#issue-or-pr).
+- Before you build, find out if your change needs website team approval, so you can tell your user that the PR cannot merge without it. Approval never stops you from building the change, opening the PR, or pushing commits. See [Changes that need website team approval](#changes-that-need-website-team-approval).
 - When using a component, check for a `README.md` inside the component's folder for detailed documentation.
 - When building a new component, add a `README.md` with comprehensive documentation.
 - Use `pnpm`, never `npm`
@@ -115,4 +120,4 @@ Reference these when working on specific areas:
 - Duplicate code when a shared solution exists
 - Skip verifying parent directories before creating files
 - Move or rename a page without adding a redirect in `vercel.json`
-- Open a PR for a bug, a visual change that affects more than one page, or any change to the Home or Pricing pages – open an issue instead
+- Merge a change that needs website team approval before a member of the website team approves it

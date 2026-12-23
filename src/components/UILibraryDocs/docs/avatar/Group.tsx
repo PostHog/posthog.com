@@ -20,10 +20,7 @@ export default function AvatarGroup(): JSX.Element {
                 <DemoRow key={size} label={size}>
                     <Avatar.Group size={size} max={4} aria-label="Team members">
                         {teamMembers.map(({ name, initials, image }) => (
-                            <Avatar.Root key={name} title={name}>
-                                {image && <Avatar.Image src={image} alt={name} />}
-                                <Avatar.Fallback>{initials}</Avatar.Fallback>
-                            </Avatar.Root>
+                            <Avatar key={name} title={name} src={image} name={name} fallback={initials} />
                         ))}
                     </Avatar.Group>
                 </DemoRow>

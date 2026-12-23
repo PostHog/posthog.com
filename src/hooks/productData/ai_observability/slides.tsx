@@ -260,8 +260,8 @@ export const applications: CarouselSlide[] = [
         description: (
             <>
                 <p>
-                    The AI observability tabs cover the day-to-day: a ready-made dashboard, browsable generations and
-                    traces, and per-user roll-ups.
+                    The AI observability tabs cover the day-to-day: a ready-made dashboard, browsable traces and
+                    sessions, and per-user roll-ups.
                 </p>
                 <div className="@container">
                     <LabeledList
@@ -419,20 +419,20 @@ export const keyFeatures: CarouselSlide[] = [
         },
     },
     {
-        slug: 'clusters',
-        label: 'Clusters',
+        slug: 'patterns',
+        label: 'Patterns',
         icon: <IconSparkles className="size-5" />,
         color: 'bg-light dark:bg-dark',
         activeText: 'text-primary',
         progressBar: 'bg-purple',
         layout: 'float',
-        heading: f.clusters.headline,
+        heading: f.patterns.headline,
         description: (
             <>
-                <p>{f.clusters.description}</p>
+                <p>{f.patterns.description}</p>
                 <div className="@container">
                     <LabeledList
-                        items={f.clusters.features.map((item) => ({
+                        items={f.patterns.features.map((item) => ({
                             label: item.title,
                             description: item.description,
                         }))}
@@ -441,8 +441,8 @@ export const keyFeatures: CarouselSlide[] = [
             </>
         ),
         image: {
-            src: f.clusters.images[0].src,
-            alt: f.clusters.images[0].alt,
+            src: f.patterns.images[0].src,
+            alt: f.patterns.images[0].alt,
         },
     },
     {

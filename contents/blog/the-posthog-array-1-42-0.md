@@ -29,7 +29,7 @@ If you haven't run async migrations 0005-0007 yet, or if they aren't available o
 
 - [New: Area chart visualization](#new-area-chart-visualization)
 - [New: URL breakdown normalisations](#new-url-breakdown-normalisations)
-- [New: Share recordings more easily](#new-share-recordings-more-easily)
+- [New: Share recordings more easily](#new-share-recordings-easily)
 - [New: Get beta features via our roadmap](#new-get-beta-features-via-our-roadmap)
 - [Boring legal bit: Policy updates](#boring-legal-bit-policy-updates)
 
@@ -114,7 +114,7 @@ Do you want to get involved in making PostHog better? Check out our [contributin
 ## Open roles at PostHog
 Want to join us in helping make more products successful? We're currently hiring for remote candidates in the following role:
 
-- [Full Stack Engineer - Experimentation Team](/careers/full-stack-engineer-experimentation)
+- [Full Stack Engineer - Experimentation Team](/careers)
 
 Check out our [careers page](https://posthog.com/careers) for more info about our all-remote team and transparent culture. [You can also send a speculative application!](mailto:careers@posthog.com)
 

@@ -6,7 +6,7 @@ showTitle: true
 
 ### Summary
 
-<PrivateLink url="https://posthog.vitally-eu.io/customers/0195813b-45fa-0000-7223-0ca3ec1f188a-793cf903/dashboards/7ca5e210-3473-4cf0-b048-df00d1acd0b2/conversations/active/5cac43a2-b9c6-4194-838e-3b852f7a0391">Wildfire Systems</PrivateLink> implemented PostHog in a Chrome Extension environment. Due to how extensions handle session and identity persistence, they experienced unusually high event volume and feature flag calls, which led to inflated billing.
+<PrivateLink url="https://us.posthog.com/project/2/customer_analytics/accounts/019f3ed0-41e6-70b7-9c8d-75e77468d0a7">Wildfire Systems</PrivateLink> implemented PostHog in a Chrome Extension environment. Due to how extensions handle session and identity persistence, they experienced unusually high event volume and feature flag calls, which led to inflated billing.
 
 This document explains the technical causes, the customer's solution, and how to identify similar cases using Metabase.
 
@@ -40,13 +40,13 @@ The Wildfire team applied the correct approach:
 5. **Used PostHog dashboard to monitor**
    The "My PostHog Billable Usage" dashboard showed real-time data to verify that fixes worked.
 
-### How to spot this in metabase
+### How to spot this in Metabase
 
 If a customer is using a Chrome Extension without proper initialization, you will often see the following patterns in the usage dashboard:
 
 #### 1. Extremely high `identify` event counts
 - `identify` makes up more than 70 to 90 percent of all events
-- Often accompanied by minimal actual user activity events (clicks, views, etc)
+- Often accompanied by minimal actual user activity events (clicks, views, etc.)
 
 #### 2. `/flags` usage is abnormally high
 - Feature flags represent a significant portion of the total volume or cost

@@ -54,7 +54,7 @@ When handing over, assign any tickets you want the next hero to pick up to **you
 
 ### Shipping features
 
-Some tickets ask for new features. If the feature is useful for users matching [our ICP](/handbook/who-we-build-for), then decide whether to just build it. Otherwise, create a feature request issue in GitHub or +1 on an existing one – you can then send a link to the user, giving them a way of tracking progress. Also make sure to let the <SmallTeam slug="customer-success" /> know, since they will track feature requests for paying customers.
+Some tickets ask for new features. If the feature is useful for users matching [our ICP](/handbook/who-we-build-for), then decide whether to just build it. Otherwise, create a feature request issue in GitHub or +1 on an existing one – you can then send a link to the user, giving them a way of tracking progress. Also make sure to let the [Customer Success Team](/teams) know, since they will track feature requests for paying customers.
 
 Sometimes a feature already exists, but a user doesn't know about it or how to use it. In this case, you should either send them a link to the relevant docs page or [update the docs](/handbook/engineering/writing-docs) to make it clearer.
 
@@ -70,7 +70,7 @@ It might be an intense week, but you're also going to solve so many real problem
 
 Check the `#papercuts` Slack channel during your rotation and pick up any reports that relate to your team's area. For each one, pick one of the following:
 
-- **Reply** to the reporter acknowledging the papercut, then either get a fix shipped or open a GitHub issue to track it if it needs more scoping. How you get the fix out is up to you – prompting PostHog Desktop is often the fastest path, but feel free to fix it however you like.
+- **Reply** to the reporter acknowledging the papercut, then either get a fix shipped or open a GitHub issue to track it if it needs more scoping. How you get the fix out is up to you – prompting the PostHog Slack app is often the fastest path, but feel free to fix it however you like.
 - **React with ❌** to reject the papercut (for example, if the behavior is intentional). A brief reply explaining why is appreciated.
 - **React with ✅** once you've shipped a fix or improvement.
 

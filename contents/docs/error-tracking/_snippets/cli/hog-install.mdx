@@ -1,18 +1,22 @@
-Install [hog](/docs/cli/migrating), PostHog's CLI:
+Install [hog](/docs/cli), PostHog's CLI:
 
 <MultiLanguage>
 
-```bash file=npm
-npm install -g hog
+```bash file=macOS/Linux
+curl -fsSL https://posthog.com/install.sh | sh
+```
+
+```bash file=Windows
+# PowerShell. In WSL, use the macOS/Linux command
+irm https://posthog.com/install.ps1 | iex
 ```
 
 ```bash file=Homebrew
 brew install posthog/tap/hog
 ```
 
-```bash file=cURL
-# macOS and Linux
-curl -fsSL https://releases.posthog.com/hog/install.sh | sh
+```bash file=npm
+npm install -g hog
 ```
 
 </MultiLanguage>

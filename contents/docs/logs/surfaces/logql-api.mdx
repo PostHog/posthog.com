@@ -66,18 +66,18 @@ Query errors keep the Loki error format, so Grafana shows them inline.
 
 ## Rate limits
 
-The endpoint uses the project's ClickHouse read-byte budget. Snuffle reports the bytes that ClickHouse read after each query, and that amount is taken from a Redis token bucket. The bucket refills continuously and has a capped balance.
+The endpoint uses the project's warehouse read-byte budget. Snuffle reports the bytes that the warehouse read after each query, and that amount is taken from a Redis token bucket. The bucket refills continuously and has a capped balance.
 
-When the budget is empty, the next request returns `429` with `Retry-After`. Grafana dashboards with many panels can use different amounts because each panel is charged for its actual ClickHouse read volume, not one request.
+When the budget is empty, the next request returns `429` with `Retry-After`. Grafana dashboards with many panels can use different amounts because each panel is charged for its actual warehouse read volume, not one request.
 
 ## Self-hosted
 
-The endpoint proxies to [Snuffle](https://github.com/PostHog/snuffle), which runs next to the logs ClickHouse cluster. Configure it with these environment variables on the web pods:
+The endpoint proxies to [Snuffle](https://github.com/PostHog/snuffle), which runs next to the logs warehouse cluster. Configure it with these environment variables on the web pods:
 
 | Variable                                    | Purpose                                                                                              |
 | ------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | `SNUFFLE_APM_URL`                           | Base URL of Snuffle. Empty turns the endpoint off and it answers `501`.                              |
-| `SNUFFLE_APM_USER` / `SNUFFLE_APM_PASSWORD` | ClickHouse credential that Snuffle uses. Defaults to the logs cluster user. Prefer a read-only user. |
+| `SNUFFLE_APM_USER` / `SNUFFLE_APM_PASSWORD` | Warehouse credential that Snuffle uses. Defaults to the logs cluster user. Prefer a read-only user. |
 | `SNUFFLE_APM_TIMEOUT_SECONDS`               | Upstream request timeout. Default `60`.                                                              |
 
 ## Related

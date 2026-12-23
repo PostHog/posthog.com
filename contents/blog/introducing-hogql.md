@@ -19,7 +19,7 @@ ogImage: generated
 
 ---
 
-Today, we're releasing a major new feature as a public beta: the ability to directly query your PostHog data [using SQL](/blog/sql-for-analytics). We call this [HogQL](/docs/product-analytics/hogql) because... hedgehogs love SQL, probably?
+Today, we're releasing a major new feature as a public beta: the ability to directly query your PostHog data [using SQL](/product-engineers/sql-for-analytics). We call this [HogQL](/docs/product-analytics/hogql) because... hedgehogs love SQL, probably?
 
 You can use [HogQL expressions](/docs/hogql/expressions) to enhance insights, filter event lists, and write full queries to analyze data in any way you want. 
 
@@ -35,7 +35,7 @@ Features unique to HogQL include simplified access to event and person propertie
 
 You can also use subqueries, joins, table expressions, arrays, lambdas, and a whole host of other neat SQL features, including aggregations. 
 
-See our [HogQL documentation](/docs/product-analytics/hogql) for a full [list of supported ClickHouse SQL functions](/docs/product-analytics/hogql#supported-clickhouse-functions).
+See our [HogQL documentation](/docs/product-analytics/hogql) for a full [list of supported SQL functions](/docs/sql/functions).
 
 > **Not a PostHog user?** [Get started for free](https://app.posthog.com/signup?utm_source=hogql-blog-top) – all users get 1 million events and 5k recordings free every month, **no card required.**
 

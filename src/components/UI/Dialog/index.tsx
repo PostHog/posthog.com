@@ -2,7 +2,9 @@ import React from 'react'
 import { Dialog as BaseDialog } from '@base-ui/react/dialog'
 import { IconX } from '@posthog/icons'
 import { cn } from '../../../utils'
-import { IconButton } from '../Button'
+import { asButton, Button } from '../Button'
+import { Form } from '../Form'
+import type { FormProps, FormSubmit } from '../Form'
 import { ScrollArea } from '../ScrollArea'
 import {
     dialogBackdrop,
@@ -17,13 +19,42 @@ import { mergeClassName, withClassName } from '../utils'
 
 const ModalContext = React.createContext<BaseDialog.Root.Props['modal']>(true)
 
-function Root<Payload>({ modal = true, ...props }: BaseDialog.Root.Props<Payload>): JSX.Element {
+const ActionsContext = React.createContext<React.RefObject<BaseDialog.Root.Actions | null> | null>(null)
+
+function Root<Payload>({ modal = true, actionsRef, ...props }: BaseDialog.Root.Props<Payload>): JSX.Element {
+    const ownActions = React.useRef<BaseDialog.Root.Actions>(null)
+    const actions = actionsRef ?? ownActions
     return (
         <ModalContext.Provider value={modal}>
-            <BaseDialog.Root<Payload> modal={modal} {...props} />
+            <ActionsContext.Provider value={actions}>
+                <BaseDialog.Root<Payload> modal={modal} actionsRef={actions} {...props} />
+            </ActionsContext.Provider>
         </ModalContext.Provider>
     )
 }
+
+const Trigger = asButton<BaseDialog.Trigger.Props>(BaseDialog.Trigger, 'DialogTrigger')
+
+const Close = asButton<BaseDialog.Close.Props>(BaseDialog.Close, 'DialogClose')
+
+const DialogForm = React.forwardRef<HTMLFormElement, FormProps>(function DialogForm(
+    { className, onFormSubmit, ...props },
+    ref
+) {
+    const actions = React.useContext(ActionsContext)
+    const submitThenClose = async (...submission: Parameters<FormSubmit>): Promise<void> => {
+        await onFormSubmit?.(...submission)
+        actions?.current?.close()
+    }
+    return (
+        <Form
+            ref={ref}
+            className={mergeClassName('contents', className)}
+            onFormSubmit={onFormSubmit && submitThenClose}
+            {...props}
+        />
+    )
+})
 
 export type DialogPopupProps = BaseDialog.Popup.Props & {
     container?: BaseDialog.Portal.Props['container']
@@ -67,9 +98,7 @@ const Header = ({ children, className, showCloseButton = true }: DialogHeaderPro
         </BaseDialog.Title>
         {showCloseButton && (
             <BaseDialog.Close
-                render={
-                    <IconButton appearance="flat" aria-label="Close" size="sm" icon={<IconX className="size-4" />} />
-                }
+                render={<Button appearance="flat" aria-label="Close" size="sm" icon={<IconX className="size-4" />} />}
             />
         )}
     </div>
@@ -80,7 +109,7 @@ const Title = withClassName(BaseDialog.Title, dialogTitle)
 const Description = withClassName(BaseDialog.Description, dialogDescription)
 
 export const scrollBodyRoot = 'flex min-h-0 grow flex-col'
-export const scrollBodyViewport = 'h-auto min-h-0 grow'
+export const scrollBodyViewport = 'h-auto min-h-0 grow overscroll-contain'
 
 const Body = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<'div'>>(function DialogBody(
     { className, ...props },
@@ -120,14 +149,56 @@ const Footer = React.forwardRef<HTMLDivElement, DialogFooterProps>(function Dial
     )
 })
 
-export const Dialog = {
+export type DialogProps = Omit<BaseDialog.Root.Props, 'children'> & {
+    trigger?: React.ReactElement
+    title: React.ReactNode
+    description?: React.ReactNode
+    footer?: React.ReactNode
+    onFormSubmit?: FormSubmit
+    className?: string
+    children?: React.ReactNode
+}
+
+function TitledDialog({
+    trigger,
+    title,
+    description,
+    footer,
+    onFormSubmit,
+    className,
+    children,
+    ...props
+}: DialogProps): JSX.Element {
+    const content = (
+        <>
+            <Body>
+                {description && <Description>{description}</Description>}
+                {children}
+            </Body>
+            {footer && <Footer>{footer}</Footer>}
+        </>
+    )
+    return (
+        <Root {...props}>
+            {trigger && <BaseDialog.Trigger render={trigger} />}
+            <Popup className={className}>
+                <Header>{title}</Header>
+                {onFormSubmit ? <DialogForm onFormSubmit={onFormSubmit}>{content}</DialogForm> : content}
+            </Popup>
+        </Root>
+    )
+}
+
+export const Dialog = Object.assign(TitledDialog, {
     Root,
-    Trigger: BaseDialog.Trigger,
+    Trigger,
     Popup,
     Header,
     Body,
     Footer,
     Title,
     Description,
-    Close: BaseDialog.Close,
-}
+    Close,
+    Form: DialogForm,
+    createHandle: BaseDialog.createHandle,
+})

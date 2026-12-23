@@ -158,7 +158,7 @@ const CardSkeleton = () => (
     </div>
 )
 
-const ProfileCard = ({ profileId }: { profileId: number }) => {
+export const ProfileCard = ({ profileId }: { profileId: number }) => {
     const { data: profile, isLoading } = useProfilePreview(profileId)
 
     if (isLoading) return <CardSkeleton />

@@ -109,17 +109,17 @@ Examples
 
 ## What happens during an incident?
 
-When an incident is declared, the person who raised the incident is the incident lead. It’s their responsibility to:
+When an incident is declared, the person who raised the incident is the Incident Lead. It's their responsibility to:
 
-- Make sure the right people join the call. This includes the current on-call person (@on-call-global in Slack) and the team responsible for the alert (we have a <PrivateLink url="https://app.incident.io/posthog/settings/workflows/01K7PVWXBB1EWRJB24BBEHYA51">workflow</PrivateLink> which will try to add these people automatically). Optionally, add people from Infra and [the feature owner](/handbook/engineering/feature-ownership) and Support. Product Marketers can assist in running communications if required.
+- Make sure the right people join the call. This includes the current on-call person (@on-call-global in Slack) and the team responsible for the alert (we have a <PrivateLink url="https://app.incident.io/posthog/settings/workflows/01K7PVWXBB1EWRJB24BBEHYA51">workflow</PrivateLink> which will try to add these people automatically). Optionally, add people from Infra and [the feature owner](/handbook/engineering/feature-ownership) and the <SmallTeam slug="support" />. The <SmallTeam slug="developer-marketing" /> can assist in running communications if required.
 - Take notes in the incident channel. This should include timestamps, and is a brain dump of everything that we know, and everything that we are or have tried. This will give us much more of an opportunity to learn from the incident afterwards.
 - Update the [status page](#the-posthog-status-page). If the incident happens during business hours, the incident should have a <SmallTeam slug="support" /> [watcher](https://posthog.com/handbook/support/support-incident-response#when-an-incident-is-declared). Support can help review the messaging for clarity. The status page can be updated from:
     - (recommended) the incident Slack channel using `/incident statuspage` (`/inc sp`)
     - the <PrivateLink url="https://app.incident.io/posthog/status-pages/01K71VKZT2KS9HHRMKVX7X1ZP4/overview/now">status page area</PrivateLink> of the incident.io dashboard (only recommended for corrections/modifications - Slack tooling provides better context)
 
-The incident lead role is not responsible for fixing the incident, they're responsible for managing it. Sometimes that will be the same person. But if it is too much work for one person, hand over the incident lead role to someone else not actively working on the fix.
+The Incident Lead role is not responsible for fixing the incident, they're responsible for managing it. Sometimes that will be the same person. But if it is too much work for one person, hand over the Incident Lead role to someone else not actively working on the fix.
 
-Sometimes, customer communication is required. In this case, the incident lead can [ask for a comms lead to support the responding team](/handbook/marketing/incident-comms). The best way to do this is to ask for support in the incident channel and use the `@all-marketers` group tag. Don't be shy. 
+If customers need to hear from us, [ask for a Comms Lead](#getting-help-from-a-comms-lead). Don't be shy.
 
 <PrivateLink url="https://runbooks.posthog.com">You can find further production runbooks + specific strategies for debugging outages here (internal)</PrivateLink>
 
@@ -135,33 +135,35 @@ For the full list of guardrails and what the app will refuse to merge, see [Brea
 
 ### The PostHog status page
 
-Our [status page](https://status.posthog.com/) is the central hub for all incident communication. The Incident Lead owns creating status page updates unless they explicitly hand this over to a Comms Lead. You can update it easily using the `/incident statuspage` (`/inc sp`) Slack command.
+Our [status page](https://status.posthog.com/) is the central hub for all incident communication. The Incident Lead owns it. Update it with the `/incident statuspage` (`/inc sp`) Slack command.
 
-When updating the status page, make sure to mark the affected component appropriately (for example during an ingestion delay, setting `US Cloud 🇺🇸` / `Event and Data Ingestion` to `Degraded Performance`). This allows PostHog's UI to gently surface incidents with a "System status" warning on the right. Only users in the affected region will see the warning:
+When you update it, mark the affected component. For example, during an ingestion delay, set `US Cloud 🇺🇸` / `Event and Data Ingestion` to `Degraded Performance`. PostHog's UI then shows a "System status" warning on the right, to users in the affected region only:
 
 <img width="223" alt="status" src="https://github.com/PostHog/posthog.com/assets/4550621/55fb053a-83f4-44c5-ac12-0a5409f4033f" />
 
-### Getting help from a comms lead
+If we can't declare a security incident publicly while it's active, add a retroactive status page entry when we disclose it. See [security incidents and data breaches](/handbook/marketing/incident-comms#security-incidents-and-data-breaches).
 
-Significant incidents such as the app being partially or fully non-operational, as well as ingestion delays of 30 minutes or longer should be clearly communicated to our customers. They should get to know what is going on and what we are doing to resolve it. If the incident is minor this can usually be done by updating the status page, but it may be desirable to do additional customer communications, such as sending an email to impacted customers. When this is required, you should [involve a Comms Lead](/handbook/marketing/incident-comms) and [ensure the Sales team are aware](/handbook/growth/sales/communications-templates-incidents).
+### Getting help from a Comms Lead
 
-The best way to ask for support from a Comms Lead is to post in the incident channel and use the `@all-marketers` group tag. This will alert the all relevant marketing teams. 
+Tell customers about significant incidents, such as the app being partly or fully down, or ingestion delays of 30 minutes or more. Say what's going on and what we're doing about it. For a minor incident, a status page update is usually enough. If customers need an email, [involve a Comms Lead](/handbook/marketing/incident-comms) and [make sure Sales knows](/handbook/growth/sales/communications-templates-incidents).
 
-When handling a security incident, please align with the incident responder team in the incident Slack channel about public communication of security issues. For example, it may not make sense to immediately communicate an attack publicly, as this could make the attacker aware that we are already investigating. This could it make harder for us to stop this attack for good.
+To ask for a Comms Lead, post in the incident channel and tag `@all-marketers`. This alerts the <SmallTeam slug="developer-marketing" /> and other marketing teams.
+
+For a security incident, agree on public comms with the incident team first. Going public early can tell an attacker that we're onto them. See [security incidents and data breaches](/handbook/marketing/incident-comms#security-incidents-and-data-breaches).
 
 #### When a customer is causing an incident
 
-In the case that we need to update a _specific_ customer, such as when an individual org is causing an incident, we should let them know as soon as possible. Use the following guidelines to ensure smooth communication:
+If we need to update a _specific_ customer, such as an org that's causing an incident, tell them as soon as possible:
 
-- Look up the customer's org in Vitally to see if the org has an Account Exec assigned (`PostHog Default Dashboard` / righthand column, scroll down to `Key Roles`.) If so, let the AE know about the situation early.
-- Ensure you are always contacting the admins of the impacted organization
-- Communication is best done through PostHog Support. It's usually best for the customer's assigned person (check Vitally), or the <SmallTeam slug="support">Support team</SmallTeam>, to create tickets and handle the communication for you, but don't wait if it's really urgent. 
-- Before sending any comms, check with the incident lead. Then, share a ticket link in the incident channel. 
-- If action is needed, it's better to take that action and inform the user than to ask the user to do it.
-- If you're not able to take the required action, give the user deadlines for the changes they need to do and explain what will happen if they don't meet the deadline.
-- Try to keep all communication on a single ticket, with all relevant parties.
+- Look up the customer's org in Customer Analytics to see if the org has an Account Exec assigned (`PostHog Default Dashboard` / righthand column, scroll down to `Key Roles`.) If so, let the AE know about the situation early.
+- Contact the admins of the impacted organization.
+- Use PostHog Support. Ask the customer's assigned person (check Customer Analytics) or the <SmallTeam slug="support">Support team</SmallTeam> to create tickets and handle the comms for you, but don't wait if it's urgent.
+- Before you send any comms, check with the Incident Lead. Then share a ticket link in the incident channel.
+- If action is needed, take it and tell the user, rather than asking them to do it.
+- If we can't take the action, give the user a deadline, and explain what happens if they miss it.
+- Keep all communication on one ticket, with everyone relevant.
 
-In the case that we need to temporarily limit a _specific_ customer's access to any functionality (e.g. temporarily prevent them from using an endpoint) as a result of certain usage resulting in an incident, we need to make sure that anyone working on a ticket from the org will know what's happening with the org before replying (even if we've already reached out to the org, some folks at the org may not be aware, and so may open a support ticket.)
+If an incident means we temporarily limit a _specific_ customer's access, such as to an endpoint, anyone who answers a ticket from that org must know first. Even after we contact the org, some people there may not know, and may open a ticket.
 
 Post in #team-support with the org name and what's been limited — the <SmallTeam slug="support">support team</SmallTeam> will make sure tickets from that org are flagged so anyone replying is aware. Once the org's full access has been restored, let #team-support know so the flag can be removed.
 
@@ -171,7 +173,7 @@ When we've identified the root cause, implemented a fix, and confirmed all custo
 
 ## What happens after an incident?
 
-Once the incident is resolved, the incident lead should **step away**. Take a walk, go to the gym, have some tea, take a shower. The longer the incident took to resolve, and the more directly customer impacting it was, the more important this is. Bring another team member up to speed, hand off outstanding customer communications, and get your head clear for the post-mortem and followup actions. Anyone else heavily involved in the response should do the same.
+Once the incident is resolved, the Incident Lead should **step away**. Take a walk, go to the gym, have some tea, take a shower. The longer the incident took to resolve, and the more directly customer impacting it was, the more important this is. Bring another team member up to speed, hand off outstanding customer communications, and get your head clear for the post-mortem and followup actions. Anyone else heavily involved in the response should do the same.
 
 In almost all cases, a valid incident will have a post-mortem - check out [Post-mortems](/handbook/engineering/operations/post-mortems) for more details.
 

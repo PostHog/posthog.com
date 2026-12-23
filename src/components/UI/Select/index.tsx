@@ -15,8 +15,10 @@ import {
     positionerLayer,
 } from '../styles'
 import type { FieldAppearance, FieldSize } from '../styles'
-import { mergeClassName, positionerPropNames, splitProps, withClassName } from '../utils'
-import type { PositionerPropName } from '../utils'
+import { mergeClassName, positionerPropNames, splitProps, toOption, withClassName } from '../utils'
+import type { Option, PositionerPropName } from '../utils'
+import { inField } from '../Field'
+import type { FieldText } from '../Field'
 import { TruncatedText } from '../truncation'
 
 const selectPositionerPropNames = [...positionerPropNames, 'alignItemWithTrigger'] as const
@@ -63,7 +65,7 @@ const Trigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(function
             className={mergeClassName(
                 `${fieldTriggerSurface(
                     appearance
-                )} flex min-w-32 select-none items-center justify-between gap-2 leading-none text-primary outline-none data-[popup-open]:border-orange ${
+                )} flex min-w-32 select-none items-center justify-between gap-2 leading-none text-primary outline-none data-[popup-open]:border-[rgb(var(--text-primary)/0.6)] ${
                     fieldSizes[size]
                 } ${fieldAppearanceShape[appearance]}`,
                 className
@@ -155,7 +157,77 @@ const GroupLabel = withClassName(BaseSelect.GroupLabel, `${menuGroupLabel} pl-8`
 
 const Separator = withClassName(BaseSelect.Separator, menuSeparator)
 
-export const Select = {
+export type SelectOptionGroup<Value> = { label: React.ReactNode; options: readonly (Value | Option<Value>)[] }
+
+type SelectEntry<Value> = Value | Option<Value> | SelectOptionGroup<Value> | 'separator'
+
+function isOptionGroup<Value>(option: SelectEntry<Value>): option is SelectOptionGroup<Value> {
+    return typeof option === 'object' && option !== null && 'options' in option
+}
+
+export type SelectProps<Value> = Omit<SelectRootProps<Value>, 'items' | 'children'> &
+    FieldText & {
+        options: readonly SelectEntry<Value>[]
+        placeholder?: React.ReactNode
+        className?: string
+        'aria-label'?: string
+    }
+
+function OptionsSelect<Value>({
+    options,
+    label,
+    description,
+    error,
+    validate,
+    placeholder,
+    className,
+    'aria-label': ariaLabel,
+    ...props
+}: SelectProps<Value>): JSX.Element {
+    const { groups, items } = React.useMemo(() => {
+        const groups = options.map((option) => {
+            if (option === 'separator') return { separator: true, label: undefined, items: [] }
+            return isOptionGroup(option)
+                ? { separator: false, label: option.label, items: option.options.map(toOption) }
+                : { separator: false, label: undefined, items: [toOption(option as Value | Option<Value>)] }
+        })
+        return { groups, items: groups.flatMap((group) => group.items) }
+    }, [options])
+    const itemOf = (item: Option<Value>): JSX.Element => (
+        <Item key={String(item.value)} value={item.value} disabled={item.disabled}>
+            {item.label}
+        </Item>
+    )
+    return inField(
+        { label, description, error, validate },
+        <Root<Value> items={items} {...props}>
+            <div className="flex flex-col items-start gap-1">
+                {label && <Label>{label}</Label>}
+                <Trigger className={className} aria-label={ariaLabel}>
+                    <Value placeholder={placeholder} />
+                    <Icon />
+                </Trigger>
+            </div>
+            <Popup>
+                {groups.map((group, index) =>
+                    group.separator ? (
+                        <Separator key={index} />
+                    ) : group.label === undefined ? (
+                        group.items.map(itemOf)
+                    ) : (
+                        <BaseSelect.Group key={index}>
+                            <GroupLabel>{group.label}</GroupLabel>
+                            {group.items.map(itemOf)}
+                        </BaseSelect.Group>
+                    )
+                )}
+            </Popup>
+        </Root>,
+        true
+    )
+}
+
+export const Select = Object.assign(OptionsSelect, {
     Root,
     Label,
     Trigger,
@@ -166,4 +238,4 @@ export const Select = {
     Group: BaseSelect.Group,
     GroupLabel,
     Separator,
-}
+})

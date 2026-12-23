@@ -11,7 +11,7 @@ Call PostHog endpoints from Python using the `requests` library.
 ```python
 import requests
 
-url = "<ph_app_host>/api/environments/{project_id}/endpoints/{endpoint_name}/run"
+url = "<ph_app_host>/api/projects/{project_id}/endpoints/{endpoint_name}/run"
 headers = {"Authorization": "Bearer {POSTHOG_PERSONAL_API_KEY}"}
 
 response = requests.get(url, headers=headers)
@@ -24,7 +24,7 @@ print(data)
 ```python
 import requests
 
-url = "<ph_app_host>/api/environments/{project_id}/endpoints/{endpoint_name}/run"
+url = "<ph_app_host>/api/projects/{project_id}/endpoints/{endpoint_name}/run"
 headers = {"Authorization": "Bearer {POSTHOG_PERSONAL_API_KEY}"}
 body = {"variables": {"customer_id": "cust_123"}}
 

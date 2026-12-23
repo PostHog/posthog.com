@@ -79,6 +79,10 @@ Keep your other middleware when adding error capture. Capture errors from later 
 
 This setup covers the Node adapter's middleware mode. Prerendered pages and static assets use the browser integration; standalone and edge deployments need their own verified context and response lifetime setup. See [Astro's Node adapter guide](https://docs.astro.build/en/guides/integrations-guide/node/#middleware) and the [Node.js tracing guide](/docs/distributed-tracing/installation/nodejs).
 
+## Cloudflare Workers
+
+To capture server-side events with `@astrojs/cloudflare`, create a `posthog-node` client per request. See [environment variables](/docs/libraries/cloudflare-workers#environment-variables) and [event flushing](/docs/libraries/cloudflare-workers#event-flushing) in the Cloudflare Workers docs.
+
 ## Identifying users
 
 import IdentifyFrontendCallout from '../_snippets/identify-frontend-callout.mdx'

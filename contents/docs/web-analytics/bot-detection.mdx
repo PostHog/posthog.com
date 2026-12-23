@@ -252,7 +252,7 @@ Each condition uses one of these matchers:
 - **matches regex** – the property matches a regular expression. Case-sensitive unless the pattern starts with `(?i)`.
 - **is in range** – the IP address is inside a CIDR range, like `192.0.2.0/24`. Only available for **IP address**.
 
-Regular expressions run in ClickHouse, which supports less than most regex engines. Lookaheads, lookbehinds, backreferences, and atomic groups aren't supported, and PostHog rejects a rule that uses them when you save it.
+Regular expressions run in our warehouse, which supports less than most regex engines. Lookaheads, lookbehinds, backreferences, and atomic groups aren't supported, and PostHog rejects a rule that uses them when you save it.
 
 ### Which rule wins
 

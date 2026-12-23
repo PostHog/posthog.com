@@ -13,7 +13,7 @@ The Stripe connector syncs your Stripe data into PostHog, including charges, cus
 
 ## Prerequisites
 
-You need a Stripe account and either a restricted API key or an OAuth connection. For the best experience, create a restricted API key with **Write** access to **Webhooks** so PostHog can set up real-time webhook syncing for you.
+You need a Stripe account and either a restricted API key or an OAuth connection. For the best experience, create a restricted API key with **Write** access to **Webhooks** so PostHog can set up real-time webhook syncing for you. Stripe doesn't let apps create webhooks, so if you connect with OAuth, you need to create the webhook manually.
 
 ## Choosing a sync mode
 
@@ -50,7 +50,7 @@ The **Webhooks** write permission is only required if you want PostHog to set up
 If your Stripe account is in a language other than English, we suggest you update it to English before following the steps above to guarantee the correct permissions are set.
 
 3. Paste your API key into PostHog.
-4. _Optional:_ Add your Stripe Account ID. You can find it by going to **Settings** > **Business**, selecting the [Account details](https://dashboard.stripe.com/settings/account) tab, and clicking your **Account ID** or pressing `⌘` + `I` to copy your ID.
+4. _Optional:_ Add your Stripe Account ID. Leave this blank unless you use a Stripe Connect platform key and want to sync one connected account. You can find it by going to **Settings** > **Business**, selecting the [Account details](https://dashboard.stripe.com/settings/account) tab, and clicking your **Account ID** or pressing `⌘` + `I` to copy your ID.
 5. _Optional:_ Add a prefix to your table names.
 6. Click **Next**.
 
@@ -58,9 +58,11 @@ If your Stripe account is in a language other than English, we suggest you updat
 
 1. Select **OAuth connection** as the authentication type.
 2. Click the **Connect** button and follow the prompts to authorize PostHog with your Stripe account.
-3. _Optional:_ Add your Stripe Account ID. You can find it by going to **Settings** > **Business**, selecting the [Account details](https://dashboard.stripe.com/settings/account) tab, and clicking your **Account ID** or pressing `⌘` + `I` to copy your ID.
+3. Leave **Account id** blank.
 4. _Optional:_ Add a prefix to your table names.
 5. Click **Next**.
+
+OAuth doesn't connect to Stripe sandboxes. To test with a sandbox, use a restricted API key.
 
 > For Stripe tables, incremental (append-only) syncs only sync new records and don't update existing ones – this is a limitation of the Stripe API, not PostHog. Full refresh syncs do pick up changes but get expensive fast as your Stripe account grows. We strongly recommend [setting up webhooks](#setting-up-webhooks-for-real-time-syncing) for real-time, change-aware syncing instead.
 
@@ -90,7 +92,7 @@ If creation succeeds, you don't need to do anything else – the signing secret 
 
 ### Updating your restricted API key permissions
 
-If you connected with OAuth, PostHog already has the permissions it needs and you can skip this section.
+If you connected with OAuth, PostHog can't create the webhook for you, because Stripe doesn't give apps write access to webhooks. Reconnecting doesn't change this. [Create the webhook manually](#creating-the-webhook-manually-in-stripe) instead.
 
 If you connected with a restricted API key, PostHog can only create the webhook automatically if that key has **Write** access to **Webhooks**. The default read-only permissions listed above are not enough. If automatic creation fails with a permissions or `403` error, update your key:
 
@@ -104,7 +106,7 @@ We strongly recommend going this route rather than creating the webhook manually
 
 ### Automatic webhook event synchronization
 
-When you enable a new table on a Stripe source that already has a webhook, PostHog automatically adds the required events to your Stripe webhook subscription. This works when your API key has **Write** permission on **Webhooks** (or you connected via OAuth).
+When you enable a new table on a Stripe source that already has a webhook, PostHog automatically adds the required events to your Stripe webhook subscription. This works when your API key has **Write** permission on **Webhooks**. If you connected with OAuth, add the events to the webhook in Stripe yourself.
 
 The sync merges events into the existing subscription – it never removes events you or someone else added manually. If the automatic sync fails (for example, a permission error or network issue), the table is still enabled and data flows once the webhook events are corrected. PostHog shows any events that still need to be added in the **Webhook** tab as a **Missing events** banner so you know exactly what to fix.
 

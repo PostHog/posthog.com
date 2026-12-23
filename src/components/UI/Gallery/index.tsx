@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { IconArrowLeft, IconArrowRight } from '@posthog/icons'
 import { Dialog } from '../Dialog'
-import { IconButton } from '../Button'
+import { Button } from '../Button'
 import { cardLevels, insetFocusRing } from '../styles'
 import { cn } from '../../../utils'
 
@@ -173,14 +173,14 @@ export function Gallery({
                         </span>
                         {items.length > 1 && (
                             <div className="flex gap-2">
-                                <IconButton
+                                <Button
                                     type="button"
                                     appearance="raised"
                                     aria-label="Previous image"
                                     icon={<IconArrowLeft />}
                                     onClick={() => navigate(-1)}
                                 />
-                                <IconButton
+                                <Button
                                     type="button"
                                     appearance="raised"
                                     aria-label="Next image"

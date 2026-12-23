@@ -34,7 +34,7 @@ You'll be asked for:
 
 <SyncModes />
 
-All Kommo tables are full refresh. Each sync replaces the contents of the table.
+The `Leads`, `Contacts`, `Companies`, `LeadNotes`, `ContactNotes`, and `CompanyNotes` tables support incremental sync using `updated_at`. All other tables use full refresh, which replaces their contents on each sync.
 
 ## Configuration
 

@@ -56,7 +56,7 @@ Here are three ways to do that:
 
 3. **Include a salary range:** If you can't afford to pay a good salary, then let expensive people self-select out. We built a [compensation calculator](/handbook/people/compensation/) just for this.
 
-Follow these three principles and your ads will stand out from 90% of the competing adverts out there. Here’s [one of ours](/careers/technical-ex-founder) as an example.
+Follow these three principles and your ads will stand out from 90% of the competing adverts out there. Here’s [one of ours](/careers/product-manager-observability-(ex-founder-or-ex-product-engineer)) as an example.
 
 **Why is this important?** Being transparent demonstrates credibility. It shows you’ve thought about the process, why you’re recruiting that role, and you won’t waste people’s time with lowball offers.
 
@@ -155,7 +155,7 @@ In contrast, someone who’s worked exclusively at FAANG-type companies c.2012-2
 
 [Why do companies over-hire?](https://waysofworkingcollection.substack.com/p/why-do-companies-over-hire/) — **Josephine Conneely:** “If [hiring for growth] ask yourself, what would the leanest version of hiring look like? What is the expected output difference versus current hiring plans? It may be possible to achieve most of your growth goals with a smaller team.”
 
-[What we learned about hiring from our first five employees](https://posthog.com/blog/posthog-first-five) — **Andy Vandervell:** “While it's tempting to search for "that hire" who will magically transform your product and company, this is a fool's errand. Successful companies are built on collective strength, which is why talent compounds is one of our core values.”
+[What we learned about hiring from our first five employees](/founders/posthog-first-five) — **Andy Vandervell:** “While it's tempting to search for "that hire" who will magically transform your product and company, this is a fool's errand. Successful companies are built on collective strength, which is why talent compounds is one of our core values.”
 
 _Words by Andy Vandervell, who thinks watermelon is pointless._
 

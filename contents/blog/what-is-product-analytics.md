@@ -30,8 +30,8 @@ A good example of product analytics in action is collecting information about ho
 
 There are two types of data which you can gather for product analytics:
 
-- *Quantitative data* is objectively measurable, such as an increase in a number of users or sales. Using [funnel analysis](/docs/user-guides/funnels) in PostHog to measure drop-off is an example of quantitative data analysis.
-- *Qualitative data* is that which is subjective, such as user feedback or observations. Using [session recording](/docs/user-guides/recordings) in PostHog to intuit where users may be experiencing friction is an example of qualitative data analysis.
+- *Quantitative data* is objectively measurable, such as an increase in a number of users or sales. Using [funnel analysis](/docs/product-analytics/funnels) in PostHog to measure drop-off is an example of quantitative data analysis.
+- *Qualitative data* is that which is subjective, such as user feedback or observations. Using [session recording](/docs/session-replay/installation) in PostHog to intuit where users may be experiencing friction is an example of qualitative data analysis.
 
 There are also frameworks which can be used to translate information between the two. [NPS and CSAT scores](/product-engineers/nps-vs-csat-vs-ces), for example, are often used to translate user sentiment into a measurable data point.
 
@@ -69,7 +69,7 @@ Individuals will often employ product analytics on a particular area, depending 
 
 ## What product metrics should I track?
 
-It’s important when using product analytics tools to look at metrics relevant to specific decisions. Metrics such as the number of customers, can give you a good sense of your overall [product health](/blog/product-health-metrics) but won't help you plan a roadmap.
+It’s important when using product analytics tools to look at metrics relevant to specific decisions. Metrics such as the number of customers, can give you a good sense of your overall [product health](/product-engineers/product-health-metrics) but won't help you plan a roadmap.
 
 One simple set of metrics which can help all teams to focus their efforts is the so-called pirate funnel, which was created by Dave McClure and tracks AARRR. That stands for:
 
@@ -79,7 +79,7 @@ One simple set of metrics which can help all teams to focus their efforts is the
 - *Revenue:* The money bought in by users (e.g. Subscriptions, LTV)
 - *Referral:* The users who share your product (e.g. reviews, shares)
 
-> Find out [how to build a AARRR funnel](/blog/aarrr-pirate-funnel) in PostHog
+> Find out [how to build a AARRR funnel](/product-engineers/aarrr-pirate-funnel) in PostHog
 
 ## Do I need to share my data when using product analytics tools?
 

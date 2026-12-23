@@ -75,7 +75,7 @@ Now, you can visualize any series of page views or events! This means you can ea
 
 ### [Dev toolbar](https://github.com/PostHog/posthog/issues/741)
 
-Last week was a call for discussion, now there's some really good commentary on how this should look and feel. We'd love you to weigh in or upvote what you like, to help us shape up [phase 2 of the roadmap](/handbook/strategy/roadmap).
+Last week was a call for discussion, now there's some really good commentary on how this should look and feel. We'd love you to weigh in or upvote what you like, to help us shape up [phase 2 of the roadmap](/roadmap).
 
 ## Weekly round up
 

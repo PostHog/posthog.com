@@ -25,7 +25,7 @@ We do this by:
 
 Content is the main pillar of our marketing strategy. Our strategy is to go _deeper_ and create better content as we grow. We don't publish AI written posts. We don't take content in exchange for links. We don't have arbitrary volume goals.
 
-Our latest goals can be found on the <SmallTeam slug="marketing" /> page. You can share ad-hoc ideas in our <PrivateLink url="https://posthog.slack.com/archives/C015CRUQR7Y">#content-ideas Slack channel</PrivateLink>.
+Our latest goals can be found on the <SmallTeam slug="developer-marketing" /> page. You can share ad-hoc ideas in our <PrivateLink url="https://posthog.slack.com/archives/C015CRUQR7Y">#content-ideas Slack channel</PrivateLink>.
 
 ## Who is our audience?
 
@@ -68,7 +68,7 @@ Once you've gone through the pull request checklist and got an approval from the
 
 ## Content distribution
 
-So you've written a great piece of content. Now what? Here are various ways to spread the word:
+So you've written a great piece of content. Now what? It's your job to help distribute it. Here are various ways to spread the word:
 
 ### 1. SEO
 

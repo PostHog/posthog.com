@@ -1,5 +1,6 @@
 import { runEndpoint } from './runEndpoint'
 import type { EndpointRow as Row } from './runEndpoint'
+import type { ScaleData } from '../../src/components/Scale/data'
 
 const STATUS_URL = 'https://www.posthogstatus.com/api/metrics/us'
 const ROW_LIMIT = 1000
@@ -44,10 +45,10 @@ async function fetchStatus() {
     }
 }
 
-export async function fetchScaleData(apiKey: string) {
-    const [totals, durations, logSizes, mcpClients, status] = await Promise.all([
+export async function fetchScaleData(apiKey: string): Promise<ScaleData> {
+    const [totals, queryMetrics, logSizes, mcpClients, status] = await Promise.all([
         runEndpoint('scale_daily_totals', apiKey, ROW_LIMIT),
-        runEndpoint('scale_query_durations', apiKey, ROW_LIMIT),
+        runEndpoint('scale_query_response_times', apiKey, ROW_LIMIT),
         runEndpoint('scale_log_org_sizes', apiKey, ROW_LIMIT),
         runEndpoint('scale_mcp_clients_daily', apiKey, ROW_LIMIT),
         fetchStatus().catch((error) => {
@@ -57,7 +58,8 @@ export async function fetchScaleData(apiKey: string) {
     ])
 
     const daysIn = (rows: Row[]) => new Set(rows.map((row) => String(row.day)))
-    const otherDays = [daysIn(durations), daysIn(logSizes), daysIn(mcpClients)]
+    const measuredDays = queryMetrics.filter((row) => row.rows_read != null && Number(row.database_queries) > 0)
+    const otherDays = [daysIn(measuredDays), daysIn(logSizes), daysIn(mcpClients)]
     const completeDays = totals.filter((row) => Number(row.complete) === 1)
     const day = completeDays
         .map((row) => String(row.day))
@@ -67,7 +69,7 @@ export async function fetchScaleData(apiKey: string) {
     if (!day) throw new Error('No complete weekday is available in every scale endpoint')
 
     const dayTotals = completeDays.find((row) => row.day === day) as Row
-    const dayDurations = durations.find((row) => row.day === day) as Row
+    const dayQueries = measuredDays.find((row) => row.day === day) as Row
     const dayLogSizes = logSizes.find((row) => row.day === day) as Row
     const date = new Date(`${day}T00:00:00Z`)
     const yesterday = new Date(Date.now() - DAY_MS).toISOString().slice(0, 10)
@@ -85,7 +87,7 @@ export async function fetchScaleData(apiKey: string) {
                 ? 'Yesterday'
                 : `On ${date.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' })}`,
         totals: {
-            rowsRead: Number(dayTotals.rows_read),
+            rowsRead: Number(dayQueries.rows_read),
             events: Number(dayTotals.events),
             logs: Number(dayTotals.log_records),
             flags: Number(dayTotals.flag_requests),
@@ -94,16 +96,17 @@ export async function fetchScaleData(apiKey: string) {
             salesCalls: 0,
         },
         logBytes: Number(dayTotals.log_bytes),
-        rowsReadSeries: completeDays
+        databaseQueries: Number(dayQueries.database_queries),
+        rowsReadSeries: measuredDays
             .filter((row) => String(row.day) <= day)
             .sort((a, b) => String(a.day).localeCompare(String(b.day)))
             .slice(-SERIES_DAYS)
             .map((row) => Number(row.rows_read)),
         queryDurations: {
-            queries: Number(dayDurations.queries),
-            medianMs: Number(dayDurations.median_ms),
-            shareUnderOneSecond: Number(dayDurations.share_under_1s),
-            counts: (dayDurations.counts as unknown[]).map(Number),
+            queries: Number(dayQueries.queries),
+            medianMs: Number(dayQueries.median_ms),
+            shareUnderOneSecond: Number(dayQueries.share_under_1s),
+            counts: (dayQueries.counts as unknown[]).map(Number),
         },
         logOrgSizes: {
             orgs: Number(dayLogSizes.orgs),

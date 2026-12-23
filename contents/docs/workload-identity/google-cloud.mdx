@@ -1,0 +1,90 @@
+---
+title: Use workload identity on Google Cloud
+sidebar: Docs
+showTitle: true
+---
+
+import { CalloutBox } from 'components/Docs/CalloutBox'
+
+<CalloutBox icon="IconInfo" title="Not available to everyone yet" type="fyi">
+
+This guide uses a [custom OIDC issuer](/docs/workload-identity/custom-issuer). Custom issuers require the [Scale or Enterprise plan](/platform-packages), and they're behind a feature flag while we roll them out. To turn them on for your organization, [contact support](https://app.posthog.com/#panel=support).
+
+</CalloutBox>
+
+Code on Google Cloud can call PostHog without a stored API key. The metadata server issues an identity token for the service account attached to the workload. PostHog trusts Google as a custom issuer and exchanges that token for a short-lived PostHog token.
+
+This works on Compute Engine, Cloud Run, Cloud Functions, App Engine, and GKE nodes that use the node's service account. For pods on GKE with their own Kubernetes service account, see [Kubernetes](/docs/workload-identity/kubernetes).
+
+## What you need
+
+- A Google Cloud service account attached to the workload.
+- Admin access to your PostHog organization, to add the trusted workload.
+- A [server SDK that supports workload identity](/docs/workload-identity/server-sdks#sdk-support), or your own code that does the [token exchange](/docs/workload-identity/token-exchange).
+
+## Find the service account's unique ID
+
+The identity token names the service account by its unique ID, a number, in both `sub` and `azp`:
+
+```bash
+gcloud iam service-accounts describe billing-api@my-project.iam.gserviceaccount.com --format='value(uniqueId)'
+```
+
+## Add a trusted workload
+
+1. In your project settings, go to **Trusted workloads** and click **Add trusted workload**.
+2. Under **Provider**, select **Custom OIDC issuer**.
+3. Enter `https://accounts.google.com` as the **Issuer URL**.
+4. Enter the service account's unique ID as the **Subject**.
+5. Under **Required claims**, add `azp` with the same unique ID.
+6. Enter a **Name**. For feature flag local evaluation, select the `feature_flag:read` scope.
+7. Under **Service account**, select the PostHog [service account](/docs/workload-identity#act-as-a-service-account) that the workload acts as.
+8. Click **Add trusted workload**.
+
+Every Google Cloud service account gets tokens from the same issuer, `https://accounts.google.com`. The policy's subject and required claim limit it to your service account. The unique ID never changes. A new service account with the same email gets a new ID.
+
+## Configure the SDK
+
+In Go, get the token from the metadata server with `GCPSubjectToken`:
+
+```go
+client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
+	Endpoint: "https://us.i.posthog.com",
+	WorkloadIdentity: &posthog.WorkloadIdentity{
+		ProjectID:    12345,
+		SubjectToken: posthog.GCPSubjectToken(),
+	},
+})
+```
+
+In Python, use `gcp_subject_token`:
+
+```python
+from posthog import Posthog, WorkloadIdentity, gcp_subject_token
+
+posthog = Posthog(
+    "<ph_project_token>",
+    host="https://us.i.posthog.com",
+    workload_identity=WorkloadIdentity(
+        project_id=12345,
+        subject_token=gcp_subject_token(),
+    ),
+)
+```
+
+The SDK asks the metadata server for a token whose audience is the PostHog app host, such as `https://us.posthog.com`. See [server SDKs](/docs/workload-identity/server-sdks) for every option.
+
+Without the SDK, get the token yourself, then send the [token exchange](/docs/workload-identity/token-exchange):
+
+```bash
+curl -H "Metadata-Flavor: Google" \
+  "http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?audience=https://us.posthog.com"
+```
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| [`subject_token_unavailable`](/docs/workload-identity/server-sdks#error-codes) | The code doesn't run on Google Cloud, or has no service account attached. |
+| [`workload_issuer_not_allowed`](/docs/workload-identity/token-exchange#workload_issuer_not_allowed) | Check that the policy's subject is the service account's unique ID, not its email. |
+| [`workload_no_matching_policy`](/docs/workload-identity/token-exchange#workload_no_matching_policy) | Check that the `azp` required claim has the same unique ID as the subject. |

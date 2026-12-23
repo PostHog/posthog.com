@@ -25,7 +25,7 @@ What, why, and how? These are the questions that matter and the answers lie in t
 In this guide, we'll cover:
 
 1. [What makes a good metric](#what-makes-a-good-b2b-product-metric) for a B2B product
-2. [The common metrics used by B2B SaaS companies](#common-b2b-saas-product-metrics)
+2. [The common metrics used by B2B SaaS companies](#common-product-metrics)
 3. [How to choose your product metrics](#how-to-choose-your-product-metrics) 
 
 > **Note:** This guide is about _product_ metrics, not revenue or wider business metrics like customer lifetime value (LTV) or average revenue per user (ARPU). Naturally, they're important too, but this guide is all about the metrics of most interest to product teams.
@@ -36,7 +36,7 @@ Product metrics capture how people use your product **and** how that impacts you
 
 For example, if the number of new users who successfully use your product (aka new user activation) declines, you can expect this to lead to a decline in the number of paying users.
 
-Product metrics are essential for understanding the overall [health of your product](/blog/product-health-metrics) and areas of weakness, and they also help guide your product decisions.
+Product metrics are essential for understanding the overall [health of your product](/product-engineers/product-health-metrics) and areas of weakness, and they also help guide your product decisions.
 
 ## What makes a good B2B product metric?
 
@@ -218,13 +218,13 @@ And if you're in need product analytics to track them, learn [how we can help](/
 
 ## Further reading
 
-For more inspiration around measuring product success, we recommend reading our [guide to AARRR pirate metrics](/blog/aarrr-pirate-funnel) – a popular framework for understanding user behavior and discovering opportunities.
+For more inspiration around measuring product success, we recommend reading our [guide to AARRR pirate metrics](/product-engineers/aarrr-pirate-funnel) – a popular framework for understanding user behavior and discovering opportunities.
 
 You may also find the following guides useful:
 
 - [How to achieve B2B product market fit](/founders/product-market-fit-game): There's no universal standard for achieving market fit, but this guide introduces heuristics to help you find it
 
-- [Finding your north star metric](/blog/north-star-metrics): All SaaS products can benefit from a north star metric and this guide will help you find one
+- [Finding your north star metric](/founders/north-star-metrics): All SaaS products can benefit from a north star metric and this guide will help you find one
 
 - [How to measure product-market fit](/founders/measure-product-market-fit): Product-market fit isn't just an ephemeral gut feeling. You can measure it, and it moves as your customer's needs change. 
 

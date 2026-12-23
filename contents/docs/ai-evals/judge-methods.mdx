@@ -35,6 +35,8 @@ Tools available:
 Output: <the generation's output response>
 ```
 
+When the generation includes images, PDFs, audio, or video, an **LLM with explanation** judge also receives those files. See [Multimodal evals](/docs/ai-evals/multimodal).
+
 #### Tool call and result correlation
 
 When the generation includes tool calls (common in agentic workflows), PostHog renders them with correlation IDs so the judge can match each tool result to the call that produced it:
@@ -107,6 +109,8 @@ LLM-as-a-judge evaluations have a **Judge method** setting that controls how the
 - **Decision model** – Uses typed decisions. The judge returns a result without written reasoning. Choose this when you need faster, lower-cost evaluations and don't need explanations.
 
 The model picker filters to models that support the selected method. Some models support both methods and remain available regardless of your choice. Switching methods keeps a compatible model and its saved connection. If the current model doesn't support the new method, it's cleared without changing your prompt or output settings.
+
+Decision models need a provider API key from OpenAI, OpenRouter, or System One. On OpenAI and OpenRouter, only some models support decisions, and the model picker lists only those. If your project has no key from these providers, the **Decision model** method shows an **Add API key** button in place of the model picker. In [**Settings** > **AI Observability**](https://app.posthog.com/settings/environment-ai-observability#ai-observability-byok), keys from these providers show a **Decision models** tag.
 
 Existing evaluations without an explicit method selection continue using automatic routing until you choose a method.
 

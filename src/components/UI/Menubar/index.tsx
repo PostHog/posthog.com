@@ -1,6 +1,7 @@
 import React from 'react'
 import { Menubar as BaseMenubar } from '@base-ui/react/menubar'
 import { Menu as BaseMenu } from '@base-ui/react/menu'
+import { Menu } from '../Menu'
 import { menubarTrigger, surfaceAppearances } from '../styles'
 import type { SurfaceAppearance } from '../styles'
 import { mergeClassName, withClassName } from '../utils'
@@ -31,4 +32,18 @@ const Root = React.forwardRef<HTMLDivElement, MenubarRootProps>(function Menubar
 
 const Trigger = withClassName(BaseMenu.Trigger, menubarTrigger)
 
-export const Menubar = { Root, Trigger }
+export type MenubarMenuProps = Omit<React.ComponentPropsWithoutRef<typeof Menu.Popup>, 'label'> & {
+    label: React.ReactNode
+    disabled?: boolean
+}
+
+function MenubarMenu({ label, disabled, ...popupProps }: MenubarMenuProps): JSX.Element {
+    return (
+        <BaseMenu.Root disabled={disabled}>
+            <Trigger>{label}</Trigger>
+            <Menu.Popup {...popupProps} />
+        </BaseMenu.Root>
+    )
+}
+
+export const Menubar = Object.assign(Root, { Root, Trigger, Menu: MenubarMenu })

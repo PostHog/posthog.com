@@ -14,15 +14,19 @@ tags:
 crosspost:
   - Founders
   - Blog
+seo:
+  metaTitle: 'What is the AARRR framework? Pirate metrics explained'
+  metaDescription: >-
+    The AARRR framework, or pirate metrics, is a five-stage customer funnel: acquisition, activation, retention, revenue, and referral. Here's how to use it.
 ---
-
-> **Want to build an AARRR funnel in PostHog?** Use our [AARRR dashboard template](/templates/aarrr-dashboard) to set one up quickly and easily.
 
 ## What is the AARRR framework?
 
 The AARRR framework, also known as "pirate metrics" or the AARRR funnel, is a classic framework for understanding customer behavior. It was originally [devised](https://www.slideshare.net/dmc500hats/startup-metrics-for-pirates-nov-2010) by startup guru Dave McClure in 2007. 
 
 It's useful for marketers, product managers, and growth hackers at startups, and applicable to any kind of online business, such as a B2B SaaS product, e-commerce website, or direct-to-consumer product.
+
+> **Want to build an AARRR funnel in PostHog?** Use our [AARRR dashboard template](/templates/aarrr-dashboard) to set one up quickly and easily.
 
 In this guide, you'll learn:
 
@@ -57,7 +61,7 @@ This version is what the funnel might look like for our product, PostHog, an [al
 
 Applying conversion rates is optional – the real value comes from forming an understanding your potential customer journey, and the metrics you need to track to monitor it effectively.
 
-> 📖 **Further reading:** How healthy is your product? Pirate metrics are useful for understanding the efficiency of your conversion funnel, but you may also want to track some product health metrics. They're like the vital signs of a product – i.e. metrics that should remain steady and improve slowly over time. See: [The most useful product health metrics](/blog/product-health-metrics) for more.
+> 📖 **Further reading:** How healthy is your product? Pirate metrics are useful for understanding the efficiency of your conversion funnel, but you may also want to track some product health metrics. They're like the vital signs of a product – i.e. metrics that should remain steady and improve slowly over time. See: [The most useful product health metrics](/product-engineers/product-health-metrics) for more.
 
 ## Why use the AARRR framework?
 
@@ -113,7 +117,7 @@ Some users create accounts but never use your product. Tracking activation helps
 
 Don't be afraid to go deep here. Good [activation metrics](/newsletter/wtf-is-activation) capture the "aha" moment a user has when they get value from your product.
 
-> 💡 **PostHog Tip:** It's a good idea to double check your chosen activation metric leads to increased retention. To do so, [create a cohort of activated users](/docs/user-guides/cohorts) and check you retain them significantly better than non-activated but signed-up users. If your retention doesn't change, you need to rethink your activation metric.
+> 💡 **PostHog Tip:** It's a good idea to double check your chosen activation metric leads to increased retention. To do so, [create a cohort of activated users](/docs/data/cohorts) and check you retain them significantly better than non-activated but signed-up users. If your retention doesn't change, you need to rethink your activation metric.
 
 ### 3. Retention
 
@@ -126,7 +130,7 @@ For most products, measuring retention means defining a usage interval – i.e. 
 
 You can also track unbounded retention, where you track if/how often users return without a specific interval.
 
-> 💡 **PostHog Tip:** There are two ways to track retention in PostHog. Create a [retention insight](/docs/user-guides/retention) for tracking the percentage of users who performed an event within a given time period; use a [stickiness insight](/docs/user-guides/stickiness) to track how many times an activated user returned and performed an action. And, whatever you're measuring, make sure you're tracking activated users and not 'all users'.
+> 💡 **PostHog Tip:** There are two ways to track retention in PostHog. Create a [retention insight](/docs/product-analytics/retention) for tracking the percentage of users who performed an event within a given time period; use a [stickiness insight](/docs/product-analytics/stickiness) to track how many times an activated user returned and performed an action. And, whatever you're measuring, make sure you're tracking activated users and not 'all users'.
 
 ### 4. Revenue    
 
@@ -211,7 +215,7 @@ Dave McClure's original framework suggests you spend 80% of your effort on refin
 
 - **[In-depth guide to measuring product-market fit](/founders/measure-product-market-fit):** The 7 ways to measure product-market fit, explained. 
 
-- **[The most useful B2B product metrics for SaaS companies](/blog/b2b-saas-product-metrics):** Need help choosing the right metrics for your product? This guide looks specifically at product metrics and which ones are worth measuring.
+- **[The most useful B2B product metrics for SaaS companies](/product-engineers/b2b-saas-product-metrics):** Need help choosing the right metrics for your product? This guide looks specifically at product metrics and which ones are worth measuring.
 
 - **[How to work out what your users really need](/blog/how-to-work-out-what-users-need):** How to use 1:1 customer interviews, surveys, metrics and session recordings to work out what your users really need.
 

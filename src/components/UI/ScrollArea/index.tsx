@@ -20,7 +20,7 @@ const Viewport = React.forwardRef<HTMLDivElement, ScrollAreaViewportProps>(funct
         <BaseScrollArea.Viewport
             ref={ref}
             className={mergeClassName(
-                `size-full overscroll-contain rounded-[inherit] ${insetFocusRing} ${edgeFades ? edgeFadeMask : ''}`,
+                `size-full rounded-[inherit] ${insetFocusRing} ${edgeFades ? edgeFadeMask : ''}`,
                 className
             )}
             {...props}
@@ -40,4 +40,42 @@ const Thumb = withClassName(
 
 const Corner = withClassName(BaseScrollArea.Corner, 'bg-transparent')
 
-export const ScrollArea = { Root, Viewport, Content: BaseScrollArea.Content, Scrollbar, Thumb, Corner }
+export type ScrollAreaProps = BaseScrollArea.Root.Props & {
+    orientation?: 'vertical' | 'horizontal' | 'both'
+    edgeFades?: boolean
+    viewportClassName?: string
+}
+
+const scrollbarsFor = {
+    vertical: ['vertical'],
+    horizontal: ['horizontal'],
+    both: ['vertical', 'horizontal'],
+} as const
+
+const ScrollingArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(function ScrollArea(
+    { orientation = 'vertical', edgeFades, viewportClassName, 'aria-label': ariaLabel, children, ...props },
+    ref
+) {
+    return (
+        <Root ref={ref} {...props}>
+            <Viewport edgeFades={edgeFades} className={viewportClassName} aria-label={ariaLabel}>
+                {children}
+            </Viewport>
+            {scrollbarsFor[orientation].map((scrollbar) => (
+                <Scrollbar key={scrollbar} orientation={scrollbar}>
+                    <Thumb />
+                </Scrollbar>
+            ))}
+            {orientation === 'both' && <Corner />}
+        </Root>
+    )
+})
+
+export const ScrollArea = Object.assign(ScrollingArea, {
+    Root,
+    Viewport,
+    Content: BaseScrollArea.Content,
+    Scrollbar,
+    Thumb,
+    Corner,
+})

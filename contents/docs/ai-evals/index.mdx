@@ -104,6 +104,8 @@ With **Multiple categories**, an empty list (`[]`) is a valid, applicable result
 
 To set up an LLM judge, including templates, reasoning levels, and prompt tips, see [Choose a judge method](/docs/ai-evals/judge-methods#llm-as-a-judge-evaluations).
 
+LLM judges can also grade images, PDFs, audio, and video. See [Multimodal evals](/docs/ai-evals/multimodal).
+
 <a id="what-the-judge-receives"></a>
 <a id="tool-call-and-result-correlation"></a>
 <a id="tool-catalog-format"></a>
@@ -151,7 +153,7 @@ Sentiment evaluations share the same sampling rate and property filter options a
 
 ### Viewing sentiment results
 
-Once a sentiment evaluation is running, the **Sentiment** tab in AI Observability lets you browse user messages by sentiment, and traces and generations display a color-coded sentiment bar. See [Sentiment classification](/docs/ai-observability/sentiment) for details on the viewing experience.
+Once a sentiment evaluation is running, the traces list in AI Observability shows each trace's sentiment, and its [**Negative sentiment**](https://app.posthog.com/ai-observability/traces?view=negative_sentiment) view lists the traces with a negative user message. See [Sentiment classification](/docs/ai-observability/sentiment) for details on the viewing experience.
 
 ## Test and refine your eval
 
@@ -167,6 +169,19 @@ Check a new eval's verdicts against your own before you rely on it.
 The **Evaluations** page shows all your evaluations with their pass rates and recent activity. Click an evaluation to see its run history, including individual results and any reasoning from the evaluation.
 
 You can also filter generations by evaluation results or create [insights](/docs/product-analytics/insights) based on evaluation data to build quality monitoring dashboards.
+
+### Checking what an LLM judge costs
+
+On an LLM judge's detail page, click the info icon next to **Total runs** to see the estimated cost of those runs on your AI provider key. The estimate covers the selected date range. It doesn't show when you view the runs of a backfill.
+
+The estimate counts only runs that called the judge model on your own provider key:
+
+- Runs on PostHog's key and runs skipped before the model call are left out.
+- A backfill run counts on the date of the generation, trace, or session it graded.
+- The cost comes from each model's list price, so your provider's bill can differ.
+- A run's cost is unknown when its model has no known price or the provider reported no token usage. The estimate leaves these runs out and tells you how many there are.
+
+The runs table of an LLM judge also has a **Cost** column. It shows the cost of each run, or **PostHog's key**, **No model call**, or **Unknown** when the run has no cost on your key.
 
 ## Catch regressions with datasets
 

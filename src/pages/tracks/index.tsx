@@ -123,7 +123,7 @@ const Tracks: React.FC = () => {
                                 </Link>
                             </li>
                             <li>
-                                <Link to="/blog/posthog-first-five" state={{ newWindow: true }}>
+                                <Link to="/founders/posthog-first-five" state={{ newWindow: true }}>
                                     What we learned about hiring from our first five employees
                                 </Link>
                             </li>
