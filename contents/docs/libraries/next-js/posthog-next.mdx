@@ -396,6 +396,36 @@ export const proxy = withPostHogProxy(postHogMiddleware({ proxy: true }))
 
 Both need `@posthog/next` 0.11.0 or later. To also capture uncaught exceptions and unhandled promise rejections outside a request, follow the [Next.js error tracking guide](/docs/error-tracking/installation/nextjs).
 
+### Capture App Router global errors
+
+Use `captureGlobalError` to capture client-side exceptions from `app/global-error.tsx` in the App Router. You do not need to install `posthog-js` directly. Call `captureGlobalError(error)` in your `global-error.tsx` client component:
+
+```tsx file=app/global-error.tsx
+'use client'
+
+import { captureGlobalError } from '@posthog/next'
+
+captureGlobalError(error)
+```
+
+How `captureGlobalError` gets a client:
+
+- If `PostHogProvider` already loaded `posthog-js`, it captures the exception on that client.
+- If `posthog-js` is not loaded, it initializes a separate client with `persistence: 'memory'`. Autocapture, session recording, surveys, and feature flags are disabled on this client. Later calls with the same project token reuse it.
+- If you pass a `projectToken` that is different from the token of the loaded client, it uses a separate client for that token.
+
+When `captureGlobalError` initializes a separate client, it reads an existing PostHog cookie for the distinct ID, the identified state, and the session ID. It uses the session ID only while the session is active. It does not read the cookie when `cookieless_mode` is `'always'` or when the user opted out of capturing.
+
+Each exception gets `$exception_source: 'nextjs.global_error'`. When the error has a non-empty string `digest`, the exception also gets `nextjs_error_digest`. During SSR, when `window` is undefined, `captureGlobalError` does nothing. If the capture fails, it logs a warning and does not throw.
+
+Pass an options object as the second argument:
+
+| Option | Description |
+| --- | --- |
+| `projectToken` | The project token. Defaults to `NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN`, then `NEXT_PUBLIC_POSTHOG_KEY`. |
+| `clientOptions` | Options for the separate client. Pass the same `clientOptions` that you give to `PostHogProvider`, such as `api_host: '/ingest'` or `opt_out_capturing_by_default: true`. |
+| `properties` | Properties to add to the exception. A value that is not `undefined` replaces the default value of `$exception_source` or `nextjs_error_digest`. |
+
 </Step>
 
 <Step title="Configure advanced options" badge="optional">
