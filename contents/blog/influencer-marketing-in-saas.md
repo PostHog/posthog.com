@@ -50,11 +50,11 @@ The next most valuable trait to look for in a creator is their ability to create
 
 Even better is when someone sends a comment or message, and then someone _else_ in the community – not the influencer – replies back. It shows that the audience is really watching and cares about the topic and other members. We see this a lot in Will Wang's [Discord](discord.gg/7hwyujpqw7).
 
-This ability to start conversations is the greenest flag for me as a sponsor because it's what gives enough "activation energy" to move an audience member from just a viewer or commenter into an actual signup (and, hopefully, a paid conversion later on). You can put [a rough number](/handbook/marketing/influencers#sourcing-and-evaluating-influencers) on it, too. We treat 0.005 or more comments per view and 0.05 or more likes per view as excellent, and around 0.001 comments and 0.02 likes per view as weak.
+This ability to start conversations is the greenest flag for me as a sponsor because it's what gives enough "activation energy" to move an audience member from just a viewer or commenter into an actual signup (and, hopefully, a paid conversion later on). You can put [a rough number](/handbook/marketing/influencers#sourcing-and-evaluating-influencers) on it, too.
 
 ![Influencers who start conversations turn viewers into signups](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/Influencers_who_start_conversations_creator_sponsorship_post_0d4ef5f195.png)
 
-Finally, consistency matters a lot for this, too. Will Wang posts at least 1 a month, which is a good pace considering he has a full-time job. What matters is that you have a regular cadence because that rhythm keeps people coming back, and the familiarity leads to trust, deeper engagement, and eventually a sign-up for us.
+Consistency matters a lot, too. Will Wang posts at least 1 a month, which is a good pace considering he has a full-time job. What matters is that you have a regular cadence because that rhythm keeps people coming back, and the familiarity leads to trust, deeper engagement, and eventually a sign-up for us.
 
 ### 3. The "golden egg" personalities
 
@@ -101,18 +101,8 @@ Revenue also arrives late. Creator signups from the first half of 2025 brought i
 
 The rest is [ordinary relationship work](/handbook/marketing/influencers#relationship-management): reply quickly, give useful feedback, stay in touch between campaigns, and meet in person. In New York we replaced a 120-person party with a 15-person dinner.
 
-### 4. Don't expect exact numbers
-
-Another reason I think influencer marketing is intimidating, especially for SaaS, is it's notoriously hard to calculate *exact* ROI for how much your influencers are bringing you. Even the numbers in this blog intro are probably lower than reality.
-
-It's because it's hard to track. People watch a video on their phone, then [sign up days later on a computer](/handbook/marketing/paid#how-we-measure-campaigns) by typing our URL, so the tracking link never sees them. For one creator, we counted 2,052 signups: 1,083 appeared only through the tracked link, 648 only through our "where did you hear about us?" question, and 321 through both.
-
-So, it's easy to get discouraged early on when you do this kind of work, which is just another reason why long-term partnerships and a good company culture are so important for a successful program.
-
 ---
 
-Once you have run a few sponsorships and know what to look for, it gets much easier. You develop the taste to spot good creators early, and the only way to build that taste is to start.
+That's it for the basics! Once you run a few sponsorships and know what to look for, it gets much easier. You develop the taste to spot good creators early, and the only way to get there is to start.
 
-For the full playbook, including the engagement benchmarks and placement checklist we use, read the [influencer page in our handbook](/handbook/marketing/influencers). If you want company while you figure it out, I started the [influence wranglers club](https://wranglers.co) – a group chat for people running influencer marketing in tech. 
-
-
+For the full playbook including the engagement benchmarks and placement checklist we use, read the [influencer page in our handbook](/handbook/marketing/influencers). If you want company while you figure it out, I started the [influence wranglers club](https://wranglers.co) – a group chat for people running influencer marketing in tech.
