@@ -1,6 +1,6 @@
 ---
 title: The first language model was built out of spite
-date: 2026-12-22
+date: 2026-12-23
 author:
   - sara-verdi 
 featuredImage: >-
@@ -24,17 +24,17 @@ More than a century later, LLMs answer the same question that Markov chains do: 
 
 ## The feud
 
-On paper, Nekrasov and Markov had a lot in common: both were prominent Russian mathematicians working in probability. But they held completely different political and religious views.
+On paper, Nekrasov and Markov had a lot in common: both were prominent Russian mathematicians working in probability. But they held completely different political and religious views, which had led them to butt heads since in the past. 
 
 Before Nekrasov became a math man, he trained at a theological seminary. He taught at Moscow University and was a royalist who backed both the tsar and the church. His circle was full of mathematicians who were devout members of the Russian Orthodox Church. Many of them, Nekrasov included, saw mathematics as a way to support faith.[^1]
 
 <div className="flex justify-center gap-4"> <img width="262" alt="Portrait of Pavel Nekrasov" src="https://res.cloudinary.com/dmukukwp6/image/upload/Nekrasov_PA_2_dd22c6b376.jpg" /> <img width="210" alt="Portrait of Andrey Markov" src="https://res.cloudinary.com/dmukukwp6/image/upload/Andrei_Markov_f5df9208b5.jpg" /> </div> <Caption>Pavel Nekrasov (left) & Andrey Markov (right)</Caption>
 
-Markov existed on the other end of the spectrum. He was an atheist and a republican from St. Petersburg, where he studied under Pafnuty Chebyshev, the father of Russian probability theory. Markov had a reputation of being combative, abrasive, and slow to forgive a grudge.
+Markov existed on the other end of the spectrum. He was an atheist and an anti-monarchist from St. Petersburg, where he studied under Pafnuty Chebyshev, the father of Russian probability theory. Markov had a reputation of being combative, abrasive, and slow to forgive a grudge.
 
 Markov was also particularly outspoken. He sent so many letters to newspapers that the press nicknamed him "Andrew the Furious."[^1] When the Orthodox church excommunicated Leo Tolstoy, Markov later wrote to the church and asked to be excommunicated too. They wouldn't grant it; apparently they'd determined he had already left on his own and an excommunication "would be too honourable."[^2] And when the government held celebrations for the 300th anniversary of Romanov rule, he threw a rival party to celebrate the 200th birthday of the Law of Large Numbers[^3].
 
-So, when a devout, monarchist mathematician from Moscow used probability to argue free will, Markov was, of course, going to fight back.
+The two had been fighting since 1898, when Nekrasov published a probability paper with no proofs and dedicated it to Chebyshev, Markov's own mentor[^4]. So, when a devout, monarchist mathematician from Moscow used probability to argue free will, Markov was, of course, going to fight back.
 
 ### Nekrasov's argument
 
@@ -42,7 +42,7 @@ According to the Law of Large Numbers, if you flip a coin ten times, you might l
 
 Coin flips are independent events, meaning one flip has no effect on the next. Nekrasov claimed the law only worked on independent events, and he used that to argue for free will. His logic can be broken down like this:
 
-- Marriage and crime rates have stable averages, so the decisions behind them (like whether to get married or commit a crime) must be independent.
+- Things like crime rates have stable averages, so the decisions behind them (like whether commit a crime) must be independent.
 - If a decision is independent, nothing that came before it caused it. The person chose to do it, and that demonstrates free will.
 
 That may seem like a perfectly fine, solid argument. But Markov saw it as an abuse of mathematics – doctrine dressed up as logic. Plenty of events are dependent, meaning what just happened influenced what happens next, e.g. if it rains today, it is more likely to rain tomorrow. 
@@ -51,7 +51,7 @@ Markov felt the key to dismantling Nekrasov's argument was proving dependent eve
 
 ## What is a Markov chain?
 
-In 1906, Markov did. He described a sequence of events with one rule: what comes next only depends on what is happening right now, and each event is linked to the one before it (like links in a chain). Today, we call it a "Markov chain."
+In 1906, Markov did. He described a sequence of states with one rule: the next state depends only on the current state, and each state is linked to the one before it (like links in a chain). Today, we call it a "Markov chain."
 
 Markov chains need two things:
 
@@ -67,15 +67,13 @@ Markov's first example had two states, 0 and 1.[^1] At every step the chain eith
 
 The variables p and q stand in for whatever the odds happen to be. The chain has to either stay or switch, so the two options for each number always add up to 100%.
 
-The odds only depend on whether you're on a 0 or a 1 right now. Whatever came before that doesn't matter.
+The odds only depend on whether the current state is 0 or a 1. Whatever came before that doesn't matter.
 
 ### How this proved Nekrasov wrong
 
-These events are dependent because the number you're on changes the odds of the next one. In his 1906 paper, Markov found that these dependent events could still settle into a stable average. Because he used variables for the odds, Markov's proof worked for any odds as long as no move was impossible.
+Each step in the chain is a dependent event, because the current state changes the odds of the next one. And if you run the chain long enough, it still settles into a stable average. In his 1906 paper, Markov proved that this happens no matter what numbers you plug in for p and q, as long as every transition is possible (meaning none of the odds are 0%)
 
-Nekrasov had said that only independent events could do this, so one exception was enough to prove him wrong. Markov ended his paper by claiming that independence "does not constitute a necessary condition for existence of the law of large numbers."[^4]
-
-But so far, this was only theory. There were no real odds and no real-world application for Markov's math. Seven years later, Markov found both in a poem.
+Nekrasov had said that only independent events could do this, so one exception was enough to prove him wrong. But so far, this was only theory. There were no real odds and no real-world application for Markov's math. Seven years later, Markov found both in a poem.
 
 ## The birth of the first language model
 
@@ -137,7 +135,7 @@ The pairs of words kinda work, but the sentence has no idea where it's going bec
 
 Researchers spent decades trying to find ways to look back even further to give the model more context, and they eventually swapped Markov chains for neural networks. Long story short, we now have LLMs, which answer the same question that Markov chains do: What comes next?
 
-Folks in the field [still argue](https://news.ycombinator.com/item?id=39217610) about whether LLMs are just giant Markov chains. For Markov, context was a single letter. For an LLM, it's a million tokens, run through a network that has learned which ones matter for the best possible output. Either way, if Markov could see what his pen and paper experiment influenced today in terms of language models, I think he'd be pretty impressed. Or knowing Markov, it'd just start another argument.
+Folks in the field [still argue](https://news.ycombinator.com/item?id=39217610) about whether LLMs are just giant Markov chains. For Markov, context was a letter or two. For an LLM, it can be a million tokens, run through a network that has learned which ones matter for the best possible output. Either way, if Markov could see what his pencil-and-paper experiment influenced today in terms of language models, I think he'd be pretty impressed. Or knowing Markov, it'd just start another argument.
 
 [^1]: Gely P. Basharin, Amy N. Langville, and Valeriy A. Naumov, "The Life and Work of A. A. Markov," Linear Algebra and its Applications 386 (2004): 3 – 26, https://langvillea.people.charleston.edu/MarkovReprint.pdf.
 [^2]: Oscar Sheynin, "Why Markov Had Requested to Be Excommunicated from the Russian Orthodox Church?," https://gtfp.cs.rhul.ac.uk/sheynin/099_excomm_Russ_Engl.pdf.
