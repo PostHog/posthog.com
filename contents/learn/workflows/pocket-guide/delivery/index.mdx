@@ -11,7 +11,11 @@ pocketGuideOrder: 2
 
 When we left Edgar's confirmation, it was in PostHog's queue. The email provider takes it from there and tries to deliver it to Edgar's mail server.
 
-PostHog can follow it as far as Edgar's mail server, and gives it a new status on the way. `queued` means it's waiting, `sent` means the email provider has it, and `delivered` means Edgar's mail server took it.
+PostHog can follow it as far as Edgar's mail server. Send it, and watch the status change on the way:
+
+<EmailDeliveryFigure />
+
+`queued` means it's waiting, `sent` means the email provider has it, and `delivered` means Edgar's mail server took it.
 
 Twig's engineers can look up every email they send in the [Transactional Log](/docs/workflows/transactional#see-each-send). It shows when each email was sent and when it was delivered:
 
@@ -33,9 +37,11 @@ One email in spam can happen. If more guests write in, the engineers will check 
 
 ## When it never gets there
 
-Then Ana writes in. She booked a stay, too, and her confirmation isn't in spam either. The engineers look it up in the Log, and its status is `bounced`.
+Then Ana writes in. She booked a stay, too, and her confirmation isn't in spam either. Send hers, and see where it stops:
 
-Ana has typed her address with one "n" too many. There's no such mailbox, so the mail server refused the email. That's a <Term name="bounce" />. The reason is `hard`, which means that trying again won't help. PostHog won't send to that address anymore.
+<EmailDeliveryFigure guest="ana" />
+
+Ana has typed her address with one "n" too many. There's no such mailbox, so the mail server refuses the email, and its status is `bounced`. Every <Term name="bounce" /> has a reason. This one is `hard`, which means that trying again won't help. PostHog won't send to that address anymore.
 
 The engineers ask Ana for the right address and send her a new confirmation.
 

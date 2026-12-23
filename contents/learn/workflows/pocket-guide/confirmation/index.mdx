@@ -49,7 +49,11 @@ Saving a booking can fail, for example because someone else took the cabin a sec
 
 ## See what comes back
 
-Edgar's booking is saved, so Twig asks PostHog to send his confirmation. PostHog checks it, puts it in a queue, and answers with a message ID, `data.id`. If something goes wrong, the code gets an `error` instead. PostHog answers before it sends the email, so Edgar sees "You're booked!" almost at once.
+Edgar's booking is saved, so Twig asks PostHog to send his confirmation. Here's Twig's side of it:
+
+<EmailRequestFigure />
+
+PostHog checks the email, puts it in a queue, and answers with a message ID, `data.id`. If something goes wrong, the code gets an `error` instead. PostHog answers before it sends the email, so Edgar sees "You're booked!" almost at once.
 
 The ID means that PostHog has the email. It doesn't mean that Edgar has it. Twig's code is done, and his inbox is still empty. So where's his email?
 

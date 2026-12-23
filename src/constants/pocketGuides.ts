@@ -162,7 +162,15 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
         docsProduct: 'workflows',
         productHandle: 'workflows_emails',
         learnPath: '/learn/workflows/pocket-guide',
-        learnHub: { pages: ['agent-prompts-and-mcp'] },
+        learnHub: {
+            pages: ['agent-prompts-and-mcp', 'live-playground'],
+            subpages: {
+                'live-playground': [
+                    { slug: 'twig', name: 'Twig.com' },
+                    { slug: 'follow-an-email', name: 'Follow an email' },
+                ],
+            },
+        },
     },
 ]
 

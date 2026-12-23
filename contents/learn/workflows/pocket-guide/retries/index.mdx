@@ -11,12 +11,11 @@ pocketGuideOrder: 3
 
 Edgar liked the cabin, so he books a beach house for next month. The booking is saved, but this time Twig's code gets an error instead of a message ID. The SDK returns `network_error`. Twig knows it didn't get an answer, but it can't tell whether PostHog received the request.
 
-Does Edgar have his confirmation? There are two ways this can happen:
+Does Edgar have his confirmation? There are two ways this can happen. Try both, and compare what Twig's code gets with what Edgar has:
 
-- **The request got lost.** PostHog never heard about the email, so Edgar gets nothing.
-- **Only the answer got lost.** PostHog has the email, and it's already on its way.
+<EmailLostFigure />
 
-The code gets the same error both times.
+When the request gets lost, PostHog never hears about the email. When only the answer gets lost, the email is already on its way. You can see that in the picture, but Twig's code gets the same error both times.
 
 So if the engineers do nothing, Edgar may never get his confirmation. If they send it again, Edgar might get two confirmations and wonder whether he booked the beach house twice.
 
@@ -43,6 +42,10 @@ The beach house is booking B18, so the name of its confirmation is `booking-conf
 
 From now on, every confirmation goes out with a name like that. The connection can still drop, and the code still gets the same error. But now it can send the same email again without knowing what happened the first time. If PostHog already queued the same request, it returns the original message ID. If the first request never arrived, the retry can queue it. Twig can recover from a lost response without queuing a second copy.
 
+Here's the beach house again, now with a name. Let the answer get lost, try again with the same key, and count Edgar's emails. Then start over, and try again with a new key:
+
+<EmailLostFigure retry />
+
 ## Pick a name that lasts
 
 The name has to stay the same when Twig retries, and change when it's a different email. Here are three ways to build it:
@@ -56,6 +59,8 @@ The name has to stay the same when Twig retries, and change when it's a differen
 Only the booking's ID gets both right.
 
 Think of Ana, too, whose confirmation bounced. An email to her new address is a different email, so it needs a new name. The engineers add `-2` to the old one.
+
+In the [playground](/learn/workflows/live-playground/follow-an-email), you can swap the key in the code and see each of these happen.
 
 ## Know when to stop
 
