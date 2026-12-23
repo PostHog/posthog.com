@@ -6,7 +6,6 @@ author:
 featuredImage: >-
   https://res.cloudinary.com/dmukukwp6/image/upload/how_a_feud_led_to_the_first_language_model_83b73947e0.png
 featuredImageType: full
-ogImage: generated
 tags:
   - Engineering
   - AI
@@ -19,15 +18,15 @@ crosspost:
 
 Can mathematics prove that humans have free will? In a paper published in 1902, Pavel Nekrasov claimed that the [Law of Large Numbers](https://www.britannica.com/science/law-of-large-numbers) could.
 
-This bothered Andrey Markov, another Russian mathematician, so much, he had to prove Nekrasov wrong. Fueled by spite, Markov, sat at his desk and copied out the first 20,000 letters of a famous poem by hand. He meticulously recorded each character, and came up with a new kind of math, now known as the Markov chain.
+This bothered Andrey Markov, another Russian mathematician, so much that he had to prove Nekrasov wrong. Fueled by spite, Markov came up with a new kind of math, now known as the Markov chain. He proved it worked by copying out the first 20,000 letters of a famous poem by hand, and applying the method to each character.
 
-More than a century later, LLMs answer the same question that Markov chains do: what comes next? The models are new, but the math behind them was first worked out with a pencil and paper. In this post, we'll get into the feud that started it all, how a Markov chain works, and what it has to do with LLMs today.
+More than a century later, LLMs answer the same question that Markov chains do: What comes next? The models are new, but the math behind them was first worked out with a pencil and paper. In this post, we'll get into the feud that started it all, how a Markov chain works, and what it has to do with LLMs today.
 
 ## The feud
 
 On paper, Nekrasov and Markov had a lot in common: both were prominent Russian mathematicians working in probability. But they held completely different political and religious views.
 
-Before Nekrasov became a math man, he trained at a theological seminary. He taught at Moscow University, and he was a royalist, who backed both the tsar and the church. His circle was full of other mathematicians who were devout members of the Russian Orthodox Church, and a lot of them, Nekrasov included, saw mathematics as a way to support faith.[^1]
+Before Nekrasov became a math man, he trained at a theological seminary. He taught at Moscow University and was a royalist who backed both the tsar and the church. His circle was full of mathematicians who were devout members of the Russian Orthodox Church. Many of them, Nekrasov included, saw mathematics as a way to support faith.[^1]
 
 <div className="flex justify-center gap-4"> <img width="262" alt="Portrait of Pavel Nekrasov" src="https://res.cloudinary.com/dmukukwp6/image/upload/Nekrasov_PA_2_dd22c6b376.jpg" /> <img width="210" alt="Portrait of Andrey Markov" src="https://res.cloudinary.com/dmukukwp6/image/upload/Andrei_Markov_f5df9208b5.jpg" /> </div> <Caption>Pavel Nekrasov (left) & Andrey Markov (right)</Caption>
 
@@ -41,14 +40,14 @@ So, when a devout, monarchist mathematician from Moscow used probability to argu
 
 According to the Law of Large Numbers, if you flip a coin ten times, you might land on "heads" seven times. Flip it ten thousand times and you'll land much closer to 50%. If you repeat an event enough, the results settle into a predictable average.
 
-Coin flips are independent events, meaning one flip has no effect on the next. Nekrasov claimed the law only worked on independent events, and he used that to argue for free will:
-
-His logic can be broken down like this:
+Coin flips are independent events, meaning one flip has no effect on the next. Nekrasov claimed the law only worked on independent events, and he used that to argue for free will. His logic can be broken down like this:
 
 - Marriage and crime rates have stable averages, so the decisions behind them (like whether to get married or commit a crime) must be independent.
 - If a decision is independent, nothing that came before it caused it. The person chose to do it, and that demonstrates free will.
 
-That may seem like a perfectly fine, solid argument. But Markov saw it as an abuse of mathematics – doctrine dressed up as logic. Plenty of events are dependent, meaning what just happened influenced what happens next, e.g. if it rains today, it is more likely to rain tomorrow. But no one had proved that dependent events could settle into a stable average, too.
+That may seem like a perfectly fine, solid argument. But Markov saw it as an abuse of mathematics – doctrine dressed up as logic. Plenty of events are dependent, meaning what just happened influenced what happens next, e.g. if it rains today, it is more likely to rain tomorrow. 
+
+Markov felt the key to dismantling Nekrasov's argument was proving dependent events could settle into a stable average too, which no one had done yet. 
 
 ## What is a Markov chain?
 
@@ -66,7 +65,7 @@ Markov's first example had two states of 0 and 1.[^1] At every step the chain ei
 - **Switch from 1 to 0**: q
 - **Stay on 1**: 1 - q
 
-The variables p and q stand in for whatever the odds happen to be. The chain has to either stay or switch, so the two options for each number always add up to 1, or 100%.
+The variables p and q stand in for whatever the odds happen to be. The chain has to either stay or switch, so the two options for each number always add up to 100%.
 
 If you're on a 0, there are odds for staying on 0 and odds for switching to 1. If you're on a 1, there's a different set of odds for staying or switching. But whatever came before that doesn't matter.
 
@@ -101,7 +100,9 @@ You can write all of it as a table, or a transition matrix, where each row is wh
 
 That little table is the entire model. And these events are not independent, since each one depends on which row you're on to start. If you run this chain long enough your chance of landing on a vowel is roughly 43.2% and it stabilizes.
 
-This was a real-world application of what Markov's 1906 proof said, and in proving that stable averages don't need independence, Markov was able to bury Nekrasov's argument once and for all. To recap: Nekrasov asserted that crime rates are stable, therefore crime must be an independent decision and humans have free will. Yet the letters in the poem were dependent and achieved a stable average, too. By that logic, a stable crime rate cannot prove that the crimes behind it were independent, therefore it cannot prove free will either.
+This was a real-world application of what Markov's 1906 proof said, and in proving that stable averages don't need independence, Markov was able to bury Nekrasov's argument once and for all. 
+
+To recap: Nekrasov asserted that crime rates are stable, therefore crime must be an independent decision and humans have free will. Yet the letters in the poem were dependent and achieved a stable average, too. By that logic, a stable crime rate cannot prove that the crimes behind it were independent, therefore it cannot prove free will either.
 
 Markov had done more than settle an argument here, though. By measuring how likely each letter was given the one before it, he'd built a model that could look at a piece of text and predict what comes next. At the time, no one knew to call it this, but he created the first language model. And all by hand!
 
@@ -117,7 +118,14 @@ The next year, the commission put out a report on Nekrasov's plan, which said th
 
 In 1948, in his paper that founded information theory, Claude Shannon ran Markov's experiment on English and kept widening how much the model could see before making a guess.[^6] While Markov used odds to study a text, Shannon used them to write.
 
-His method might have made Markov proud, to be honest (Shannon did it by hand, too). To pick each new letter, he opened a book to a random page, read until he hit the last letter he'd written, and copied down whatever word came next. For example, if he starts with the letter "t," he would read until he found the next "t," which might be in "the." The next letter in this case would be "h." So he flipped to the next page to find "h" in "who." And so on and so forth. It's a Markov chain, but with a book instead of a table.
+His method might have made Markov proud, to be honest (Shannon did it by hand, too). To pick each new letter, he opened a book to a random page, read until he hit the last letter he'd written, and copied down whatever word came next, and repeat. For example:
+
+- If he starts with the letter "t" 
+- He would read until he found the next "t," which might be in "the." 
+- The next letter in this case would be "h." 
+- So he flipped to another random page to find "h" in "who." 
+
+And so on and so forth. It's a Markov chain, but with a book instead of a table.
 
 Picking the letters at random gave him nonsense, but picking each letter based on the one before it gave him word-ish strings. When he moved up to whole words using the same method, he got something that almost read like English:
 
