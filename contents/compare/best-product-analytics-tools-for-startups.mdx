@@ -20,11 +20,11 @@ seo:
 
 A tale as old as time: a founding team ships their MVP, installs [Google Analytics](/compare/posthog-vs-ga4), watches pageview numbers go up, and feels good about themselves. 
 
-Three months later they realize they have no idea why [users churn](/tutorials/churn-rate), what ["activated"](/newsletter/wtf-is-activation) means, or which features actually matter, so they start duct-taping together a bunch of different tools to try to figure it out.
+Three months later they realize they have no idea why [users churn](/tutorials/churn-rate), what ["activated"](/newsletter/wtf-is-activation) means, or which features actually matter, so they start duct-taping tools together to figure it out.
 
-If you're early stage, that's months of valuable context you just missed by not setting yourself up with the right solution from the start – context that could've gotten you to [product-market fit](/founders/product-market-fit-game) faster.
+If you're early stage, that's months of missed context that could've gotten you to [product-market fit](/founders/product-market-fit-game) faster.
 
-Don't make the same mistake. This guide compares the best product analytics tools for startups, taking into consideration what actually matters at each stage of growth. 
+Don't make the same mistake. This guide compares the best product analytics tools for startups, based on what matters at each stage of growth.
 
 Before getting started, let's brush up on the basics:
 
@@ -33,7 +33,7 @@ Before getting started, let's brush up on the basics:
 
 **Product analytics** is [event-based tracking](/docs/product-analytics/capture-events) that measures how users interact with your product. The events you capture, such as button clicks, feature usage, and form submissions, become data points you can query and filter.
 
-You might use Google Analytics to see how many people visited your site this week and where they came from. GA4 also supports [funnel exploration](https://support.google.com/analytics/answer/9327974) and [retention reports](https://support.google.com/analytics/answer/11004084).
+You might use Google Analytics to see how many people visited your site this week and where they came from. GA4 also supports funnel exploration and retention reports.
 
 A dedicated [product analytics](/docs/product-analytics) tool helps you answer questions about what happens inside your product. For example, do users who try the core feature during onboarding return more often?
 
@@ -55,7 +55,7 @@ Building a mobile app? See our comparison of the [best mobile app analytics tool
 
 Product-market fit means [you've built something people actually want](/founders/making-something-people-want) – and keep coming back to. It's the point where retention curves flatten instead of declining to zero, users start recommending your product without being asked, and [growth feels like it's pulling you forward](/founders/first-1000-users) rather than being pushed.
 
-The problem is that PMF isn't binary – it's a spectrum. Most startups think they have it before they actually do. 
+PMF isn't binary – it's a spectrum. Most startups think they have it before they actually do.
 
 For a deeper framework on how to think about this, read our founder's take on [the product-market fit game](/founders/product-market-fit-game) – it breaks PMF into five levels you need to clear, from finding a real problem to onboarding your first reference customers. 
 
@@ -75,7 +75,7 @@ You should also be looking at [onboarding completion rate](/blog/how-to-find-and
 **Pair your analytics tool with:**
 
 - [Session replay](/session-replay) – if 40% of users drop off at step 3, recordings can help you check whether they had trouble finding the "Next" button.
-- [Surveys](/surveys) – run a [PMF survey](/templates) ("How disappointed would you be if you could no longer use this product?"). Add exit intent and onboarding feedback surveys.
+- [Surveys](/surveys) – run a [PMF survey](/templates/pmf-survey) ("How disappointed would you be if you could no longer use this product?"). Add exit intent and onboarding feedback surveys.
 - [Cohort](/docs/data/cohorts) comparisons by acquisition source.
 
 Not sure which tools to use? 
@@ -101,7 +101,7 @@ We've compared the best [session replay tools](/compare/best-session-replay-tool
 - [Feature flags](/feature-flags) – gradual rollouts (1% → 10% → 100%), kill switches, targeting for beta access
 - [A/B testing](/experiments) – test onboarding flows, pricing pages, feature gates against retention or conversion goals. 
 - [Error tracking](/error-tracking) – correlate bugs with churn ("Users who hit the checkout error in v2.3.1 churned at 3x the normal rate").
-- [AI observability](/ai-observability) – if you're shipping AI features, track cost, latency, and output quality per model
+- [AI Observability](/ai-observability) – if you're shipping AI features, track cost, latency, and output quality per model
 
 Not sure which tools to use? 
 
@@ -123,7 +123,7 @@ We've compared the best [feature flag tools](/compare/best-open-source-feature-f
 
 **Pair your analytics tool with:**
 
-- **[Data warehouse](/warehouse)** – create a single source of truth and query data from across product analytics, sales, finances, ops, and more. 
+- **[Data Warehouse](/warehouse)** – create a single source of truth and query data from across product analytics, sales, finance, ops, and more.
 - **[Group analytics](/docs/product-analytics/group-analytics)** – track funnels, retention, and feature adoption at the account level, not just individual users
 - **[Logs](/logs)** – debug issues across your backend alongside user behavior and error data
 - **[SQL access](/docs/data-warehouse/sql)** – write custom queries when the UI doesn't cover your edge case, build views for your data team
@@ -137,7 +137,7 @@ You don't need one to get started. A lot of product analytics tools are designed
 
 Most modern analytics platforms also feature AI-powered tools that let anyone on the team ask questions in plain language instead of writing queries from scratch. 
 
-For example, [PostHog AI](/ai) can generate SQL queries, build funnels and retention charts, create insights and dashboards, summarize session replays, draft surveys, and help debug why a metric looks off – all from a natural language prompt. It won't replace a data team at scale, but it means you're not blocked while you're still small.
+For example, [PostHog AI](/ai) can generate SQL queries, build funnels and retention charts, create dashboards, and summarize session replays from a natural language prompt. You can also connect an agent in your editor to the [PostHog MCP server](/docs/model-context-protocol) and ask questions about the same data.
 
 ![PostHog AI](https://res.cloudinary.com/dmukukwp6/image/upload/pasted_image_2026_02_19_T15_45_12_897_Z_8938ad9b77.png)
 
@@ -173,32 +173,32 @@ Now that you have a rough idea of what to measure, here's what to measure it wit
 
 [PostHog](/) is your product's context layer. It bundles [product analytics](/product-analytics) with [web analytics](/web-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [A/B testing](/experiments), [surveys](/surveys), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [workflows](/workflows), [MCP analytics](/mcp-analytics), and more. It's open source at its core, with cloud hosting in both the US [and EU](/blog/posthog-cloud-eu). 
 
-PostHog ships fast, so the platform keeps getting better; check the [changelog](/changelog) to see what's new.
+PostHog ships fast. Check the [changelog](/changelog) to see what's new.
 
-Most products have a [monthly free tier](/pricing). Self-driving includes free credits in the first month. 97% of companies use PostHog for free.
+Most products have a [monthly free tier](/pricing). [Self-driving](/self-driving) includes free credits in the first month. 97% of companies use PostHog for free.
 
-If your company is less than 2 years old and has raised less than $5M, you may qualify for [PostHog for Startups](/startups). The program offers $50,000 in credits for 12 months, plus partner benefits and merch. Credits cover products such as AI Observability and the data warehouse. The exclusions include PostHog AI, PostHog Desktop, the Slack app, Replay Vision, and Inbox.
+If your company is less than 2 years old and has raised less than $5M, you may qualify for [PostHog for Startups](/startups). The program offers $50,000 in credits for 12 months, plus partner benefits and merch. Credits cover products such as AI Observability and the Data Warehouse. The exclusions include PostHog AI, PostHog Desktop, the Slack app, Replay Vision, and Inbox.
 
 You can set [billing limits](/docs/billing/limits-alerts) on most products. You can start without a credit card, and the [managed reverse proxy](/docs/advanced/proxy) is free for PostHog Cloud users.
 
 ### What does PostHog include?
 
-- [AI-powered analytics](/ai) with natural language queries, SQL generation, session replay summaries, an [MCP server](/docs/model-context-protocol) and [CLI](/docs/cli) for AI workflows
+- [AI-powered analytics](/ai) with natural language queries, SQL generation, and session replay summaries, plus an [MCP server](/docs/model-context-protocol) and [CLI](/docs/cli) for AI workflows
 - [Funnels](/docs/product-analytics/funnels), [retention](/docs/product-analytics/retention), [paths](/docs/product-analytics/paths), [cohorts](/docs/data/cohorts), [lifecycle analysis](/docs/product-analytics/lifecycle) – all included in the free tier
 - [Session replay](/session-replay) with console logs, network requests, and performance data
 - [Experimentation](/experiments) with statistical significance built on [feature flags](/feature-flags)
 - [Surveys](/surveys) with [PMF templates](/templates/pmf-survey), [NPS](/templates/nps-survey), and targeting by user behavior
 - [Error tracking](/error-tracking) with stack traces alongside user behavior context
-- [AI observability](/docs/ai-observability) to monitor and optimize AI features, and [MCP analytics](/mcp-analytics) to see how AI agents use your MCP server
-- [Data warehouse](/docs/data-warehouse) and [data pipelines](/docs/data-pipelines) for cross-product queries, external source connections, and syncing data between tools
+- [AI Observability](/docs/ai-observability) to monitor and optimize AI features, and [MCP analytics](/mcp-analytics) to see how AI agents use your MCP server
+- [Data Warehouse](/docs/data-warehouse) and [data pipelines](/docs/data-pipelines) for cross-product queries, external source connections, and syncing data between tools
 
 ### Getting started
 
-There is no need to jump on a "quick sales call" or to request a demo (unless you want to [talk to a human](/talk-to-a-human)). PostHog is fully self-serve.
+PostHog is fully self-serve. No "quick sales call" or demo needed (unless you want to [talk to a human](/talk-to-a-human)).
 
 Create a free account at [posthog.com](/), pick US or EU hosting, and you're in. No credit card needed.
 
-Getting started takes minutes; [our docs](/docs/getting-started/install) walk you through instrumentation step by step, or you can just paste a snippet in your `<head>` tag and [autocapture](/docs/product-analytics/autocapture) starts collecting data immediately. 
+Getting started takes minutes. [Our docs](/docs/getting-started/install) walk you through instrumentation step by step, or you can just paste a snippet in your `<head>` tag and [autocapture](/docs/product-analytics/autocapture) starts collecting data immediately.
 
 For supported frameworks, the [PostHog wizard](/docs/ai-engineering/ai-wizard) can install the [SDK](/docs/libraries) and add event tracking. Test the setup after it finishes.
 
@@ -218,10 +218,10 @@ For supported frameworks, the [PostHog wizard](/docs/ai-engineering/ai-wizard) c
 | Feature flags + experiments | 1M requests | $0.0001/request |
 | Surveys | 1,500 responses | $0.10/response |
 | Error tracking | 100K exceptions | $0.00037/exception |
-| Data warehouse sources | 1M synced rows | $0.000015/row |
-| AI observability | 100K events | $0.00035/event |
+| Data Warehouse Sources | 1M synced rows | $0.000015/row |
+| AI Observability | 100K events | $0.00035/event |
 | Logs | 10GB ingested | $0.25/GB |
-| Workflows (email) | 10K emails | $0.003/email |
+| Workflows | 10K emails | $0.003/email |
 | PostHog AI | 500 credits | $1 per 100 credits |
 
 Identified events also incur the [identified-events charge](/docs/data/anonymous-vs-identified-events), which starts at $0.000198 per event after the free tier. Flags and experiments share one allowance. PostHog has no per-seat fees, and some usage rates decrease at higher volumes.
@@ -248,8 +248,8 @@ Use the [pricing calculator](/pricing) to estimate costs based on your actual vo
 
 - Your team is entirely non-technical – PMs who need point-and-click everything may find the learning curve steep
 - You *only* need in-app guides and onboarding flows
-- You want a warehouse-native analytics tool that sits on top of your existing BigQuery, Snowflake, or Databricks setup – PostHog has its own [data warehouse](/docs/data-warehouse) and can sync data in and out, but it's not designed to be a query layer for an external warehouse you already own
-- You want a [dedicated mobile analytics platform](/compare/best-mobile-app-analytics-tools) – PostHog has mobile SDKs and [mobile replay](/docs/session-replay/mobile), but you might be better served by a tool with deeper mobile-specific features
+- You want a warehouse-native analytics tool that sits on top of your existing BigQuery, Snowflake, or Databricks setup – PostHog has its own [Data Warehouse](/docs/data-warehouse) and can sync data in and out, but it's not designed to be a query layer for an external warehouse you already own
+- You need paid vendor support for a [self-hosted deployment](/docs/self-host).
 
 </details>
 
@@ -263,18 +263,18 @@ Use the [pricing calculator](/pricing) to estimate costs based on your actual vo
 
 ### What is Mixpanel and why should startups consider it?
 
-[Mixpanel](/compare/posthog-vs-mixpanel) is a product analytics platform focused on funnels, retention, and cohort analysis – with session replay, feature flags, and A/B testing now built in. If analytics depth is your primary requirement, Mixpanel's query interface is fast and polished. Mixpanel Agent, its AI assistant (formerly Spark), helps non-technical team members explore data without learning the event model.
+[Mixpanel](/compare/posthog-vs-mixpanel) is a product analytics platform focused on funnels, retention, and cohort analysis – with session replay, feature flags, and A/B testing now built in. If analytics depth is your primary requirement, Mixpanel's query interface is fast and polished. Its AI assistant helps non-technical team members explore data without learning the event model.
 
-Mixpanel includes [experiments and feature flags](https://mixpanel.com/pricing/) on every plan, with limits on monthly experiment users and active flags. It also offers [Agent Intelligence](https://docs.mixpanel.com/docs/agent-intelligence) in public beta for tracing AI agent activity.
+Mixpanel includes experiments and feature flags on every plan, with limits on monthly experiment users and active flags. It also offers Agent Intelligence in public beta for tracing AI agent activity.
 
-The [startup program](https://mixpanel.com/startups/) offers the first year free, with up to 1B events and 1M replays. Companies must be less than 5 years old, have raised $8M or less, and meet the [prior plan and offer rules](https://docs.mixpanel.com/docs/pricing/startup-program).
+The startup program offers the first year free, with up to 1B events and 1M replays. Companies must be less than 5 years old, have raised $8M or less, and meet the prior plan and offer rules.
 
 ### What does Mixpanel include?
 
 - Mixpanel Agent for asking questions in plain language
 - Heatmaps and session replay with automatic capture of rage clicks and dead clicks
-- Feature flags with cohort targeting, percentage rollouts, and sticky variants, on every plan with limits
-- A/B testing with primary, secondary, and guardrail metrics, on every plan with limits
+- Feature flags with cohort targeting, percentage rollouts, and sticky variants
+- A/B testing with primary, secondary, and guardrail metrics
 - Metric Trees for mapping how input metrics affect business goals
 - Warehouse connectors for Snowflake, BigQuery, Databricks, Redshift, and Postgres, on the Growth and Enterprise plans
 
@@ -295,9 +295,7 @@ The startup program requires an application – eligibility is verified, and dat
 | Growth | From $0 | First 2M events free per month, then usage-based pricing up to 70M events per month |
 | Enterprise | Contact sales | Custom volumes, governance, and advanced experiment statistics |
 
-The free plan now includes feature flags, experiments, heatmaps, and Mixpanel Agent, but you can't save cohorts, formulas, or metrics on it. 
-
-The Free plan excludes alerts, warehouse connectors, and group analytics. Growth includes 5 alerts per project. Anomaly detection and root cause analysis require Enterprise.
+The Free plan includes feature flags, experiments, heatmaps, and Mixpanel Agent, but you can't save cohorts, formulas, or metrics on it. It also excludes alerts, warehouse connectors, and group analytics. Growth includes 5 alerts per project. Anomaly detection and root cause analysis require Enterprise.
 
 If [you're pre-PMF and just need funnels and retention](/founders/early-stage-analytics), the free tier works. Once you're tracking B2B accounts or need alerts, you'll hit the upgrade wall quickly.
 
@@ -334,13 +332,13 @@ If [you're pre-PMF and just need funnels and retention](/founders/early-stage-an
 
 ### What is Amplitude and why should startups consider it?
 
-[Amplitude](/compare/posthog-vs-amplitude) supports several [ways to measure retention](https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-interpret). You can compare cohorts based on whether users return on a specific day, on or after that day, or within a custom time range.
+[Amplitude](/compare/posthog-vs-amplitude) helps teams analyze user behavior with funnels, retention reports, and cohort comparisons. You can see where users drop off and how behavior differs across groups.
 
-The platform has expanded well beyond analytics. It now includes session replay, feature flags, A/B testing (Feature Experimentation and Web Experimentation), and Guides & Surveys. Its Browser Unified SDK lets you initialize analytics, replay, experiments, and guides in a single call.
+Amplitude also includes session replay, feature flags, A/B testing (Feature Experimentation and Web Experimentation), and Guides & Surveys.
 
-Amplitude's [Free and Plus plans](https://amplitude.com/pricing) start with 2 million events per month at no charge. Growth and Enterprise have custom pricing.
+Amplitude's Free and Plus plans start with 2 million events per month at no charge. Growth and Enterprise have custom pricing.
 
-Eligible startups with fewer than 20 employees and less than $10M in funding can get [one year of Growth free](https://amplitude.com/startups), with up to 100M events per month under event-based billing.
+Eligible startups with fewer than 20 employees and less than $10M in funding can get one year of Growth free, with up to 100M events per month under event-based billing.
 
 ### What does Amplitude include?
 
@@ -361,7 +359,7 @@ For data already in a warehouse, connect Snowflake, BigQuery, or Redshift direct
 
 | Plan | Price | Includes |
 |---|---|---|
-| Free | Free | 2M events and 10K session replays per month, unlimited flags, AI agents and MCP |
+| Free | $0 | 2M events and 10K session replays per month, unlimited flags, AI agents and MCP |
 | Plus | Usage-based, first 2M events per month free | Custom events and formulas, 20 behavioral cohorts, and heatmaps |
 | Growth | Contact sales | Experiment results, A/B/n feature experimentation, monitoring and alerts, and SSO |
 | Enterprise | Contact sales | Data access controls, role-based access control, SCIM, dedicated support |
@@ -386,7 +384,7 @@ Free and Plus each include one active experiment for Feature Experimentation and
 
 - You want simple, transparent pricing – only the Plus plan has published rates, and Growth/Enterprise/Add-ons require sales conversations
 - You need dedicated exception tracking or infrastructure logs
-- You're pre-PMF and just need basic funnels and retention – the depth of tooling can be more than you need right now
+- You're pre-PMF and just need basic funnels and retention – Amplitude can be more than you need
 
 </details>
 
@@ -402,9 +400,9 @@ Free and Plus each include one active experiment for Feature Experimentation and
 
 [Heap](/compare/posthog-vs-heap) automatically captures supported interactions, such as clicks and pageviews. You can use its visual labeling tool to define events and analyze interactions that Heap already captured.
 
-Famous for its autocapture capabilities, Heap is particularly appealing for non-technical founders and early-stage teams who don't want to commit to a tracking plan before they understand what matters. The free plan includes 10K sessions/mo, 6 months of data history, and SSO.
+Heap is particularly appealing to non-technical founders and early-stage teams who don't want to commit to a tracking plan before they understand what matters. The free plan includes 10K sessions/mo, 6 months of data history, and SSO.
 
-[Contentsquare](/compare/best-contentsquare-alternatives) acquired Heap in 2023. On [Heap's plans](https://www.heap.io/pricing), session replay is an add-on for Pro and Premier. You'll need a separate tool for feature flags.
+[Contentsquare](/compare/best-contentsquare-alternatives) acquired Heap in 2023. On Heap's plans, session replay is an add-on for Pro and Premier. You'll need a separate tool for feature flags.
 
 ### What does Heap include?
 
@@ -464,11 +462,11 @@ If you already send data through Segment, you can connect it to Heap.
 
 ### What is Fullstory and why should startups consider it?
 
-[Fullstory](/compare/posthog-vs-fullstory) is a session replay-first platform with product analytics layered on top. It flips the typical analytics workflow: instead of starting with dashboards and drilling into data, you start with session replays and layer quantitative analytics on top.
+[Fullstory](/compare/posthog-vs-fullstory) is a session replay-first platform that flips the typical analytics workflow. Instead of starting with dashboards and drilling into data, you start with session replays and layer quantitative analytics on top.
 
 The "tagless" autocapture engine records user interactions without manual instrumentation, and AI-generated session summaries cut review time (you can read a summary instead of watching a 15-minute session). 
 
-Check [Fullstory's plan comparison](https://www.fullstory.com/plans/) if you need specific analytics reports. For example, retention analysis requires Advanced or Enterprise. Mobile Analytics and Guides and Surveys are paid add-ons. For feature flags and A/B testing, you'll need separate tools.
+Retention analysis requires Advanced or Enterprise. Fullstory sells mobile analytics and its in-app guides and surveys as paid add-ons. For feature flags and A/B testing, you'll need separate tools.
 
 ### What does Fullstory include?
 
@@ -480,11 +478,11 @@ Check [Fullstory's plan comparison](https://www.fullstory.com/plans/) if you nee
 
 ### Getting started
 
-The [FullstoryFree plan](https://help.fullstory.com/hc/en-us/articles/360020623354-FullstoryFree-Plan) is self-serve and requires a business email. It includes 30,000 sessions per month, 10 seats, and 12 months of data retention. Mobile apps and StoryAI are paid features.
+The FullstoryFree plan is self-serve and requires a business email. It includes 30,000 sessions per month, 10 seats, and 12 months of data retention. Mobile apps and StoryAI are paid features.
 
 ### How much does Fullstory cost?
 
-FullstoryFree costs nothing for 30,000 sessions a month. The paid tiers (Business, Advanced, Enterprise) require contacting sales, and no public pricing is available. Mobile analytics is a separate add-on.
+FullstoryFree costs nothing for 30,000 sessions a month. The paid tiers (Business, Advanced, Enterprise) require contacting sales for pricing.
 
 > #### Bottom line
 >
@@ -505,8 +503,7 @@ FullstoryFree costs nothing for 30,000 sessions a month. The paid tiers (Busines
 - You need deep quantitative analytics as your primary tool 
 - You want transparent, self-serve pricing – all paid tiers require contacting sales
 - You're building mobile-first – mobile analytics is a paid add-on, not included
-- You want AI session summaries on the Free or Business plan. [Session summaries](https://help.fullstory.com/hc/en-us/articles/30876437918231-StoryAI-Session-Summaries) require Advanced or Enterprise, and Ask StoryAI requires StoryAI Premium.
-- You're a startup that needs to know costs upfront before committing
+- You want AI session summaries on the Free or Business plan. Session summaries require Advanced or Enterprise, and Ask StoryAI requires StoryAI Premium.
 - You need feature flags or A/B testing – Fullstory doesn't offer either, so you're adding more vendors on top
 
 </details>
@@ -523,9 +520,9 @@ FullstoryFree costs nothing for 30,000 sessions a month. The paid tiers (Busines
 
 [Pendo](/compare/posthog-vs-pendo) pairs product analytics with in-app guides, tooltips, walkthroughs, and NPS surveys. Its strength is the insight-to-action loop: see that 60% of users never discover your highest-retention feature, then build an in-app guide pointing them to it.
 
-The [free plan](https://www.pendo.io/pricing/) supports up to 500 monthly active users (MAUs) and includes analytics, in-app guides, and Pendo-branded NPS surveys and roadmaps.
+The free plan supports up to 500 monthly active users (MAUs) and includes analytics, in-app guides, and Pendo-branded NPS surveys and roadmaps.
 
-Pendo can track [anonymous visitors](https://support.pendo.io/hc/en-us/articles/360032202751-Anonymous-visitors), but its retention reports only include identified visitors. Core and Ultimate include session replay, and Base offers it as an add-on. For feature flags and error tracking, you'll need separate tools.
+Pendo can track anonymous visitors, but its retention reports only include identified visitors. Core and Ultimate include session replay, and Base offers it as an add-on. For feature flags and error tracking, you'll need separate tools.
 
 ### What does Pendo include?
 
@@ -566,7 +563,7 @@ The free plan is self-serve. An engineer typically installs the web snippet or m
 
 - You have lots of anonymous or unidentified users – retention analysis excludes them entirely
 - You want to run SQL queries inside the product. Pendo's Ultimate plan includes Data Sync for exporting data to a warehouse.
-- You only need analytics and would prefer a plan that prices it separately from guides
+- You only need analytics and don't want to pay for guides
 - You need feature flags or error tracking – Pendo doesn't include either, and session replay isn't on the free plan
 
 </details>
@@ -575,10 +572,10 @@ The free plan is self-serve. An engineer typically installs the web snippet or m
 
 Four more options, if none of the six fit:
 
-- **[Statsig](/compare/posthog-vs-statsig)**: Experimentation and feature flags with product analytics. Its [free Developer plan](https://www.statsig.com/pricing) includes 2M events per month and unlimited flag and config checks.
+- **[Statsig](/compare/posthog-vs-statsig)**: Experimentation and feature flags with product analytics. Amplitude acquired the Statsig product and brand in May 2026. The original team stayed at OpenAI. Statsig's free Developer plan includes 2M events per month and unlimited flag and config checks.
 - **[LogRocket](/compare/posthog-vs-logrocket)**: Session replay with product analytics and error tracking. Its free plan covers 1,000 sessions a month.
-- **[Userpilot](/compare/best-userpilot-alternatives)**: Product analytics with in-app onboarding flows. Its [Starter plan](https://userpilot.com/pricing/) starts at $299 per month, billed annually.
-- **Countly**: [Lite](https://countly.com/lite) is free, open source, and self-hosted. The hosted [Flex plan](https://countly.com/pricing) starts at $175 per month.
+- **[Userpilot](/compare/best-userpilot-alternatives)**: Product analytics with in-app onboarding flows. Its Starter plan starts at $299 per month, billed annually, but funnels and retention need Growth, from $849.
+- **Countly**: Lite is free, open source, and self-hosted. The hosted Flex plan starts at $175 per month, with funnels and retention as an add-on.
 
 ## Recommendations by team type
 
@@ -603,8 +600,8 @@ Four more options, if none of the six fit:
 - **Fullstory** if your primary workflow is watching sessions and quantifying what you see
 
 **For teams building AI-powered products**
-- **PostHog** if you want [AI observability](/ai-observability) (cost, latency, token usage, output quality) alongside product analytics, replay, and experiments in one platform
-- **Amplitude** if you're already using Amplitude for analytics and want to layer experiments on top of AI features
+- **PostHog** if you want [AI Observability](/ai-observability) (cost, latency, token usage, output quality) alongside product analytics, replay, and experiments in one platform
+- **Amplitude** if you're already using Amplitude for analytics and want to layer Agent Analytics and experiments on top of AI features
 - **Mixpanel** if you want to test its Agent Intelligence beta alongside adoption and conversion funnels
 
 ## Is PostHog right for you?
@@ -613,8 +610,8 @@ Here's the (short) sales pitch.
 
 We're biased, obviously, but we think PostHog is the best choice for startups if:
 
-- You want product analytics, session replay, feature flags, experiments, surveys, and error tracking tied to the same users, instead of five separate tools
-- You want to start with free usage for analytics, replay, feature flags, and error tracking
+- You want product analytics, session replay, feature flags, experiments, surveys, and error tracking tied to the same users, instead of six separate tools
+- You want to start free with analytics, replay, feature flags, and error tracking
 - You want your coding agent to query your product data through [the MCP](/mcp)
 - You're eligible for [PostHog for Startups](/startups) and want $50,000 in credits
 
@@ -656,7 +653,7 @@ The wrong pricing model can cost you significantly more depending on your produc
 - **Event-based:** You pay per **action tracked**. Best for products with moderate events per user. Watch out for high-frequency events that inflate volume.
 - **MTU-based:** You pay per **unique user**. Best for high-engagement products where each user triggers hundreds of events. Watch out for anonymous traffic – unidentified visitors count as separate MTUs until merged.
 - **Session-based:** You pay per **session**. Best for products with short, focused sessions. Watch out for products where users return multiple times per day.
-- **MAU-based:** Usage depends on how many users are active each month. Check how the vendor defines an active user and whether it offers volume discounts.
+- **MAU-based:** You pay per **monthly active user**. Check how the vendor defines an active user and whether it offers volume discounts.
 
 </details>
 
@@ -685,7 +682,7 @@ Some tools give you the full product at low volume. Others gate core features be
 
 It means you can use data from [product analytics](/product-analytics), [session replay](/session-replay), [feature flags](/feature-flags), [experiments](/experiments), [AI Observability](/ai-observability), and [error tracking](/error-tracking) together. For example, you can investigate a funnel drop-off by watching available recordings and checking which flag variants users saw.
 
-The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) extend it to the business data that lives elsewhere, like Stripe, HubSpot, and Postgres. An agent working from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp) can use all of it.
+The [Data Warehouse](/warehouse) and [data pipelines](/data-pipelines) extend it to the business data that lives elsewhere, like Stripe, HubSpot, and Postgres. An agent working from [Slack](/slack), the [CLI](/docs/cli), or your editor via [the MCP](/mcp) can use all of it.
 
 </details>
 
@@ -707,7 +704,7 @@ You can steer it from [Slack](/slack), the [web app](/ai), or your own editor vi
 
 Start minimal. Install PostHog's [autocapture](/docs/product-analytics/autocapture) snippet (or run our [AI setup wizard](/docs/ai-engineering/ai-wizard)). You'll start collecting data right away.
 
-Define [your activation hypothesis](/newsletter/wtf-is-activation), build one funnel, watch 5-10 [session replays](/session-replay) a week. You need to answer three questions: are users signing up, are they reaching core value, are they coming back? The rest can wait.
+Define [your activation hypothesis](/newsletter/wtf-is-activation), build one funnel, and watch 5-10 [session replays](/session-replay) a week. The rest can wait.
 
 <WizardCommand slim />
 
@@ -725,7 +722,7 @@ Define [your activation hypothesis](/newsletter/wtf-is-activation), build one fu
 
 Match tool to stage: [activation metrics](/product-engineers/activation-metrics) pre-PMF, retention cohorts post-PMF. 
 
-Compare pricing models against your product's usage pattern: events (PostHog, Mixpanel, Amplitude), sessions (Heap), MAUs (Pendo). 
+Compare pricing models against your product's usage pattern: events (PostHog, Mixpanel, Amplitude), sessions (Heap, Fullstory), MAUs (Pendo).
 
 Check whether you need adjacent tools (replay, flags, experiments, surveys, error tracking...) in the same platform or are fine managing separate vendors. 
 
@@ -736,7 +733,7 @@ And check mobile SDK support if building native apps.
 <details>
 <summary>Can I use product analytics for my mobile app?</summary>
 
-Yes. **PostHog** has SDKs for iOS, Android, React Native, and Flutter. **Mixpanel** and **Amplitude** also have broad mobile support. **Heap** has iOS and Android SDKs with autocapture. Fullstory's mobile is a paid add-on. 
+Yes. **PostHog** has SDKs for [iOS](/docs/libraries/ios), [Android](/docs/libraries/android), [React Native](/docs/libraries/react-native), and [Flutter](/docs/libraries/flutter). **Mixpanel** and **Amplitude** also have broad mobile support. **Heap** has iOS and Android SDKs with autocapture. Fullstory's mobile is a paid add-on.
 
 For event-based pricing, estimate costs using the events your app will send per session.
 
@@ -778,7 +775,7 @@ Read our [GA4 comparison](/compare/posthog-vs-ga4) for a deeper breakdown.
 
 **Product analytics** = user-level event streams for real-time product decisions. **BI** = aggregated reporting for finance and ops. 
 
-Post-PMF startups export product events to a [data warehouse](/docs/data-warehouse) (Snowflake, BigQuery) for unified reporting that combines product behavior with revenue data. Product analytics feeds the warehouse; [BI tools](/compare/best-open-source-bi-tools) visualize the combined data.
+Many post-PMF startups export product events to a [data warehouse](/docs/data-warehouse) (Snowflake, BigQuery) for unified reporting that combines product behavior with revenue data. Product analytics feeds the warehouse; [BI tools](/compare/best-open-source-bi-tools) visualize the combined data.
 
 </details>
 
@@ -807,7 +804,7 @@ It's an important analysis for understanding product-market fit.
 <details>
 <summary>How do product analytics tools handle user privacy and GDPR?</summary>
 
-**PostHog**, **Amplitude**, and **Mixpanel** offer EU hosting options. If GDPR compliance is a requirement, check where the vendor processes and stores data, how you can manage consent, and whether it supports data deletion requests.
+**PostHog**, **Amplitude**, **Mixpanel**, **Fullstory**, and **Pendo** offer EU hosting options. If GDPR compliance is a requirement, check where the vendor processes and stores data, how you can manage consent, and whether it supports data deletion requests.
 
 Read our guide on the [best GDPR compliant analytics tools](/compare/best-gdpr-compliant-analytics-tools) for more details.
 
@@ -817,15 +814,15 @@ Read our guide on the [best GDPR compliant analytics tools](/compare/best-gdpr-c
 <summary>Which product analytics tools have startup programs?</summary>
 
 - **PostHog**: [PostHog for Startups](/startups) gives eligible companies $50,000 in credits for 12 months. The credits exclude some AI tools, including PostHog AI and Inbox.
-- **Mixpanel**: The [first year is free](https://mixpanel.com/startups/) for eligible companies, with up to 1B events and 1M session replays. You must start sending data within 90 days of acceptance.
-- **Amplitude**: [One year of Growth is free](https://amplitude.com/startups) for qualifying startups with fewer than 20 employees and less than $10M in funding.
+- **Mixpanel**: The first year is free for eligible companies, with up to 1B events and 1M session replays. You must start sending data within 90 days of acceptance.
+- **Amplitude**: One year of Growth is free for qualifying startups with fewer than 20 employees and less than $10M in funding.
 
 </details>
 
 <details>
 <summary>What's the best free product analytics tool for startups?</summary>
 
-It depends on how each tool counts usage:
+Of the six tools above, Amplitude offers the most free analytics events. PostHog's free allowances cover the most products.
 
 - **PostHog**: 1M events a month, plus separate free tiers for session replay, feature flags, surveys, error tracking, and more.
 - **Mixpanel**: 1M events and 10K session replays a month.
