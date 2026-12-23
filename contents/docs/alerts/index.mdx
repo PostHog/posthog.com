@@ -49,6 +49,7 @@ Since alerts work on [trends](/docs/product-analytics/trends/overview), [funnels
    - **Monthly** checks once a month.
 
    The form shows the next planned evaluation.
+
 10. Select the users to notify. Subscribed users get in-app notifications when the alert fires. You can also add email recipients, Slack channels, Discord webhooks, Microsoft Teams channels, or webhook URLs in the alert form. See [notifications](#notifications).
 11. Click **Create alert**. Open **Monitor** > **Alerts** on the insight to review or edit its alerts. Open **Alerts** from the sidebar to manage alerts across insights.
 
@@ -211,10 +212,10 @@ Each check and each preview uses your organization's [AI credits](/docs/posthog-
 
 Statistical and machine learning detectors use these core parameters:
 
-| Parameter                   | Description                                                                  | Default                         |
-| --------------------------- | ---------------------------------------------------------------------------- | ------------------------------- |
-| **Sensitivity** (threshold) | Anomaly score cutoff between 0 and 1. Higher values mean fewer alerts.       | 0.9                             |
-| **Window**                  | Number of historical data points used for training.                          | Depends on interval (see below) |
+| Parameter                   | Description                                                            | Default                         |
+| --------------------------- | ---------------------------------------------------------------------- | ------------------------------- |
+| **Sensitivity** (threshold) | Anomaly score cutoff between 0 and 1. Higher values mean fewer alerts. | 0.9                             |
+| **Window**                  | Number of historical data points used for training.                    | Depends on interval (see below) |
 
 Default window sizes based on your alert's check interval:
 
@@ -296,11 +297,11 @@ PostHog sends an HTTP `POST` with a JSON body in the [Alertmanager webhook forma
 
 Each request carries one alert. The `posthog_event_kind` label tells you what happened. Route on it:
 
-| `posthog_event_kind` | `status` | Meaning |
-| --- | --- | --- |
-| `firing` | `firing` | The alert condition is met. PostHog sends this on every check while the condition is met, except for AI detector alerts, which send it once. |
-| `errored` | `firing` | A check couldn't run. `annotations.error` carries the reason. |
-| `verdict_changed` | `resolved` | A follow-up about a firing PostHog already sent, such as the result of an investigation. It uses its own `fingerprint`, so it doesn't open or close anything. |
+| `posthog_event_kind` | `status`   | Meaning                                                                                                                                                       |
+| -------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `firing`             | `firing`   | The alert condition is met. PostHog sends this on every check while the condition is met, except for AI detector alerts, which send it once.                  |
+| `errored`            | `firing`   | A check couldn't run. `annotations.error` carries the reason.                                                                                                 |
+| `verdict_changed`    | `resolved` | A follow-up about a firing PostHog already sent, such as the result of an investigation. It uses its own `fingerprint`, so it doesn't open or close anything. |
 
 Insight alerts don't send a payload when the condition stops being met, so your receiver never gets a `resolved` payload for a `firing` one. Resolve those alerts in your receiver, for example with an auto-resolve timeout.
 
@@ -389,6 +390,8 @@ A preset for overnight hours (10 PM – 7 AM) is available for quick setup.
 ### Check ongoing period
 
 For supported trend and funnel alerts, **Check ongoing period** evaluates the current period before it ends. Use it when you need a check before the current week or month completes. The default checks the last completed period.
+
+This option isn't available when the insight's date filter excludes incomplete periods, because the query has no ongoing period to check. To use it, include incomplete periods in the insight's date filter.
 
 ## Alerts on breakdowns
 
