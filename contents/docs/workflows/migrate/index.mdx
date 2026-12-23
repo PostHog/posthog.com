@@ -6,7 +6,7 @@ showTitle: true
 
 import SwitchPrompt from '../_snippets/switch-prompt'
 
-PostHog imports what you built with another email provider: your suppression list, unsubscribes, templates, and, for some providers, contacts and automations. Then you move your sending over one email at a time.
+PostHog imports what you built with another email provider: your suppression list, unsubscribes, categories, templates, and, for some providers, contacts and automations. Then you move your sending over one email at a time.
 
 ## Ask your agent
 
@@ -37,6 +37,34 @@ The import runs in the background, and PostHog only reads from your account. It 
 | [SendGrid](/docs/workflows/migrate/sendgrid) | Yes | Yes | Yes | Rebuild them |
 | [Mailgun](/docs/workflows/migrate/mailgun) | Yes | Yes | Yes | Mailgun has none |
 | [Mailchimp](/docs/workflows/migrate/mailchimp) | Yes | Yes | Yes | Rebuild them |
+| Brevo | Yes | Yes | Yes | Rebuild them |
+| Klaviyo | Yes | Yes | Yes | Rebuild them |
+
+From Brevo, the import copies your transactional templates and email campaigns into PostHog templates, and converts Brevo's tags to Liquid. By default, it copies only the campaigns that Brevo hasn't sent. You can also copy the campaigns sent in the last 90 days, or all campaigns. A campaign that tests two subjects imports with subject A.
+
+For Brevo, create an API key with Read access to Account, Contacts, Email campaigns, and Transactional email. An SMTP key can't read your data. If your Brevo account only accepts API calls from authorized IP addresses, add PostHog's IP addresses to that list, and remove them when the import ends.
+
+From Brevo, the import also brings over:
+
+- **Consent groups:** each one becomes a marketing category.
+- **Blocked contacts:** the contacts Brevo blocks from transactional email go on your suppression list.
+- **Blocklisted contacts:** they're opted out of all marketing email.
+- **Contacts:** one cohort gets all your contacts, and each list gets its own cohort. Contacts who are blocklisted, haven't confirmed a double opt-in, or left a list stay out of the cohorts.
+
+Automations, SMS and WhatsApp campaigns, and send history stay in Brevo. Images in your templates still load from Brevo, so copy them before you close your account.
+
+From Klaviyo, the import copies each email template into PostHog templates, and converts Klaviyo's tags to Liquid. Klaviyo keeps each email's subject and sender on its campaign or flow, so imported templates have neither. Add them before you send. A template with too many Klaviyo tags isn't imported, so rebuild it in PostHog.
+
+For Klaviyo, create a private API key with Read-only access to Accounts, Lists, Profiles, and Templates. A private key starts with `pk_`. Your public key can't read your account.
+
+From Klaviyo, the import also brings over:
+
+- **Lists:** each one becomes a marketing category. An account with more than 500 lists can't import them, so upload the lists you need as CSV files instead.
+- **Suppressed profiles:** they go on your suppression list. Hard bounces and invalid addresses block all email. Spam complaints and profiles your team suppressed block marketing email. Profiles who unsubscribed are opted out of all marketing email.
+- **List unsubscribes:** profiles are opted out of the category of each list they unsubscribed from.
+- **Contacts:** each profile's fields and custom properties go on the matching person where PostHog has no value. One cohort gets all your profiles, and each list gets its own cohort. Suppressed profiles, and profiles who unsubscribed from a list, stay out of the cohorts. To import contacts, also select Suppressed profiles and List unsubscribes.
+
+Flows, campaigns, segments, forms, SMS, send history, and stats stay in Klaviyo, so rebuild the ones you need as workflows.
 
 Imported contacts match people in PostHog by email. Each person the import creates or updates counts as an event on your bill.
 
