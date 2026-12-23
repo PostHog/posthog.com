@@ -9049,6 +9049,12 @@ export const docsMenu = {
                     color: 'purple',
                 },
                 {
+                    name: 'Alerts vs. workflows',
+                    url: '/docs/workflows/concepts/alerts-vs-workflows',
+                    icon: 'IconBell',
+                    color: 'purple',
+                },
+                {
                     name: 'Reference',
                 },
                 {
