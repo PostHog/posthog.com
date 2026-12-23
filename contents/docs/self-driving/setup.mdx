@@ -46,6 +46,18 @@ Some teams cannot run the wizard, for example when they have no command-line acc
 
 The manual path enables the same self-driving as the wizard. You still need [AI data processing turned on](/docs/posthog-ai/allow-access).
 
+#### Check setup from your AI agent
+
+If you use the [PostHog MCP server](/docs/model-context-protocol), your agent can check setup with the `self-driving-status-get` tool. The tool returns the inbox's `setup_state`, and the agent responds to each state:
+
+- **`not_started`** - Offers activation at this project's `/inbox/activate` page, or at `/inbox/activate/without-github` if `github_optional_available` is true
+- **`in_progress`** - Offers to resume your saved draft, and notes that monitoring may already be running
+- **`paused`** - Points you to your inbox settings
+- **`ai_disabled`** - Follows the AI data processing notice
+- **`active`** - Monitoring is configured
+
+The agent only offers activation when `setup_state` is `not_started`. A project can monitor through a source or scout without completing the wizard, so self-driving can be active even when `completed_at` is null. That timestamp only tracks wizard completion. The agent still checks notices for blocked work when setup is active.
+
 </Step>
 
 <Step title="Connect Slack" badge="recommended">
