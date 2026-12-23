@@ -20,9 +20,9 @@ seo:
 
 Influencer marketing is *the* most underrated growth strategy in SaaS. 
 
-Over the last year, PostHog gained ~20K org signups and ~170K ARR from influencers and sponsorships alone. And our return on that spend keeps going up – cost per signup has gone down from $96 to $80. Compare that to [non-brand paid search](/handbook/marketing/paid), which costs us up to $1,700 per org.
+Over the last year, PostHog gained ~20K org signups and ~170K ARR from influencers and sponsorships alone. And [our return on that spend](/founders/actual-marketing-budget-2026) keeps going up – cost per signup has gone down from $96 to $80. Compare that to [non-brand paid search](/handbook/marketing/paid), which costs us up to $1,700 per org.
 
-It works because developers are way more likely to trust their favorite tech podcast or YouTuber than your crappy corporate ads. Yet most startups completely ignore it in their strategy because they have no idea how it works.
+It works because developers are way more likely to trust their favorite tech podcast or YouTuber than [your crappy corporate ads](/founders/dev-marketing-paid-ads). Yet most startups completely ignore it in their strategy because they have no idea how it works.
 
 There are some great guides out there now about creator and influencer marketing at a high-level, like [why it's useful](https://www.growthunhinged.com/p/gamma-creator-playbook) and how much to spend on it, but no one's actually written one about how to *do* the work of sourcing and negotiating with creators. 
 
@@ -36,7 +36,7 @@ You might think the #1 quality to look for in an influencer is how many follower
 
 Authenticity is key because the most successful creators are the ones who genuinely enjoy creating. One of the biggest TikTok creators of all time, for example, is [newt](https://www.tiktok.com/@newt). He's just a guy from the US who was living in a trailer with his mom, posted cooking videos for 4-6 years, and now has a huge following.
 
-So as long as a creator's brand is related to software and their content is authentic, we consider them [a good candidate](/handbook/marketing/influencers#sourcing-and-evaluating-influencers) for a paid partnership with us as a dev tools company. The few exceptions are interview prep, career growth, low-level engineering, or heavy computer science, because their audiences aren't [who we build for](/handbook/who-we-build-for).
+So as long as a creator's brand is related to software and their content is authentic, we consider them [a good candidate](/handbook/marketing/influencers#sourcing-and-evaluating-influencers) for a paid partnership with us as [a dev tools company](/founders/dev-marketing-for-startups). The few exceptions are interview prep, career growth, low-level engineering, or heavy computer science, because their audiences aren't [who we build for](/handbook/who-we-build-for).
 
 Our ideal partners are web and mobile developers, product engineers, founders, and indie hackers. A good PostHog example is [Chris Raroque](https://www.youtube.com/@raroque) who has grown to 100K+ subs now. He was already using PostHog as a customer and featured it in a video before we had ever spoken. We reached out afterwards, started with one small sponsored video in 2024, and have rebooked him every year since.
 
@@ -48,7 +48,7 @@ The next most valuable trait to look for in a creator is their ability to create
 
 [Will Wang](https://www.youtube.com/@WillWang) is a great example of this. We've been working with him for about seven months now. He's a small founder in SF going through a funded accelerator and makes videos about his life, family, etc. At the time of this writing, he's at about 20K followers, but they're a very active, engaged, and concentrated community. People ask questions about his founder experience in the comments, and he replies.
 
-Even better is when someone sends a comment or message, and then someone _else_ in the community – not the influencer – replies back. It shows that the audience is really watching and cares about the topic and other members. We see this a lot in Will Wang's [Discord](discord.gg/7hwyujpqw7).
+Even better is when someone sends a comment or message, and then someone _else_ in the community – not the influencer – replies back. It shows that the audience is really watching and cares about the topic and other members. We see this a lot in Will Wang's [Discord](https://discord.gg/7hwyujpqw7).
 
 This ability to start conversations is the greenest flag for me as a sponsor because it's what gives enough "activation energy" to move an audience member from just a viewer or commenter into an actual signup (and, hopefully, a paid conversion later on). You can put [a rough number](/handbook/marketing/influencers#sourcing-and-evaluating-influencers) on it, too.
 
