@@ -16,33 +16,26 @@ What we'll ship:
 
 We'll know we're successful when at least half our time goes to planned work and we review fewer PRs from other teams, without their tools getting less reliable.
 
-#### Goal 2: Help people and their agents find PostHog products through MCP (Driver: <TeamMember name="Adam Bowker" />)
+#### Goal 2: Help people and their agents find out about PostHog products through MCP, and learn what we can measure (Driver: <TeamMember name="Adam Bowker" />)
 
-Most of our active paying customers use MCP, but people who use PostHog through an agent rarely find out what else we offer. We need to learn how to guide them in places we don't own, and how to tell whether it helps.
-
-What we'll ship:
-
-- A way for product teams and Growth to safely add and test product suggestions without us
-- Experiments on when, where and how to guide people and their agents across clients
-- A way to measure whether guidance leads to product use and makes answers more accurate or efficient
-
-We'll know we're successful when five product teams run their own suggestions and an experiment shows they increase product use, without making agents worse at the task someone asked for.
-
-#### Goal 3: Prove agent memory on two internal products (Driver: <TeamMember name="Jake Ruth" />)
-
-We've built agent memory at PostHog 15 times and counting, and the hard parts, like prompt injection, deletion and who can read what, aren't anyone's product. The Agent Memory Service builds those once. If it isn't adding value, we stop.
+Most of our active paying customers now use MCP, and many use it on more days than the UI. As that grows, we need to work out how to guide people and their agents in places we don't own, and how to measure whether our guidance helps.
 
 What we'll ship:
 
-- A technical spec for the first version, including who can see what
+- Improvements to the MCP guidance system, so product teams can safely ship their own rules
+- Experiments on when, where and how to guide people and their agents across MCP clients
+- Experiments on how to measure guidance beyond product analytics, like whether it led to a more accurate or efficient answer
+
+We'll know we're successful when product teams ship their own rules, and we can say which guidance helps and where we can't measure it.
+
+#### Goal 3: Build the first version of our Agent Memory Service and test it with two internal products (Driver: <TeamMember name="Jake Ruth" />)
+
+We've built agent memory at PostHog 15 times and counting, and the hard parts (prompt injection, deletion, versioning, who can read what) aren't anyone's product. The Agent Memory Service builds those once, and products still decide what to save and when to read it. We want to fail fast: if it isn't adding value, we stop.
+
+What we'll ship:
+
+- A technical spec for the first version
 - The first version of the Agent Memory Service
 - At least two, ideally three, products moved onto it, each with a pass/fail check agreed up front
 
-We'll know we're successful when two products run on the service and pass their checks, and we can delete a customer's data in one call, without slower search or anyone reading something they couldn't before.
-
-#### Not this quarter
-
-- Finer agent permissions
-- More work on context selection, after one last comparison to close out Q4
-- Sending PostHog events to agents
-- Selling agent memory as a product
+We'll know we're successful when at least two products run on the service and pass their checks.
