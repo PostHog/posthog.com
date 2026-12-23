@@ -46,6 +46,40 @@ Some teams cannot run the wizard, for example when they have no command-line acc
 
 The manual path enables the same self-driving as the wizard. You still need [AI data processing turned on](/docs/posthog-ai/allow-access).
 
+#### Set up with the API
+
+The quick setup endpoint turns on self-driving in one call, with the choices the app's quick setup makes: the signal sources for products the project already uses, the built-in scouts, any chosen suggestions, and activation, which starts the first report.
+
+Send a `GET` request to `/api/projects/:project_id/signals/onboarding/quick_setup/` to see what quick setup would turn on for this project, and what still blocks it. This needs the `inbox:read` and `signal_scout:read` scopes. The response includes:
+
+- `completed` - Whether self-driving is already set up for this project
+- `github_repository` - `connected`, `missing`, or `unknown`. Quick setup needs `connected`. `unknown` means GitHub could not be checked, so retry shortly.
+- `ai_data_processing_approved` - Whether the organization approved AI data processing. Quick setup is refused without it.
+- `billing_pause_detail` - Why new self-driving work is paused until billing is set up, or null when it is not paused
+- `sources` - The signal sources quick setup turns on
+- `scouts` - The built-in scouts quick setup turns on, general scout first. Empty when quick setup is unavailable.
+- `suggestions` - Fresh scout suggestions you can add at setup, best first
+- `automatic_implementation_default` - Whether to offer automatic pull requests as on by default
+
+Quick setup only turns on sources for products the project already sends data for:
+
+| Source | Turned on when |
+| --- | --- |
+| Error tracking | The project recently sent `$exception` events, or has error tracking issues |
+| Support | Support is enabled for the project |
+| AI observability | The project recently sent `$ai_generation` or `$ai_trace` events |
+| Product analytics | The project recently sent `$pageview` or `$autocapture` events |
+| Health checks | The project has ingested an event |
+
+Quick setup only checks events and error tracking issues that your credential can read.
+
+To run quick setup, send a `POST` request to the same endpoint. This needs the `inbox:write`, `signal_scout:write`, and `llm_skill:write` scopes. The request body takes:
+
+- `automatic_implementation` (required) - Opt in to automatically creating pull requests. Setting it to `true` also requires the `task:write` scope.
+- `suggestion_ids` (optional) - Up to 5 ids of suggestions from the plan to turn on as well
+
+Quick setup needs AI data processing approved and GitHub connected with access to at least one repository. If self-driving is already set up, the request does not set it up again. It only retries the activation jobs.
+
 #### Check setup from your AI agent
 
 If you use the [PostHog MCP server](/docs/model-context-protocol), your agent can check setup with the `self-driving-status-get` tool. The tool returns the inbox's `setup_state`, and the agent responds to each state:
