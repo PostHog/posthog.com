@@ -24,11 +24,11 @@ Beyond the specific skills listed in the job description, we always generally lo
 
 #### 1. Culture interview
 
-This is our standard culture interview with the <SmallTeam slug="people">People & Ops team</SmallTeam>. We will at this stage also ask for work samples or portfolios, to get a better feeling for the work a candidate has done in the past. 
+This is our standard culture interview with the <SmallTeam slug="talent">Talent team</SmallTeam>. We will at this stage also ask for work samples or portfolios, to get a better feeling for the work a candidate has done in the past. 
 
 #### 2. Technical interview and portfolio review
 
-The [technical interview](/handbook/people/hiring-process/interview-stages#2-technical-interview-with-the-hiring-manager) round usually lasts 45-60 minutes and usually involves two of our team members. They will ask questions around background and previous experience, as well as some scenario-based questions. At the end, they will leave time to answer any open questions. 
+The [technical interview](/handbook/people/hiring-process/interview-stages#2-technical-interview-with-the-hiring-team-lead) round usually lasts 45-60 minutes and usually involves two of our team members. They will ask questions around background and previous experience, as well as some scenario-based questions. At the end, they will leave time to answer any open questions. 
 
 If relevant, we'll go through a candidate's portfolio. 
 

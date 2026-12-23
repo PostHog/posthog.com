@@ -44,8 +44,8 @@ export const features = {
         color: 'yellow',
         images: [
             {
-                src: 'https://res.cloudinary.com/dmukukwp6/image/upload/generations_2_77391c6768.png',
-                alt: 'A list of LLM generations with person, sentiment, model, and latency',
+                src: 'https://res.cloudinary.com/dmukukwp6/image/upload/generation_light_845066f89a.png',
+                alt: 'An LLM generation in a trace, with its messages, model, tokens, cost, and latency',
             },
         ],
         features: [
@@ -414,8 +414,8 @@ export const features = {
         color: 'green',
         images: [
             {
-                src: 'https://res.cloudinary.com/dmukukwp6/image/upload/self_driving_3_832275c1ac.png',
-                alt: 'Scout templates in the AI observability Self-driving tab',
+                src: 'https://res.cloudinary.com/dmukukwp6/image/upload/aio_scouts_light_c7a491a597.png',
+                alt: 'AI observability scouts in the Self-driving inbox',
             },
         ],
         features: [
@@ -432,7 +432,7 @@ export const features = {
             {
                 title: 'Scouts',
                 description:
-                    'Scheduled agents that watch for anything you describe in plain English. Plus we have templates to get you started!',
+                    'Scheduled agents that watch for anything you describe in plain English. Start from a pocket guide or write your own.',
             },
         ],
     },

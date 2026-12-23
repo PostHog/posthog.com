@@ -48,7 +48,7 @@ Use the following product signals:
   - “I recorded a 2-min walkthrough for your setup”
   - “A recommended dashboard for [their use case]”
   - “Worth a look before your next release”
-  - "Are you trying to do [goal]? (I can help)”
+  - “Are you trying to do [goal]? (I can help)”
 
 ### Content
 
@@ -61,7 +61,7 @@ Use the following product signals:
 **Good CTAs**
 - "Want to take a look together?"
 - "Want to compare notes on what's working?"
-- " Worth a look before your next renewal?"
+- "Worth a look before your next renewal?"
 - "Happy to help if the timing is right."
 
 **Vibe killers (never use)**
@@ -181,7 +181,7 @@ GROUP BY type ORDER BY interactions DESC
 
 </details>
 
-Lastly, if the customer is trending toward growth (usage, team expansion, increasing volume), it’s okay to mention pre-paid credits and the option of dedicated human support early. Framing it as “when you’re ready” gives them time to consider it and makes a future Sales handoff smoother.
+Lastly, if the customer is trending toward growth (usage, team expansion, increasing volume), it’s okay to mention prepaid credits and the option of dedicated human support early. Framing it as “when you’re ready” gives them time to consider it and makes a future Sales handoff smoother.
 
 ### No response?
 
@@ -212,7 +212,7 @@ Use the customer’s KPIs (usually captured in the booking form) to drive your p
 
 **Map the stack and spot opportunities**
 
-Check Wappalyzer (login details in 1Password). It’s not always perfectly accurate, but it’s usually good enough to understand the tools they rely on. Use it to identify integrations, suggest Sources/Destinations where it makes sense (e.g., HubSpot),
+Check Wappalyzer (login details in 1Password). It’s not always perfectly accurate, but it’s usually good enough to understand the tools they rely on. Use it to identify integrations, suggest Sources/Destinations where it makes sense (e.g., HubSpot).
 
 It might be a great moment to position PostHog as the place where multiple tools can connect under one hood.
 

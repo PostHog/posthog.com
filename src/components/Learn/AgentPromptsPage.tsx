@@ -94,12 +94,14 @@ export default function AgentPromptsPage({
                                 showLineNumbers={false}
                                 showAskAI={false}
                                 // Records the copy, not the prompt text.
-                                onCopy={() => posthog?.capture('learn_prompt_copied', { volume, resource })}
+                                onCopy={() =>
+                                    posthog?.capture('learn_prompt_copied', { volume, resource, prompt_title: title })
+                                }
                             >
                                 {prompt}
                             </SingleCodeBlock>
                         </div>
-                        <AgentTeachingActions prompt={prompt} volume={volume} resource={resource} />
+                        <AgentTeachingActions prompt={prompt} volume={volume} resource={resource} promptTitle={title} />
                     </section>
                 ))}
                 {wizard && (

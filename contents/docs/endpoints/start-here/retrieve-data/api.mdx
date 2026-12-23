@@ -11,7 +11,7 @@ Call PostHog endpoints directly using HTTP requests.
 ```bash
 curl \
   -H "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \
-  "<ph_app_host>/api/environments/{project_id}/endpoints/{endpoint_name}/run"
+  "<ph_app_host>/api/projects/{project_id}/endpoints/{endpoint_name}/run"
 ```
 
 ## With variables
@@ -23,5 +23,5 @@ curl -X POST \
   -H "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"variables": {"customer_id": "cust_123"}}' \
-  "<ph_app_host>/api/environments/{project_id}/endpoints/{endpoint_name}/run"
+  "<ph_app_host>/api/projects/{project_id}/endpoints/{endpoint_name}/run"
 ```

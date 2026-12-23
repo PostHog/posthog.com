@@ -41,4 +41,4 @@ Maintaining quality is also about ensuring that our interviewers are assessing c
 ## Evaluating success
 
 A talent partner will be judged on how many excellent candidates they can get into the business and how those candidates manage to impact the business' performance. We would much rather we had consistently great people coming in and moving the business forward, than if we had lots of people joining but it's not helping us grow. 
-We want talent partners to be able to just assess a candidate on a screening call but be able to figure out how we continue to scale the growth of PostHog, with great people at the heart of it. 
+We want talent partners to not just assess a candidate on a screening call, but to figure out how we continue to scale the growth of PostHog, with great people at the heart of it. 

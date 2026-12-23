@@ -192,12 +192,12 @@ After generating a few responses with different models, go to PostHog to access 
   classes="rounded"
 />
 
-Head to the [generations tab](https://app.posthog.com/ai-observability/generations) to get details on each generation as well as model, cost, token usage, latency, and more. You can even see the conversation input and output.
+Open a trace from the [**Traces** tab](https://app.posthog.com/ai-observability/traces) to get details on each generation, such as model, cost, token usage, latency, and more. You can even see the conversation input and output.
 
 <ProductScreenshot
-  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_02_20_at_14_47_59_2x_d4196d55f8.png"
-  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/Clean_Shot_2025_02_20_at_14_48_10_2x_70d634cef9.png"
-  alt="PostHog"
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/generation_light_845066f89a.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/generation_dark_84ceb23d21.png"
+  alt="A generation in a trace in PostHog AI Observability"
   classes="rounded"
 />
 
