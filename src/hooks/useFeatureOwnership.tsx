@@ -30,15 +30,22 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         feature: 'Actions',
         owner: ['analytics'],
     },
+    aeo: {
+        feature: 'AEO',
+        owner: ['analytics'],
+        notes: 'Answer engine optimization.',
+        label: false,
+    },
     'activity-log': {
         feature: 'Activity log',
         owner: ['platform-features'],
         label: 'feature/activity-logs',
     },
-    'activity-view': {
-        feature: 'Activity view',
+    activity: {
+        feature: 'Activity',
         owner: ['analytics'],
-        label: 'feature/events',
+        notes: 'Explore events and live events.',
+        label: 'feature/activity',
     },
     'admin-console': {
         feature: 'PostHog Admin console',
@@ -132,11 +139,7 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     autocapture: {
         feature: 'Autocapture',
         owner: ['analytics'],
-    },
-    'base-currency': {
-        feature: 'Base currency',
-        owner: ['analytics'],
-        label: 'feature/currency',
+        notes: 'Includes semantic autocapture.',
     },
     'batch-exports': {
         feature: 'Batch exports',
@@ -208,18 +211,8 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['conversations'],
         label: 'feature/comments',
     },
-    'csp-tracking': {
-        feature: 'CSP tracking',
-        owner: ['analytics'],
-        label: 'feature/csp-tracking',
-    },
-    'currency-rate-dataset': {
-        feature: 'Currency rate dataset',
-        owner: ['analytics'],
-        label: 'feature/currency-rate',
-    },
     'customer-analytics': {
-        feature: 'Customer Analytics',
+        feature: 'Customer analytics',
         owner: ['analytics'],
     },
     dashboards: {
@@ -235,10 +228,11 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['platform-ux'],
         label: 'feature/colors-and-themes',
     },
-    'data-management': {
-        feature: 'Data management',
+    definitions: {
+        feature: 'Event and property definitions',
         owner: ['analytics'],
-        notes: <>Owns Actions, Event definitons, Property definitions</>,
+        notes: 'Event definitions, property definitions, property groups and schema, and the taxonomy.',
+        label: ['feature/data-management', 'feature/schema-validation'],
     },
     'data-modeling': {
         feature: 'Data models',
@@ -250,10 +244,6 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         feature: 'Data quality checks',
         owner: ['data-modeling'],
         label: false,
-    },
-    'data-table': {
-        feature: 'Data table',
-        owner: ['analytics'],
     },
     'data-visualization': {
         feature: 'Data visualization',
@@ -360,6 +350,15 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     insights: {
         feature: 'Insights',
         owner: ['analytics'],
+        notes: 'Trends, funnels, retention, paths, stickiness, and lifecycle. Includes the insight editor, the saved insights list, the actors modal, and the data table.',
+        label: [
+            'feature/insights',
+            'feature/funnels',
+            'feature/retention',
+            'feature/paths',
+            'feature/saved-insights',
+            'feature/data-table',
+        ],
     },
     integrations: {
         feature: 'Integrations',
@@ -445,10 +444,6 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         feature: 'Organization Management & Deletion',
         owner: ['platform-features'],
     },
-    'path-cleaning': {
-        feature: 'Path cleaning',
-        owner: ['analytics'],
-    },
     permissions: {
         feature: 'Permissions and access control',
         owner: ['platform-features'],
@@ -459,8 +454,9 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['ingestion'],
     },
     'persons-view': {
-        feature: 'Persons view',
+        feature: 'Persons and person profiles',
         owner: ['analytics'],
+        notes: 'The persons list and person profile pages. Ingestion owns the person data model.',
         label: 'feature/persons',
     },
     'pipeline-transformations': {
@@ -614,10 +610,8 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'revenue-analytics': {
         feature: 'Revenue analytics',
         owner: ['analytics'],
-    },
-    'revenue-data-management': {
-        feature: 'Revenue data management',
-        owner: ['analytics'],
+        notes: 'Includes revenue events and sources, base currency, and exchange rates.',
+        label: ['feature/revenue-analytics', 'feature/revenue-data-management'],
     },
     sdks: {
         feature: 'SDKs & client libraries',
@@ -662,15 +656,11 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         owner: ['error-tracking'],
         label: 'feature/error-tracking',
     },
-    'session-analytics': {
-        feature: 'Session analytics',
+    sessions: {
+        feature: 'Sessions',
         owner: ['analytics'],
-        label: 'feature/sessions',
-    },
-    'session-explorer': {
-        feature: 'Session explorer',
-        owner: ['analytics'],
-        label: 'feature/session-explorer',
+        notes: 'The sessions table, session properties, and channel attribution.',
+        label: false,
     },
     'session-summaries': {
         feature: 'Session summaries',
@@ -726,7 +716,8 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'sql-insights': {
         feature: 'SQL insights',
         owner: ['analytics'],
-        label: false,
+        notes: 'The SQL insight type and its variables. Data tools owns the SQL editor.',
+        label: 'feature/variables',
     },
     sizeberg: {
         feature: 'SizeBerg',
@@ -754,10 +745,6 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         ),
         label: false,
     },
-    'statistical-analysis': {
-        feature: 'Statistical analysis',
-        owner: ['analytics'],
-    },
     subscriptions: {
         feature: 'Subscriptions',
         owner: ['analytics'],
@@ -770,19 +757,33 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         feature: 'Surveys',
         owner: ['conversations'],
     },
-    'table-exports': {
-        feature: 'Table exports',
+    exports: {
+        feature: 'Exports',
         owner: ['analytics'],
+        notes: 'CSV and XLSX exports, and PNG and PDF renders.',
+        label: 'feature/table-exports',
+    },
+    'insight-alerts': {
+        feature: 'Insight alerts',
+        owner: ['analytics'],
+        notes: 'Alerts on insights and the alerts list. APM owns the alerting platform.',
+        label: 'feature/alerts',
+    },
+    pulse: {
+        feature: 'Pulse',
+        owner: ['analytics'],
+        label: false,
+    },
+    'sharing-and-embedding': {
+        feature: 'Sharing and embedding',
+        owner: ['analytics'],
+        notes: 'Shared links, embeds, exported pages, and the Terraform export.',
+        label: 'feature/sharing-configurations',
     },
     tasks: {
         feature: 'Tasks',
         owner: ['agent-infrastructure'],
         label: 'feature/tasks',
-    },
-    terraform: {
-        feature: 'Terraform integration',
-        owner: ['analytics'],
-        label: 'feature/terraform',
     },
     'taxonomic-filters': {
         feature: 'Taxonomic filters',
@@ -803,10 +804,6 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
         notes: 'Syncs tables and materialized views to person or group properties.',
         label: false,
     },
-    variables: {
-        feature: 'Variables',
-        owner: ['analytics'],
-    },
     'visual-review': {
         feature: 'Visual review',
         owner: ['developer-experience'],
@@ -821,6 +818,8 @@ const FEATURE_DATA: Record<string, BaseFeature> = {
     'web-analytics': {
         feature: 'Web analytics',
         owner: ['analytics'],
+        notes: 'Includes web vitals, path cleaning, and CSP reporting.',
+        label: ['feature/web-analytics', 'feature/path-cleaning', 'feature/csp-tracking'],
     },
     'webhook-ingress-egress': {
         feature: 'Shared webhook ingress and outbound requests',

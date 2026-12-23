@@ -74,25 +74,27 @@ The React context provider makes it easy to access the `posthog-js` library in y
 The provider takes an initialized and configured client instance like this:
 
 ```react
-// src/index.js
-import posthog from 'posthog-js';
-import { PostHogProvider} from '@posthog/react'
+// src/main.jsx
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+import posthog from 'posthog-js'
+import { PostHogProvider } from '@posthog/react'
 
-posthog.init(process.env.REACT_APP_PUBLIC_POSTHOG_PROJECT_TOKEN, {
-  api_host: process.env.REACT_APP_PUBLIC_POSTHOG_HOST,
+posthog.init(import.meta.env.VITE_POSTHOG_PROJECT_TOKEN, {
+  api_host: import.meta.env.VITE_POSTHOG_HOST,
   defaults: '<ph_posthog_js_defaults>',
   // Optional: send PostHog session/user context to your backend
   tracing_headers: ['api.example.com'],
-});
+})
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
     <PostHogProvider client={posthog}>
       <App />
     </PostHogProvider>
-  </React.StrictMode>
-);
+  </StrictMode>,
+)
 ```
 
 ### Calling PostHog methods

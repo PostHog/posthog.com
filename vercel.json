@@ -597,6 +597,11 @@
             "statusCode": 301
         },
         {
+            "source": "/learn/workflows/live-playground",
+            "destination": "/learn/workflows/live-playground/twig",
+            "statusCode": 301
+        },
+        {
             "source": "/pocket-guides/ai-observability/prompts-and-offline-evaluations",
             "destination": "/learn/ai-observability/pocket-guide/offline-evaluations",
             "permanent": true
@@ -2002,6 +2007,14 @@
             "destination": "/self-driving"
         },
         {
+            "source": "/teams/demand-gen",
+            "destination": "/teams/growth-marketing"
+        },
+        {
+            "source": "/teams/demand-gen/:path*",
+            "destination": "/teams/growth-marketing/:path*"
+        },
+        {
             "source": "/teams/warehouse-sources",
             "destination": "/teams/warehouse-pipelines"
         },
@@ -3114,6 +3127,10 @@
         {
             "source": "/docs/user-guides/organizations:ext(\\.md)?",
             "destination": "/docs/settings/projects:ext?"
+        },
+        {
+            "source": "/handbook/engineering/security",
+            "destination": "/handbook/engineering/security/best-practices"
         },
         {
             "source": "/handbook/engineering/enterprise-prioritization",
@@ -7847,6 +7864,11 @@
         {
             "source": "/blog/what-is-a-product-engineer",
             "destination": "/product-engineer/what-is-a-product-engineer"
+        },
+        {
+            "source": "/blog/semantic-layer:ext(\\.md)?",
+            "destination": "/blog/what-is-a-semantic-layer:ext?",
+            "statusCode": 301
         },
         {
             "source": "/blog/how-we-turned-clickhouse-into-our-eventmansion:ext(\\.md)?",

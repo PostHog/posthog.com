@@ -114,7 +114,7 @@ Let me know!
 
 ## Moar reading
 
-- Make sure you're covering [all your marketing bases](/blog/dev-marketing-for-startups).
+- Make sure you're covering [all your marketing bases](/founders/dev-marketing-for-startups).
 - Read about [how our marketing team uses PostHog](/blog/posthog-marketing).
 - Check out [PostHog’s marketing handbook](/handbook/marketing) – and copy it if you want to!
 

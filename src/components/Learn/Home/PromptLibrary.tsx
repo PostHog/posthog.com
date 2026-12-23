@@ -10,6 +10,7 @@ import usePostHog from 'hooks/usePostHog'
 import useProduct from 'hooks/useProduct'
 import { POCKET_GUIDE_VOLUMES, learnTrackingVolume } from '../../../constants/pocketGuides'
 import { LEARN_PROMPT_SETS, learnPrompts, type LearnPrompt } from '../learnPrompts'
+import { useLearnSearchTracking } from '../learnTracking'
 
 const ALL = 'all'
 const COPIED_MS = 2000
@@ -103,6 +104,17 @@ export default function PromptLibrary(): JSX.Element {
             }))
             .filter((group) => group.prompts.length > 0)
     }, [query, product, products])
+    useLearnSearchTracking(
+        'prompt_library',
+        query,
+        groups.reduce((total, group) => total + group.prompts.length, 0)
+    )
+    const filterBy = (handle: string) => {
+        // A click on the toggle that is already on calls this with the current product.
+        if (handle === product) return
+        setProduct(handle)
+        posthog?.capture('learn_filter_changed', { surface: 'prompt_library', product: handle })
+    }
 
     return (
         <section>
@@ -118,12 +130,7 @@ export default function PromptLibrary(): JSX.Element {
                 className="mt-5"
             />
             <div role="group" aria-label="Filter by product" className="mt-3 flex flex-wrap gap-1.5">
-                <Toggle
-                    size="sm"
-                    appearance="outline"
-                    pressed={product === ALL}
-                    onPressedChange={() => setProduct(ALL)}
-                >
+                <Toggle size="sm" appearance="outline" pressed={product === ALL} onPressedChange={() => filterBy(ALL)}>
                     All products
                 </Toggle>
                 {LEARN_PROMPT_SETS.map((set) => (
@@ -132,7 +139,7 @@ export default function PromptLibrary(): JSX.Element {
                         size="sm"
                         appearance="outline"
                         pressed={product === set.productHandle}
-                        onPressedChange={(pressed) => setProduct(pressed ? set.productHandle : ALL)}
+                        onPressedChange={(pressed) => filterBy(pressed ? set.productHandle : ALL)}
                     >
                         {productIcon(set.productHandle, 'size-4')}
                         {set.productName}
@@ -163,6 +170,7 @@ export default function PromptLibrary(): JSX.Element {
                                     posthog?.capture('learn_prompt_copied', {
                                         volume,
                                         resource: prompt.resource,
+                                        prompt_title: prompt.title,
                                         surface: 'prompt_library',
                                     })
                                 }

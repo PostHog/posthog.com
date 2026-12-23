@@ -68,7 +68,7 @@ import ObtainSecretAPIKey from "../../integrate/_snippets/obtain-secret-api-key.
 
 <ObtainSecretAPIKey />
 
-> **Use workload identity instead of a key:** In the [Go SDK](/docs/libraries/go), a server on Kubernetes, Google Cloud or any platform that issues OIDC tokens can fetch flag definitions with a short-lived PostHog token. You store no secret API key on the server. See [workload identity for server SDKs](/docs/workload-identity/server-sdks).
+> **Use workload identity instead of a key:** In the [Go](/docs/libraries/go) and [Python](/docs/libraries/python) SDKs, a server on Kubernetes, Google Cloud or any platform that issues OIDC tokens can fetch flag definitions with a short-lived PostHog token. You store no secret API key on the server. See [workload identity for server SDKs](/docs/workload-identity/server-sdks).
 
 <a id="step-2-initialize-posthog-with-your-feature-flags-secure-api-key" />
 
@@ -103,7 +103,9 @@ import ConfigureSecretAPIKey from "../../integrate/_snippets/configure-secret-ap
 
 ### With workload identity
 
-In the Go SDK, set `WorkloadIdentity` instead of `SecretKey`. The SDK exchanges the platform's OIDC token for a short-lived PostHog token and uses it to fetch flag definitions. A trusted workload with the `feature_flag:read` scope must match the server. See [workload identity for server SDKs](/docs/workload-identity/server-sdks).
+In the Go SDK, set `WorkloadIdentity` instead of `SecretKey`. In the Python SDK, set `workload_identity` instead of `secret_key`. The SDK exchanges the platform's OIDC token for a short-lived PostHog token and uses it to fetch flag definitions. A trusted workload with the `feature_flag:read` scope must match the server. See [workload identity for server SDKs](/docs/workload-identity/server-sdks).
+
+<MultiLanguage>
 
 ```go
 client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
@@ -114,6 +116,21 @@ client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
     },
 })
 ```
+
+```python
+from posthog import Posthog, WorkloadIdentity, file_subject_token
+
+posthog = Posthog(
+    "<ph_project_token>",
+    host="<ph_client_api_host>",
+    workload_identity=WorkloadIdentity(
+        project_id=12345,  # Your project ID
+        subject_token=file_subject_token("/var/run/secrets/posthog/token"),  # Or gcp_subject_token() on Google Cloud
+    ),
+)
+```
+
+</MultiLanguage>
 
 ## Step 3: Evaluate your feature flag
 

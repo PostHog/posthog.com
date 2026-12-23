@@ -40,6 +40,7 @@ import {
     FindingStaysDashboardFigure,
     ReturningGuestsDashboardFigure,
 } from './ProductAnalyticsDashboardExhibits'
+import { EmailDeliveryFigure, EmailLostFigure, EmailRequestFigure } from '../EmailJourney/figures'
 import ProductAnalyticsDashboardNextSteps from './ProductAnalyticsDashboardNextSteps'
 
 import Action, { Setup } from './Action'
@@ -151,6 +152,9 @@ export const bookMdxComponents = {
     BookingDashboardFigure,
     FindingStaysDashboardFigure,
     ReturningGuestsDashboardFigure,
+    EmailRequestFigure,
+    EmailDeliveryFigure,
+    EmailLostFigure,
     ProductAnalyticsDashboardNextSteps,
     LessonFooter,
     AioChapterFooter,

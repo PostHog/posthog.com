@@ -162,6 +162,8 @@ PostHog.identify({
 
 The Rails integration delegates methods like `capture`, `identify`, `alias`, `group_identify`, `evaluate_flags`, `capture_exception`, `flush`, and `shutdown` to the initialized `PostHog::Client`.
 
+When the process ends, Rails apps wait at most 5 seconds in total for PostHog events, however many clients they use. On a slow network, events not sent in that time are lost. Call `PostHog.flush` at the end of your script or job to wait for all of them.
+
 ## Request context
 
 PostHog Rails automatically applies request-scoped context to events captured during web requests. Request metadata such as `$current_url`, `$request_method`, `$request_path`, `$user_agent`, and `$ip` is added to event properties.
@@ -253,7 +255,7 @@ See [send transactional emails with Ruby](/docs/workflows/installation/ruby#use-
 
 ## Testing
 
-In your test environment, keep analytics events queued with test mode:
+In your test environment, keep analytics events queued with test mode. Without it, events still queued when the test process ends are sent to PostHog:
 
 ```ruby file=config/environments/test.rb
 PostHog.init do |config|

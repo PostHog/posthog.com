@@ -13,7 +13,7 @@ Each endpoint exposes an OpenAPI 3.0 specification:
 ```bash
 curl \
   -H "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \
-  "<ph_app_host>/api/environments/{project_id}/endpoints/{endpoint_name}/openapi.json"
+  "<ph_app_host>/api/projects/{project_id}/endpoints/{endpoint_name}/openapi.json"
 ```
 
 To get the spec for a specific [version](/docs/endpoints/versioning):
@@ -21,7 +21,7 @@ To get the spec for a specific [version](/docs/endpoints/versioning):
 ```bash
 curl \
   -H "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \
-  "<ph_app_host>/api/environments/{project_id}/endpoints/{endpoint_name}/openapi.json?version=3"
+  "<ph_app_host>/api/projects/{project_id}/endpoints/{endpoint_name}/openapi.json?version=3"
 ```
 
 ## Example OpenAPI spec
@@ -40,7 +40,7 @@ Here's what an OpenAPI spec looks like for an endpoint called `events_by_day`:
     { "url": "https://us.posthog.com" }
   ],
   "paths": {
-    "/api/environments/{project_id}/endpoints/events_by_day/run": {
+    "/api/projects/{project_id}/endpoints/events_by_day/run": {
       "post": {
         "operationId": "run_events_by_day",
         "summary": "Execute events_by_day",
@@ -115,7 +115,7 @@ Then use it with full type safety:
 
 ```typescript
 const { data, error } = await posthogEndpoint.POST(
-  "/api/environments/{project_id}/endpoints/events_by_day/run",
+  "/api/projects/{project_id}/endpoints/events_by_day/run",
   { body: { refresh: "cache" } }
 );
 

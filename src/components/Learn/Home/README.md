@@ -129,9 +129,13 @@ Members appear without opting in. An opt-out is not built yet.
 
 ## Analytics
 
-- A copy in the prompt library sends `learn_prompt_copied` with `surface: 'prompt_library'`, the volume, and the prompt's `resource`.
+- A copy in the prompt library sends `learn_prompt_copied` with `surface: 'prompt_library'`, the volume, the prompt's `resource`, and its `prompt_title`.
 - The Your learning link next to the Pocket guides heading sends `pocket_guide_interaction` with `kind: 'your_learning_link_click'` and `placement: 'learn_home'`, the same event as the shelf link on `/docs`.
 - Explore Twig sends `learn_resource_selected` with `surface: 'learn_home'`, then hands off to Twig with `handOffToTwig`.
+- A click on any link in the sidebar or in a section sends `learn_link_clicked` with `area` and `destination`. `captureLearnLinkClick` in `learnTracking.ts` is the `onClickCapture` of `LearnSidebar` (area `sidebar`) and of the section in `LearnHome` (area is the section, such as `home` or `forum`). A block with a `data-learn-area` attribute sets its own area: `ways_in`, `corkboard`, and `thank_you` on the home. The destination is the path for a page on the site, else the host, path, and query. It never holds the fragment or a profile ID. A middle click or a context menu open sends nothing.
+- Play on the hero's TV sends `learn_sting_played` with the `video` label. Skip sends `learn_sting_skipped` with the `video` and `seconds_watched`, once per play and only while the video plays.
+- The pocket guide and prompt library searches send `learn_search_used` with `surface`, `query_length`, and the number of `results`, one second after the reader stops typing (`useLearnSearchTracking`). It never sends the search text.
+- The prompt library product toggles and the video library product filter send `learn_filter_changed` with `surface` and `product` when the filter changes.
 
 ## Home
 

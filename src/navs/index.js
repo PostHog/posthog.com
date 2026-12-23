@@ -943,8 +943,18 @@ export const handbookSidebar = [
                 url: '/handbook/engineering/development-process',
             },
             {
-                name: 'Security best practices',
-                url: '/handbook/engineering/security',
+                name: 'Security',
+                url: '',
+                children: [
+                    {
+                        name: 'Best practices',
+                        url: '/handbook/engineering/security/best-practices',
+                    },
+                    {
+                        name: 'GitHub Apps',
+                        url: '/handbook/engineering/security/github-apps',
+                    },
+                ],
             },
             {
                 name: 'Setting up SSL locally',
@@ -2046,6 +2056,10 @@ export const handbookSidebar = [
                     {
                         name: 'Technical support SMEs',
                         url: '/handbook/support/support-smes',
+                    },
+                    {
+                        name: 'Support squads',
+                        url: '/handbook/support/support-squads',
                     },
                     {
                         name: 'Support zero time',
@@ -3209,6 +3223,14 @@ export const docsMenu = {
                             url: '/docs/libraries/unity',
                         },
                         {
+                            name: 'Unreal Engine',
+                            url: '/docs/libraries/unreal',
+                            badge: {
+                                title: 'Beta',
+                                className: '!bg-orange/10 !text-orange !dark:text-white !dark:bg-orange/50',
+                            },
+                        },
+                        {
                             name: 'C#/.NET',
                             url: '/docs/libraries/dotnet',
                         },
@@ -3633,6 +3655,10 @@ export const docsMenu = {
                         {
                             name: 'API scopes',
                             url: '/docs/api/scopes',
+                        },
+                        {
+                            name: 'Revoke leaked API keys',
+                            url: '/docs/api/leaked-api-keys',
                         },
                         {
                             name: 'Removing state-dependent requests',

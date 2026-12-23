@@ -48,6 +48,7 @@ test('other volumes keep their configured entry routes', () => {
         ['self-driving', '/docs/self-driving/pocket-guide'],
         ['data-stack', '/learn/warehouse/pocket-guide'],
         ['feature-flags', '/learn/feature-flags/pocket-guide'],
+        ['workflows', '/learn/workflows/pocket-guide'],
     ]) {
         const volume = volumeById(id)
         assert.ok(volume)

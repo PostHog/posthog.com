@@ -61,7 +61,7 @@ This version is what the funnel might look like for our product, PostHog, an [al
 
 Applying conversion rates is optional – the real value comes from forming an understanding your potential customer journey, and the metrics you need to track to monitor it effectively.
 
-> 📖 **Further reading:** How healthy is your product? Pirate metrics are useful for understanding the efficiency of your conversion funnel, but you may also want to track some product health metrics. They're like the vital signs of a product – i.e. metrics that should remain steady and improve slowly over time. See: [The most useful product health metrics](/blog/product-health-metrics) for more.
+> 📖 **Further reading:** How healthy is your product? Pirate metrics are useful for understanding the efficiency of your conversion funnel, but you may also want to track some product health metrics. They're like the vital signs of a product – i.e. metrics that should remain steady and improve slowly over time. See: [The most useful product health metrics](/product-engineers/product-health-metrics) for more.
 
 ## Why use the AARRR framework?
 
@@ -215,7 +215,7 @@ Dave McClure's original framework suggests you spend 80% of your effort on refin
 
 - **[In-depth guide to measuring product-market fit](/founders/measure-product-market-fit):** The 7 ways to measure product-market fit, explained. 
 
-- **[The most useful B2B product metrics for SaaS companies](/blog/b2b-saas-product-metrics):** Need help choosing the right metrics for your product? This guide looks specifically at product metrics and which ones are worth measuring.
+- **[The most useful B2B product metrics for SaaS companies](/product-engineers/b2b-saas-product-metrics):** Need help choosing the right metrics for your product? This guide looks specifically at product metrics and which ones are worth measuring.
 
 - **[How to work out what your users really need](/blog/how-to-work-out-what-users-need):** How to use 1:1 customer interviews, surveys, metrics and session recordings to work out what your users really need.
 

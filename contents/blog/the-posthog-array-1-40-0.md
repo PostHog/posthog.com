@@ -85,10 +85,10 @@ Do you want to get involved in making PostHog better? Check out our [contributin
 ## Open roles at PostHog
 Want to join us in helping make more products successful? We're currently hiring for remote candidates in any of the following roles:
 
-- [Product Designer](https://posthog.com/careers/product-designer)
-- [Senior Data Engineer](https://posthog.com/careers/senior-data-engineer)
-- [Site Reliability Engineer - Kubernetes](https://posthog.com/careers/site-reliability-engineer-kubernetes)
-- [Full Stack Engineer](https://posthog.com/careers/full-stack-engineer)
+- [Product Designer](/careers)
+- [Senior Data Engineer](/careers)
+- [Site Reliability Engineer (US - Pacific/Mountain time)](/careers/site-reliability-engineer-(us-pacificmountain-time))
+- [Full Stack Engineer](/careers)
 
 Curious about what it's like to work at PostHog? Check out our [careers page](https://posthog.com/careers) for more info about our all-remote team and transparent culture. Don’t see a specific role listed? That doesn't mean we won't have a spot for you. [Send us a speculative application!](mailto:careers@posthog.com)
 

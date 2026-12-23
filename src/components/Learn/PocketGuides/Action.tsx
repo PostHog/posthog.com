@@ -97,6 +97,7 @@ const VOLUME_SUBCOMMAND: Record<string, string> = {
     'ai-observability': 'ai-observability',
     'error-tracking': 'error-tracking',
     'feature-flags': 'feature-flags',
+    workflows: 'email',
 }
 
 /** The wizard command for the volume the reader is in, or for an explicit subcommand. */
