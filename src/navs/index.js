@@ -1485,12 +1485,38 @@ export const handbookSidebar = [
                         url: '/handbook/growth/sales/product-led-sales',
                     },
                     {
-                        name: 'PLG lead qualification',
-                        url: '/handbook/growth/sales/product-led-lead-qualification',
-                    },
-                    {
                         name: 'Getting people to talk to you',
                         url: '/handbook/growth/sales/getting-people-to-talk-to-you',
+                    },
+                ],
+            },
+            {
+                name: 'Growth sales',
+                url: '',
+                children: [
+                    {
+                        name: 'How we work',
+                        url: '/handbook/growth/sales/growth-sales-how-we-work',
+                    },
+                    {
+                        name: 'Growth sales',
+                        url: '/handbook/growth/sales/growth-sales',
+                    },
+                    {
+                        name: 'How to run a trial or eval',
+                        url: '/handbook/growth/sales/how-to-run-a-trial-or-eval',
+                    },
+                    {
+                        name: 'How we do discovery',
+                        url: '/handbook/growth/sales/how-we-do-discovery-growth-sales',
+                    },
+                    {
+                        name: 'How lead routing works for growth leads',
+                        url: '/handbook/growth/sales/how-lead-routing-works-for-growth-leads',
+                    },
+                    {
+                        name: 'PLG lead qualification',
+                        url: '/handbook/growth/sales/product-led-lead-qualification',
                     },
                 ],
             },
