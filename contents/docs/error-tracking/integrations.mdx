@@ -8,7 +8,7 @@ PostHog integrates with GitHub, GitLab, Linear, and Jira to enhance error tracki
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | [GitHub](#github-integration) | Pinpoint Git commits that cause issues, open files in GitHub directly from stack traces, and create GitHub issues from errors |
 | [GitLab](#gitlab-integration) | Pinpoint Git commits that cause issues, open files in GitLab directly from stack traces, and create GitLab issues from errors |
-| [Linear](#linear-integration) | Create Linear issues directly from errors and track fixes in your existing Linear workflows                                   |
+| [Linear](#linear-integration) | Create Linear issues from errors and [sync issue status](#sync-issue-status-from-linear) when you close or reopen them        |
 | [Jira](#jira-integration)     | Create Jira issues directly from errors and track fixes in your existing Jira workflows                                       |
 
 ## GitHub integration
@@ -58,6 +58,17 @@ PostHog connects to Linear using a [third-party app](https://linear.app/docs/thi
 
 - Create issues for your workspace
 - Read access to your workspace
+
+### Sync issue status from Linear
+
+When you change the status of a linked Linear issue, PostHog updates the status of the error tracking issue:
+
+- **Resolve:** An active issue is resolved when all of its linked Linear issues are closed (done or canceled) and at least one of them is done. Canceled Linear issues alone don't resolve it.
+- **Reopen:** A resolved issue becomes active again when a linked Linear issue moves from a closed status back to an open one. A move between two open statuses, such as from **Todo** to **In Progress**, doesn't change it.
+
+If PostHog can't read a linked Linear issue, for example because the Linear issue was deleted or the connected Linear account can't access its team, PostHog doesn't resolve the error tracking issue.
+
+Only Linear changes the status. Closing a linked GitHub, GitLab, or Jira issue, or merging a linked pull request, doesn't resolve the error tracking issue.
 
 ## Jira integration
 
