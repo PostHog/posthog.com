@@ -75,6 +75,8 @@ The [JavaScript web SDK](/docs/libraries/js) captures the following events by de
 
 Autocaptures are [displayed](https://app.posthog.com/activity/explore) with names like `clicked span with text "Delete"`. You can filter for **Autocapture** events to see all interactions.
 
+To prevent accidental sensitive data capture, autocapture removes credit card numbers and US Social Security numbers from element text and values. This includes Mastercard 2-series prefixes (2221-2720) and 19-digit Visa numbers. A value is only treated as a card number when it passes a Luhn check, so card-shaped IDs that fail the check are kept.
+
 #### Configuring interaction autocapture
 
 You can configure `posthog-js` to autocapture information that users copy or cut on your page with the `capture_copied_text` config option.
