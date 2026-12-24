@@ -137,7 +137,7 @@ When a customer ends an [experiment](/docs/experiments), PostHog asks which vari
 
 You can [ask @PostHog in Slack](/docs/posthog-ai/surfaces/slack) or use the [PostHog MCP](/docs/model-context-protocol) to check for experiments that have ended but whose linked flag is still enabled with more than one variant above 0%.
 
-Check with the customer before suggesting a change, as they may be keeping the split on purpose. If not, reach out with guidance. With a winner, they can roll it out to 100% and have PostHog [open a flag cleanup PR](/docs/experiments/managing-lifecycle#opening-a-flag-cleanup-pr) that removes the flag from their code. If the result was inconclusive, they can turn the flag off, so everyone gets the default experience in their code. [Ending an experiment](/docs/experiments/managing-lifecycle#ending-an-experiment) covers both.
+Check with the customer before suggesting a change, as they may be keeping the split on purpose. If not, reach out with guidance. With a winner, they can roll it out to 100% on the flag, then open a cleanup pull request from the flag's **Code** tab to remove the flag from their code (this needs their GitHub repository connected). If the result was inconclusive, they can turn the flag off, so everyone gets the default experience in their code. [Ending an experiment](/docs/experiments/managing-lifecycle#ending-an-experiment) covers both.
 
 ## Do they have a custom implementation that's causing issues?
 
