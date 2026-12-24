@@ -32,7 +32,11 @@ When you save an experiment's primary or secondary metrics, PostHog checks that 
 
 This is a guardrail against typos and against metrics that point at events you haven't shipped yet, since those metrics would silently return no data for the whole experiment.
 
-You'll rarely see this in the UI, because the metric event picker only lets you choose events PostHog has already seen. It usually shows up when you create or update an experiment through the API, the [MCP server](/docs/model-context-protocol), or another programmatic client.
+In the UI, the metric modal checks the metric's events before you save. If an event isn't defined in your project, the save button is disabled with a message like:
+
+> This project hasn't received 'purchase_completed' yet. Pick an event it sends.
+
+The modal doesn't block events that the experiment's primary or secondary metrics already use. The API error usually shows up when you create or update an experiment through the API, the [MCP server](/docs/model-context-protocol), or another programmatic client.
 
 To fix it:
 
