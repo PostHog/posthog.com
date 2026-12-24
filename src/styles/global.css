@@ -112,11 +112,12 @@
             }
 
             p,
+            .mdx-block,
             small {
                 @apply pt-0 pb-2 px-8 m-0;
             }
 
-            > div {
+            > div:not(.mdx-block) {
                 @apply ml-2 mr-2 mt-2 rounded;
             }
 
@@ -348,7 +349,8 @@
     .prose-sm {
         @apply text-[15px] [&_table]:text-[15px];
 
-        li p {
+        li p,
+        li .mdx-block {
             @apply mt-2;
         }
     }
@@ -2581,6 +2583,7 @@ li.squeak-left-border {
 .ph-callout {
     .ph-text {
         p,
+        .mdx-block,
         ul,
         ol {
             @apply !mb-2 !leading-relaxed;
@@ -3190,6 +3193,22 @@ article.reader-view-content-container:has(.quest-sidebar) {
         div[data-app='AppWindow'][data-windowed][data-path='/pricing']:not([data-fixed-size]) {
         max-width: 1200px;
     }
+}
+
+/* The box around a block in MDX content: a table, or a component that stands alone on a line (see
+   gatsby-remark-inline-jsx-paragraphs). It has the margins and the line height of a prose paragraph, but it is not a <p>,
+   because a <p> cannot hold a block. :where() lets the prose rules for a block after a heading win, as they do for a <p>. */
+:where(.mdx-block) {
+    @apply mb-3;
+}
+:where(.prose .mdx-block:not(.not-prose *)) {
+    @apply leading-normal my-[1.25em];
+}
+:where(.prose-sm .mdx-block:not(.not-prose *)) {
+    @apply my-[1.1428571em];
+}
+:where(.prose-lg .mdx-block:not(.not-prose *)) {
+    @apply my-[1.3333333em];
 }
 
 .reader-content-container {

@@ -114,7 +114,7 @@ Avoid starting a continuation line with inline JSX. This is a defensive authorin
 
 Block components such as figures should have their own blocks with blank lines around them.
 
-The `gatsby-remark-inline-jsx-paragraphs` plugin skips files whose source path matches `/contents/learn/<volume>/pocket-guide/`. Outside that directory, the plugin wraps top-level, single-line capitalized JSX with a matching closing tag or self-closing tag in `<p>`. It is not limited to self-closing components. Check the plugin guard if a pocket-guide block component receives invalid paragraph nesting.
+The `gatsby-remark-inline-jsx-paragraphs` plugin skips files whose source path matches `/contents/learn/<volume>/pocket-guide/`. Outside that directory, the plugin wraps top-level, single-line capitalized JSX with a matching closing tag or self-closing tag: a component alone on its line in `<div className="mdx-block">`, a component followed by text in `<p>`. It is not limited to self-closing components. Check the plugin guard if a pocket-guide block component receives invalid paragraph nesting.
 
 ## Product Analytics teaching examples
 
