@@ -83,7 +83,7 @@ Look for these clear visual indicators in the delta chart:
 
    When significant, an arrow (↑ or ↓) indicates whether the metric increased or decreased
 
-2. **Confidence/Credible intervals**: The horizontal bars show the 95% confidence interval (frequentist) or credible interval (Bayesian):
+2. **Confidence/Credible intervals**: The horizontal bars show the confidence interval (frequentist) or credible interval (Bayesian). Each interval is labeled with the level it was computed at, such as a 95% credible interval:
    - If the interval doesn't cross zero, the result is statistically significant
    - The narrower the interval, the more precise your estimate
 
@@ -142,7 +142,7 @@ This opens the time series view:
 How the chart works:
 
 - **Center line**: Shows the percentage change between your variants day by day
-- **Shaded bounds**: The confidence interval that gets narrower as you collect more data
+- **Shaded bounds**: The confidence interval that gets narrower as you collect more data. Each day's interval is titled with the level of that day's result, not your current settings
 - **Colored areas**:
   - Green means the variant is winning with statistical significance
   - Red means the variant is losing with statistical significance
