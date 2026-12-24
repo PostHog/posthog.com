@@ -1,0 +1,76 @@
+---
+title: Metrics reference
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. -->
+
+Every metric in AI visibility is a share of answers over a date range.
+This page defines each one and says which answers it counts.
+
+## Which answers count
+
+Unless a metric says otherwise:
+
+- **Answered checks only** – Failed checks are left out, so an engine outage doesn't lower your numbers.
+- **Web-search engines only** – Checks from the older no-search engines never cite pages, so they're left out of the Overview, Rankings, and the prompt page totals. See [Checks from older engines](/docs/web-analytics/ai-visibility/how-checks-work#checks-from-older-engines).
+- **The filters you pick** – The date range, engine, topic, and branded filter narrow every metric on the tab, the comparison period included.
+
+A share with no answers to count reads as no data, not 0%.
+
+## Your brand
+
+| Metric | Definition |
+| --- | --- |
+| **Visibility** | Answers that name your brand or link to your site ÷ answered checks. A link to your site counts as a mention, so visibility is never lower than the citation rate. |
+| **Cited as a source** (citation rate) | Answers that link to a page on your site ÷ answered checks. |
+| **Citation position** | Where your first link sits among an answer's sources, averaged over the answers that cite you. #1 is first, and lower is better. Answers that don't cite you are left out. |
+| **Mention place** | 1 plus the number of your competitors an answer names before it first names your brand, averaged over the answers that name you. #1 is named first, and lower is better. Only competitors count, so other brands in the answer don't move it. |
+| **Positive sentiment** | Answers scored positive ÷ scored answers that name your brand. See [Sentiment](/docs/web-analytics/ai-visibility/sentiment). |
+
+An answer **names your brand** when its text contains your brand's name as a whole word, ignoring case. Your brand's name is the name of your own domain: `hedgebox.net` gives `hedgebox`. With more than one own domain, any of their names counts.
+It **links to your site** when one of its cited URLs is on your domain or one of its subdomains.
+
+Rankings and mention place count a brand a little more widely: the brand's name, any other names you add to it in Settings, or its domain name.
+A citation link that an engine writes into the answer, such as `[hedgebox.net](https://hedgebox.net/pricing)`, counts as a cited page, not as a mention. A one-word name made only of letters counts only where the answer capitalizes it. When two brand names overlap in the text, such as Google and Google Analytics, only the longer one counts. See [Brands and competitors](/docs/web-analytics/ai-visibility/brands-and-competitors#other-names).
+
+### Example
+
+Hedgebox tracks 10 prompts on the Anthropic API and OpenAI API engines, checked daily for 7 days: 140 checks. Four checks failed.
+
+- 136 answered checks.
+- 51 name Hedgebox or link to `hedgebox.net`: visibility is 51 ÷ 136 = 37.5%.
+- 34 link to a page on `hedgebox.net`: cited as a source is 34 ÷ 136 = 25%.
+- In those 34 answers, Hedgebox's first link was 1st, 2nd, or 3rd in the sources, averaging 2.1: citation position is #2.1.
+
+## Competitors and sites
+
+| Metric | Definition |
+| --- | --- |
+| **Brand visibility** (Rankings) | Answers that name the brand or link to its site ÷ answered checks. The same definition as your own visibility, so you can compare them directly. |
+| **Cited in** (sites) | Answers that link to at least one page on the site ÷ answered checks. |
+| **Cited in** (pages) | Answers that link to the page ÷ answered checks. Tracking parameters such as `utm_source` are removed first, so one page counts once. |
+
+Rankings list your competitors and the top 20 sites and 20 pages.
+
+## Changes over time
+
+- **Change** compares a share with the period of the same length just before the date range, in percentage points. A 25% visibility after 20% shows as +5.
+- Rankings leave the change blank when the earlier period has fewer than a quarter as many answers as the current one.
+- Movers compare a prompt or page only when it has at least 3 answers in both periods.
+
+## Date ranges
+
+- The default is the last 30 days.
+- A range can be at most 91 days.
+- Days follow your project's timezone.
+
+## How shares are shown
+
+Shares under 10% show one decimal place, for example 4.5%. Shares of 10% and above are rounded to whole percents.
+Changes are worked out from the shares as shown, so the numbers on screen add up.
+
+## Keyword metrics
+
+The Keywords tab has its own columns. See [Keywords and engine searches](/docs/web-analytics/ai-visibility/keywords-and-searches#the-keyword-report).

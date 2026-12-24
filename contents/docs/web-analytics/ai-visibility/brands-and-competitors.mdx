@@ -1,0 +1,68 @@
+---
+title: Brands and competitors
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. -->
+
+AI visibility keeps a catalog of the brands that matter to your project: your own, your competitors', and the other sites the engines cite.
+Find it in **Settings**, under **Brands**.
+
+## Your own brand
+
+Your own brand tells PostHog which answers count as yours.
+An answer is yours when it names your brand or links to your domain or one of its subdomains.
+
+Setup adds your site as your brand. To add another domain, for example a regional site such as `hedgebox.de`, enter it under **Brands**, choose **Your brand**, and add it.
+
+A project with no own brand records no checks, so add one before anything else.
+
+### Editing your own brand
+
+When you add, relabel, or ignore one of your own domains, PostHog recalculates your history about a minute later: which past answers cite you, your positions, and whether each prompt is branded.
+Sentiment for the affected answers is scored again on the next pass.
+Your numbers can change while this happens.
+
+## Kinds and statuses
+
+Each brand has a kind:
+
+| Kind | Meaning |
+| --- | --- |
+| **Your brand** | Your own site |
+| **Competitor** | A company you compete with. Rankings compare you against confirmed competitors. |
+| **Publisher** | A site that writes about products, such as a review or community site |
+| **Not labeled** | A site nobody has labeled yet |
+
+And a status:
+
+| Status | Meaning |
+| --- | --- |
+| **To review** | Added by PostHog. Nobody has looked at it yet. |
+| **Confirmed** | A person confirmed its kind |
+| **Ignored** | Left out of the catalog's suggestions and of Rankings |
+
+## How brands get into the catalog
+
+- **Setup** saves your site as your brand, and the competitors it finds while reading your site as suggestions to review.
+- **The daily run** adds every site the answers cited for the first time, as a publisher or not labeled.
+- **You** can add any brand by domain, as your brand or a competitor.
+
+PostHog never labels a site as your brand or a competitor on its own. Only a person can.
+Its additions never overwrite your edits: a renamed, relabeled, or ignored brand stays as you left it.
+
+## Pick your competitors
+
+After the first check, setup shows **Your competitors**: the brands that answers to your non-branded prompts named, with how often each was named and cited. Your likely competitors are already selected. Keep the ones you compete with.
+
+Later, in **Settings**, mark a brand as a competitor and confirm it, or choose **Edit competitors** from Rankings.
+
+Until you confirm a competitor, Rankings use the competitors setup suggested, and then the sites the engines cite most. See [Rankings](/docs/web-analytics/ai-visibility/overview-and-rankings#brands).
+
+## Other names
+
+Answers don't always name a brand the way its domain does. Add **other names** to a brand, for example `Hedgebox Drive`, and Rankings count an answer that uses any of them. A brand can have up to 20 other names. Each name needs at least two characters, including a letter or a number, so answers can be searched for it.
+
+PostHog finds a brand in an answer by its name, its other names, its domain, and the name of its domain, as whole words, ignoring case.
+One exception: a one-word name made only of letters counts only where the answer capitalizes it, so a brand called Plain is counted in "Plain" or "PLAIN" but not in "plain text". A name you write in lowercase, such as `fal` in `fal.ai`, still counts in any case.
