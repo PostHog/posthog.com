@@ -17,7 +17,7 @@ The Apitally connector syncs your API monitoring and analytics data — apps, co
 
 ## Prerequisites
 
-You need an Apitally account with an active subscription or free trial. API access is available on all Apitally plans.
+You need an Apitally account with an active subscription or free trial.
 
 ## Adding a data source
 
