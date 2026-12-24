@@ -44,7 +44,7 @@ const posthog = new PostHog('<ph_project_token>', {
 
 This needs version 8.17.0+ of the [Python SDK](/docs/libraries/python) or 6.10.0+ of the [Node.js SDK](/docs/libraries/node). You can set the `POSTHOG_AI_TRACE_SAMPLE_RATE` environment variable instead. If you set both, the client option wins.
 
-**Important:** PostHog doesn't scale counts or costs for sampled traces. At a rate of `0.1`, the costs and trace counts you see are about a tenth of the real numbers.
+**Important:** PostHog only sees the traces you keep. If your app runs 1,000 traces that cost $100 and you keep 10%, PostHog shows about 100 traces and $10.
 
 Each sampled event you keep has its rate in `$ai_trace_sample_rate`, so you can estimate the real cost of your generations with SQL:
 
