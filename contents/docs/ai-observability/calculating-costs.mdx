@@ -192,3 +192,15 @@ When PostHog calculates costs automatically, it sets the following metadata prop
 These properties are useful for debugging cost discrepancies or understanding which pricing was applied when using model aliases or custom configurations.
 
 You can find the code for this on [GitHub](https://github.com/PostHog/posthog/tree/master/nodejs/src/ingestion/pipelines/ai/costs).
+
+## Query costs by custom property
+
+You can add [custom properties](/docs/ai-observability/custom-properties) to your generations, such as `feature`, and add up costs by them in the [SQL editor](https://app.posthog.com/sql):
+
+```sql
+SELECT properties.feature AS feature, sum(toFloat(properties.$ai_total_cost_usd)) AS cost
+FROM events
+WHERE event = '$ai_generation' AND timestamp >= now() - INTERVAL 30 DAY
+GROUP BY feature
+ORDER BY cost DESC
+```
