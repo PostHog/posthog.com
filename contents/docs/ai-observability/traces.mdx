@@ -15,50 +15,6 @@ See the [Sessions](/docs/ai-observability/sessions) documentation for more detai
 
 If you also send OpenTelemetry spans to [Distributed tracing](/docs/distributed-tracing), you can set `$ai_trace_id` to the trace ID of the surrounding span and correlate the two products. See [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability).
 
-## Sample traces
-
-To send fewer AI events, keep a fraction of your traces and drop the rest. Set a rate from `0.0` to `1.0` on the client. The SDK decides by `$ai_trace_id`, so it keeps or drops every generation and span in a trace together.
-
-<MultiLanguage>
-
-```python file=Python
-from posthog import Posthog
-
-posthog = Posthog(
-    "<ph_project_token>",
-    host="<ph_client_api_host>",
-    ai_trace_sample_rate=0.1,  # Keep 10% of traces
-)
-```
-
-```javascript file=Node.js
-import { PostHog } from 'posthog-node'
-
-const posthog = new PostHog('<ph_project_token>', {
-  host: '<ph_client_api_host>',
-  aiTraceSampleRate: 0.1, // Keep 10% of traces
-})
-```
-
-</MultiLanguage>
-
-This needs version 8.17.0+ of the [Python SDK](/docs/libraries/python) or 6.10.0+ of the [Node.js SDK](/docs/libraries/node). You can set the `POSTHOG_AI_TRACE_SAMPLE_RATE` environment variable instead. If you set both, the client option wins.
-
-**Important:** PostHog only sees the traces you keep. If your app runs 1,000 traces that cost $100 and you keep 10%, PostHog shows about 100 traces and $10.
-
-Each sampled event you keep has its rate in `$ai_trace_sample_rate`, so you can estimate the real cost of your generations with SQL:
-
-```sql
-SELECT sum(toFloat(properties.$ai_total_cost_usd) / coalesce(toFloat(properties.$ai_trace_sample_rate), 1)) AS estimated_cost
-FROM events
-WHERE event = '$ai_generation'
-    AND timestamp >= now() - INTERVAL 7 DAY
-```
-
-The SDK always sends events that aren't `$ai_*` events, and AI events with no trace ID or with a blank or numeric one.
-
-The rate doesn't apply to PostHog's OpenTelemetry span processor and exporter. To sample those, set a sampler on your `TracerProvider`. The sampler applies to every span on that provider, and the spans it keeps don't have `$ai_trace_sample_rate`.
-
 ## Trace timeline
 
 Clicking on a trace opens a timeline of the interaction with all the generation and span events. The trace timeline enables you to see the entire conversation, profiling details, and the individual generations and spans.
@@ -157,6 +113,55 @@ Traces consist of the following event hierarchy:
 3. A trace can contain multiple spans and generations.
 4. A span can be the parent of other spans.
 5. A generation can be the child of a span or trace.
+
+## Sample traces
+
+To send fewer AI events, keep a fraction of your traces and drop the rest. Set a rate from `0.0` to `1.0` on the client. The SDK decides by `$ai_trace_id`, so it keeps or drops every generation and span in a trace together.
+
+<MultiLanguage>
+
+```python file=Python
+from posthog import Posthog
+
+posthog = Posthog(
+    "<ph_project_token>",
+    host="<ph_client_api_host>",
+    ai_trace_sample_rate=0.1,  # Keep 10% of traces
+)
+```
+
+```javascript file=Node.js
+import { PostHog } from 'posthog-node'
+
+const posthog = new PostHog('<ph_project_token>', {
+  host: '<ph_client_api_host>',
+  aiTraceSampleRate: 0.1, // Keep 10% of traces
+})
+```
+
+</MultiLanguage>
+
+This needs version 8.17.0+ of the [Python SDK](/docs/libraries/python) or 6.10.0+ of the [Node.js SDK](/docs/libraries/node). You can set the `POSTHOG_AI_TRACE_SAMPLE_RATE` environment variable instead. If you set both, the client option wins.
+
+**Important:** PostHog only sees the traces you keep. If your app runs 1,000 traces that cost $100 and you keep 10%, PostHog shows about 100 traces and $10.
+
+Sampling keeps traces whole, but not [sessions](/docs/ai-observability/sessions). If a conversation has five traces, you might keep only one, so its session cost and session evaluations cover only that one.
+
+Each sampled event you keep has its rate in `$ai_trace_sample_rate`, so you can estimate the real cost of your generations with SQL:
+
+```sql
+SELECT sum(
+    toFloat(properties.$ai_total_cost_usd)
+    / coalesce(toFloat(properties.$ai_trace_sample_rate), 1)
+) AS estimated_cost
+FROM events
+WHERE event = '$ai_generation'
+    AND timestamp >= now() - INTERVAL 7 DAY
+```
+
+The SDK always sends events that aren't `$ai_*` events, and AI events with no trace ID or with a blank or numeric one.
+
+The rate doesn't apply to PostHog's [OpenTelemetry](/docs/ai-observability/installation/opentelemetry) span processor and exporter. To sample those, set a sampler on your `TracerProvider`. The sampler applies to every span on that provider, and the spans it keeps don't have `$ai_trace_sample_rate`.
 
 ## Event properties
 
