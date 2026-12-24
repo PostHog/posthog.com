@@ -15,26 +15,49 @@ See the [Sessions](/docs/ai-observability/sessions) documentation for more detai
 
 If you also send OpenTelemetry spans to [Distributed tracing](/docs/distributed-tracing), you can set `$ai_trace_id` to the trace ID of the surrounding span and correlate the two products. See [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability).
 
-## Sampling traces
+## Sample traces
 
-For high-volume LLM workloads, you can sample AI observability events (`$ai_*`) by trace in the Python SDK (`posthog-python`) so that every generation and span sharing the same `$ai_trace_id` is kept or dropped together.
+To send fewer AI events, keep a fraction of your traces and drop the rest. Set a rate from `0.0` to `1.0` on the client. The SDK decides by `$ai_trace_id`, so it keeps or drops every generation and span in a trace together.
 
-Set `ai_trace_sample_rate` to a float between `0.0` and `1.0` when initializing `Posthog` or `AsyncPosthog` (or set the `POSTHOG_AI_TRACE_SAMPLE_RATE` environment variable; `ai_trace_sample_rate` takes precedence):
+<MultiLanguage>
 
-```python
+```python file=Python
 from posthog import Posthog
 
 posthog = Posthog(
-    "<ph_project_api_key>",
+    "<ph_project_token>",
     host="<ph_client_api_host>",
     ai_trace_sample_rate=0.1,  # Keep 10% of traces
 )
 ```
 
-- **Trace-level consistency:** Sampling hashes `$ai_trace_id` deterministically, so all events in a trace stay intact rather than dropping individual spans.
-- **Kept event property:** Retained `$ai_*` events receive `$ai_trace_sample_rate` in their properties so downstream queries can identify the configured rate.
-- **Preserved events:** Non-AI events, `$ai_*` events without a string `$ai_trace_id`, and calls when the rate is unset or `1.0` are never sampled.
-- **OpenTelemetry exclusion:** `ai_trace_sample_rate` applies to `Client`, `AsyncClient` (`AsyncPosthog`), `capture_ai()`, and provider wrappers. It does **not** apply to `posthog.ai.otel` (`PostHogSpanProcessor` or `PostHogTraceExporter`), which exports spans directly via OTLP — configure an OpenTelemetry sampler on your `TracerProvider` instead.
+```javascript file=Node.js
+import { PostHog } from 'posthog-node'
+
+const posthog = new PostHog('<ph_project_token>', {
+  host: '<ph_client_api_host>',
+  aiTraceSampleRate: 0.1, // Keep 10% of traces
+})
+```
+
+</MultiLanguage>
+
+This needs version 8.17.0+ of the [Python SDK](/docs/libraries/python) or 6.10.0+ of the [Node.js SDK](/docs/libraries/node). You can set the `POSTHOG_AI_TRACE_SAMPLE_RATE` environment variable instead. If you set both, the client option wins.
+
+**Important:** PostHog doesn't scale counts or costs for sampled traces. At a rate of `0.1`, the costs and trace counts you see are about a tenth of the real numbers.
+
+Each sampled event you keep has its rate in `$ai_trace_sample_rate`, so you can estimate the real cost of your generations with SQL:
+
+```sql
+SELECT sum(toFloat(properties.$ai_total_cost_usd) / coalesce(toFloat(properties.$ai_trace_sample_rate), 1)) AS estimated_cost
+FROM events
+WHERE event = '$ai_generation'
+    AND timestamp >= now() - INTERVAL 7 DAY
+```
+
+The SDK always sends events that aren't `$ai_*` events, and AI events with no trace ID or with a blank or numeric one.
+
+The rate doesn't apply to PostHog's OpenTelemetry span processor and exporter. To sample those, set a sampler on your `TracerProvider`. The sampler applies to every span on that provider, and the spans it keeps don't have `$ai_trace_sample_rate`.
 
 ## Trace timeline
 
