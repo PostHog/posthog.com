@@ -25,6 +25,10 @@ For cached LLM responses, our pricing models include cached token pricing which 
 
 We also take into account the reasoning / thinking tokens for models that support it.
 
+For Gemini 2.5 and later, PostHog prices reasoning tokens (`$ai_reasoning_tokens`) at the output token rate. Some SDKs already include them in `$ai_output_tokens`, and PostHog detects the common cases to avoid counting them twice.
+
+If you [capture events manually](/docs/ai-observability/installation/manual-capture), set `$ai_text_output_tokens` to the output tokens without reasoning. For example, for 340 text tokens and 620 reasoning tokens, send `$ai_text_output_tokens: 340` and `$ai_reasoning_tokens: 620`. PostHog then prices 960 output tokens.
+
 ### Cache token accounting
 
 Different LLM providers report cache tokens differently:
