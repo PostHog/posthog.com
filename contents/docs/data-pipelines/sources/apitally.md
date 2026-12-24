@@ -25,7 +25,7 @@ You need an Apitally account with an active subscription or free trial.
 
 When linking Apitally, you'll need:
 
-- **API key** – create a team-scoped API key in your Apitally team settings under **API keys**.
+- **API key** – create an API key in your Apitally team settings under **API keys**.
 
 ## Sync modes
 
