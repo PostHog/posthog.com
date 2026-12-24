@@ -5,6 +5,10 @@ import { IconLink } from '../OSIcons'
 
 export const CopyAnchor = ({ id = '', hovered }: { id: string; hovered: boolean }): JSX.Element => {
     const [visible, setVisible] = useState(false)
+    // The icon is invisible until hover or focus, and a reference page has hundreds of headings. Leave it out of the
+    // HTML until then, so the page's own text stays inside the 2 MB that Googlebot reads.
+    const [iconNeeded, setIconNeeded] = useState(false)
+    if (hovered && !iconNeeded) setIconNeeded(true)
     const { href } = useLocation()
     const handleClick = () => {
         const url = `${href.replace(/#.*/, '')}#${id}`
@@ -36,10 +40,11 @@ export const CopyAnchor = ({ id = '', hovered }: { id: string; hovered: boolean 
                 type="button"
                 aria-label="Copy link to this section"
                 title="Copy link to this section"
-                className="hover:opacity-100 focus-visible:opacity-100 opacity-20 transition-opacity"
+                className="size-4 hover:opacity-100 focus-visible:opacity-100 opacity-20 transition-opacity"
                 onClick={handleClick}
+                onFocus={() => setIconNeeded(true)}
             >
-                <IconLink className="size-4" />
+                {iconNeeded && <IconLink className="size-4" />}
             </button>
         </span>
     )
