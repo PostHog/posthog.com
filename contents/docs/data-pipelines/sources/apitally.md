@@ -17,7 +17,7 @@ The Apitally connector syncs your API monitoring and analytics data — apps, co
 
 ## Prerequisites
 
-You need an Apitally account on the **Premium plan**, which includes API access. If you're on a lower tier, you'll need to upgrade before connecting.
+You need an Apitally account with an active subscription or free trial. API access is available on all Apitally plans.
 
 ## Adding a data source
 
@@ -44,6 +44,6 @@ The `Traffic` table supports incremental syncs on the `period_end` field, and `R
 ## Troubleshooting
 
 - If you see a **401** authentication error, your API key is invalid or has been revoked. Generate a new key in your Apitally team settings under **API keys**, then reconnect.
-- If you see a **403** access denied error, your Apitally plan doesn't include API access. Upgrade to the Premium plan to enable it.
+- If you see a **403** access denied error, your Apitally team has no active subscription. Choose a plan in Apitally, then try again.
 
 <TroubleshootingLink />
