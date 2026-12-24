@@ -193,22 +193,14 @@ These properties are useful for debugging cost discrepancies or understanding wh
 
 You can find the code for this on [GitHub](https://github.com/PostHog/posthog/tree/master/nodejs/src/ingestion/pipelines/ai/costs).
 
-## Cost per accepted result
+## Query costs by custom property
 
-`$ai_total_cost_usd` is the cost of one generation. If people can reject what your app generates and ask for another one, an accepted result can cost more than one generation.
-
-For example, your app drafts replies to support tickets. An agent rejects the first draft ($0.03) and accepts the second ($0.05), so the accepted reply cost $0.08.
-
-To measure this, add a [custom property](/docs/ai-observability/custom-properties) like `ticket_id` to every generation, and capture your own event with the same `ticket_id` when someone accepts a reply. Then divide the total cost by the number of accepted replies in the [SQL editor](https://app.posthog.com/sql):
+You can add [custom properties](/docs/ai-observability/custom-properties) to your generations, such as `feature`, and add up costs by them in the [SQL editor](https://app.posthog.com/sql):
 
 ```sql
-SELECT
-    sumIf(toFloat(properties.$ai_total_cost_usd), event = '$ai_generation')
-        / uniqIf(properties.ticket_id, event = 'reply_accepted') AS cost_per_accepted_reply
+SELECT properties.feature AS feature, sum(toFloat(properties.$ai_total_cost_usd)) AS cost
 FROM events
-WHERE event IN ('$ai_generation', 'reply_accepted')
-    AND properties.ticket_id IS NOT NULL
-    AND timestamp >= now() - INTERVAL 30 DAY
+WHERE event = '$ai_generation' AND timestamp >= now() - INTERVAL 30 DAY
+GROUP BY feature
+ORDER BY cost DESC
 ```
-
-The total includes drafts for tickets where nobody accepted a reply.
