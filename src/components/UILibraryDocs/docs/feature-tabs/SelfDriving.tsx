@@ -125,7 +125,7 @@ const signalSources: { Icon: IconComponent; color: string; name: string; descrip
         Icon: IconPlug,
         color: 'text-purple',
         name: 'External tools',
-        description: 'Zendesk, Linear, GitHub issues',
+        description: 'Zendesk, Linear, Jira, GitHub issues',
         href: '/docs/self-driving/signals',
     },
 ]
