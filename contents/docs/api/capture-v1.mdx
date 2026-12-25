@@ -230,7 +230,7 @@ Some of these rules are stricter than legacy capture:
 - **Distinct ID type.** Legacy capture turns a non-string distinct ID, such as a number, into text. Capture v1 rejects the whole request with `400` `request_parsing_error`. PostHog SDKs always send strings.
 - **Event UUIDs.** Every event needs a valid UUID of its own. See [event UUIDs](#event-uuids).
 
-On PostHog Cloud, the AI endpoint accepts AI events up to 8MB each. See [capturing large AI events](/docs/ai-observability/large-events#limits).
+On PostHog Cloud, the AI endpoint accepts AI events with up to 12MB of `properties` each. See [AI event size limit](#ai-event-size-limit) and [capturing large AI events](/docs/ai-observability/large-events#limits).
 
 The request body limits above are for PostHog Cloud. On a self-hosted instance, both endpoints accept at least 10MB as sent and 50MB after decompression, and AI events are limited to about 900KB each.
 
@@ -261,6 +261,10 @@ Errors from capture use this body. `error` is a stable tag you can match on. A r
 }
 ```
 
+### AI event size limit
+
+Responses from `/i/v1/ai/events` have a `PostHog-Max-Event-Bytes` header with your project's AI event size limit in bytes, for example `PostHog-Max-Event-Bytes: 12000000`. PostHog measures each event by the size of its `properties` as sent in JSON, and drops an event over the limit with `ai_event_too_big`. If you send AI events yourself, keep each event's `properties` under this value. PostHog SDKs read the header and do this for you.
+
 ### Per-event results
 
 A `200` response always has a `results` object, with one result for every event, keyed by the event's `uuid`. PostHog SDKs treat a `2xx` response without a `results` object as a failed request and don't resend it.
@@ -272,7 +276,8 @@ A `200` response always has a `results` object, with one result for every event,
     "019a0000-0000-7000-8000-000000000002": { "result": "warning", "details": "person_processing_disabled" },
     "019a0000-0000-7000-8000-000000000003": { "result": "drop", "details": "invalid_options" },
     "019a0000-0000-7000-8000-000000000004": { "result": "retry", "details": "not_persisted" },
-    "019a0000-0000-7000-8000-000000000005": { "result": "ok", "duplicates_dropped": 2 }
+    "019a0000-0000-7000-8000-000000000005": { "result": "ok", "duplicates_dropped": 2 },
+    "019a0000-0000-7000-8000-000000000006": { "result": "drop", "details": "ai_event_too_big", "limit": 12000000, "size": 13400000 }
   }
 }
 ```
@@ -280,6 +285,8 @@ A `200` response always has a `results` object, with one result for every event,
 PostHog writes each key as a lowercase UUID with hyphens, whatever form you sent it in. Compare UUIDs in that form when you match results to your events.
 
 `duplicates_dropped` appears only when the request repeated that event's UUID. It's the number of later copies PostHog dropped. The result and `details` belong to the first copy, which PostHog kept. Two UUIDs that differ only in letter case or format count as the same UUID.
+
+`limit` and `size` appear only on an `ai_event_too_big` drop. They're the size limit PostHog applied and the size of the event's `properties`, in bytes.
 
 | Result | Meaning | What to do |
 |---|---|---|
