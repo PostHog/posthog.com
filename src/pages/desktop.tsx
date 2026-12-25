@@ -2054,8 +2054,8 @@ const InboxCallout = () => {
 
 const SunsetNote = () => (
     <p className="mt-3 mb-0 text-sm text-secondary">
-        <strong className="text-primary">PostHog Desktop will be sunset on December 31, 2026.</strong> Its best
-        features are now in{' '}
+        <strong className="text-primary">PostHog Desktop will be sunset on December 31, 2026.</strong> Its best features
+        are now in{' '}
         <Link to="/docs/posthog-ai" state={{ newWindow: true }} className="underline">
             PostHog AI
         </Link>{' '}
