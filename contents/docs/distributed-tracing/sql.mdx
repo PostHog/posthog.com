@@ -1,0 +1,78 @@
+---
+title: Data schema
+sidebar: Docs
+showTitle: true
+---
+
+Distributed tracing stores each OpenTelemetry span as a row in `posthog.trace_spans`. Query the table with [SQL](/docs/sql) in the [SQL editor](https://app.posthog.com/sql), the **SQL** tab inside [Tracing](https://app.posthog.com/tracing) on US Cloud, or the [Query API](/docs/api/queries). Queries support [SQL expressions and functions](/docs/sql/functions).
+
+Always include `FROM posthog.trace_spans`. Querying `trace_spans` without the `posthog.` namespace fails with an unknown table error.
+
+## Columns
+
+`posthog.trace_spans` exposes these columns:
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| `uuid` | String | Unique row identifier |
+| `team_id` | Integer | Project identifier |
+| `trace_id` | String | Base64-encoded 16-byte trace ID |
+| `span_id` | String | Base64-encoded 8-byte span ID |
+| `parent_span_id` | String | Base64 8-byte ID (zero or empty on roots) |
+| `is_root_span` | Boolean | True when the span has no parent |
+| `name` | String | Low-cardinality operation name |
+| `kind` | Integer | 0 Unspecified, 1 Internal, 2 Server, 3 Client, 4 Producer, 5 Consumer |
+| `service_name` | String | OpenTelemetry service name |
+| `status_code` | Integer | 0 Unset, 1 OK, 2 Error |
+| `timestamp` | DateTime | Span start time |
+| `end_time` | DateTime | Span end time |
+| `observed_timestamp` | DateTime | Collector ingestion time |
+| `time_bucket` | DateTime | Start of the 4-hour UTC interval. Part of the sort key |
+| `duration_nano` | Integer | Span duration in nanoseconds |
+| `attributes` | Map | Span-level String to String attributes |
+| `resource_attributes` | Map | Resource String to String attributes |
+| `resource_fingerprint` | Integer | Hash of resource attributes |
+| `instrumentation_scope` | String | Emitting instrumentation module |
+| `events` | Array | JSON strings with span events |
+| `dropped_events_count` | Integer | Events dropped before export |
+| `links` | Array | JSON strings with span links |
+| `dropped_links_count` | Integer | Links dropped before export |
+
+## Encodings and units
+
+### Trace and span IDs
+
+`posthog.trace_spans` stores `trace_id`, `span_id`, and `parent_span_id` as base64-encoded bytes rather than hex strings. Root spans leave `parent_span_id` empty or encoded as eight zero bytes (`AAAAAAAAAAA=`), so filter root spans with `is_root_span` instead.
+
+Convert IDs between base64 and lowercase hexadecimal in SQL:
+
+```sql
+SELECT
+  lower(hex(tryBase64Decode(trace_id))) AS hex_id
+FROM posthog.trace_spans
+WHERE trace_id = base64Encode(unhex('<hex_id>'))
+  AND timestamp > now() - INTERVAL 1 HOUR
+```
+
+<CalloutBox icon="IconWarning" title="Strip dashes before calling unhex()" type="caution">
+
+Pass a lowercase 32-character hex string with no dashes to `base64Encode(unhex('...'))`. A dashed UUID decodes to 18 bytes rather than 16 and matches zero rows.
+
+</CalloutBox>
+
+### Duration units
+
+`posthog.trace_spans` stores `duration_nano` in nanoseconds (`1000000` per millisecond, `1e9` per second). UI filters, PostHog MCP tools, and the Tracing API take `duration` in milliseconds (`1000` for one second).
+
+### Cluster and query performance
+
+`posthog.trace_spans` sits on the Logs ClickHouse cluster, separate from `events`. Joining the two tables in one SQL query fails across clusters, so run two queries when correlating traces with Product Analytics or AI Observability events.
+
+Filter on `time_bucket` and `timestamp` together, and add `service_name` before you scan `attributes`. ClickHouse uses `time_bucket` in the sort key to skip data quickly. See [Data retention](/docs/distributed-tracing/data-retention) for default retention and environment settings.
+
+## Related
+
+- [Data retention](/docs/distributed-tracing/data-retention)
+- [Linking to other data](/docs/distributed-tracing/correlate-data)
+- [Search and filter traces](/docs/distributed-tracing/search#sql)
+- [SQL access in PostHog](/docs/sql)

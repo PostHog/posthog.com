@@ -13,7 +13,7 @@ const TracingInstallationPlatforms = ({ columns = 2 }: InstallationPlatformsProp
         4: '@md:grid-cols-4',
     }
 
-    const platforms = usePlatformList('docs/distributed-tracing/installation', 'distributed tracing installation')
+    const platforms = usePlatformList('docs/distributed-tracing/installation', 'tracing installation')
 
     return <List className={`grid gap-4 grid-cols-2 ${columnClassMap[columns]} not-prose`} items={platforms} />
 }

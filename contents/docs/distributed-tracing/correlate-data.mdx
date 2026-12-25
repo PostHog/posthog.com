@@ -1,0 +1,77 @@
+---
+title: Linking to other data
+sidebar: Docs
+showTitle: true
+---
+
+OpenTelemetry spans connect to [Persons](/docs/data/persons), [Session Replay](/docs/session-replay), [Logs](/docs/logs), [Error Tracking](/docs/error-tracking), and [AI Observability](/docs/ai-observability) through shared identifiers.
+
+For SDK, Web, MCP, API, and SQL examples, see [Correlate across PostHog](/docs/distributed-tracing/correlate-across-posthog) and [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability).
+
+## How identifiers connect
+
+Each product connects to a span using either OpenTelemetry context (`trace_id` and `span_id`) or PostHog identity attributes (`posthogDistinctId` and `sessionId`):
+
+| Product | Span key | Target match |
+| --- | --- | --- |
+| **Persons** | `posthogDistinctId` | Person `distinct_id` |
+| **Session Replay** | `sessionId` | Recording `session_id` |
+| **Logs** | Trace and span IDs | OTel log trace and span IDs |
+| **Error Tracking** | Trace, span, or session ID | Exception trace, span, or session ID |
+| **AI Observability** | `trace_id` | 32-char hex `$ai_trace_id` |
+
+## Person and session key resolution
+
+The PostHog Node.js and Python SDKs (inside a request context) and the PostHog OpenTelemetry context processor emit `posthogDistinctId` and `sessionId` automatically. If your browser app uses `posthog-js`, enable [tracing headers](/docs/libraries/js/config#tracing-headers) to forward `X-POSTHOG-DISTINCT-ID` and `X-POSTHOG-SESSION-ID` to your backend middleware.
+
+### Key lookup order and fallbacks
+
+Map custom attribute keys like `app.user_id` in [**Settings > Project > Tracing**](https://app.posthog.com/settings/project-tracing) under **Link to person** and **Link to session**. PostHog checks up to 10 configured keys in order, testing span attributes before resource attributes.
+
+When configured keys aren't present, PostHog checks these built-in fallback keys (plus dot-prefixed variants like `app.distinct_id`):
+
+```text
+Person:
+  distinct.id, distinct_id,
+  distinctId, distinctID,
+  posthogDistinctId, posthogDistinctID,
+  posthog_distinct_id,
+  posthog.distinct.id, posthog.distinct_id
+
+Session:
+  session.id, session_id,
+  sessionId, sessionID,
+  $session_id, posthogSessionId,
+  posthogSessionID, posthog_session_id,
+  posthog.session.id, posthog.session_id
+```
+
+### Batch and paginated traces
+
+The trace drawer header shows person and session chips only after all span pages finish loading. Every span carrying an identity must also agree on one value. Scroll the waterfall or click **Load more spans** to fetch 2,000 spans per page.
+
+If a batch job mixes multiple users in one trace, the header hides the chip and each span keeps its individual ID in **Attributes**.
+
+## Logs and Error Tracking windows
+
+[Logs](/docs/logs) shares PostHog's OpenTelemetry pipeline with Distributed tracing, so log records emitted inside an active span link automatically when your logger injects `trace_id` and `span_id`.
+
+[Error Tracking](/docs/error-tracking) queries `$exception` events across three scopes relative to the trace timestamp:
+
+| Scope | Exception properties | Window |
+| --- | --- | --- |
+| **This span** | 32-char `$trace_id` and 16-char `$span_id` | Within 1 hour |
+| **This trace** | 32-char lowercase hex `$trace_id` | Within 1 hour |
+| **This session** | `$session_id` matching resolved `sessionId` | Within 6 hours |
+
+With an active OpenTelemetry span, the PostHog Node.js and Python SDKs attach `$trace_id` and `$span_id` to exceptions automatically. With PostHog SDK spans, set them yourself. Browser exceptions rely on `$session_id` when the trace resolves a session ID.
+
+## Storage and cluster boundary
+
+`posthog.trace_spans` stores `trace_id` and `span_id` as base64-encoded bytes on the Logs ClickHouse cluster, separate from `events` on the Analytics cluster. A single SQL query can't `JOIN` them, so run two queries with the hex conversions from [Data schema](/docs/distributed-tracing/sql).
+
+## Related
+
+- [Correlate across PostHog](/docs/distributed-tracing/correlate-across-posthog)
+- [Link traces to AI Observability](/docs/distributed-tracing/link-ai-observability)
+- [Data schema](/docs/distributed-tracing/sql)
