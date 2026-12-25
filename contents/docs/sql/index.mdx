@@ -147,6 +147,16 @@ While in the public beta, the response format may still change.
 
 > **Will there be API pricing?** The SQL API is free to use while it's in the public beta and we work out the details. After we launch for real, we plan to charge a competitive rate for heavy usage. Stay tuned.
 
+### Calculations on the whole properties column
+
+Some projects use PostHog's new events table. For these projects, a query cannot filter, sort, or calculate on the whole `properties` column when it comes from an API key, an OAuth token, another access token, or PostHog AI. For example, `WHERE toString(properties) ILIKE '%pricing%'` fails with the error "Can't filter, sort or calculate on the whole properties column". Queries that you run in the PostHog app and queries on shared links do not have this restriction.
+
+The restriction also applies when an outer query uses the column from a subquery or a CTE. `SELECT DISTINCT` and set operations other than `UNION ALL` also fail on it. To get past the restriction:
+
+- Read only the properties you need by name, like `properties.$current_url` or `JSONExtractString(properties, 'plan')`.
+- Return the whole column without changing it: `SELECT properties FROM events`. Then search it in your own code.
+- To search all properties with SQL, run the query in the [SQL editor](https://us.posthog.com/sql).
+
 ## Data warehouse
 
 To get a list of all the sources you can query with SQL, check out the ["SQL" tab](https://us.posthog.com/sql). You can click on every table listed to see the data included and query them.
