@@ -17,6 +17,12 @@ The number of credits each piece of work uses varies with how much effort it tak
 
 Your first month of Self-driving comes with **1,000 AI credits, worth $10**, so you can see what the agents find in your product before you pay anything. During your first month, Self-driving creates up to 5 reports. After that, there's no recurring free tier. You pay for what you use.
 
+Your first month also limits how much work runs at the same time:
+
+- **Signals:** Self-driving processes up to 10 signals at a time. When Self-driving filters out signals that aren't actionable, it fills the freed room with other signals from the same batch. It drops the signals that still don't fit.
+- **Research:** Each report that Self-driving researches holds $1.70 of your trial credits, or its spend if that's more, while the research runs. If no other research is running, a report can use all the credits that remain. Research that's already running finishes, even if it costs more than $1.70.
+- **Waiting reports:** If other research holds the credits, a new report waits for up to 32.5 minutes. If the wait ends first, or your trial credits run out, the report isn't researched, but it doesn't fail. A later signal that matches the report can start it again.
+
 ## How spend builds up
 
 Knowing where spend comes from tells you which settings shape it.
@@ -29,7 +35,7 @@ Knowing where spend comes from tells you which settings shape it.
 
 Self-driving shows your spend in these places:
 
-- **Usage table:** An overview of spend per source type and across your scouts in the current billing period. Find it under **Usage** in [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-usage).
+- **Usage:** The AI credits used and an overview of spend per source type and across your scouts. Find it under **Usage** in [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-usage). If you pay monthly and your billing is set up, it also shows your monthly limit, or **No limit** if you haven't set one.
 - **Sources:** The **Sources** tab in Self-driving shows each source's spend in the current billing period.
 - **Scouts:** The **Scouts** tab in Self-driving shows each scout's average cost per run in the scout list.
 
@@ -100,9 +106,11 @@ Pull requests are optional and off by default. Reports land in your inbox either
 
 | Limit                  | How it works                                                                                                                                                                                                                                            |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Billing limit**      | A monthly cap on Self-driving spend. PostHog sets a default **$150** billing limit, which you can raise, lower, or remove on the [billing settings](https://app.posthog.com/organization/billing) page.                                                 |
+| **Billing limit**      | A monthly cap on Self-driving spend. PostHog sets a default **$150** billing limit, which you can raise, lower, or remove on the [billing settings](https://app.posthog.com/organization/billing) page. You can also change it under **Usage** in [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-usage). |
 | **Daily report limit** | Caps how many new reports appear each day, in your project's timezone. It saves money on days with spikes. Set it under **Autonomy** in [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-autonomy). |
 | **Scout spend limit**  | Caps what one scout spends in a rolling day, week, or month. No limit by default. Set it in the scout's settings. See [setting a spend limit](/docs/self-driving/scouts#setting-a-spend-limit).                                                         |
+
+Under **Usage** in Settings > Self-driving, click **Set limit** if no limit is set, or **Edit limit** to change it. After you reach the limit, the button is **Increase limit**. If you can't edit billing, you see the limit but no button.
 
 When you reach the billing limit or the daily report limit, new signals from your sources are dropped, scheduled scout runs are skipped, and research pauses. The billing limit resets at the next billing period, and the daily report limit resets at midnight. A scout spend limit stops only that scout's runs, until earlier spend leaves its window.
 
