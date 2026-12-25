@@ -165,12 +165,12 @@ const removeQuotes = (str?: string | null): string | null | undefined => {
 
 const stripAnnotationComments = (code: string): string => {
     return code
-        .replace(tooltipKey, '//')
-        .replace(highlightKey, '')
-        .replace(diffAddKey, '')
-        .replace(diffAddKeyHash, '')
-        .replace(diffRemoveKey, '')
-        .replace(diffRemoveKeyHash, '')
+        .replace(/^.*\/\/ -.*(?:\r?\n|$)/gm, '')
+        .replace(/^.*# -.*(?:\r?\n|$)/gm, '')
+        .replace(/\/\/ TIP:/g, '//')
+        .replace(/[ \t]*\/\/ HIGHLIGHT[ \t]*(\r?)$/gm, '$1')
+        .replace(/[ \t]*\/\/ \+[ \t]*(\r?)$/gm, '$1')
+        .replace(/[ \t]*# \+[ \t]*(\r?)$/gm, '$1')
         .trim()
 }
 
