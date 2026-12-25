@@ -25,7 +25,8 @@ export const doc: ComponentDoc = {
         {
             id: 'delay',
             title: 'Open delay',
-            description: 'Set delay to change how long the hover lasts before the card opens. This demo uses 200 ms.',
+            description:
+                'The card opens immediately by default. Set delay to make the hover last longer before it opens. This demo uses 200 ms.',
             Component: Delay,
             source: delaySource,
         },
@@ -74,9 +75,21 @@ export const doc: ComponentDoc = {
                 },
                 { name: 'popupClassName', type: 'string', description: 'Classes for the card, such as a width.' },
                 {
+                    name: 'delay',
+                    type: 'number',
+                    defaultValue: '0',
+                    description: 'The wait before the card opens, in milliseconds.',
+                },
+                {
+                    name: 'closeDelay',
+                    type: 'number',
+                    defaultValue: '0',
+                    description: 'The wait before the card closes, in milliseconds.',
+                },
+                {
                     name: '...props',
                     type: 'Base UI Preview Card trigger props',
-                    description: 'All other props, such as delay, closeDelay, and className, go to the link.',
+                    description: 'All other props, such as className, go to the link.',
                 },
             ],
         },

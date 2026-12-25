@@ -73,6 +73,8 @@ const query = graphql`
                             lastName
                             companyRole
                             location
+                            country
+                            color
                             startDate
                             avatar {
                                 data {

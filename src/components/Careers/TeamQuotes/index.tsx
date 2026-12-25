@@ -33,6 +33,8 @@ type QuoteProfile = {
     squeakId: number
     companyRole?: string
     location?: string
+    country?: string
+    color?: string
     avatar?: { formats?: { thumbnail?: { url: string } } }
     teams?: { data?: { attributes: { name: string; slug: string } }[] }
     quotes?: { quote: string }[]
@@ -105,6 +107,8 @@ const useQuoteReferences = (): { profiles: QuoteProfile[]; teams: QuoteTeam[] } 
                     squeakId
                     companyRole
                     location
+                    country
+                    color
                     avatar {
                         formats {
                             thumbnail {
@@ -203,7 +207,14 @@ const QuoteSlide = ({
         .join('')
     const profileUrl = profile && `/community/profiles/${profile.squeakId}`
     const personPreview = (
-        <PersonPreview name={name} avatar={avatar} role={profile?.companyRole} location={profile?.location} />
+        <PersonPreview
+            name={name}
+            avatar={avatar}
+            role={profile?.companyRole}
+            location={profile?.location}
+            country={profile?.country}
+            color={profile?.color}
+        />
     )
     return (
         <div>

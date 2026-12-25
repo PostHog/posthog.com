@@ -33,6 +33,8 @@ type StoryPerson = {
     squeakId: number
     companyRole?: string
     location?: string
+    country?: string
+    color?: string
     avatar?: { formats?: { thumbnail?: { url: string } } }
 }
 
@@ -54,6 +56,8 @@ const useStoryReferences = (): { people: StoryPerson[]; teams: StoryTeam[] } => 
                     squeakId
                     companyRole
                     location
+                    country
+                    color
                     avatar {
                         formats {
                             thumbnail {
@@ -100,7 +104,16 @@ const PersonChip = ({ name, color }: { name: string; color: ChipColor }) => {
             to={`/community/profiles/${person.squeakId}`}
             newWindow
             image={avatar}
-            preview={<PersonPreview name={name} avatar={avatar} role={person.companyRole} location={person.location} />}
+            preview={
+                <PersonPreview
+                    name={name}
+                    avatar={avatar}
+                    role={person.companyRole}
+                    location={person.location}
+                    country={person.country}
+                    color={person.color}
+                />
+            }
         >
             {name}
         </Chip>
