@@ -34,11 +34,11 @@ Checkout.com grants scopes per endpoint, so a key that reads one table often can
 | `customers` and `instruments`    | `vault`                            |
 | `disputes`                      | `disputes`                         |
 | `dispute_evidence`              | `disputes`                         |
-| `dispute_scheme_files`          | `disputes` and `disputes:scheme-files` |
+| `dispute_scheme_files`          | `disputes` or `disputes:scheme-files` |
 | `issuing_transactions`          | `issuing:transactions-read`        |
 | `reports` and each report table  | `reports`                          |
 
-The `dispute_evidence` and `dispute_scheme_files` tables read each dispute from the disputes list, so they also need the `disputes` scope. Checkout.com supplies scheme files for Visa disputes only, so `dispute_scheme_files` has no rows for disputes from other card schemes.
+The `dispute_evidence` table reads each dispute from the disputes list, so it also needs the `disputes` scope. The dispute scheme files table reads with either `disputes` or `disputes:scheme-files`. If the access key editor offers neither scope, ask Checkout.com support how to add one to your key. Checkout.com supplies scheme files for Visa disputes only, so `dispute_scheme_files` has no rows for disputes from other card schemes.
 
 ## Configuration
 
