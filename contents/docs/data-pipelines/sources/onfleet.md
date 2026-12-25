@@ -35,7 +35,14 @@ You'll be asked for:
 
 <SyncModes />
 
-All Onfleet tables are full refresh. Each sync replaces the contents of the table.
+The `tasks` and `route_plans` tables support incremental and append-only sync on `timeCreated`. Each sync fetches only the rows that Onfleet created after the last synced value:
+
+| Table         | Incremental field |
+| ------------- | ----------------- |
+| `tasks`       | `timeCreated`     |
+| `route_plans` | `timeCreated`     |
+
+All other Onfleet tables are full refresh. Each sync replaces the contents of the table.
 
 ## Configuration
 
