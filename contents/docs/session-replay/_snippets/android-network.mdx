@@ -12,7 +12,30 @@ private val client = OkHttpClient.Builder()
     .build()
 ```
 
-> **Note:** Only request metadata is captured: the URL, method, response code, duration, and transfer size. No data is captured from headers or from the request or response body.
+> **Note:** By default, only request metadata is captured: the URL, method, response code, duration, and transfer size. Headers and bodies are captured only if you turn them on, as described below.
+
+## Capture headers and bodies
+
+To include request and response headers or bodies in session replay, turn on the matching options on `config.sessionReplayConfig` and enable header or payload capture in your [Session Replay settings](https://app.posthog.com/settings/project-replay#replay-network):
+
+```android_kotlin
+import com.posthog.PostHogMaskCapturedNetworkRequest
+
+config.sessionReplayConfig.captureNetworkHeaders = true
+config.sessionReplayConfig.captureNetworkBodies = true
+config.sessionReplayConfig.maskCapturedNetworkRequest = PostHogMaskCapturedNetworkRequest { request ->
+    if (request.url.contains("/login")) null else request
+}
+```
+
+Both options default to `false`. They require network timing capture to be active and session replay to stay continuously active from request start until the record is batched.
+
+- **Headers** – Sensitive headers (including `Authorization`, cookies, API keys, CSRF tokens, `Location`, AppCheck, and JWT headers) are replaced with `"redacted"`.
+- **Skipped bodies** – Binary, protobuf/gRPC, `text/event-stream`, undecoded compressed, invalid-text, and non-whitespace ASCII control-character bodies, as well as one-shot or duplex request bodies, are skipped.
+- **Placeholders** – Bodies for denied analytics hosts and bodies over 1,000,000 bytes are replaced with placeholder markers.
+- **Default scrubber** – A default scrubber redacts common secret keywords, payment card numbers, and US Social Security numbers when `maskCapturedNetworkRequest` is not set.
+- **Masking callback** – Setting `maskCapturedNetworkRequest` replaces the default body scrubber. Returning `null` drops the record. The callback runs off the HTTP thread on a background queue.
+- **Interceptor order** – Because `PostHogOkHttpInterceptor` runs as an OkHttp application interceptor, headers added later by OkHttp internals (such as `Content-Length` from `RequestBody`, `Cookie` from a `CookieJar`, `Accept-Encoding`, `Host`, and the default `User-Agent`) are not captured. When `captureNetworkBodies` is enabled, register `PostHogOkHttpInterceptor` as the last application interceptor (after any interceptor inspecting concrete `RequestBody` subclasses like `MultipartBody`).
 
 ## What gets recorded
 
@@ -21,7 +44,7 @@ These behaviors require Android SDK `4.4.2` (core `7.4.12`) or higher unless not
 - **When recording starts** – Network capture must also be enabled in your [Session Replay settings](https://app.posthog.com/settings/project-replay#replay-network). Starting in Android SDK `4.4.1` (core `7.4.11`), requests on a first launch aren't recorded until the SDK loads that setting, and later launches use the cached value.
 - **Duration** – `duration` ends when your app finishes reading or closes the response body, or when the response headers arrive if there is no body to read (such as `HEAD`, `204`, `304`, or `0`-byte responses). If your app never reads or closes a response body, the request isn't recorded.
 - **Transfer size** – `transferSize` is omitted if your app closes the body early, a read fails mid-body, or the request or response length is unknown (such as chunked or transparently gzipped responses).
-- **URLs** – The interceptor removes username and password credentials from recorded URLs. Query strings and fragments are kept, so avoid putting secrets such as tokens or API keys in query parameters.
+- **URLs** – The interceptor removes username and password credentials from recorded URLs. SDK versions with header and body capture also remove the `#fragment`. Query strings are kept, so avoid putting secrets such as tokens or API keys in query parameters.
 - **Excluded requests** – The interceptor skips the SDK's own ingestion requests and WebSocket upgrades.
 - **Failed requests** – A request that fails with no response is recorded without a status code or transfer size.
 

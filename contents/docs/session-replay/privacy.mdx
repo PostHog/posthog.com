@@ -70,6 +70,8 @@ Releasing on the App Store or Google Play? See [what the stores ask for](/docs/s
 
 Session replay also allows you to capture network requests and responses. Headers and bodies can include sensitive information. We scrub some headers automatically, but if your network requests and responses include sensitive information you can provide a function to scrub them. [Read more in our network capture docs](/docs/session-replay/network-recording#sensitive-information)
 
+On Android, header and body capture is off by default. When you turn it on, a default scrubber redacts common secret keywords, payment card numbers, and US Social Security numbers when `maskCapturedNetworkRequest` is not set. [Read more in the Android network capture docs](/docs/session-replay/network-recording#capture-headers-and-bodies).
+
 ## Data deletion
 
 On PostHog Cloud, session recordings are encrypted using per-session encryption keys. When a recording is deleted, PostHog permanently destroys the encryption key (a process called crypto-shredding), making the recording data unreadable. This is irreversible.
