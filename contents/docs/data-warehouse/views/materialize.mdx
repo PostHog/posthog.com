@@ -23,7 +23,7 @@ The [**Models** page](https://app.posthog.com/models) shows every materialized v
 - **Lineage.** A graph of which views read which sources and other views.
 - **Data quality.** The results of your [data quality checks](/docs/data-warehouse/data-quality).
 
-Click a view to open it. Its **Materialization** tab has the refresh cadence, **Sync now**, and the run history.
+Click a view to open it. Its **Refreshes** tab has the refresh cadence, **Sync now**, and the run history.
 
 <ProductScreenshot
   imageLight="/images/docs/data-warehouse/views/models-overview-light-mode.png"
@@ -36,14 +36,14 @@ Click a view to open it. Its **Materialization** tab has the refresh cadence, **
 
 There are two ways to materialize a view:
 
-1. **At creation time:** When saving a query as a view in the [SQL editor](https://app.posthog.com/sql), check **Materialize this view** in the save dialog. The view materializes right away and refreshes once a day. You can change that later with **Refresh every** on its **Materialization** tab.
+1. **At creation time:** When saving a query as a view in the [SQL editor](https://app.posthog.com/sql), check **Materialize this view** in the save dialog. The view materializes right away and refreshes once a day. You can change that later with **Refresh every** on its **Refreshes** tab.
 
-2. **After creation:** Open the view from the [Models](https://app.posthog.com/models) page, go to its **Materialization** tab, pick how often it should refresh, and click **Materialize**.
+2. **After creation:** Open the view from the [Models](https://app.posthog.com/models) page, go to its **Refreshes** tab, pick how often it should refresh, and click **Materialize**.
 
 <ProductScreenshot
   imageLight="/images/docs/data-warehouse/views/materialize-light-mode.png"
   imageDark="/images/docs/data-warehouse/views/materialize-dark-mode.png"
-  alt="A view's Materialization tab with the refresh picker and the Materialize button"
+  alt="A view's Refreshes tab with the refresh picker and the Materialize button"
   classes="rounded"
 />
 
@@ -51,7 +51,7 @@ Once materialized, you can query the view like any other table.
 
 ## Refresh cadence
 
-Each view refreshes on its own cadence, from every 15 minutes to every 30 days. Set it with **Refresh every** on the view's **Materialization** tab. A new materialized view refreshes once a day.
+Each view refreshes on its own cadence, from every 15 minutes to every 30 days. Set it with **Refresh every** on the view's **Refreshes** tab. A new materialized view refreshes once a day.
 
 The fastest refresh you can pick depends on your plan: hourly on the free plan, every 30 minutes on pay-as-you-go, and every 15 minutes with the Boost, Scale or Enterprise add-on. If a view is set faster than your plan allows, it refreshes at your plan's fastest interval instead, and the view shows a note saying so.
 
@@ -82,7 +82,7 @@ You can **pin** a view's cadence to prevent it from being sped up by downstream 
 
 #### How to pin a cadence
 
-1. Open the view in the [SQL editor](https://app.posthog.com/sql) and select the **Materialization** tab.
+1. Open the view in the [SQL editor](https://app.posthog.com/sql) and select the **Refreshes** tab.
 2. In the refresh frequency picker, select a cadence slower than what downstream views demand.
 3. PostHog shows which downstream views are affected and lets you confirm the pin.
 4. Click **Save** to apply the pinned cadence.
@@ -119,7 +119,7 @@ Incremental materialization is currently in beta. Contact support if you don't s
 You can turn it on when you save a view, or later on an existing one.
 
 1. Open the view in the [SQL editor](https://app.posthog.com/sql).
-2. Select the **Materialization** tab below the query.
+2. Select the **Refreshes** tab below the query.
 3. Under **Refresh mode**, select **Incremental**.
 4. Fill in the settings below, then save.
 
@@ -183,7 +183,7 @@ The editor also shows warnings that do not block the save:
 
 ## Watching runs
 
-**Run history** on a view's **Materialization** tab lists every run with its status, row count, and any error. Use it to confirm a view is refreshing on schedule and to read the error when one isn't.
+**Run history** on a view's **Refreshes** tab lists every run with its status, row count, and any error. Use it to confirm a view is refreshing on schedule and to read the error when one isn't.
 
 A run that uses windows processes its planned key range one window at a time. While the run is running, run history shows its window progress: how much of the planned key range is processed, the window in progress, and how much remains. It also shows how many windows completed this attempt. This count does not include retries.
 
