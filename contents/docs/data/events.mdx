@@ -141,6 +141,28 @@ You can also change the event status to:
 2. **Verified.** Adds a checkmark next to the event definition wherever it is in PostHog.
 3. **Hidden.** Hides an event from being searched for throughout PostHog. Useful as an alternative to deleting events and preventing people from using old events in their analysis.
 
+### Setting a primary property
+
+An event's primary property is the one property that best summarizes each occurrence of the event, such as the path of a pageview or the plan on a `subscription started` event. PostHog shows its value next to the event name, so you can tell similar events apart without opening them.
+
+You can see primary properties in:
+
+- Event tables, like the [activity tab](/docs/activity) and the **Events** tab of a person's profile
+- The activity panel and timeline of a [session replay](/docs/session-replay)
+
+Some PostHog default events have a built-in primary property, which you can't change. For example, `$pageview` uses `$pathname` and `$screen` uses `$screen_name`.
+
+To set one for any other event:
+
+1. Go to the [events management page](https://app.posthog.com/data-management/events) and click the event.
+2. Click **Edit**.
+3. Under **Primary property**, select a property.
+4. Click **Save**.
+
+You can also set it while watching a recording. Open the event in the activity panel, hover over a property, and click the pin icon.
+
+The primary property applies to everyone in your project. If you use the [PostHog MCP server](/docs/model-context-protocol), you can also ask your agent to set it.
+
 ### Deleting event definitions
 
 To delete an event definition, open it on the [events management page](https://app.posthog.com/data-management/events) and click **Delete**. The definition disappears from event selectors. Event data you already captured isn't deleted.
