@@ -19,7 +19,7 @@ sidebar: Compare
 
 **Braintrust** built a fast, popular, and reliable eval-first platform good enough that Notion, Vercel, and Cloudflare all use it. If evals are your whole problem, you could do a lot worse.
 
-But evals usually aren't the whole problem. Maybe you hit the free tier's limit and discovered the next step is $249/month, no middle rung. Maybe you asked about self-hosting and got routed to Enterprise sales. Or maybe you realized "the eval passed" and "the user was happy" are two different metrics, and Braintrust only tracks one of them.
+But evals usually aren't the whole problem. Maybe you hit the free tier's limit and discovered your choice is Starter overages ($4/GB and $2.50 per 1,000 scores) or a jump to $249/month for Pro. Maybe you asked about self-hosting and got routed to Enterprise sales. Or maybe you realized "the eval passed" and "the user was happy" are two different metrics, and Braintrust only tracks one of them.
 
 This guide breaks down the strongest Braintrust alternatives: what each does well, where it comes up short, and which teams it serves best.
 
@@ -95,7 +95,7 @@ Because traces are regular PostHog events, you can watch the [session replay](/s
 
 - Braintrust is eval-first: CI-integrated quality gates, dataset curation, and deployment blocking are the core workflow. PostHog supports [evals](/docs/ai-evals), but they're one feature in a broader platform.
 - PostHog connects LLM data to product analytics, session replay, feature flags, error tracking, and more. Braintrust has none of these.
-- They bill differently: Braintrust charges by processed data (1 GB free, then $249/month for 5 GB), while PostHog charges per event (100K AI events free, then usage-based).
+- They bill differently: Braintrust charges by processed data (1 GB free, then $4/GB on Starter, or $249/month for 5 GB on Pro), while PostHog charges per event (100K AI events free, then usage-based).
 - Braintrust's free tier retains data for 14 days. PostHog's free tier retains event data for 1 year, and keeps prompts, outputs, and other large AI properties for 30 days.
 - PostHog is MIT-licensed and open source. Braintrust is closed-source, with self-hosting available on Enterprise only.
 
@@ -783,7 +783,7 @@ Core use cases include logging production traces, running CI-integrated evaluati
 
 The most common reasons are pricing, self-hosting, and scope. 
 
-Braintrust's paid Pro plan jumps from a generous free tier straight to $249/month with no middle option. Self-hosting requires an enterprise contract. 
+Past the free allowance, Braintrust's Starter plan bills $4/GB and $2.50 per 1,000 scores. The next plan up is Pro at $249/month, with no tier in between. Self-hosting requires an enterprise contract. 
 
 And if your primary need is LLM observability integrated with product analytics and user behavior, rather than a specialist eval platform, Braintrust's tight focus works against you.
 
@@ -796,7 +796,7 @@ Every tool on this list bills differently, which makes price comparisons slipper
 
 | Tool | Bills by | Free tier | First paid step | Watch out for |
 | --- | --- | --- | --- | --- |
-| **Braintrust** | GB of processed data | 1 GB (~1M spans), 14-day retention | $249/month Pro (5 GB) | No middle tier between free and $249; $3/GB overages |
+| **Braintrust** | GB of processed data | 1 GB (~1M spans), 14-day retention | Starter overages ($4/GB, $2.50 per 1K scores), or $249/month Pro (5 GB) | No plan between Starter and $249 Pro; $3/GB overages on Pro |
 | **PostHog** | Events | 100K AI events/month | Usage-based, no base fee (from $35 per 100K, dropping to $6 per 100K at high volume) | Event count scales with instrumentation depth |
 | **Langfuse** | Units (traces + observations + scores) | 50K units/month, hard cap | $29/month Core + $8 per 100K units | Eval scores count as billable units |
 | **LangSmith** | Seats + traces | 5K traces, 1 seat | $39/seat/month + $2.50 per 1K traces | Costs grow with headcount; base retention is 14 days |
