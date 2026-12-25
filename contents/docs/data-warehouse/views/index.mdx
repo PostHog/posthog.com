@@ -12,7 +12,7 @@ In the PostHog data warehouse, you can save your most used queries as **views** 
 
 ## Creating a view
 
-Query views are created directly inside SQL insights. If the query has valid view characteristics, the **Save as view** button is enabled. When clicked, you are prompted to give the view a name which can then be referenced in other queries. You can also check **Materialize this view** in the dialog to [materialize](/docs/data-warehouse/views/materialize) the view immediately with a daily sync. You can adjust the sync frequency later.
+Query views are created directly inside SQL insights. If the query has valid view characteristics, the **Save as view** button is enabled. When clicked, you are prompted to give the view a name which can then be referenced in other queries. Click **Save view** to create it. You can also check **Materialize this view** in the dialog to [materialize](/docs/data-warehouse/views/materialize) the view immediately with a daily sync. You can adjust the sync frequency later.
 
 For a query to be a valid view, all fields being accessed must be aliased (with the SQL `as` keyword). The alias names are how you access the fields on the view. This also means that we cannot use `SELECT *...` type SQL syntax for a query we would like to be a view since none of the columns are aliased.
 
@@ -22,7 +22,7 @@ For a query to be a valid view, all fields being accessed must be aliased (with 
 
 ## Editing views
 
-Open the view you want to modify in the [SQL editor](https://app.posthog.com/sql) and make your changes. Click **Update view** (or **Update and re-materialize view** for materialized views) to save your changes.
+Open the view you want to modify in the [SQL editor](https://app.posthog.com/sql) and make your changes. Click **Save view** (or **Save and refresh view** for materialized views) to save your changes. When the save succeeds, PostHog shows a **View updated** message.
 
 ### Breaking column change protection
 
