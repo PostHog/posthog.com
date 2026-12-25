@@ -1,33 +1,27 @@
-### Q4 2026 objectives
+### Q1 2027 objectives
 
 - Yasen
     - ReBAC v2
-    - Approval flows rewrite
-    - Expand MCP with features that are currently not covered e.g. notifications, change requests
-    - Explore MCP apps
-    - Elicitations using latest MCP SDK
-    - “Forbid members from joining other orgs” feature
-    - Jev experimentation
-    - Optional: Notifications framework and a notifications management upgrade
-
-- Reece
-    - SSF/CAEP
-    - Okta OIN integration
-    - ReBAC v2
-    - Remove platform features stuff from ee
-        - Dashboard collaborator
-        - SCIM
-        - Role
-        - Other authentication utilities and OAuth helpers
-    - New "settings" access control scope
-    - Investigate if users can configure SSO features in their IdP using the PostHog and IdP MCPs
-    - Get ID-JAG out of beta
+    - Hiring - spec the role, send to Raquel, interviews
+    - Move 2FA enforcement (and possibly other basic security features) to PAYG
+    - Security enhancements
+    - MCP expansion with missing features/skills
+    - Codify AC, Activity logs, Approvals implementation principles and enforce them
+    - Exploration: MCP access control
 
 - Alex
-    - Service accounts and/or agent access framework
-    - Upsell enterprise features instead of hiding them from MCP tools list
-    - Combine sharing with access control UI (based on ReBAC)
-    - Data access controls for AI observability
-    - Move transaction emails to Workflows
-    - Organize user interviews about using platform features via UI and MCP
-    - Help with notifications management
+    - The groundwork for a "Run as a service account" option in Workflows, Slack bot, Scouts
+    - Destinations access control
+    - ReBAC
+    - Give access to the Conversations product only (explore a hacky solution)
+    - Notion-like UI for sharing with access controls combined
+    - Optimize our MCP tools. Run an experiment to upsell platform features that aren't in the current plan
+    - (after ReBAC) primitives to keep an object private or share with the team - for skills, notebooks, etc.
+
+- Reece
+    - Finish OIN
+    - Keep chipping away at ReBAC
+    - Finish SSF
+    - User / org recovery flow
+    - SCIM entitlement spec support
+    - Investigate if users can configure SSO features in their IdP using the PostHog and IdP MCPs
