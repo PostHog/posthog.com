@@ -1,39 +1,27 @@
-## Q4 2026 objectives
+## Q1 2027 objectives: safe and sound
 
-We're keeping the Q3 goal: shipping 10,000 PRs a month should be easy. In Q3, CI got faster and cheaper, the merge queue stopped master from breaking every day, and StampHog v2 shipped. Now the slow part is getting PRs reviewed and merged, and keeping a fast-growing codebase manageable.
+In 2026 CI got faster and cheaper, the merge queue kept master green, and we grew to about 8,500 PRs a month. Agents now write and review most of them. In Q1 we want to know that what we ship is safe, so the goal becomes 10,000 PRs a month, fast and safe.
 
-### CI optimization (<TeamMember name="Georges-Antoine Assi" photo />, everyone contributes)
+### Merge on proof (<TeamMember name="Julian Bez" photo />, <TeamMember name="Raúl Negrón-Otero" photo />, <TeamMember name="Georges-Antoine Assi" photo />)
 
-The big repo-wide wins are done. Next is the slow end (p90): teams and authors whose CI got worse, moving all required checks to Depot CI, and running only the CI a PR needs.
+When checks we trust prove a PR safe, it should merge without waiting on a person. Those checks are review lenses that attest to what they checked, and evals on our review bots. We'll decide which PRs a person still reads, so review time goes to new patterns and architecture that other products will copy. We'll also sort out what gets checked where. Some low-stakes checks, like visual tests, can run on master and fix forward without blocking every PR.
 
-### Merge queue stability (<TeamMember name="Georges-Antoine Assi" photo />)
+### Merge fast, deploy fast (<TeamMember name="Georges-Antoine Assi" photo />, <TeamMember name="Raúl Negrón-Otero" photo />)
 
-Fewer CI reruns caused by flaky tests, and separate queue lanes for teams whose work doesn't touch anyone else's.
+Engineers now spend most of their wait on the merge queue and on deploys. We'll set separate targets for merging and for deploying, about 10 minutes each, and a PR should only fail for its own reasons. To get there, CI runs only what a change needs, flaky Playwright tests go, and CI rules come from one source.
 
-### Product foundation system (<TeamMember name="Julian Bez" photo />)
+### Measure whether the work helps (<TeamMember name="Raúl Negrón-Otero" photo />)
 
-A product built in the standard shape gets scoped CI, its own queue lane, and StampHog approval with less human review. The standard shape covers product isolation, MCP, code generation, ingress/egress, and guardrails.
+We count PRs but have no measure of whether they help. We want evidence behind our calls on agent tooling, including the cost and quality of our own review bots, held to the same bar as a tool we'd buy. We'll also check whether PR count is still the right north star.
 
-### StampHog + ReviewHog (<TeamMember name="Julian Bez" photo />)
+### Agentic development on devboxes (<TeamMember name="Georges-Antoine Assi" photo />, <TeamMember name="Raúl Negrón-Otero" photo />)
 
-ReviewHog becomes the PR reviewer for the repo and replaces the paid review bots. StampHog stays separate and gets stricter about what it approves. We also want to try cheaper reviews that run locally on developers' own subscriptions.
+Devboxes become the default place for people and their agents to work. This quarter we want to answer what local development is still for, how skills and agent guidance keep up with new models, and how to measure local tooling like pre-push hooks.
 
-### Test growth (<TeamMember name="Raúl Negrón-Otero" photo />)
+### Fewer tools, each with an owner (<TeamMember name="Raúl Negrón-Otero" photo />, <TeamMember name="Julian Bez" photo />)
 
-Tests grow faster than anything else in the repo. We'll measure which tests are actually useful, starting with the teams that own the most, and stop adding tests that don't add coverage.
+Building a tool is cheap now, so engineers build their own PR inboxes and agent harnesses, and so do we. Every tool gets an owner, and we either adopt it or remove it. When we try an idea and it doesn't pay off, we drop it quickly.
 
-### DevEx simplicity (<TeamMember name="Raúl Negrón-Otero" photo />, <TeamMember name="Julian Bez" photo />)
+### Security in how we build (<TeamMember name="Georges-Antoine Assi" photo />, <TeamMember name="Julian Bez" photo />, <TeamMember name="Raúl Negrón-Otero" photo />)
 
-Fewer tools and fewer bots commenting on PRs. CI workflows split into smaller pieces that other engineers can read and change safely.
-
-### AgentEx (<TeamMember name="Georges-Antoine Assi" photo />)
-
-Agents should deal with reviews, queue ejections, and flaky tests without someone telling them to. That needs the right skills and tools, and agents that can see what's going on.
-
-### Code quality and PR experience (<TeamMember name="Julian Bez" photo />)
-
-How agents keep code quality up, locally and on PRs. Also a small helper that tells people why their PR is stuck, without taking over from their own agent.
-
-To hear from teams, we'll post team-specific numbers (merge times, flakes) in each team's channel, with a poll or a 15-minute slot to talk.
-
-Not this quarter: building our own flaky test quarantining (Trunk keeps doing it, and we'll look again in Q1), and new local dev environment work.
+DevEx takes the security work closest to how we build: GitHub apps and code access, secrets in CI, repo permissions, dependencies, devboxes, and the services we run ourselves. Agent fleets are a new attack surface and a new source of load. First we make the safe way the easy way and explain why, then we lock down what's left.
