@@ -46,12 +46,30 @@ const shouldWrapLine = (rawValue = '') => {
     return hasMatchingClosingTag(trimmedValue)
 }
 
-const wrapWithParagraph = (value) => {
+// True when the line holds one component and no other text, such as <NewsletterForm />
+const isLoneComponent = (value) => {
+    const tagName = value.match(INLINE_JSX_REGEX)[1]
+    // A prop value can hold JSX, such as manual={<InstallPicker />}
+    const line = value.replace(/\{[^{}]*\}/g, '')
+    const [firstElement] =
+        line.match(new RegExp(`^<${tagName}\\b[^>]*/>`)) ??
+        line.match(new RegExp(`^<${tagName}\\b.*?</${tagName}>`)) ??
+        []
+
+    return firstElement === line
+}
+
+const wrapLine = (value) => {
     const leadingWhitespace = value.match(/^\s*/)?.[0] ?? ''
     const trailingWhitespace = value.match(/\s*$/)?.[0] ?? ''
     const trimmedValue = value.trim()
 
-    return `${leadingWhitespace}<p>${trimmedValue}</p>${trailingWhitespace}`
+    // Most components render a block, such as a <div>, an <ol>, or a <table>. The browser closes a <p> before a block, so
+    // the DOM differs from the server HTML, and React discards that HTML and renders the full page again. A <div> can
+    // hold a block or inline content.
+    const [open, close] = isLoneComponent(trimmedValue) ? ['<div className="mdx-block">', '</div>'] : ['<p>', '</p>']
+
+    return `${leadingWhitespace}${open}${trimmedValue}${close}${trailingWhitespace}`
 }
 
 const isTopLevelNode = (parent) => !parent || parent.type === 'root'
@@ -74,7 +92,7 @@ module.exports = ({ markdownAST, markdownNode }) => {
             return
         }
 
-        node.value = wrapWithParagraph(node.value)
+        node.value = wrapLine(node.value)
     })
 
     return markdownAST
