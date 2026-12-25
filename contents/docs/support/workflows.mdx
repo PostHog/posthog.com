@@ -409,6 +409,8 @@ The examples below use calendar time, which is the default. If you set `sla_busi
 | `1`          | `day`      | 1 day from now      |
 | `clear`      | (ignored)  | Removes the SLA     |
 
+When an **Update ticket** action leaves a ticket resolved, it removes the SLA. This happens when the action sets `status` to `resolved`, and when it sets an SLA on a ticket that is already resolved. Setting `status` to `pending` keeps the SLA.
+
 In the ticket list, SLAs show as one of three states:
 
 | SLA state    | Condition                       |
