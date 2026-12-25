@@ -1,5 +1,6 @@
 import { navigate } from 'gatsby'
 import React from 'react'
+import { getTool } from '../data/tools'
 import useProduct from './useProduct'
 
 // Define the navigation structure with handles
@@ -107,13 +108,13 @@ export const productOSNav = {
             badge: { title: 'Beta', className: 'uppercase !bg-blue/10 !text-blue !dark:text-white !dark:bg-blue/50' },
         },
         { name: 'Platform tools' },
-        { name: 'User activity', url: '/activity' },
-        { name: 'User profiles', url: '/profiles' },
-        { name: 'Notebooks', url: '/notebooks' },
-        { name: 'Toolbar', url: '/toolbar' },
+        { name: 'User activity', url: `/${getTool('activity').slug}` },
+        { name: 'User profiles', url: `/${getTool('profiles').slug}` },
+        { name: 'Notebooks', url: `/${getTool('notebooks').slug}` },
+        { name: 'Toolbar', url: `/${getTool('toolbar').slug}` },
         { name: 'Platform packages', url: '/platform-packages' },
         { name: 'Developer tools' },
-        { name: 'API', url: '/api' },
-        { name: 'Webhooks', url: '/webhooks' },
+        { name: 'API', url: `/${getTool('api').slug}` },
+        { name: 'Webhooks', url: `/${getTool('webhooks').slug}` },
     ],
 }
