@@ -39,7 +39,9 @@ You'll be asked for:
 
 <SyncModes />
 
-All Windmill tables are full refresh. Each sync replaces the contents of the table.
+The `completed_jobs` table supports incremental and append-only sync. You can use `created_at` or `started_at` as the incremental field. PostHog sends the last synced value to Windmill as the `created_after` or `started_after` filter, so each sync fetches only new jobs.
+
+The other Windmill tables use full refresh. Each sync replaces the contents of these tables.
 
 ## Configuration
 
