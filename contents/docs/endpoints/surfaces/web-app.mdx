@@ -23,13 +23,13 @@ Open **Endpoints** in [PostHog](https://app.posthog.com/endpoints) to see every 
 
 - **[Create a SQL-based endpoint with variables](/docs/endpoints/guide-variables)** – write the query, parameterize it, and publish it.
 - **[Create an insight-based endpoint with breakdowns](/docs/endpoints/guide-breakdown)** – publish a saved insight and expose its breakdown as a parameter.
-- **Test in the playground** – run the endpoint with real variable values and read the response before you write any client code.
+- **Test on the Try it tab** – run the endpoint with real variable values and read the response before you write any client code. If you have unsaved changes, the run uses the last saved version.
 - **Read execution logs** – one entry per run, with duration, row count, cache hit or miss, and the error if it failed. See [usage and logs](/docs/endpoints/usage-analytics).
 - **Manage versions** – every query change saves a [new version](/docs/endpoints/versioning) you can inspect, compare, and pin clients to.
-- **Tune performance** – toggle [materialization](/docs/endpoints/materialization) and set data freshness on the **Configuration** tab.
+- **Tune performance** – toggle [materialization](/docs/endpoints/materialization) and set data freshness on the **Settings** tab.
 - **Fix materialization with [PostHog AI](/docs/posthog-ai)** – when a SQL query isn't eligible for materialization, ask PostHog AI to rewrite it into an equivalent query that is. The rewrite is validated against the live eligibility checks before you see it, and nothing saves until you apply it. It's an interaction mode inside the web app, not a separate surface, and it needs your organization's AI data processing approval.
 
-Each endpoint's page is split into tabs – **Query**, **Configuration**, **Versions**, **Playground**, **Logs**, and **History** – and the **Usage** tab on the Endpoints list aggregates executions, bytes read, CPU time, and error rate across all of them.
+Each endpoint's page is split into tabs – **Query**, **Try it**, **Settings**, **Logs**, and **History** – and the **Usage** tab on the Endpoints list aggregates executions, bytes read, CPU time, and error rate across all of them.
 
 ## Self-driving reports
 
