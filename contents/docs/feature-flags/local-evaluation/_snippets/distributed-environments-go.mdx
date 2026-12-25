@@ -76,7 +76,15 @@ The SDK validates cached data before using it. Invalid JSON, a payload without `
 > - If a cache read fails or the cache is empty, the SDK keeps any definitions it already has in memory. If no definitions are loaded yet and a secret API key is configured, it fetches from PostHog.
 > - Failed writes and shutdowns don't stop flag evaluation or `Close()`.
 >
-> Provider methods aren't given a timeout by the SDK. Honor `ctx` cancellation and set timeouts on your cache client, so a slow cache doesn't stall polling or `Close()`.
+> The SDK calls one provider method at a time and waits up to 10 seconds for each call, including `Shutdown()`:
+>
+> - If a call takes longer, the SDK stops waiting and treats the call as failed.
+> - A panic in any method is recovered, logged, and treated the same way.
+> - While a call that the SDK stopped waiting for is still running, later calls are skipped and fail the same way.
+> - If that call is still running when you call `Close()`, `Close()` doesn't wait for it again. `Shutdown()` runs once that call returns.
+> - If `CloseWithContext()` or `ShutdownTimeout` expires first, `Shutdown()` still runs in the background with its own 10-second context.
+>
+> Honor `ctx` cancellation, so polling and cleanup can finish promptly.
 
 ### Read-only instances
 
