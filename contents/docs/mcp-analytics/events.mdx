@@ -146,7 +146,7 @@ A server that the SDK instruments automatically gets the property with no code c
 | --- | --- | --- |
 | [Python](/docs/mcp-analytics/installation/python#custom-dispatchers) | `request_meta=` on every `capture_*` method | |
 | [TypeScript](/docs/mcp-analytics/installation/typescript#custom-dispatchers) | `requestMeta` on every `PostHogMCP` capture method and on `prepareToolCall()` | MCP TypeScript SDK v2 moves the reserved keys to `ctx.mcpReq.envelope`, so pass `{ ...ctx.mcpReq._meta, ...ctx.mcpReq.envelope }`. MCP TypeScript SDK v1 rejects a `2026-07-28` request over HTTP before your handler runs, so that path has no property. |
-| [Go](/docs/mcp-analytics/installation/go#custom-dispatchers) | `RequestMeta` on `posthogmcp.ToolCall` and `posthogmcp.EventContext` | Pass `_meta` as decoded from JSON, with each object a `map[string]any`. go-sdk serves `2026-07-28` from v1.8, over stateless streamable HTTP, stdio, and in-memory transports. mcp-go serves it from v1.7. |
+| [Go](/docs/mcp-analytics/installation/go#custom-dispatchers) | `RequestMeta` on `posthogmcp.ToolCall` and `posthogmcp.EventContext` | Pass `_meta` as decoded from JSON, with each object a `map[string]any`. With mcp-go, pass `req.Params.Meta.AdditionalFields` when `req.Params.Meta` isn't nil. go-sdk serves `2026-07-28` from v1.8, over stateless streamable HTTP, stdio, and in-memory transports. mcp-go serves it from v1.7. |
 | [Ruby](/docs/mcp-analytics/installation/ruby#custom-dispatchers) | `request_meta:` on every `PostHog::MCP::Client` capture method | |
 | [Rust](/docs/mcp-analytics/installation/rust#custom-dispatchers) | `ToolCallRequest::meta()` | `rmcp` rejects a `2026-07-28` request whose capabilities don't match its own types, before your server sees it. |
 
