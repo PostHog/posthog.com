@@ -119,6 +119,39 @@ Below is the structure of the global variables available whenever templating a d
 }
 ```
 
+### Destinations triggered by a data warehouse table or view
+
+A destination can run on rows from a data warehouse table or a [materialized view](/docs/data-warehouse/views/materialize) instead of on events. Each row is passed in through the same `event` object:
+
+- `event.properties` holds the row's columns, plus `$source_table` (for a view, `models.<view_name>`).
+- `event.event` is `$warehouse_view_row` for a view or `$warehouse_source_row` for a table. It is not the name of your view.
+- `person` and `groups` are not set, because a row is not tied to a person.
+
+Use `{record.<column>}` in your inputs to read a column. It's a shortcut for `{event.properties.<column>}`, so both give the same value:
+
+```json
+{
+  "title": "{record.error_message}",
+  "body": "Seen {record.occurrence_count} times"
+}
+```
+
+`row` and `properties` are not variables. Inputs that use them fail to save.
+
+<CalloutBox icon="IconInfo" title="Test with a real refresh, not the Test panel" type="fyi">
+
+The **Test** panel in the destination editor builds its example from recent events, not from rows in your table or view. `{record.<column>}` can look empty there even when it works on a real run.
+
+To check your inputs against real rows:
+
+1. Save and enable the destination.
+2. Click **Sync now** on the view (or wait for the table to sync).
+3. Open the destination's **Logs** tab.
+
+</CalloutBox>
+
+A destination only gets rows from refreshes that finish after it is enabled. For a materialized view, rows are sent in a batch each time the view refreshes, so they follow the view's [refresh cadence](/docs/data-warehouse/views/materialize#refresh-cadence), not real time.
+
 ### Adding session replay links to Slack messages
 
 You can enhance your Slack notifications by adding direct links to session recordings. This is particularly useful when you want to quickly investigate the context of an event by watching the session replay.
