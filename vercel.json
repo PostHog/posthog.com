@@ -7,6 +7,11 @@
             "*": false
         }
     },
+    "functions": {
+        "api/og-forum.tsx": {
+            "includeFiles": "{src/templates/OG/images/**,static/brand/posthog-logo.svg,node_modules/@posthog/brand/**,node_modules/.pnpm/@posthog+brand@*/node_modules/@posthog/brand/{package.json,dist/fonts/**}}"
+        }
+    },
     "headers": [
         {
             "source": "/docs/libraries/:sdk((?!js/)[^/]+)/:page(\\d+\\.x\\.x):ext(\\.md)?",
@@ -205,6 +210,17 @@
         {
             "source": "/forum/t/:topic",
             "destination": "/forum/t/[topic]/index.html"
+        },
+        {
+            "source": "/forum/p/:permalink",
+            "has": [
+                {
+                    "type": "header",
+                    "key": "user-agent",
+                    "value": ".*(Slackbot|Twitterbot|facebookexternalhit|LinkedInBot|Discordbot|WhatsApp|TelegramBot|redditbot|Embedly|Iframely|Bluesky|Mastodon|SkypeUriPreview|Applebot).*"
+                }
+            ],
+            "destination": "/api/og-forum?permalink=:permalink&format=html"
         },
         {
             "source": "/forum/p/:permalink",
