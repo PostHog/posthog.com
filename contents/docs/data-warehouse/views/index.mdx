@@ -12,7 +12,7 @@ In the PostHog data warehouse, you can save your most used queries as **views** 
 
 ## Creating a view
 
-Query views are created directly inside SQL insights. If the query has valid view characteristics, the **Save as view** button is enabled. When clicked, you are prompted to give the view a name which can then be referenced in other queries. You can also check **Materialize this view** in the dialog to [materialize](/docs/data-warehouse/views/materialize) the view immediately with a daily sync. You can adjust the sync frequency later.
+Query views are created directly inside SQL insights. If the query has valid view characteristics, the **Save as view** button is enabled. When clicked, you are prompted to give the view a name which can then be referenced in other queries. Click **Save view** to create it. You can also check **Materialize this view** in the dialog to [materialize](/docs/data-warehouse/views/materialize) the view immediately with a daily sync. You can adjust the sync frequency later.
 
 For a query to be a valid view, all fields being accessed must be aliased (with the SQL `as` keyword). The alias names are how you access the fields on the view. This also means that we cannot use `SELECT *...` type SQL syntax for a query we would like to be a view since none of the columns are aliased.
 
@@ -22,13 +22,21 @@ For a query to be a valid view, all fields being accessed must be aliased (with 
 
 ## Editing views
 
-Open the view you want to modify in the [SQL editor](https://app.posthog.com/sql) and make your changes. Click **Update view** (or **Update and re-materialize view** for materialized views) to save your changes.
+Open the view you want to modify in the [SQL editor](https://app.posthog.com/sql) and make your changes. Click **Save view** (or **Save and refresh view** for materialized views) to save your changes. When the save succeeds, PostHog shows a **View updated** message.
 
 ### Breaking column change protection
 
 When you remove columns from a view that other views depend on, PostHog stops the save and shows a confirmation dialog. The dialog lists the removed columns, names up to three affected downstream views you have access to, and notes whether additional views you can't access are also affected.
 
 Click **Save anyway** to confirm the change, or **Cancel** to go back and adjust your query. If you confirm, update the downstream views afterward so they don't fail on the missing columns.
+
+### Comparing and restoring versions
+
+Each save of a view is a version. The view's history in the SQL editor lists its versions with the save time, author, and message of each one. The newest version has a **Current version** tag when its SQL matches the SQL in the editor. If the view had a different name at a version, the version shows that name. Click **Show older versions** to load more.
+
+To compare a version, click its code icon. The diff shows the current SQL on the left and that version on the right.
+
+To restore a version, click **Restore this version**. Restoring one saves its SQL as a new version. The name, settings, and table data stay as they are, so for a materialized view, run the view to rebuild its table. If the restored SQL removes columns that downstream views use, PostHog shows the [breaking column change](#breaking-column-change-protection) dialog first.
 
 ## Extending PostHog models with views
 
