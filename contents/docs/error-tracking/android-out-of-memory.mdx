@@ -1,0 +1,74 @@
+---
+title: Capture Android out-of-memory errors
+---
+
+The PostHog Android SDK can capture two kinds of out-of-memory errors as `$exception` events:
+
+- **Low memory kills**, when the system kills your app because the device is low on memory.
+- **Uncaught `OutOfMemoryError` exceptions**, with the app's heap usage attached.
+
+## Capture low memory kills
+
+Low memory kill capture is off by default and requires Android 11 or later. The device must also report low memory kills (`ActivityManager.isLowMemoryKillReportSupported()`).
+
+To turn it on, set `captureLowMemoryKills` in `errorTrackingConfig`:
+
+```kotlin
+val config = PostHogAndroidConfig(projectToken = "<ph_project_token>", host = "<ph_client_api_host>").apply {
+    errorTrackingConfig.captureLowMemoryKills = true
+}
+```
+
+Like native crash capture, kills are only sent while [exception autocapture](https://app.posthog.com/error_tracking/configuration#selectedSetting=error-tracking-exception-autocapture) is on in your project's error tracking settings. It doesn't need `autoCapture`.
+
+- Before a remote config says whether that setting is on, the SDK still saves the run. It sends the run's kill once the setting is on.
+- When the setting or the option is off, the SDK deletes the saved runs, so earlier kills are never sent.
+- Turning the option off after setup doesn't change a running client.
+
+### Which kills are captured
+
+The SDK reads the exit records that Android keeps for your app and captures low memory kills from previous runs. It only sends a kill when all of these are true:
+
+- The system killed the app because the device was low on memory (`ApplicationExitInfo.REASON_LOW_MEMORY`).
+- The app was in the foreground, visible, or perceptible. Background kills are ignored.
+- The run that was killed saved its user.
+- The kill wasn't recorded while the user was opted out.
+
+### Low memory kill event properties
+
+The exception in each event has the type `OutOfMemory` and the value "The app was terminated by the system because the device was low on memory". The event has these properties:
+
+| Property | Description |
+|----------|-------------|
+| `$exception_level` | `fatal` |
+| `$exception_source` | `android.low_memory_kill` |
+| `$app_exit_importance` | The app's process importance when it was killed |
+| `$app_exit_pss_bytes` | The app's PSS (proportional set size) in bytes when it was killed, if the value is above zero |
+| `$app_exit_rss_bytes` | The app's RSS (resident set size) in bytes when it was killed, if the value is above zero |
+| `$app_exit_description` | The description from the exit record, if it isn't blank |
+
+If the killed run got a memory warning, the event also has the app's memory at the last warning:
+
+| Property | Description |
+|----------|-------------|
+| `$memory_footprint_bytes` | The app's total PSS in bytes |
+| `$memory_available_bytes` | Memory still available on the whole device in bytes (`ActivityManager.MemoryInfo.availMem`) |
+| `$memory_pressure` | `critical` for `onLowMemory` and the critical trim levels, `warning` for the low and moderate trim levels |
+| `$memory_pressure_events` | How many memory warnings the run got |
+| `$memory_pressure_at` | When the last memory warning arrived |
+
+These memory properties are named like the iOS SDK's, but measured the Android way: total PSS and device-wide available memory.
+
+### Link kills and native crashes to users
+
+While `captureLowMemoryKills` is on, the SDK links native crashes and low memory kills to the user of the run that died, and to its session if one was active. To do this, it saves an ID for each run with `ActivityManager.setProcessStateSummary`.
+
+- Native crash and low memory kill events don't carry the current run's `$exception_steps`.
+- An event linked to a previous run, including the current user's own native crash, doesn't carry the current run's registered properties, groups, feature flags, screen name, or session.
+- An event linked to a previous run keeps that run's person processing.
+
+## Heap usage for `OutOfMemoryError`
+
+An uncaught `OutOfMemoryError` adds `$heap_used_bytes`, `$heap_max_bytes`, and `$heap_total_bytes` to its `$exception` event.
+
+The SDK keeps a small memory reserve that it frees when an `OutOfMemoryError` arrives, so the event can still be built.

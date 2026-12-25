@@ -6586,6 +6586,12 @@ export const docsMenu = {
                     featured: true,
                 },
                 {
+                    name: 'Android out-of-memory errors',
+                    url: '/docs/error-tracking/android-out-of-memory',
+                    icon: 'IconMemory',
+                    color: 'red',
+                },
+                {
                     name: 'Stack traces',
                     url: '/docs/error-tracking/stack-traces',
                     icon: 'IconCode',
