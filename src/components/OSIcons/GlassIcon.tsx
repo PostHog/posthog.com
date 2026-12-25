@@ -96,25 +96,27 @@ export default function GlassIcon({
 
     return (
         <span className={`relative inline-flex items-center justify-center size-9 ${className}`}>
-            {/* Soft glow behind the shape, revealed on hover (slow fade in). Light/dark colors are
-                stacked and toggled by the `dark` class so the glow matches the active wallpaper. The
-                light span is suppressed in dark mode by the higher-specificity `dark:group-hover:opacity-0`. */}
+            {/* Soft glow behind the shape, revealed on hover (slow fade in) and kept on for the page
+                you're on (`aria-current` on the parent AppLink). Hover styles need a real hover: touch
+                browsers keep `:hover` after a tap, which looks like an active state. Light/dark colors
+                are stacked and toggled by the `dark` class so the glow matches the active wallpaper. The
+                light span is suppressed in dark mode by the higher-specificity `dark:` variants. */}
             <span
                 aria-hidden
-                className="pointer-events-none absolute inset-1 rounded-[40%] blur-md opacity-0 transition-opacity duration-700 ease-out group-hover:opacity-60 dark:group-hover:opacity-0"
+                className="pointer-events-none absolute inset-1 rounded-[40%] blur-md opacity-0 transition-opacity duration-700 ease-out [@media(hover:hover)]:group-hover:opacity-60 dark:[@media(hover:hover)]:group-hover:opacity-0 group-aria-[current=page]:opacity-60 dark:group-aria-[current=page]:opacity-0"
                 style={{ backgroundColor: glowColor }}
             />
             <span
                 aria-hidden
-                className="pointer-events-none absolute inset-1 rounded-[40%] blur-md opacity-0 transition-opacity duration-700 ease-out dark:group-hover:opacity-60"
+                className="pointer-events-none absolute inset-1 rounded-[40%] blur-md opacity-0 transition-opacity duration-700 ease-out dark:[@media(hover:hover)]:group-hover:opacity-60 dark:group-aria-[current=page]:opacity-60"
                 style={{ backgroundColor: glowColorDark }}
             />
 
             {/* Layer A frost: real backdrop blur, clipped to the silhouette. Hidden until
-                hover so the expensive backdrop-filter doesn't tank idle perf. */}
+                hover (or active) so the expensive backdrop-filter doesn't tank idle perf. */}
             <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 hidden group-hover:block scale-[1.03]"
+                className="pointer-events-none absolute inset-0 hidden [@media(hover:hover)]:group-hover:block group-aria-[current=page]:block scale-[1.03]"
                 style={{
                     backdropFilter: `blur(${blur}px)`,
                     WebkitBackdropFilter: `blur(${blur}px)`,
@@ -127,7 +129,7 @@ export default function GlassIcon({
                 fill="none"
                 // Default preserveAspectRatio (xMidYMid meet) keeps non-square glyphs
                 // undistorted; the frost clip below uses the same aspect-preserving mapping.
-                className="relative block size-full overflow-visible transition-transform duration-200 ease-out group-hover:scale-[1.03]"
+                className="relative block size-full overflow-visible transition-transform duration-200 ease-out [@media(hover:hover)]:group-hover:scale-[1.03] group-aria-[current=page]:scale-[1.03]"
             >
                 <defs>
                     {/* Normalized clip (0–1) for the HTML frost div. Maps the glyph into the

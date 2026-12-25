@@ -296,6 +296,8 @@ export interface AppItem {
     source?: string
     external?: boolean
     badge?: React.ReactNode
+    /** Whether this links to the page being viewed. Leave unset where that doesn't apply. */
+    isActive?: boolean
 }
 
 export const AppLink = ({
@@ -314,6 +316,7 @@ export const AppLink = ({
     source,
     external,
     badge,
+    isActive,
 }: AppItem) => {
     const posthog = usePostHog()
     const { posthogInstance } = useAppSettings()
@@ -457,6 +460,8 @@ export const AppLink = ({
                 <Link
                     to={url}
                     {...(external ? { externalNoIcon: true } : { state: { newWindow: true } })}
+                    // An explicit "false" overrides the value Gatsby's Link derives from the URL.
+                    {...(isActive === undefined ? {} : { 'aria-current': isActive ? 'page' : 'false' })}
                     className={`${commonClassName} ${orientationClassName} ${shadowClassName}`}
                     onClick={(e) => {
                         if (hasDragged) {
