@@ -16,7 +16,35 @@ This guide covers server-side Java and Kotlin apps on the JVM, such as Spring Bo
 
 <Step title="Install the Java SDK" badge="required">
 
-Add the [PostHog Java SDK](/docs/libraries/java) to the module that builds your app. Use version 2.30.0 or later, from [Maven Central](https://central.sonatype.com/artifact/com.posthog/posthog-server).
+**Spring Boot 3.5 or later, or 4.x:** add the PostHog starter to the module that builds your app. It brings the [PostHog Java SDK](/docs/libraries/java), creates the client, and captures the exceptions that Spring catches.
+
+<MultiLanguage selector="tabs">
+
+```kotlin file=build.gradle.kts
+dependencies {
+    implementation("com.posthog:posthog-spring-boot-starter:0.1.0")
+}
+```
+
+```groovy file=build.gradle
+dependencies {
+    implementation 'com.posthog:posthog-spring-boot-starter:0.1.0'
+}
+```
+
+```xml file=pom.xml
+<dependency>
+    <groupId>com.posthog</groupId>
+    <artifactId>posthog-spring-boot-starter</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+</MultiLanguage>
+
+If your app already has `posthog-server`, replace that dependency with the starter.
+
+**Other Java apps:** add the SDK itself. Use version 2.30.0 or later, from [Maven Central](https://central.sonatype.com/artifact/com.posthog/posthog-server).
 
 <MultiLanguage selector="tabs">
 
@@ -46,10 +74,19 @@ dependencies {
 
 <Step title="Initialize the client" badge="required">
 
-Create one client when your app starts, and close it when your app stops, so it sends the events that are still in the queue.
+**Spring Boot:** set your project token and host. The starter creates one client from them, closes it on shutdown, and marks the packages Spring Boot scans as your code. Without a token, the client does nothing, so tests and local runs need no setup.
+
+```properties file=application.properties
+posthog.project-token=${POSTHOG_PROJECT_TOKEN:}
+posthog.host=${POSTHOG_HOST:<ph_client_api_host>}
+```
+
+Don't write your own client bean. If your app already declares a `PostHogInterface` bean, the starter uses that one: set `captureUncaughtExceptions(true)` and `inAppIncludes` on it, as below.
+
+**Other Java apps:** create one client when your app starts, and close it in a shutdown hook, so it sends the events that are still in the queue. Don't close it in a `finally` block of `main`: a crash in `main` would then find the client closed.
 
 - `captureUncaughtExceptions(true)` captures every exception that ends a thread, such as a crash in `main` or in a thread that you start.
-- `inAppIncludes` lists the package prefixes of your code. PostHog uses them to tell your frames from library frames.
+- `inAppIncludes` lists the package prefixes of your code. PostHog uses them to tell your frames from library frames. Replace `com.example` with your app's base package.
 
 ```java
 PostHogConfig config = PostHogConfig
@@ -63,65 +100,25 @@ PostHogInterface posthog = PostHog.with(config);
 Runtime.getRuntime().addShutdownHook(new Thread(posthog::close));
 ```
 
-In Spring Boot, create the client as a bean, so Spring closes it on shutdown:
-
-```java
-@Configuration
-public class PostHogConfiguration {
-
-    @Bean(destroyMethod = "close")
-    public PostHogInterface posthog(
-        @Value("${posthog.token:}") String token,
-        @Value("${posthog.host:https://us.i.posthog.com}") String host
-    ) {
-        PostHogConfig config = PostHogConfig
-            .builder(token)
-            .host(host)
-            .captureUncaughtExceptions(true)
-            .inAppIncludes(List.of("com.example"))
-            .build();
-        return PostHog.with(config);
-    }
-}
-```
-
-Replace `com.example` with your app's base package.
-
 </Step>
 
 <Step title="Capture request exceptions" badge="required">
 
-Web frameworks catch the exceptions of a request and send an error response, so these exceptions never reach the uncaught exception handler. Capture them in the framework's error handler.
+**Spring Boot:** there's nothing to add. Don't write an exception handler for PostHog, and leave the handlers you have as they are. The starter captures:
 
-In Spring Boot, call `captureException` in the `Exception` handler of your `@RestControllerAdvice`. If your app already has one, add the call to it:
+- exceptions of controllers, filters and views in Spring MVC, also when your own `@ExceptionHandler` answers them with a 5xx
+- exceptions of handlers, filters and functional routes in WebFlux
+- `@Async` methods that don't return a `Future`, and `@Scheduled` methods
+- the exception that stops your app from starting
+- exceptions that end a thread, and errors that Reactor drops
 
-```java
-@RestControllerAdvice
-public class ApiExceptionHandler {
+It leaves out responses below 500, such as a 404 or a validation error, and doesn't change your responses or logs. Only in WebFlux, call `captureException` in your own `@ExceptionHandler` when it answers with a 5xx.
 
-    private final PostHogInterface posthog;
+Each request exception carries the person and session of the visitor. They come from the [tracing headers](/docs/libraries/js/config#tracing-headers) of requests that your frontend sends, and from the PostHog cookie on page loads.
 
-    public ApiExceptionHandler(PostHogInterface posthog) {
-        this.posthog = posthog;
-    }
+**Other frameworks:** web frameworks catch the exceptions of a request and send an error response, so these exceptions never reach the uncaught exception handler. Capture them in the framework's error handler: an `ExceptionMapper` in JAX-RS and Quarkus, an `ExceptionHandler` in Micronaut, or the `StatusPages` plugin in Ktor. In Spring without the starter, use an `@ExceptionHandler` in a `@ControllerAdvice` that throws the exception again, so Spring still answers and logs it. Leave out expected errors, such as a 404. To link the exceptions to the user and the session of the request, open a [request context](/docs/libraries/java#request-context) for each request.
 
-    @ExceptionHandler(Exception.class)
-    public ProblemDetail handleException(Exception e) {
-        // Expected errors, such as a 404 or a validation error, keep their status
-        if (e instanceof ErrorResponse errorResponse && errorResponse.getStatusCode().is4xxClientError()) {
-            return errorResponse.getBody();
-        }
-        posthog.captureException(e);
-        return ProblemDetail.forStatus(HttpStatus.INTERNAL_SERVER_ERROR);
-    }
-}
-```
-
-The handler returns Spring's own response for expected errors, such as a `ResponseStatusException` with a 4xx status or a validation error, and doesn't capture them.
-
-In other frameworks, use their error handler: an `ExceptionMapper` in JAX-RS and Quarkus, an `ExceptionHandler` in Micronaut, or the `StatusPages` plugin in Ktor. To capture an exception anywhere else, call `posthog.captureException(e)`, optionally with a distinct ID and properties.
-
-To link backend exceptions to the user and the session of the request, open a [request context](/docs/libraries/java#request-context) for each request.
+To capture an exception anywhere else, call `posthog.captureException(e)`, optionally with a distinct ID and properties.
 
 </Step>
 
