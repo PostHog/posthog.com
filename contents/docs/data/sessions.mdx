@@ -77,6 +77,19 @@ Session properties are data about the session that is autocaptured by PostHog an
 
 You can query all of these from the `sessions` table using [SQL insights](/docs/data-warehouse/sql).
 
+> **Note:** The `session_replay_events` table, which holds metadata about session replays, gives one row per recording only when your query uses `session_id`. Columns such as `start_time`, `first_url`, and `click_count` are aggregated values, and the table groups its rows only by the other columns that your query uses. If your query does not use `session_id`, all recordings are aggregated into a single row. To get per-recording values, select `session_id` in a subquery and then aggregate:
+>
+> ```sql
+> SELECT path(first_url) AS entry_path, count() AS recordings
+> FROM (
+>     SELECT session_id, first_url
+>     FROM session_replay_events
+>     WHERE start_time >= now() - INTERVAL 7 DAY
+> )
+> GROUP BY entry_path
+> ORDER BY recordings DESC
+> ```
+
 ## Session entry properties on events
 
 For ease of use, some session properties are also available as event properties. These properties are prefixed with `$session_entry_` and are captured at the start of the session. They remain constant on all events for the duration of the session.
