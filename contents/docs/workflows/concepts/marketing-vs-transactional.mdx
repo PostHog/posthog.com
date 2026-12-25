@@ -54,8 +54,14 @@ Transactional email still shares your project's sending record. Its bounces and 
 
 You decide the stream in one place for each kind of email:
 
-- **Broadcasts and automation email steps** take a [message category](/docs/workflows/email/opt-outs#message-categories). Each category has a message type: **Marketing** or **Transactional**. A transactional category puts that broadcast or automation email in the fast lane and skips opt-outs and the frequency cap. An email with no category counts as marketing for queue priority and allowance.
+- **Broadcasts and automation email steps** take a [message category](/docs/workflows/email/opt-outs#message-categories). Each category has a message type: **Marketing** or **Transactional**. The step also has a message type.
 - **Transactional email templates** and **emails sent from code** through the [transactional email API](/docs/workflows/transactional) are always transactional. Send marketing email as a broadcast or an automation, not from code.
+
+At send time, PostHog treats a broadcast or automation email as transactional for opt-outs and the suppression list only when both the step and its category are transactional:
+
+- A step that names no type is marketing, even with a transactional category.
+- A transactional step with a marketing category is marketing, so a step can't skip opt-outs with the wrong label.
+- A transactional step with no category stays transactional.
 
 The category is your declaration. PostHog trusts it, so the responsibility to use it correctly stays with you. Use transactional only for email that passes the test above.
 

@@ -19,6 +19,8 @@ Go to [**Messaging** > **Opt-outs**](https://app.posthog.com/workflows/opt-outs)
 
 Then pick a **Message category** on each broadcast and automation email step. PostHog skips everyone who opted out of that category, or out of all marketing email.
 
+A marketing email also leaves out cc and bcc addresses that opted out of that category, or out of all marketing email. The email still goes to the other recipients, and the log shows how many recipients PostHog left out, but not their addresses. When the To address opted out, PostHog skips the email, and does not move a cc address into the To field. When PostHog can't check the opt-outs, the email waits and PostHog tries again.
+
 <CopyPrompt prompt="Create a marketing message category called Product Updates with key product_updates in PostHog." skill="building-workflows" />
 
 <ProductScreenshot
