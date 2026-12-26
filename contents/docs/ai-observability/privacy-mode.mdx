@@ -12,14 +12,14 @@ PostHog removes these and other large `$ai_` properties after 30 days. See [data
 
 ## SDK config
 
-This can be done by setting the `privacy_mode` config option in the SDK like this:
+Enable privacy mode for all AI integrations that use the same PostHog client.
 
 <MultiLanguage>
 
 ```python
 from posthog import Posthog
 
-posthog = Posthog(
+ph_client = Posthog(
     "<ph_project_token>",
     host="<ph_client_api_host>",
     privacy_mode=True
@@ -38,7 +38,7 @@ const phClient = new PostHog(
 
 </MultiLanguage>
 
-The client setting applies to every AI integration that uses that client. In Python, you can also turn on privacy mode for the global client with the module-level setting:
+In Python, `posthog.privacy_mode` applies only to the global client, even when you pass that client explicitly.
 
 ```python
 import posthog
@@ -46,13 +46,11 @@ import posthog
 posthog.privacy_mode = True
 ```
 
-Enabling this setting affects existing integrations that use the global client, even if you pass it explicitly. This covers OpenAI, Anthropic, Gemini, LangChain, OpenAI Agents, and the Claude Agent SDK. Separate clients keep their own privacy settings.
-
-A request-level setting can turn privacy mode on for a single request, but it can't turn it off when the client has it on.
+With `posthog` 8.20.1 or earlier, enable privacy mode before your first SDK call. Later versions also apply it to existing OpenAI, Anthropic, Gemini, LangChain, OpenAI Agents, and Claude Agent SDK integrations.
 
 ## Request parameter
 
-It can also be set at the request level by setting the `privacy_mode` parameter to `True` in the request. The exact setup depends on the LLM platform you're using:
+You can enable privacy mode for one request or a LangChain callback handler. Neither can disable privacy mode set on the client.
 
 <MultiLanguage>
 
@@ -89,10 +87,9 @@ response = client.models.generate_content(
 ```
 
 ```python file=LangChain
-callback_handler = PosthogCallbackHandler(
-    client,
-    privacy_mode=True
-)
+from posthog.ai.langchain import CallbackHandler
+
+callback_handler = CallbackHandler(client=ph_client, privacy_mode=True)
 ```
 
 </MultiLanguage>
