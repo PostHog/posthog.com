@@ -14,6 +14,10 @@ Create a new experiment in the [Experiments tab](https://app.posthog.com/experim
 >
 > You can name variants whatever you like. The results baseline is the variant named 'control' when one exists, otherwise the first variant.
 
+PostHog creates a feature flag with this key for the experiment. Keep it, because results use its key and variant names. The flag is off while the experiment is a draft, and PostHog turns it on when you launch the experiment.
+
+After launch, the JavaScript web SDK evaluates the flag for each user and adds a `$feature/<flag-key>` property with PostHog's variant to every event that doesn't set that property itself. Steps 3 and 4 show how to keep this value from replacing the variant your system assigned.
+
 ## Step 2: Display the variant using your own feature flag system
 
 Your feature flag system handles the variant assignment. PostHog only needs to know which variant was shown to each user through the events you send.
@@ -29,11 +33,15 @@ For example:
 
 > **Note:** The exposure event tells PostHog when a user enters the experiment. This is separate from your metric events (which measure the experiment's impact).
 
+Use an event that you capture yourself, so you can set the variant on every exposure. If the SDK captures the event for you, like an automatic `$pageview`, the event gets PostHog's variant from the experiment's flag instead of yours. A user can then show up in two variants. To use `$pageview` as the exposure event with the JavaScript web SDK, set `capture_pageview: false` and capture each pageview yourself.
+
 ## Step 4: Add the variant property to your exposure event
 
 To attribute users to the correct experiment variant, include a `$feature/<experiment-flag-key>` property with the variant name when capturing your exposure event (the event you configured in Step 3).
 
 The property key format is `$feature/` followed by your experiment's feature flag key. For example, if your experiment's flag key is `new-checkout-flow`, use `$feature/new-checkout-flow` as the property key.
+
+A value you pass in `capture` takes precedence over the value the SDK adds from PostHog's flag, so always set this property on the exposure event.
 
 > **Note:** Metric events don't need this property. PostHog attributes metric events by matching them to the user's exposure, so any metric event the user sends after exposure counts, with or without the property. When using PostHog's Feature Flags with our SDKs, the property is added automatically.
 
