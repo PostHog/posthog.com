@@ -27,6 +27,15 @@ The experiment's exposure criteria show which event it counts. PostHog considers
 
 Only exposed users are included in your experiment analysis. Any events that occur before exposure are ignored, ensuring clean and accurate results.
 
+### When the events table has no flag calls
+
+PostHog is moving `$feature_flag_called` events to their own table (see [where PostHog stores flag calls](/docs/feature-flags/troubleshooting#where-does-posthog-store-flag-calls)). After the move, PostHog stops writing new `$feature_flag_called` events to the `events` table. The project API field `flag_calls_only_in_flag_evaluations` is `true` when this applies to your project. It is read-only, so you can't change it.
+
+This doesn't stop the default exposure from working:
+
+- PostHog still writes the `$experiment_exposure` copy of each multivariate flag call to the `events` table.
+- An experiment that counts `$feature_flag_called` also counts `$experiment_exposure`, so the copies give it new exposures.
+
 <CalloutBox icon="IconInfo" title="Exposure comes first" type="info">
 
 Metric events are **only** counted if they occur **after** a user's first exposure. This ensures that:
