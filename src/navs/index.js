@@ -7234,6 +7234,10 @@ export const docsMenu = {
                             url: '/docs/data-warehouse/views/freshness',
                         },
                         {
+                            name: 'Lineage graph',
+                            url: '/docs/data-warehouse/views/lineage',
+                        },
+                        {
                             name: 'Failures and suspension',
                             url: '/docs/data-warehouse/views/failures-and-suspension',
                         },
