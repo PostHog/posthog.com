@@ -93,6 +93,8 @@ There are three options for displaying a survey:
 
 Popover, API, and feedback button surveys are considered _in-app_ surveys, meaning they are displayed directly in your application using our SDKs. Hosted surveys are displayed via an external URLs, hosted by PostHog.
 
+In-app surveys do not load on the web when `posthog-js` runs with `cookieless_mode: "always"`, because the SDK treats every user as opted out in that mode. With `cookieless_mode: "on_reject"`, in-app surveys load only after the user gives consent. Hosted surveys are not affected.
+
 #### Identifying respondents on hosted surveys
 
 **In-app surveys** automatically link responses to users when you [identify users](/docs/product-analytics/identify) in your app.
@@ -295,6 +297,8 @@ You can display your survey to specific users based on:
 
 - **Wait period**: Hide surveys from users who have seen any survey in the last X days. A user who completes a survey is never shown the same survey again, even if no wait period is set ([but there are exceptions to this rule](#repeating-surveys)).
 
+  On the web, `posthog-js` stores the date a survey was last shown in the browser's local storage, not on the person. This means the wait period applies per browser: a user who switches to another browser or device, or clears their local storage, can see a survey again before the wait period ends.
+
 - **Person and group properties:** If you are capturing identified events, you can display a survey to users who have specific [person](/docs/product-analytics/person-properties) or [group properties](/docs/product-analytics/group-analytics#set-group-properties). For example, you can target a survey to users who have a property `is_paying=true`. This also includes a percentage rollout option. The person and group properties are evaluated with internal feature flags. To target on data from another system, such as a plan tier in Stripe, map it onto person or group properties first with [warehouse properties](/docs/data-warehouse/warehouse-properties).
 
 - **User sends events:** Display a survey to users who have sent a specific event during their session.
@@ -377,6 +381,8 @@ A few things to keep in mind:
   - **Switch to a non-recurring survey.** Turn off "Repeat on a schedule" to keep the survey running with no end date.
 
 If you want per-user spacing instead, like "don't show this user a survey more than once every 30 days, no matter the calendar," use [Every time the display conditions are met](#every-time-the-display-conditions-are-met) combined with the **Wait period** display condition. Note that the wait period applies across all your surveys: it hides the survey from users who have seen _any_ survey within that period, not just this one.
+
+The wait period is also tracked per browser, not per person, so it does not space out surveys across the different browsers or devices a user has.
 
 #### Every time the display conditions are met
 
