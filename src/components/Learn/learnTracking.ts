@@ -63,6 +63,18 @@ export function learnLinkDestination(href: string, origin: string): string {
     return url.origin === origin ? path : `${url.host}${path}${url.search}`
 }
 
+/**
+ * The URL a Learn share button copies. `utm_source=learn_share` lets the website project count the visits that shared
+ * links bring, and `utm_content` names what was shared. It never holds the sharer's ID.
+ */
+export function learnShareUrl(path: string, origin: string, content: string): string {
+    const url = new URL(path, origin)
+    url.searchParams.set('utm_source', 'learn_share')
+    url.searchParams.set('utm_medium', 'share')
+    url.searchParams.set('utm_content', content)
+    return url.toString()
+}
+
 interface LinkClick {
     target: EventTarget | null
     currentTarget: { contains: (node: Node | null) => boolean }
