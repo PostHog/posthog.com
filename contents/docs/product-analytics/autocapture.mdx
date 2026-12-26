@@ -417,6 +417,10 @@ If you use our JavaScript libraries and enable heatmap autocapture in your [proj
 
 Whereas autocapture creates events whenever it can uniquely identify an interacted element, heatmaps are generated based on overall mouse or touch positions and are useful for understanding more general user behavior across your site.
 
+Heatmaps record the position of each click, and the position of the mouse when it stops moving for 500 milliseconds. These points contain only coordinates, not element text or attributes. Heatmaps don't check the element under the mouse, so they record clicks and mouse positions on elements with the `ph-no-capture` class or that match your autocapture `css_selector_ignorelist`. Rage click and dead click points on heatmaps still follow the rage click and dead click ignore lists.
+
+You can't exclude a single element from heatmaps. To stop heatmap capture, turn off heatmaps in your project settings or set `capture_heatmaps: false` in your config.
+
 ## Dead clicks autocapture
 
 A dead click (or slow click) is a click which isn't followed by a change to the page.
@@ -454,6 +458,8 @@ posthog.init('<ph_project_token>', {
 ```
 
 Providing a custom ignore list replaces the defaults, so include `.ph-no-capture` if you still want it to suppress dead click capture.
+
+`$dead_click` events collect element properties the same way as autocapture events, so they respect the same masking options. If you set `mask_all_text: true`, they don't include element text. If you set `mask_all_element_attributes: true`, they don't include element attributes, classes, or `href` values.
 
 > **Note:** The PostHog heatmap captures dead clicks for free, collecting only the coordinates of dead clicks to display in heatmaps. Enabling the autocapture of dead clicks here allows for deeper analysis and is priced as a standard product analytics event.
 
