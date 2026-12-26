@@ -4,8 +4,8 @@
 // Call posthog.group() to create a group before capturing events.
 // It sends a `$groupidentify` event to create or update the group.
 // It will also create the group type if it doesn't exist. In the
-// web SDK, it also associates all subsequent events in the session
-// with the group.
+// web SDK, it also associates all subsequent events with the group
+// until you change the group or call posthog.reset().
 posthog.group('company', 'company_id_in_your_db');
 // This event will be associated with the company above.
 posthog.capture('user_signed_up');
@@ -99,8 +99,8 @@ PostHog::capture([
 // Call PostHogSDK.shared.group() to create a group before capturing events.
 // It sends a `$groupidentify` event to create or update the group.
 // It will also create the group type if it doesn't exist. In the
-// iOS SDK, it also associates all subsequent events in the
-// session with the group.
+// iOS SDK, it also associates all subsequent events with the
+// group until you change the group or call PostHogSDK.shared.reset().
 PostHogSDK.shared.group(type: "company", key: "company_id_in_your_db")
 // This event will be associated with the company above.
 PostHogSDK.shared.capture("user_signed_up")
@@ -122,8 +122,8 @@ PostHogSDK.shared.capture(
 // Call PostHog.group() to create a group before capturing events.
 // It sends a `$groupidentify` event to create or update the group.
 // It will also create the group type if it doesn't exist. In the
-// Android SDK, it also associates all subsequent events in the
-// session with the group.
+// Android SDK, it also associates all subsequent events with the
+// group until you change the group or call PostHog.reset().
 PostHog.group(type = "company", key = "company_id_in_your_db")
 // This event will be associated with the company above.
 PostHog.capture("user_signed_up")

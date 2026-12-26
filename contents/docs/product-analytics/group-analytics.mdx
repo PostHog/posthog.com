@@ -142,8 +142,8 @@ You can also set group properties from a synced [data warehouse](/docs/data-ware
 
 How you link events to individual groups depends on your SDK:
 
-- **JavaScript Web SDK:** Call `posthog.group()` once and all session events link to that individual group automatically.
-- **Other SDKs:** Pass the group information in the `groups` parameter for every event you capture.
+- **Client SDKs (JavaScript Web, iOS, Android, React Native, Flutter, Unity, Godot, and Kotlin Multiplatform):** Call the `group()` method once. By default, all later events link to that group, even after a page reload or app restart. This continues until you set another group of the same type or call `reset()`. Call `reset()` when a user logs out, so the next user's events don't link to the same group.
+- **Server SDKs, the API, and Segment:** Pass the group information with every event you capture.
 
 Events must be [identified](/docs/data/anonymous-vs-identified-events) to link to individual groups. If the event is sent with person processing turned off, it won't link to the group.
 
