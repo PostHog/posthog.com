@@ -55,8 +55,8 @@ Deletion is processed asynchronously in the background. While it completes, all 
 
 Organizations can set a default IP data capture policy that automatically applies to all new projects created within the organization. This setting helps ensure consistent privacy controls across all environments.
 
-- **IP data capture enabled**: New projects will capture client IP addresses by default
-- **IP data capture disabled**: New projects will automatically discard client IP data for enhanced privacy
+- **IP data capture enabled**: New projects will store client IP addresses with events by default
+- **IP data capture disabled**: New projects will automatically remove client IP addresses before storing events. Our [internal request logs](/docs/privacy/data-collection#ip-addresses-in-request-logs) still keep them
 
 This setting is particularly useful for organizations with GDPR compliance requirements, as it ensures all new environments are configured with appropriate privacy settings from the start.
 
