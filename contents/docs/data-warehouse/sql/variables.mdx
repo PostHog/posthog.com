@@ -119,6 +119,22 @@ where {filters(day AS timestamp, account_id AS 'account_id')}
 group by period, breakdown
 ```
 
+### Scoping tiles to a group's profile
+
+A group type's dashboard shows on the **Overview** tab of each group's profile. When you open a group, PostHog adds a property filter to every tile on the dashboard: `$group_<index>` (like `$group_0`) equals the key of that group. SQL tiles, including tiles that query data warehouse tables, get this filter only through a filters placeholder. A query without one shows the same results for every group.
+
+- On `events`, `{filters}` keeps the events where `$group_<index>` equals the group's key.
+- On `groups`, `{filters}` keeps the row with that group type index and key.
+- On a data warehouse table, view, or join, bind the column that holds the group key to `$group_<index>`:
+
+```sql
+select *
+from my_invoices_view
+where {filters(organization_id AS '$group_0')}
+```
+
+Use the index of your group type in the key. A query that selects only from `sessions` or `persons` shows an error on this dashboard, because the group filter can't apply to those tables.
+
 ## Dashboard date range filter variables
 
 Beyond the SQL variables you set up, you can access the dashboard's date range filters through the `filters.dateRange.from` and `filters.dateRange.to` variables like this:
