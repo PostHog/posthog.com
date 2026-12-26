@@ -38,7 +38,17 @@ const phClient = new PostHog(
 
 </MultiLanguage>
 
-The client setting applies to every AI integration that uses the client. A request-level setting can turn privacy mode on for a single request, but it can't turn it off when the client has it on.
+The client setting applies to every AI integration that uses that client. In Python, you can also turn on privacy mode for the global client with the module-level setting:
+
+```python
+import posthog
+
+posthog.privacy_mode = True
+```
+
+Enabling this setting affects existing integrations that use the global client, even if you pass it explicitly. This covers OpenAI, Anthropic, Gemini, LangChain, OpenAI Agents, and the Claude Agent SDK. Separate clients keep their own privacy settings.
+
+A request-level setting can turn privacy mode on for a single request, but it can't turn it off when the client has it on.
 
 ## Request parameter
 
