@@ -46,4 +46,9 @@ These clicks are buttons, not links, so they send their own events:
 - `pocket_guide_interaction` gets two new `kind` values: `stack_frame_expanded` (a stack frame opened in an exhibit) and `next_lesson_click` (the next lesson button, with its `destination`).
 - `learn_resource_selected` with `surface: 'pocket_guide_next_steps'`, `resource: 'agent_example'`, and `option` set to `posthog_ai`, `claude_code`, or `codex`: the "Build with PostHog AI", "Open in Claude Code", and "Open in Codex" buttons at the end of the product analytics dashboards chapter.
 
+## Sharing
+
+- `learn_shared` with `resource`, `option` (the item's slug), `surface`, and `method`: a share button copies a link. Today only the Copy link button on the video cards in the Learn home video library sends it (`resource: 'video'`, `surface: 'video_library'`, `method: 'copy_link'`).
+- `learnShareUrl` in `learnTracking.ts` builds the copied link. It adds `utm_source=learn_share`, `utm_medium=share`, and `utm_content` set to the slug, so visits from shared links show in session entry UTMs. The link never holds the sharer's ID.
+
 The forum (`squeak *` events), sign in, sign up, and profile edits (`squeak profile update`) already send their own events. A profile view is a `$pageview` of `/community/profiles/<id>`.

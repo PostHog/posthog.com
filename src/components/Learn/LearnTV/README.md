@@ -25,7 +25,7 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 - **Card.** The poster with the video's length, the title, the description, **Play**, and **Copy link**.
 - **Grid.** One card in a row in a narrow window, two from a 28rem section (`@md`), and three from 48rem (`@3xl`). The section is the `@container`, so the grid follows the Learn window's width, not the browser's.
 - **Play.** **Play** opens the video's Learn TV window.
-- **Analytics.** **Play** sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`.
+- **Analytics.** **Play** sends `learn_resource_selected` with `resource: 'video'`, the video's slug, and `surface: 'learn_home'`. **Copy link** copies the video URL with share UTMs (`learnShareUrl`), then sends `learn_shared` with `resource: 'video'`, the slug as `option`, `surface: 'video_library'`, and `method: 'copy_link'`.
 
 ## Analytics
 

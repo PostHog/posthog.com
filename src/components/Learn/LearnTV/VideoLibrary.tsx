@@ -3,22 +3,29 @@ import { IconCheck, IconCopy, IconPlayFilled } from '@posthog/icons'
 import OSButton from 'components/OSButton'
 import { Select } from 'components/RadixUI/Select'
 import usePostHog from 'hooks/usePostHog'
+import { learnShareUrl } from '../learnTracking'
 import { TAPE_SERIES, type VhsTape } from './tapes'
 import { learnVideoUrl, type LearnVideo } from './videos'
 
 const COPIED_MS = 2000
 
-function CopyLinkButton({ path }: { path: string }): JSX.Element {
+function CopyLinkButton({ path, slug }: { path: string; slug: string }): JSX.Element {
     const [copied, setCopied] = useState(false)
     const timer = useRef<ReturnType<typeof setTimeout>>()
     useEffect(() => () => clearTimeout(timer.current), [])
 
     const copy = async () => {
         try {
-            await navigator.clipboard.writeText(`${window.location.origin}${path}`)
+            await navigator.clipboard.writeText(learnShareUrl(path, window.location.origin, slug))
         } catch {
             return
         }
+        window.posthog?.capture('learn_shared', {
+            resource: 'video',
+            option: slug,
+            surface: 'video_library',
+            method: 'copy_link',
+        })
         setCopied(true)
         clearTimeout(timer.current)
         timer.current = setTimeout(() => setCopied(false), COPIED_MS)
@@ -74,7 +81,7 @@ function VideoLessonCard({
                     >
                         Play
                     </OSButton>
-                    <CopyLinkButton path={learnVideoUrl(video)} />
+                    <CopyLinkButton path={learnVideoUrl(video)} slug={video.slug} />
                 </div>
             </div>
         </div>

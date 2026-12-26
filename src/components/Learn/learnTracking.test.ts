@@ -10,6 +10,7 @@ import {
     handOffToTwig,
     isReaderWindowActive,
     learnLinkDestination,
+    learnShareUrl,
     twigLearnUrl,
     useLearnSearchTracking,
 } from './learnTracking.ts'
@@ -160,6 +161,13 @@ test('a Learn link destination drops the fragment, the Learn sidebar query, and 
     )
     assert.equal(learnLinkDestination('https://www.youtube.com/watch?v=abc', origin), 'www.youtube.com/watch?v=abc')
     assert.equal(learnLinkDestination('mailto:someone@posthog.example', origin), 'mailto')
+})
+
+test('a Learn share URL names the shared item and holds no visitor ID', () => {
+    assert.equal(
+        learnShareUrl('/learn/videos/aio-traces', 'https://posthog.example', 'aio-traces'),
+        'https://posthog.example/learn/videos/aio-traces?utm_source=learn_share&utm_medium=share&utm_content=aio-traces'
+    )
 })
 
 test('a link click sends its nearest area, and clicks outside a link or outside the surface send nothing', (t) => {
