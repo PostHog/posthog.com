@@ -56,32 +56,33 @@ You can enable privacy mode for one request or a LangChain callback handler. Nei
 
 ```python file=OpenAI.py
 client.responses.create(
-    model="gpt-4o-mini",
-    input=[...],
+    model="gpt-5-mini",
+    input="Why do hedgehogs hibernate?",
     posthog_privacy_mode=True
 )
 ```
 
 ```typescript file=OpenAI.ts
 const completion = await openai.responses.create({
-    model: "gpt-4o-mini",
-    input: [...],
+    model: "gpt-5-mini",
+    input: "Why do hedgehogs hibernate?",
     posthogPrivacyMode: true
 });
 ```
 
 ```python file=Anthropic
 response = client.messages.create(
-    model="claude-3-opus-20240229",
-    messages=[...],
+    model="claude-sonnet-4-6",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Why do hedgehogs hibernate?"}],
     posthog_privacy_mode=True
 )
 ```
 
 ```python file=Google
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
-    contents=[...],
+    model="gemini-3.1-flash-lite",
+    contents="Why do hedgehogs hibernate?",
     posthog_privacy_mode=True
 )
 ```
