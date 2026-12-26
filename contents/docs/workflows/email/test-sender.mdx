@@ -30,7 +30,9 @@ The from name is your organization's name, then "via PostHog", such as "Hedgebox
 - It ignores a custom `from` and `reply_to`.
 - For emails your code sends, it refuses CC, BCC, attachments, and reply headers.
 - Automation email steps can use a marketing category. PostHog still skips people who opted out, are suppressed, or reached the frequency cap.
-- It doesn't add UTM tags, and you can't turn off open and click tracking.
+- It doesn't add UTM tags or open and click tracking.
+- It doesn't create [engagement events](/docs/workflows/email/engagement-events), even when they're on.
+- For emails your code sends, the [status](/docs/workflows/transactional/status) stays at `sent`. It doesn't change to `delivered`.
 
 See [test sender limits](/docs/workflows/reference/limits#test-sender-limits) next to every other Workflows limit.
 
