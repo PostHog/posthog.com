@@ -170,6 +170,12 @@ The **Evaluations** page shows all your evaluations with their pass rates and re
 
 You can also filter generations by evaluation results or create [insights](/docs/product-analytics/insights) based on evaluation data to build quality monitoring dashboards.
 
+### Skipped runs
+
+A run is skipped when the evaluation can't grade it, for example because your AI provider rate-limited the request. Skipped runs don't count toward pass rates. The **Skipped** filter on an evaluation's runs table lists them with the reason for each.
+
+When an evaluation skips every run, or at least half of 20 or more runs, the **Evaluations** page tags it **Runs skipped**. The evaluation page then shows the top reasons and links to the setting that fixes the most common one.
+
 ### Checking what an LLM judge costs
 
 On an LLM judge's detail page, click the info icon next to **Total runs** to see the estimated cost of those runs on your AI provider key. The estimate covers the selected date range. It doesn't show when you view the runs of a backfill.
