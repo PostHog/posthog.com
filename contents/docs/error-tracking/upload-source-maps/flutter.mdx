@@ -22,6 +22,19 @@ flutter build web --source-maps
 
 Then use our standard [CLI approach](/docs/error-tracking/upload-source-maps/cli) to inject and upload them.
 
+## Dart code on Android and iOS
+
+When you build with `--split-debug-info`, Dart stack traces on Android and iOS contain addresses instead of function names. PostHog resolves these frames with the `.symbols` files that the build writes.
+
+On Android, upload the folder that `--split-debug-info` writes:
+
+```bash
+flutter build apk --split-debug-info=build/debug-info
+hog error-tracking upload build/debug-info
+```
+
+On iOS, Dart frames aren't resolved yet. The SDK matches iOS Dart frames to a Mach-O image, but the `.symbols` files are ELF files, so they can't match. hog also skips each `.symbols` file that has no GNU build ID.
+
 ## iOS / macOS
 
 When `captureNativeExceptions` is enabled, native crashes on Apple platforms are captured automatically. To get symbolicated stack traces, you need to upload dSYM debug symbols.
