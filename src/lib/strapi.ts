@@ -55,7 +55,7 @@ export type QuestionData = {
     pinnedToTopic?: boolean
     locked?: boolean
     numUpvotes?: number
-    hasUpvoted?: boolean
+    numReactions?: number
 }
 
 export type ForumTopicData = {

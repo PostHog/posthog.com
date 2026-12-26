@@ -87,7 +87,7 @@ export default function PostRow({
         numReplies,
         lastReplyAt,
         lastReplyBy,
-        numUpvotes = 0,
+        numReactions = 0,
         resolved,
         locked,
         pinnedToTopic,
@@ -186,10 +186,10 @@ export default function PostRow({
                         </span>
                     )}
                     <span className="shrink-0">· {numReplies ? commentCount(numReplies) : 'No replies'}</span>
-                    {/* Very narrow windows keep the author, time, topic, and comments; points go. */}
-                    {numUpvotes > 0 && (
+                    {/* Very narrow windows keep the author, time, topic, and comments; reactions go. */}
+                    {numReactions > 0 && (
                         <span className="hidden @xl:block shrink-0">
-                            · {numUpvotes} {numUpvotes === 1 ? 'point' : 'points'}
+                            · {numReactions} {numReactions === 1 ? 'reaction' : 'reactions'}
                         </span>
                     )}
                 </div>
