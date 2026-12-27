@@ -10,6 +10,8 @@ To set a billing limit:
 2. View the billing limit section at the bottom of the product and click "Set billing limit."
 3. Set your dollar limit in the box and press "Save."
 
+The limit must be a whole dollar amount. You can set a limit of $0 to stay inside the free tier. You then pay nothing for that product, and data over the free allotment is dropped once any [grace period](#grace-period-after-you-reach-a-limit) ends.
+
 You’ll need to do this for each of the products. You can also remove limits by following the same process and clicking “Remove limit” instead of "Save."
 
 ![billing limit image](https://res.cloudinary.com/dmukukwp6/image/upload/2024_07_12_at_09_47_11_2x_47fdd2e176.png)
