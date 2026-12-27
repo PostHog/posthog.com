@@ -105,6 +105,7 @@ These rules are applied in order, and the first one that matches is used to dete
 | Push             | `utm_medium` matches our list of referral mediums (e.g. `push`, `notification`, `mobile`)                                                                                                                              |
 | Organic Video    | `utm_campaign` matches the regular expression `^(.*video.*)$`                                                                                                                                                          |
 | Push             | `utm_medium` ends with `push`                                                                                                                                                                                          |
+| Direct           | Referring domain is the special value `$direct`, and no previous rule matched                                                                                                                                          |
 | Unknown          | No previous rule matched                                                                                                                                                                                               |
 
 You can read our list of known sources in the [source code](https://github.com/PostHog/posthog/blob/master/posthog/models/channel_type/channel_definitions.json).
