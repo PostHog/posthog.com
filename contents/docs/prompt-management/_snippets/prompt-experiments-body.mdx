@@ -104,7 +104,7 @@ print(response.choices[0].message.content)
 ```javascript file=JavaScript
 import { PostHog } from 'posthog-node'
 import { OpenAI } from '@posthog/ai/openai'
-import { Prompts } from '@posthog/ai/prompts'
+import { Prompts } from '@posthog/ai'
 
 const posthog = new PostHog(process.env.POSTHOG_API_KEY, {
     host: 'https://us.posthog.com', // Replace with your PostHog host
@@ -128,7 +128,7 @@ if (typeof payload === 'string') {
 const promptName = payload.prompt_name
 const promptVersion = Number(payload.prompt_version)
 
-const prompts = new Prompts(posthog)
+const prompts = new Prompts({ posthog })
 const prompt = await prompts.get(promptName, { version: promptVersion })
 const systemPrompt = prompts.compile(prompt, {})
 
