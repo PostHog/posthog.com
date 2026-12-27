@@ -46,12 +46,24 @@ Store the whole object and return it unchanged from `getFlagDefinitions()`. Don'
 
 | Method | Purpose | Return value |
 | :----- | :------ | :----------- |
-| `getFlagDefinitions()` | Retrieve cached definitions. Called when the poller refreshes and this instance doesn't fetch from PostHog. | Cached data, or `undefined` if cache is empty |
+| `getFlagDefinitions()` | Retrieve cached definitions. Called when the poller refreshes and this instance doesn't fetch from PostHog. | Cached data, or `undefined` or `null` if cache is empty |
 | `shouldFetchFlagDefinitions()` | Decide if this instance should fetch. Use for distributed coordination (e.g., locks). Only called when a secret API key is configured. | `true` to fetch, `false` to skip |
 | `onFlagDefinitionsReceived(data)` | Store definitions after a successful API fetch. | void |
 | `shutdown()` | Release locks, close connections, clean up resources. | void |
 
-> **Note:** All methods may throw errors. The SDK catches and logs them gracefully, ensuring cache provider errors never break flag evaluation. If a cache read fails or the cache is empty, the SDK keeps any definitions it already has in memory. If no definitions are loaded yet and a secret API key is configured, it fetches from PostHog.
+> **Note:** All methods may throw errors. The SDK catches them, logs them with `console.warn`, and emits them as `'error'` events, ensuring cache provider errors never break flag evaluation. If a cache read fails, returns malformed data, or the cache is empty, the SDK keeps any definitions it already has in memory. If no definitions are loaded yet and a secret API key is configured, it fetches from PostHog.
+
+### Timeouts
+
+Async results of `getFlagDefinitions()`, `shouldFetchFlagDefinitions()`, and `onFlagDefinitionsReceived()` must settle within 10 seconds. The SDK treats a later result as a thrown error and does not cancel the call:
+
+- If `getFlagDefinitions()` times out, the SDK handles it like a failed cache read.
+- If `shouldFetchFlagDefinitions()` times out, the error is logged and this instance fetches from PostHog.
+- If `onFlagDefinitionsReceived()` times out, the error is logged but flag definitions are still stored in memory.
+
+The SDK calls the provider one call at a time. Until a call settles, including one the SDK stopped waiting for, later calls are not made and count as failed calls.
+
+If a provider call has still not settled when the client shutdown timeout ends, client shutdown doesn't wait for it. The SDK calls `shutdown()` once that call settles, and gives it 10 seconds. If that call never settles, `shutdown()` is never called.
 
 ### Read-only instances
 
