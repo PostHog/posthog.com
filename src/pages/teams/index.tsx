@@ -315,7 +315,10 @@ const TeamsPage = () => {
                                                                         <Tooltip
                                                                             trigger={
                                                                                 <img
-                                                                                    src={avatar?.data?.attributes?.url}
+                                                                                    src={avatar?.data?.attributes?.url?.replace(
+                                                                                        '/upload/',
+                                                                                        '/upload/w_160,c_fill,q_auto,f_auto/'
+                                                                                    )}
                                                                                     className={`size-10 rounded-full bg-${
                                                                                         color ??
                                                                                         'accent dark:bg-accent-dark'
