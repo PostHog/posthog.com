@@ -46,7 +46,7 @@ Two good approaches — use whichever the user prefers:
 - **Funnel insight split by converted vs not** (most native): build the onboarding funnel and break it down by a
   "paid" cohort. This shows step-by-step drop-off for payers vs non-payers directly.
 - **Comparison query** (ranks predictive steps): compute, per onboarding action, the completion rate among payers
-  vs non-payers and the lift. Start from this shape and adapt names, then validate with `query-run`:
+  vs non-payers and the lift. Start from this shape and adapt names, then validate with `execute-sql`:
 
 ```sql
 -- Completion rate of each onboarding action among payers vs non-payers, with lift.

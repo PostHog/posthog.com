@@ -38,7 +38,7 @@ CRM source (HubSpot or Salesforce) exists (secure connect-link flow if not), and
 
 ### 2. Build and validate the query
 
-Adapt names and validate with `query-run`. Produce one scored row per lead, filtered/sorted to surface warm,
+Adapt names and validate with `execute-sql`. Produce one scored row per lead, filtered/sorted to surface warm,
 uncontacted leads.
 
 ```sql
