@@ -1225,13 +1225,6 @@ function Privacy() {
                             This Addendum shall become effective as of the commencement of processing of Customer
                             Personal Information under the Agreement (“<b>Addendum Effective Date</b>”).
                         </p>
-                        <p>
-                            If you need a signed copy of this Addendum, please send a request to{' '}
-                            <a rel="noopener noreferrer" href="mailto:privacy@posthog.com">
-                                privacy@posthog.com
-                            </a>
-                            .
-                        </p>
                         <h3>Definitions</h3>
                         <p>
                             “<b>CCPA</b>” means the California Consumer Privacy Act of 2018, Cal. Civ. Code §1798.100
@@ -1545,10 +1538,48 @@ function Privacy() {
                         </p>
 
                         <p>
-                            If you have any questions about this Privacy Policy or our privacy and security practices or
-                            you wish to make a complaint about our compliance with applicable privacy laws, please feel
-                            free to contact us at <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>.
+                            If you have questions about this Privacy Policy, want to exercise your privacy rights, or
+                            wish to make a complaint about our compliance with applicable privacy laws, contact us at{' '}
+                            <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>.
                         </p>
+
+                        <p>
+                            <strong>Deleting your data:</strong> You can delete your account, organizations, projects,
+                            persons, and events yourself. See our{' '}
+                            <Link href="/docs/privacy/data-storage#data-deletion">data deletion guide</Link>. If you
+                            email us a request that you can complete yourself, we will reply with these instructions.
+                        </p>
+
+                        <p>
+                            If PostHog received your data from a website or app that uses PostHog, that company controls
+                            your data. Contact them directly to access or delete it.
+                        </p>
+
+                        <p>
+                            privacy@posthog.com is only for questions about this Privacy Policy, privacy rights
+                            requests, and privacy complaints. We do not respond to other requests sent to it, including:
+                        </p>
+                        <ul className="mt-4 list-disc pl-4 space-y-1 text-[15px]">
+                            <li>
+                                <strong>Product, technical, or billing support:</strong> use{' '}
+                                <Link href="/support">support</Link>
+                            </li>
+                            <li>
+                                <strong>
+                                    Security questionnaires, penetration test reports, or compliance reports (such as
+                                    SOC 2):
+                                </strong>{' '}
+                                visit <Link href="https://trust.posthog.com">trust.posthog.com</Link>
+                            </li>
+                            <li>
+                                <strong>Data processing agreements:</strong> generate one at{' '}
+                                <Link href="/dpa">posthog.com/dpa</Link>
+                            </li>
+                            <li>
+                                <strong>Vendor onboarding and procurement forms:</strong> we only complete these as part
+                                of an active sales process
+                            </li>
+                        </ul>
 
                         <p>
                             If your query is in connection with a job application, please email us at{' '}
@@ -1563,7 +1594,9 @@ function Privacy() {
                         <p>
                             If you have questions or concerns about the way we are handling your personal information,
                             or would like to exercise your privacy rights, please email us with the subject line
-                            "Privacy Concern" at <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>.
+                            "Privacy Concern" at <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>. For
+                            deletion, see the{' '}
+                            <Link href="/docs/privacy/data-storage#data-deletion">data deletion guide</Link>.
                         </p>
 
                         <p>
@@ -1581,6 +1614,11 @@ function Privacy() {
                         <p>
                             If you have questions or concerns about your privacy or want to file a complaint, email us
                             at <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>.
+                        </p>
+                        <p>
+                            You can delete your account or data yourself with our{' '}
+                            <Link href="/docs/privacy/data-storage#data-deletion">data deletion guide</Link>. We don't
+                            reply to support, security questionnaire, or procurement requests sent to privacy@.
                         </p>
                         <p>
                             For job applications, email <a href="mailto:careers@posthog.com">careers@posthog.com</a>.
