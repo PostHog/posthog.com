@@ -10,20 +10,14 @@
     "com.posthog": {
         "scopes": [
             "user:read",
-            "action:read",
             "action:write",
             "feature_flag:read",
-            "experiment:read",
             "experiment:write",
             "query:read",
-            "heatmap:read",
             "heatmap:write",
             "element:read",
-            "event_definition:read",
             "event_definition:write",
-            "uploaded_media:write",
-            "field_note:read",
-            "field_note:write"
+            "uploaded_media:write"
         ]
     }
 }
