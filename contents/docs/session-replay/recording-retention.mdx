@@ -44,6 +44,10 @@ A shorter period helps when a policy requires deleting recordings sooner, for ex
 
 > **Note:** When a recording expires, the deletion is not immediate. Recordings may still appear for a short time after the retention period expires or when manually deleted via the UI. Once a recording has been deleted we are unable to restore it - this makes data retention a useful feature if you are subject to data protection regulations.
 
+## Recordings in collections
+
+When you add a recording to a [collection](/docs/session-replay/how-to-watch-recordings#how-to-create-a-collection), its retention period does not change. When the recording expires, it no longer shows in the collection or in the collection's recording count. To keep a recording past its retention period, export it.
+
 ## Exporting recordings
 
 You can export individual recordings you want to preserve by clicking **Export to JSON** in the more options menu in the top right of a recording. Downloaded recordings can then be imported back into PostHog for future playback, even if the original recording has expired.
