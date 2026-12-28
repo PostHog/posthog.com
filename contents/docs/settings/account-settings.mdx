@@ -72,6 +72,25 @@ To enable 2FA, go to [your account settings](https://app.posthog.com/settings/us
 
 Enabling 2FA signs you out of all other devices. See [Session security](#session-security) for details.
 
+### Using passkeys for 2FA
+
+You can use a passkey instead of an authenticator app as your second factor:
+
+1. Go to the **Passkeys** section of [your account settings](https://app.posthog.com/settings/user#passkeys) and click **Add passkey**. Follow your browser's prompts to create a passkey with your device's biometrics or a security key.
+2. In the **Two-factor authentication** section, turn on the **Passkeys** switch.
+
+The switch stays disabled until you add at least one passkey. You can't add passkeys if your email domain uses [SSO enforcement](/docs/settings/authentication/sso#sso-enforcement).
+
+If you accept an invite to an organization that enforces 2FA and add a passkey when you sign up, PostHog turns on passkeys for 2FA for you.
+
+### Organization 2FA enforcement
+
+Organization admins can require 2FA for all members. To do this, go to [**Settings** > **Organization** > **Members**](https://app.posthog.com/settings/organization-members#members) and turn on **Enforce 2FA**.
+
+When enforcement is on, members who log in with a password or a passkey must set up an authenticator app or [turn on passkeys for 2FA](#using-passkeys-for-2fa) before they can use the organization.
+
+PostHog does not ask for 2FA when a member logs in with SSO or a social login, such as Google, GitHub, GitLab, SAML, or OIDC. It also does not ask for 2FA when the member's email domain uses [SSO enforcement](/docs/settings/authentication/sso#sso-enforcement). For these logins, PostHog relies on the identity provider to handle 2FA.
+
 ## Session security
 
 PostHog automatically signs you out of other devices when you make security-critical account changes. This protects your account if your credentials were compromised.
