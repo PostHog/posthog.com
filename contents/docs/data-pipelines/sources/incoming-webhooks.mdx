@@ -26,9 +26,12 @@ When you create an incoming webhook source, PostHog generates a unique URL that 
 ### Webhook URL format
 
 Your webhook URL will look like this:
+
 ```
 https://webhooks.us.posthog.com/public/webhooks/<UUID>
 ```
+
+If your project is on EU Cloud, the host is `webhooks.eu.posthog.com`. The `<UUID>` is the ID of your incoming webhook source, so you can build the URL from the `id` that PostHog returns when you create the source.
 
 ### Payload size limits
 
