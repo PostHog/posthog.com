@@ -9,7 +9,7 @@ showTitle: true
 >
 > — <TeamMember name="Cory Watilo" photo />
 >
->  P.S. Have questions? Feel free to file an issue on GitHub - I explain how to do this [later in the article](#filing-an-issue)!
+>  P.S. Have questions? Feel free to file an issue on GitHub — I explain how to do this [later in the article](#filing-an-issue)!
 
 ## Key concepts
 
@@ -25,8 +25,8 @@ Code is stored in a “repository” (or “repo” for short) - it’s like a f
 
 You can take any task linearly from start to finish using this set of tools, though you don’t have to use them all. (For example, PostHog doesn’t really use Discussions, and Projects are only used by certain teams.) But if you wanted to use the whole suite, here’s how it would work:
 
-1. If you decide you want to change something in the product or website, you could start a _discussion_ about it. This is like a casual forum-style conversation. (Again, we don't use these.
-2. A discussion can be converted to an _issue_, which is a formalized proposal of the discussion.) People can reply to these posts with feedback.
+1. If you decide you want to change something in the product or website, you could start a _discussion_ about it. This is like a casual forum-style conversation. (Again, we don't use these.)
+2. A discussion can be converted to an _issue_, which is a formalized proposal of the discussion. People can reply to these posts with feedback.
 3. In my workflow, this is a good time to add the issue to a _project_, because it’s something you want to track through to completion. Project boards are a great way to stack-rank tasks (issues), because you can order them in a way that makes sense based upon the project and see everything in one place. This helps keep a team in sync.
 4. A _pull request_ (also known as a _PR_) references the code that’s changed to solve an _issue_. It’s a way to summarize the changes in code and explain them so others can review them.
 5. _Actions_ usually occur after you commit code. It makes sure things are working as expected (and that whoever wrote the code didn’t break anything). (Don't worry about these for now.)
@@ -54,15 +54,15 @@ I have [octobox.io](http://octobox.io) set to my homepage in Chrome, so anytime 
 
 ## Install the GitHub app in Slack
 
-A great way to get realtime updates about what’s happening in GitHub is to install the [GitHub Slack app](https://slack.github.com/) and subscribe to repos. After linking with your Slack account, type `/github subscribe posthog/posthog.com` (org/repo-name) in Slack, for example, to get updates when things happen in the posthog.com repo.
+A great way to get real-time updates about what’s happening in GitHub is to install the [GitHub Slack app](https://slack.github.com/) and subscribe to repos. After linking with your Slack account, type `/github subscribe posthog/posthog.com` (org/repo-name) in Slack, for example, to get updates when things happen in the posthog.com repo.
 
 ## Finding issues or pull requests
 
-Given the volume of issues and PRs, search will be your best friend. Unfortunately GitHub’s global search leaves something to be desired, so usually the easiest way to find something is to visit a repo, then clicking either [Issues](https://github.com/PostHog/posthog.com/issues) or [Pull requests](https://github.com/PostHog/posthog.com/pulls) (depending on what you're looking for) and searching from there. Type a few keywords, and if you know who authored the issue or PR, apply an author search. (You’ll see GitHub pre-populate search syntax (eg: `is:open is:issue author:corywatilo`), similar to how Gmail’s search works.
+Given the volume of issues and PRs, search will be your best friend. Unfortunately GitHub’s global search leaves something to be desired, so usually the easiest way to find something is to visit a repo, then clicking either [Issues](https://github.com/PostHog/posthog.com/issues) or [Pull requests](https://github.com/PostHog/posthog.com/pulls) (depending on what you're looking for) and searching from there. Type a few keywords, and if you know who authored the issue or PR, apply an author search. (You’ll see GitHub pre-populate search syntax (e.g. `is:open is:issue author:corywatilo`), similar to how Gmail’s search works.)
 
 ## Filing an issue
 
-Issue is the primary method of getting a message in front of the team. Think of it like creating a ticket in a typical project management system. (We prefer issues over Slack messages because it's public and can sync with the rest of our code workflow. You can use Slack if you’d like to bump an issue to a group of people, but link to the issue (or PR) as GitHub acts as our source of truth.)
+Issues are the primary method of getting a message in front of the team. Think of it like creating a ticket in a typical project management system. (We prefer issues over Slack messages because they're public and can sync with the rest of our code workflow. You can use Slack if you’d like to bump an issue to a group of people, but link to the issue (or PR) as GitHub acts as our source of truth.)
 
 ### Issue templates
 
@@ -87,7 +87,7 @@ It can take some getting used to if you’ve never written Markdown syntax. Fort
 
 ## Creating a pull request
 
-If you see something minor on [posthog.com](http://posthog.com) (in Handbook or Docs) that needs to be updated, you can easily propose the change by creating a pull request _without_ having to run the full codebase on your computer. (This is a great way to contribute if you're in a less-technical role.) To make a small change, find the _Edit this page_ link within the Handbook or Docs which will take you to GitHub where you’ll see the source file. From there, click the pencil icon. (Our Handbook and Docs use the same Markdown format as GitHub’s issue and PR editor, so this should look familiar!)
+If you see something minor on [posthog.com](http://posthog.com) (in Handbook or Docs) that needs to be updated, you can easily propose the change by creating a pull request _without_ having to run the full codebase on your computer. (This is a great way to contribute if you're in a less technical role.) To make a small change, find the _Edit this page_ link within the Handbook or Docs which will take you to GitHub where you’ll see the source file. From there, click the pencil icon. (Our Handbook and Docs use the same Markdown format as GitHub’s issue and PR editor, so this should look familiar!)
 
 When you’re done making your changes, be sure to preview what the changes look like (to make sure formatting is accurate). At the bottom of the page, you’ll see a section called _Commit changes_. Here’s how to use it:
 
