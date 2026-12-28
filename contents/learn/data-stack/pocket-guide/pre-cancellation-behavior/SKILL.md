@@ -41,7 +41,7 @@ question-specific part:
 ### 2. Build and validate the query
 
 The idea: for each churned account, index activity to weeks-before-cancellation, then average across accounts to
-reveal the shared decline. Adapt names and validate with `query-run`.
+reveal the shared decline. Adapt names and validate with `execute-sql`.
 
 ```sql
 -- Average weekly activity in the 30 days before cancellation, aligned by weeks-to-churn.

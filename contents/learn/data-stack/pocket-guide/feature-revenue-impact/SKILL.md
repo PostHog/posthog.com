@@ -40,7 +40,7 @@ Stripe source exists (secure connect-link flow if not), and learn the real schem
 
 ### 2. Build and validate the query
 
-Adapt names and validate with `query-run`. Compare cohorts on average post-exposure revenue and retention.
+Adapt names and validate with `execute-sql`. Compare cohorts on average post-exposure revenue and retention.
 
 ```sql
 -- Post-exposure revenue & retention: flag-exposed vs control.

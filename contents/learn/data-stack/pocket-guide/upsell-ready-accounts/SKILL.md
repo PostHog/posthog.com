@@ -41,7 +41,7 @@ Stripe source exists (secure connect-link flow if not), and learn the real schem
 
 ### 2. Build and validate the query
 
-Adapt and validate with `query-run`. The core idea: usage ÷ plan limit ≥ threshold, AND plan is not already the
+Adapt and validate with `execute-sql`. The core idea: usage ÷ plan limit ≥ threshold, AND plan is not already the
 top tier.
 
 ```sql

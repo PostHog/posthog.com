@@ -42,7 +42,7 @@ Then:
 
 ### 2. Build and validate the query
 
-Adapt names/fields and validate with `query-run`. Core idea: per topic, sum the churned revenue of accounts that
+Adapt names/fields and validate with `execute-sql`. Core idea: per topic, sum the churned revenue of accounts that
 filed that topic.
 
 ```sql
