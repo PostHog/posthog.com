@@ -204,10 +204,12 @@ You can _optionally_ connect external Data Warehouse sources (currently BigQuery
 **Optional field mappings:**
 
 - **Clicks**: Number of clicks received
-- **Currency**: Currency code for cost values
+- **Currency**: Currency code for cost and reported conversion values
 - **Impressions**: Number of impressions served
 - **Reported conversion**: Number of conversions that the ad platform reports
 - **Reported conversion value**: Value of the conversions that the ad platform reports
+
+If you map a currency, PostHog converts the cost and the reported conversion value of each row to your base currency at the exchange rate of the row's date. If a row has no date, PostHog uses the exchange rate of today. If a row has no currency code, PostHog reads its amounts as your base currency.
 
 #### File sources
 
