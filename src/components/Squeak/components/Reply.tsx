@@ -34,6 +34,7 @@ import ReportSpamButton from './ReportSpamButton'
 import OSButton from 'components/OSButton'
 import LevelBadge from './LevelBadge'
 import { useToast } from '../../../context/Toast'
+import ForumReactions from 'components/Forum/Reactions'
 
 type ReplyProps = {
     reply: StrapiRecord<ReplyData>
@@ -551,10 +552,15 @@ export default function Reply({ reply, badgeText, isInForum = false }: ReplyProp
                                     Mark as solution
                                 </OSButton>
                             )}
-                            <div className="flex items-center gap-1">
-                                <VoteButton id={id} type="up" voted={upvoted} votes={upvotes} />
-                                <VoteButton id={id} type="down" voted={downvoted} votes={downvotes} />
-                            </div>
+                            {/* Forum comments take emoji reactions; other Squeak comments, such as on blog posts, keep votes. */}
+                            {forumTopic?.data ? (
+                                <ForumReactions questionId={questionID} replyId={id} />
+                            ) : (
+                                <div className="flex items-center gap-1">
+                                    <VoteButton id={id} type="up" voted={upvoted} votes={upvotes} />
+                                    <VoteButton id={id} type="down" voted={downvoted} votes={downvotes} />
+                                </div>
+                            )}
                         </div>
                     </>
                 </EditWrapper>
