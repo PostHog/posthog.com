@@ -82,7 +82,8 @@ In Spring Boot 3.5 or later, or 4.x, [`posthog-spring-boot-starter`](https://cen
 | `posthog.personal-api-key` | | Only for [local evaluation](/docs/feature-flags/local-evaluation) of feature flags. |
 | `posthog.error-tracking.enabled` | `true` | Captures [unhandled exceptions](/docs/error-tracking/installation/java). |
 | `posthog.error-tracking.in-app-includes` | The packages Spring Boot scans | Package prefixes of your code. |
-| `posthog.request-context.enabled` | `true` | Reads the person and session of a request from its [tracing headers](/docs/libraries/js/config#tracing-headers) or PostHog cookie. |
+| `posthog.request-context.enabled` | `true` | Reads the person and session of a request from its [tracing headers](/docs/libraries/js/config#tracing-headers). |
+| `posthog.request-context.read-posthog-cookie` | `false` | Reads them from the PostHog cookie when a request has no tracing headers, such as a page load. [Check how you store opt-outs](/docs/error-tracking/installation/java) before you turn it on. |
 
 For any other option, declare a `PostHogConfigCustomizer` bean. To build the client yourself, declare a `PostHogInterface` bean, and the starter uses that one.
 

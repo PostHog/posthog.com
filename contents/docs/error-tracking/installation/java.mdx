@@ -114,7 +114,12 @@ Runtime.getRuntime().addShutdownHook(new Thread(posthog::close));
 
 It leaves out responses below 500, such as a 404 or a validation error, and doesn't change your responses or logs. Only in WebFlux, call `captureException` in your own `@ExceptionHandler` when it answers with a 5xx.
 
-Each request exception carries the person and session of the visitor. They come from the [tracing headers](/docs/libraries/js/config#tracing-headers) of requests that your frontend sends, and from the PostHog cookie on page loads.
+Each request exception carries the person and session of the visitor. They come from the [tracing headers](/docs/libraries/js/config#tracing-headers) of requests that your frontend sends.
+
+Page loads have no tracing headers. To link their exceptions too, set `posthog.request-context.read-posthog-cookie=true`, so the starter reads the PostHog cookie. It's off by default, because PostHog JS stores an opt-out in `localStorage`, which your server can't read. Turn it on only when one of these is true:
+
+- Your visitors can't opt out of tracking.
+- PostHog JS stores their choice in a cookie, with [`opt_out_capturing_persistence_type: 'cookie'`](/docs/privacy/data-collection#share-consent-across-subdomains), and you don't use `opt_out_capturing_by_default`.
 
 **Other frameworks:** web frameworks catch the exceptions of a request and send an error response, so these exceptions never reach the uncaught exception handler. Capture them in the framework's error handler: an `ExceptionMapper` in JAX-RS and Quarkus, an `ExceptionHandler` in Micronaut, or the `StatusPages` plugin in Ktor. In Spring without the starter, use an `@ExceptionHandler` in a `@ControllerAdvice` that throws the exception again, so Spring still answers and logs it. Leave out expected errors, such as a 404. To link the exceptions to the user and the session of the request, open a [request context](/docs/libraries/java#request-context) for each request.
 
