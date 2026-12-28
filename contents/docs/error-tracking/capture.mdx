@@ -563,6 +563,28 @@ The process is slightly different depending on the SDK you're using.
 </Tab.Panels>
 </Tab.Group>
 
+### Linking exceptions to traces
+
+In the [Node.js](/docs/libraries/node) SDK 5.56.1 and later, each `$exception` event gets `$trace_id` and `$span_id` from the active [OpenTelemetry](https://opentelemetry.io/docs/languages/js/) span. You don't need to change your code. The SDK reads the span from the global `@opentelemetry/api` context, so OpenTelemetry must run in the same process. If the event already has `$trace_id` or `$span_id`, the SDK adds neither.
+
+Spans from the PostHog SDK's own `withSpan()` are not OpenTelemetry spans, so the SDK doesn't add their IDs. To link an exception to one of these spans, set both properties yourself:
+
+```javascript file=Node.js
+await posthog.withSpan('POST /checkout', async (span) => {
+  try {
+    // ...
+  } catch (error) {
+    posthog.captureException(error, {
+      distinctId: 'user_123',
+      properties: {
+        $trace_id: span.traceId,
+        $span_id: span.spanId,
+      },
+    })
+  }
+})
+```
+
 ### Capturing properties for custom issue grouping rules
 
 Other than grouping with [custom fingerprints](#customizing-exception-properties), you can also set custom properties on the exception to help you group exceptions together using [issue grouping rules](/docs/error-tracking/grouping-issues). 
