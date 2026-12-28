@@ -7424,6 +7424,10 @@
             "destination": "https://app.posthog.com/startups"
         },
         {
+            "source": "/students",
+            "destination": "/on-campus"
+        },
+        {
             "source": "/students/apply",
             "destination": "https://app.posthog.com/students"
         },

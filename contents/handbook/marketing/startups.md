@@ -6,7 +6,7 @@ showTitle: true
 
 > **Want to apply for our startups program?** [Sign-up here](/startups), or [apply on Bookface if you're in Y Combinator](https://bookface.ycombinator.com/deals/687). 
 
-We run two special programs for early-stage teams, plus external partnerships with [Lenny's Product Pass and Every.to](#external-partnerships). The primary place for discussing these is the <PrivateLink url="https://posthog.slack.com/archives/C088RSQKH2T">#project-startups-and-students</PrivateLink> channel in Slack, where we also discuss [PostHog for Students](/students).
+We run two special programs for early-stage teams, plus external partnerships with [Lenny's Product Pass and Every.to](#external-partnerships). The primary place for discussing these is the <PrivateLink url="https://posthog.slack.com/archives/C088RSQKH2T">#project-startups-and-students</PrivateLink> channel in Slack, where we also discuss [PostHog on Campus](/on-campus).
 
 | Feature                     | Startups                                              | Y Combinator                                          |
 | --------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |

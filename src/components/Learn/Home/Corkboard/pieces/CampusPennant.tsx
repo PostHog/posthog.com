@@ -34,7 +34,7 @@ export default function CampusPennant(): JSX.Element {
     const ink = { stroke: '#000', strokeWidth: LINE, strokeLinejoin: 'round' as const }
     return (
         <Link
-            to={withLearnSidebar('/students')}
+            to={withLearnSidebar('/on-campus')}
             aria-label="PostHog on campus"
             className="relative block shrink-0 -rotate-[4deg] !no-underline learn-board-piece"
             style={{ width: TIES + w, height: h }}
