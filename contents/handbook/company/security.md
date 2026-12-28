@@ -84,7 +84,7 @@ PostHog does not require personally identifiable information or personal data to
 - A list of sub-Processors is maintained as part of our [DPA](/dpa) - we keep this to a strict minimum.
 - Our [Data Processing Register](https://docs.google.com/spreadsheets/d/1HRBhfYINn8jAgwzggVfVH0ttaCfUC18SFAWHU1cjejg/edit#gid=1554885211) is available for viewing by any interested party upon request. 
 
-Charles Cook (VP Operations) is our assigned Data Protection Officer and is responsible for overseeing compliance. Customers can email privacy@posthog.com for any questions relating to GDPR or privacy more generally. 
+Charles Cook (VP Operations) is our assigned Data Protection Officer and is responsible for overseeing compliance. Data subjects can email privacy@posthog.com to exercise their privacy rights or make a privacy complaint. Customers can delete their account, organizations, projects, persons, and events themselves. See [data deletion](/docs/privacy/data-storage#data-deletion). We do not respond to support, security questionnaire, or procurement requests sent to this address. For our security and compliance documentation, visit [trust.posthog.com](https://trust.posthog.com). To get a DPA, [generate one here](/dpa). 
 
 ## CCPA
 
