@@ -46,6 +46,8 @@ The join key system bridges PostHog events with your external data:
 2. **Data Warehouse join key** queries your table using that identifier (e.g., `WHERE user_id = "user_123"`)
 3. PostHog attributes the Data Warehouse rows to the experiment variant you were exposed to
 
+For mean, ratio, and funnel metrics, PostHog converts both join key values to strings before it compares them, so the two columns do not need the same type. For example, a `person_id` UUID on events matches a `String` column in your table when the string contains the same UUID text.
+
 ### Common join key patterns
 
 | Scenario | Events join key | Data Warehouse join key |
@@ -53,6 +55,7 @@ The join key system bridges PostHog events with your external data:
 | User ID in properties | `properties.$user_id` | `user_id` |
 | Email as identifier | `properties.$email` | `email` |
 | Using distinct_id directly | `distinct_id` | `posthog_distinct_id` |
+| Person ID | `person_id` | `person_id` |
 | Session-based | `properties.$session_id` | `session_id` |
 
 ## Supported metric types
