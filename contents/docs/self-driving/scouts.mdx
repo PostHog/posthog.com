@@ -13,7 +13,7 @@ A scout is a scheduled agent that checks your PostHog data and tells you when so
 
 ## How a scout works
 
-Each run uses the [PostHog MCP](/docs/model-context-protocol) to read events, insights, dashboards, and [data warehouse](/docs/data-warehouse) tables. That includes data you've synced from tools like Slack or your billing system.
+Each run uses the [PostHog MCP](/docs/model-context-protocol) to read events, insights, dashboards, and [Data Warehouse](/docs/data-warehouse) tables. That includes data you've synced from tools like Slack or your billing system.
 
 The scout compares what it finds with its [memory](/docs/self-driving/whats-in-a-scout#memory) of earlier runs. It can remember what's normal, what it already reported, and what needs another look.
 
@@ -36,31 +36,31 @@ Open [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts) and selec
 
 ### Timing and cost
 
-- **Schedule** - [Run at an interval or a specific time](#setting-a-scouts-schedule).
-- **Run only when** - [Skip a run](#run-only-when-there-is-new-work) if a query finds no new work.
-- **Spend limit** - [Cap spending](#setting-a-spend-limit) over a rolling day, week, or month. There's no per-scout limit by default.
-- **Opt out of auto-pause** - Prevent [inactivity checks](#dry-runs) from flagging a quiet scout or pausing one whose reports nobody acts on.
+- **Schedule** – [Run at an interval or a specific time](#setting-a-scouts-schedule).
+- **Run only when** – [Skip a run](#run-only-when-there-is-new-work) if a query finds no new work.
+- **Spend limit** – [Cap spending](#setting-a-spend-limit) over a rolling day, week, or month. There's no per-scout limit by default.
+- **Opt out of auto-pause** – Prevent [inactivity checks](#dry-runs) from flagging a quiet scout or pausing one whose reports nobody acts on.
 
 ### Reports and notifications
 
-- **Write signals to the inbox** - On by default. Turn it off for a [dry run](#dry-runs).
-- **Show in inbox** - On by default. Turn it off to [hide reports from the shared inbox](#keeping-a-scouts-reports-out-of-the-inbox).
-- **Slack destination** - Send findings to a [channel or direct message](#sending-a-scouts-output-to-slack).
+- **Write signals to the inbox** – On by default. Turn it off for a [dry run](#dry-runs).
+- **Show in inbox** – On by default. Turn it off to [hide reports from the shared inbox](#keeping-a-scouts-reports-out-of-the-inbox).
+- **Slack destination** – Send findings to a [channel or direct message](#sending-a-scouts-output-to-slack).
 
 ### Tools and permissions
 
-- **Network access** - **Trusted domains** (default) includes PostHog, GitHub, and common package registries. Choose **Full access** if the scout needs to reach other sites.
-- **MCP servers** - Select which of your team's shared servers the scout can use alongside the PostHog MCP.
-- **Repositories** - Select up to 20 read-only repositories from your connected GitHub account. The sandbox clones them before each run.
-- **Write access** - Choose [what the scout can change](#letting-a-scout-maintain-things) beyond its own reports and memory. Off by default.
-- **Report actions** - Choose [which actions the scout can start](#letting-a-scout-start-report-actions) on pull requests for its reports. Off by default.
+- **Network access** – **Trusted domains** (default) includes PostHog, GitHub, and common package registries. Choose **Full access** if the scout needs to reach other sites.
+- **MCP servers** – Select which of your team's shared servers the scout can use alongside the PostHog MCP.
+- **Repositories** – Select up to 20 read-only repositories from your connected GitHub account. The sandbox clones them before each run.
+- **Write access** – Choose [what the scout can change](#letting-a-scout-maintain-things) beyond its own reports and memory. Off by default.
+- **Report actions** – Choose [which actions the scout can start](#letting-a-scout-start-report-actions) on pull requests for its reports. Off by default.
 
 See [task environment detection](/docs/tasks/agent-environment) for the variables available inside the scout's sandbox.
 
 ### Managing scouts
 
-- **Tags** - Group scouts and filter the list by tag.
-- **Delete scout** - Permanently delete a scout your team created. To pause it, turn it off instead.
+- **Tags** – Group scouts and filter the list by tag.
+- **Delete scout** – Permanently delete a scout your team created. To pause it, turn it off instead.
 
 ### Keeping a scout's reports out of the inbox
 
