@@ -7,56 +7,60 @@ showTitle: true
 
 import { CallToAction } from "components/CallToAction";
 
-A scout is a scheduled agent that explores your PostHog data and raises a hand when it finds something worth knowing. Scouts are one of the things that start the [self-improving loop](/docs/self-driving/self-improving-loop): they turn raw product data into [signals](/docs/self-driving/signals) and [reports](/docs/self-driving/reports) the rest of the loop can act on.
+A scout is a scheduled agent that checks your PostHog data and tells you when something needs attention. For example, a scout can watch your signup funnel every morning and report a drop in mobile signups.
 
-If you already run your own scheduled agent with the PostHog MCP, see [why run a scout?](/docs/self-driving/why-run-a-scout) for what a scout handles for you.
-
-See [task environment detection](/docs/tasks/agent-environment) for the variables available to code and agent instructions in a scout's cloud sandbox.
+[Choose a built-in scout](/docs/self-driving/scout-examples#canonical-scouts) or [create your own](/docs/self-driving/scout-examples#make-your-own). If you already run an agent on a schedule, [compare it with a scout](/docs/self-driving/why-run-a-scout).
 
 ## How a scout works
 
-A scout runs on a schedule. Each run, it looks at one slice of your data, decides whether anything is worth surfacing, and if so files what it found. A scout has three ways to do that:
+Each run uses the [PostHog MCP](/docs/model-context-protocol) to read events, insights, dashboards, and [data warehouse](/docs/data-warehouse) tables. That includes data you've synced from tools like Slack or your billing system.
 
-| Method                     | When it applies                                                                                                                                                                                                                                                                                                                                                                                              |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **File a report directly** | When a scout finishes its research with a complete, well-formed finding, it authors a [report](/docs/self-driving/reports) straight into your [inbox](/docs/self-driving/inbox) – a title, a summary, the evidence behind it, and a call on how actionable it is. Most of the built-in scouts work this way, and a scout-authored report shows the scout's name in the inbox so you know where it came from. |
-| **Emit a signal**          | When a finding is a weaker or partial observation – the kind that only becomes meaningful next to other findings – the scout emits a [signal](/docs/self-driving/signals) instead and lets the pipeline deduplicate it and group it with related signals into a report.                                                                                                                                      |
-| **Record structured data** | When the job is scoring, classifying, or extracting rather than surfacing, a scout can record schema-checked structured records as events instead of filing anything to your inbox. See [turn a scout's judgment into a metric](#turn-a-scouts-judgment-into-a-metric).                                                                                                                                      |
+The scout compares what it finds with its [memory](/docs/self-driving/whats-in-a-scout#memory) of earlier runs. It can remember what's normal, what it already reported, and what needs another look.
 
-For the first two, the bar is the same: a structured finding with the evidence behind it and a suggested action. The difference is whether the scout has already done enough research to stand behind the finding as a single inbox item, or whether the pipeline should consolidate it with others first. Measurements are different: they aren't findings at all, just data, and they skip the inbox entirely.
+### What a run can produce
 
-Those three are about _what_ a scout files, not where the output ends up. Reports and signals land in your [inbox](/docs/self-driving/inbox) by default, and any scout can also send what it files to a Slack channel or a direct message – see [sending a scout's output to Slack](#sending-a-scouts-output-to-slack).
+- **A [report](/docs/self-driving/reports)** when there's enough evidence to act. Most built-in scouts file reports directly in your [inbox](/docs/self-driving/inbox). Each report names the scout and explains what it found and what to do next.
+- **A [signal](/docs/self-driving/signals)** when a finding needs more context. PostHog groups related signals, removes duplicates, and combines the evidence into a report.
+- **A [measurement](#turn-a-scouts-judgment-into-a-metric)** when you want to track a score or classification over time. PostHog checks the record against your schema and captures it as an event. It skips the inbox.
 
-A scout is **selective by design**. Holding something back is a decision it makes on purpose, not a gap – most runs close out having found nothing worth your attention, and that's the scout working. If you need every item in a stream handled with no judgement call in between, that's what a [signal source](/docs/self-driving/inbox/sources) is for, and the two are often best run together.
+Reports and signals feed the [self-improving loop](/docs/self-driving/self-improving-loop). You can also [send findings to Slack](#sending-a-scouts-output-to-slack).
 
-A scout reads your data through the same [PostHog MCP](/docs/model-context-protocol) you can connect to Claude Code, Codex, or Grok Build, so it can see anything in PostHog out of the box – events, [data warehouse](/docs/data-warehouse) tables, insights, dashboards – with nothing to wire up per scout. Because any source you land in PostHog becomes queryable, a scout isn't limited to product analytics: a Slack channel, a billing system, or a support inbox synced to your warehouse is fair game too.
-
-A scout also keeps a durable memory between runs. Each run, it reads back what earlier runs learned and recorded – what's normal, what it's already surfaced, what it decided to hold – so it dedupes against itself and gets sharper over time instead of starting cold. That memory is what makes a scout a long-running agent rather than a one-shot check.
-
-Because scouts run on a schedule, the loop keeps noticing problems and opportunities on its own, instead of waiting for someone to file a ticket.
+Most runs finish without a report. If you need to process every item as it arrives, use a [signal source](/docs/self-driving/inbox/sources). You can run both together.
 
 ## Configuring a scout
 
-Go to [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts), open the scout you want to change, and click **Settings**. Changes take effect on the scout's next run.
+Open [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts) and select a scout.
 
-To read what a scout does, open its **Instructions** tab. It shows the scout's active skill, a **Contents** list of its headings, and a **Files** list of the reference files that come with the skill. Select a file to read the detailed procedure. To give guidance to every scout, see [instructions for all scouts](#instructions-for-all-scouts).
+- **Instructions** shows the active skill. Use **Contents** to jump to a section or **Files** to read the reference files. You can also set [instructions for all scouts](#instructions-for-all-scouts).
+- **Settings** controls how the scout runs. Changes take effect on the next run.
 
-| Setting                        | What it does                                                                                                                                                                                                                                   |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Write signals to the inbox** | On by default. Turn it off for a [dry run](#dry-runs).                                                                                                                                                                                         |
-| **Show in inbox**              | On by default. Turn it off to keep this scout's reports out of the shared inbox, for example when you read them in Slack. See [keeping a scout's reports out of the inbox](#keeping-a-scouts-reports-out-of-the-inbox).                        |
-| **Schedule**                   | A rolling cadence, or a set time each day. See [setting a scout's schedule](#setting-a-scouts-schedule).                                                                                                                                       |
-| **Run only when**              | A query that lets a scheduled run skip when there is nothing new. See [run only when there is new work](#run-only-when-there-is-new-work).                                                                                                     |
-| **Spend limit**                | The most this scout can spend in a rolling window. No limit by default. See [setting a spend limit](#setting-a-spend-limit).                                                                                                                   |
-| **Network access**             | What the scout can reach while it runs. **Trusted domains**, the default, covers PostHog, GitHub, and common package registries. **Full access** lets it reach any site, for a scout that has to read a vendor's status page or external docs. |
-| **Opt out of auto-pause**      | Keeps PostHog from pausing this scout when nobody acts on its reports, and from flagging it when it surfaces nothing.                                                                                                                          |
-| **Tags**                       | Group scouts so you can filter the fleet list by them.                                                                                                                                                                                         |
-| **Slack destination**          | Send this scout's output to a Slack channel or a direct message. See [sending a scout's output to Slack](#sending-a-scouts-output-to-slack).                                                                                                   |
-| **MCP servers**                | Which of your team's shared MCP servers this scout can use, on top of the PostHog MCP it always has.                                                                                                                                           |
-| **Repositories**               | Repositories from your connected GitHub account that the scout's sandbox clones before each run, so a scout that reasons about code can read the tree and run its checks. Read-only, up to 20 per scout.                                       |
-| **Write access**               | What the scout may change in your project, beyond its own reports and memory. Off by default. See [letting a scout maintain things](#letting-a-scout-maintain-things).                                                                         |
-| **Report actions**             | Which actions the scout can start on the pull requests of its reports. Off by default. See [letting a scout start report actions](#letting-a-scout-start-report-actions).                                                                      |
-| **Delete scout**               | Only on scouts your team authored, and permanent. To pause a scout without losing it, turn it off instead.                                                                                                                                     |
+### Timing and cost
+
+- **Schedule** - [Run at an interval or a specific time](#setting-a-scouts-schedule).
+- **Run only when** - [Skip a run](#run-only-when-there-is-new-work) if a query finds no new work.
+- **Spend limit** - [Cap spending](#setting-a-spend-limit) over a rolling day, week, or month. There's no per-scout limit by default.
+- **Opt out of auto-pause** - Prevent [inactivity checks](#dry-runs) from flagging a quiet scout or pausing one whose reports nobody acts on.
+
+### Reports and notifications
+
+- **Write signals to the inbox** - On by default. Turn it off for a [dry run](#dry-runs).
+- **Show in inbox** - On by default. Turn it off to [hide reports from the shared inbox](#keeping-a-scouts-reports-out-of-the-inbox).
+- **Slack destination** - Send findings to a [channel or direct message](#sending-a-scouts-output-to-slack).
+
+### Tools and permissions
+
+- **Network access** - **Trusted domains** (default) includes PostHog, GitHub, and common package registries. Choose **Full access** if the scout needs to reach other sites.
+- **MCP servers** - Select which of your team's shared servers the scout can use alongside the PostHog MCP.
+- **Repositories** - Select up to 20 read-only repositories from your connected GitHub account. The sandbox clones them before each run.
+- **Write access** - Choose [what the scout can change](#letting-a-scout-maintain-things) beyond its own reports and memory. Off by default.
+- **Report actions** - Choose [which actions the scout can start](#letting-a-scout-start-report-actions) on pull requests for its reports. Off by default.
+
+See [task environment detection](/docs/tasks/agent-environment) for the variables available inside the scout's sandbox.
+
+### Managing scouts
+
+- **Tags** - Group scouts and filter the list by tag.
+- **Delete scout** - Permanently delete a scout your team created. To pause it, turn it off instead.
 
 ### Keeping a scout's reports out of the inbox
 
