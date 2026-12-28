@@ -110,9 +110,18 @@ Runtime.getRuntime().addShutdownHook(new Thread(posthog::close));
 - exceptions of handlers, filters and functional routes in WebFlux
 - `@Async` methods that don't return a `Future`, and `@Scheduled` methods
 - the exception that stops your app from starting
-- exceptions that end a thread, and errors that Reactor drops
+- exceptions that end a thread
 
 It leaves out responses below 500, such as a 404 or a validation error, and doesn't change your responses or logs. Only in WebFlux, call `captureException` in your own `@ExceptionHandler` when it answers with a 5xx.
+
+If your app calls `subscribe()` without an error consumer, Reactor drops the errors and only logs them. To capture them too, set Reactor's hook once when your app starts:
+
+```java
+Hooks.onErrorDropped(error -> {
+    logger.error("Reactor dropped an error", error);
+    posthog.captureException(Exceptions.isErrorCallbackNotImplemented(error) ? error.getCause() : error);
+});
+```
 
 Each request exception carries the person and session of the visitor. They come from the [tracing headers](/docs/libraries/js/config#tracing-headers) of requests that your frontend sends.
 
