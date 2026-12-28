@@ -7,60 +7,78 @@ showTitle: true
 
 import { CallToAction } from "components/CallToAction";
 
-"Why did fewer people finish onboarding yesterday?" is a good question for your own agent connected to the [PostHog MCP](/docs/model-context-protocol).
+## Why can't I just use Claude on my laptop?
 
-"Check onboarding every weekday and tell us if the drop lasts three days" is a good job for a [scout](/docs/self-driving/scouts).
+You can. If you already use Claude Code or Codex, connect it to the [PostHog MCP](/docs/model-context-protocol) and ask "Why did fewer people finish onboarding this week?"
 
-A scout is an agent that PostHog runs on a schedule. It remembers what it found, takes feedback from your team, and can follow up after you ship a fix.
+Want that check to run every morning, remember what it flagged yesterday, and follow up after a fix?
 
-## Tracking onboarding conversion
+You can set that up around your command-line agent. Or use a [scout](/docs/self-driving/scouts), a scheduled agent that PostHog runs for your team even when your laptop is closed.
 
-In [Scouts](https://app.posthog.com/inbox/scouts), select **New scout > Chat with an agent**. Give the agent a rule for when to speak up.
+## Isn't a scout just a model wrapper?
 
-> Compare onboarding completion on web and mobile with the previous four weeks. Report a drop only if it lasts at least three days. Check again two weeks after we resolve it.
+In a sense, sure. Think of agents as another form of compute. The question is how much you want to build and maintain around them.
 
-Schedule the scout for 8:30 AM on weekdays and choose your team's [Slack channel](/docs/self-driving/scouts#sending-a-scouts-output-to-slack). Here's how the first few weeks might go.
+For example, PostHog can [skip the model call](/docs/self-driving/scouts#run-only-when-there-is-new-work) if nobody signed up yesterday. When the agent does run, your team can see what it found and leave feedback for tomorrow.
 
-- **Day 1** – Mobile completion is down, but only a few people signed up. The scout saves the baseline in [memory](/docs/self-driving/whats-in-a-scout#memory) and files nothing.
-- **Day 7** – The drop persists. The scout posts a chart in Slack. Your team fixes a broken button and resolves the report.
-- **Two weeks later** – The scout checks the original baseline. Completion has recovered, so it stays quiet. If the drop returns, it files a new report.
+| What you manage yourself | What PostHog handles |
+| --- | --- |
+| Keep a host online and schedule jobs | PostHog runs each job in a cloud sandbox on your [schedule](/docs/self-driving/scouts#setting-a-scouts-schedule). |
+| Set up data access and network rules | Each run has the PostHog MCP and defaults to [trusted domains](/docs/self-driving/scouts#tools-and-permissions). |
+| Save past findings and check for repeats | [Memory](/docs/self-driving/whats-in-a-scout#memory) helps the scout recognize an open issue and add evidence to it. |
+| Route findings to teammates | A shared [inbox](/docs/self-driving/inbox) shows priorities and suggested reviewers. |
+| Pass feedback to the next run | Later runs read [notes](/docs/self-driving/scouts#steering-a-scout-with-a-note) and your reasons for [dismissing a report](/docs/self-driving/scouts#your-inbox-feedback-steers-scouts-too). |
+| Store logs and track costs | Your team can inspect runs, [check costs](/docs/self-driving/pricing#track-your-spend), and [ask why a run was quiet](/docs/self-driving/scouts#ask-a-scout-about-its-work). |
+| Detect failed jobs and retry them | After five failures in a row, PostHog [pauses the scout](/docs/self-driving/scouts#dry-runs) and retries daily. |
 
-Suppose the scout also flags a drop on the web. You [dismiss the report with a note](/docs/self-driving/scouts#your-inbox-feedback-steers-scouts-too) that invited users skip a step on purpose. The scout can exclude them from future comparisons.
+## What else do I get out of the box?
 
-## What PostHog handles
+### Creating and testing scouts
 
-You can schedule your own agent with cron. You'd also need to store what it found, pass feedback into the next run, and route reports to the right people.
+- **[Built-in scouts](/docs/self-driving/scout-examples#canonical-scouts)** check for error spikes, funnel drops, stale data, and more. PostHog maintains their instructions.
+- **[Project suggestions](/docs/self-driving/scouts#suggested-for-your-project)** use your data and existing scouts to find gaps in coverage.
+- **[Chat with an agent](/docs/self-driving/scout-examples#make-your-own)** to write a custom scout using the events and tables in your project.
+- Select **[Run now](/docs/self-driving/scouts#running-a-scout-on-demand)** to test a scout before you enable it. Use a [dry run](/docs/self-driving/scouts#dry-runs) to see what it would file without writing to the inbox.
 
-### Running the check
+### Keeping reports useful
 
-Each run gets a cloud sandbox with the PostHog MCP. Network access defaults to trusted domains. You can connect shared MCP servers and up to 20 read-only repositories.
+- PostHog can group related [signals](/docs/self-driving/signals) into one report. Each report also [creates an event](/docs/self-driving/scouts#every-report-is-also-an-event) you can chart or alert on.
+- If a custom scout keeps looking for an event you renamed, it can [suggest an edit](/docs/self-driving/scouts#custom-scouts-suggest-improvements-to-themselves) with evidence from its runs. You decide whether to apply it.
+- If nobody acts on a scout's reports, PostHog warns you before [pausing it](/docs/self-driving/scouts#dry-runs).
 
-Choose an [interval or cron schedule](/docs/self-driving/scouts#setting-a-scouts-schedule). A [pre-check](/docs/self-driving/scouts#run-only-when-there-is-new-work) can skip quiet days. You can also [run a scout on demand](/docs/self-driving/scouts#running-a-scout-on-demand).
+## See what happens between reports
 
-Set a [spend limit](/docs/self-driving/scouts#setting-a-spend-limit) for each scout. [Project limits](/docs/self-driving/pricing#limits) also apply.
+Schedule the onboarding scout for weekday mornings and give it these instructions.
 
-### Deciding what to report
+> Compare mobile onboarding completion with the previous four weeks. Report a drop if it lasts three days. Check again two weeks after we resolve it.
 
-You set the [instructions](/docs/self-driving/scout-examples#make-your-own) for what to watch, what to ignore, and when to follow up. Leave a [note](/docs/self-driving/scouts#steering-a-scout-with-a-note) to guide later runs.
+- **Monday** – Completion drops. The scout records the baseline and waits.
+- **Wednesday** – The drop has lasted three days. The scout files a report. Your team fixes a broken button and resolves the report.
+- **Two weeks later** – The scout checks again. Completion has recovered, so it files nothing.
 
-Memory helps the scout avoid repeats, though duplicates can still happen. PostHog can group related [signals](/docs/self-driving/signals) into one report. You can [ask the scout about a run](/docs/self-driving/scouts#ask-a-scout-about-its-work), even if it filed nothing.
+How can you tell the check ran? In [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts), open the scout and check these tabs.
 
-PostHog can [pause a scout](/docs/self-driving/scouts#dry-runs) if nobody acts on its reports or it fails five runs in a row.
+- **Runs > Quiet** – Find the follow-up run and see what it checked.
+- **Learned** – See what the scout saved in memory, like Monday's baseline.
+- **Told** – See your team's guidance, like a note explaining that invited users skip a step on purpose.
 
-### Sharing the results
+## What you can turn on
 
-- **Reports** go to your team's [inbox](/docs/self-driving/inbox) by default. Each report also [creates an event](/docs/self-driving/scouts#every-report-is-also-an-event).
-- **Measurements** like a daily quality score can go straight into a chart or alert. Set a [structured output schema](/docs/self-driving/scouts#turn-a-scouts-judgment-into-a-metric) to record them as events.
+| What you'd build or connect | What you configure in PostHog |
+| --- | --- |
+| Checks for new data and available budget | A [pre-check](/docs/self-driving/scouts#run-only-when-there-is-new-work) to skip idle runs and a [spend limit](/docs/self-driving/scouts#setting-a-spend-limit) per scout. |
+| Tool connections and code checkouts | Shared MCP servers and up to 20 read-only [repositories](/docs/self-driving/scouts#tools-and-permissions). |
+| Slack delivery and routing | A [channel or direct message](/docs/self-driving/scouts#sending-a-scouts-output-to-slack) for each scout. |
+| Schema validation and event capture | [Structured output](/docs/self-driving/scouts#turn-a-scouts-judgment-into-a-metric) that PostHog validates and saves as events you can chart. |
+| A coding agent to investigate and propose fixes | [Research](/docs/self-driving/inbox/research) and [pull requests](/docs/self-driving/inbox/implementation) through your project's [Self-driving settings](/docs/self-driving/setup). |
 
-Your [Self-driving settings](/docs/self-driving/setup) control whether a report leads to [research](/docs/self-driving/inbox/research) or a [pull request](/docs/self-driving/inbox/implementation). A person reviews and merges the pull request.
+[Write access](/docs/self-driving/scouts#letting-a-scout-maintain-things) and [report actions](/docs/self-driving/scouts#letting-a-scout-start-report-actions) are off by default. A scout can't exceed its author's permissions. A person reviews and merges pull requests.
 
-[Write access](/docs/self-driving/scouts#letting-a-scout-maintain-things) and [report actions](/docs/self-driving/scouts#letting-a-scout-start-report-actions) are off by default. A scout can't exceed the permissions of the teammate it runs as.
+## When should I stick with my own agent?
 
-## When to use your own agent
+Use your local agent for one-off investigations, tools that only run on your machine, or jobs that need a specific model or runtime. You can still file a report in the shared inbox with the PostHog MCP tool `inbox-reports-create`.
 
-Use your own agent for one-off investigations, tools that only run on your machine, or jobs that need a specific model or runtime.
-
-You can still share findings with your team. Use the PostHog MCP tool `inbox-reports-create` to file a report in the same inbox as your scouts. Someone on your team can start a pull request from that report.
+If your team keeps asking the same question, turn it into a scout. PostHog [charges for scout runs](/docs/self-driving/pricing) separately from your AI subscription, even when a run files nothing.
 
 <CallToAction type="primary" to="/docs/self-driving/scout-examples">
   Scout examples
