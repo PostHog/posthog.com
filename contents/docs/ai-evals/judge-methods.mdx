@@ -37,6 +37,16 @@ Output: <the generation's output response>
 
 When the generation includes images, PDFs, audio, or video, an **LLM with explanation** judge also receives those files. See [Multimodal evals](/docs/ai-evals/multimodal).
 
+#### Long generations
+
+The text the judge receives for a generation has a limit of 150,000 characters. When the input, tools, and output fit in that limit, the judge gets all of them.
+
+When they do not fit, PostHog always sends the full output. It shortens the input and tool catalog to fit the remaining space: it keeps the first lines, then keeps lines at regular intervals and drops the lines between them.
+
+The lines are numbered and a note tells the judge that it sees a sampled view, so gaps in the line numbers show where content is missing. This means that content near the end of a long input can be dropped, so the judge does not see it.
+
+If the output alone is longer than the limit, PostHog skips the evaluation.
+
 #### Tool call and result correlation
 
 When the generation includes tool calls (common in agentic workflows), PostHog renders them with correlation IDs so the judge can match each tool result to the call that produced it:
