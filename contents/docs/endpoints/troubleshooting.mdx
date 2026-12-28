@@ -73,6 +73,14 @@ The `filters_override` parameter has been removed. Requests using `filters_overr
 - You've hit the concurrency limit
 - Reduce parallel requests or wait before retrying
 
+## Offset errors with API keys (400)
+
+**"OFFSET is not supported on queries made with a personal API key"**
+
+- This error occurs when you run a SQL endpoint with a personal API key or a project secret API key and set `offset` to a value greater than `0`
+- The restriction applies to materialized and non-materialized SQL endpoints
+- Requests that send `limit` without `offset`, or with `offset` set to `0`, do not get this error
+
 ## Query performance errors (400)
 
 The following query performance errors return HTTP 400 with a `code` field. Change the query before you retry these errors.
