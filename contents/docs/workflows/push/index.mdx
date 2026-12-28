@@ -51,7 +51,7 @@ Create an APNs auth key in your [Apple Developer account](https://developer.appl
 | **Bundle ID** | Your app's bundle identifier, such as `com.example.app`. |
 | **Environment** | **Production** for App Store and TestFlight builds. **Sandbox** for builds that you run from Xcode. |
 
-To send to both kinds of builds, connect the same app twice, once for each environment.
+To send to both kinds of builds, connect the same app twice, once for each environment. Select a different **Environment** each time. If you connect the same Apple team ID, bundle ID, and environment again, PostHog updates the existing channel and doesn't add a new one.
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/apns_channel_setup_light_bc9750dd85.png"
