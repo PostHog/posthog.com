@@ -36,7 +36,7 @@ Each save of a view is a version. The view's history in the SQL editor lists its
 
 To compare a version, click its code icon. The diff shows the current SQL on the left and that version on the right.
 
-To restore a version, click **Restore this version**. Restoring one saves its SQL as a new version. The name, settings, and table data stay as they are, so for a materialized view, run the view to rebuild its table. If the restored SQL removes columns that downstream views use, PostHog shows the [breaking column change](#breaking-column-change-protection) dialog first.
+To restore a version, click **Restore** and confirm the action. Restoring a view's version saves its SQL as a new version. The name, settings, and table data stay as they are, so for a materialized view, run the view to rebuild its table. If the restored SQL removes columns that downstream views use, PostHog shows the [breaking column change](#breaking-column-change-protection) dialog first.
 
 ## Extending PostHog models with views
 
