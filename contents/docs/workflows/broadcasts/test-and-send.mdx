@@ -38,6 +38,12 @@ The broadcast's **Overview** shows who was in the audience and why some people d
   classes="rounded"
 />
 
+If a finished send reached nobody, the **Overview** shows a banner that says why. For example, everyone in its audience opted out of these emails, had an address on the suppression list, reached the frequency cap, had no usable email address, didn't match the email step's filters, or left early because of the exit condition. If only some people had that reason, the banner names the most common one. If a step failed, the send error banner explains it instead.
+
+Click **See who wasn't sent** in the banner to open the list of people the run didn't send to. The banner doesn't offer the list when the email step's filters or the exit condition left everyone out, and the button is disabled once the run's delivery details expire.
+
+For a push broadcast, the banner shows when no one in its audience has a phone registered for push notifications. Your app registers a phone when someone allows notifications.
+
 ## Send it again
 
 A sent broadcast can't change. Click **Actions**, then **Send again as a new broadcast**. PostHog makes a copy with the same audience and email, which you can change before you send it.
