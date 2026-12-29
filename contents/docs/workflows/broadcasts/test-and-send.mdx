@@ -48,6 +48,10 @@ For a push broadcast, the banner shows when no one in its audience has a phone r
 
 A sent broadcast can't change. Click **Actions**, then **Send again as a new broadcast**. PostHog makes a copy with the same audience and email, which you can change before you send it.
 
+If the latest send failed before it reached anyone, click **Send again** to send it once more. PostHog first shows how many people are in the audience now. The new send goes to everyone in the audience as of now. For an email, people who opted out are skipped. If nobody matches the audience, or the audience is above your project's limit per send, PostHog doesn't send.
+
+You can send a failed send again only once. PostHog refuses while an earlier send is still sending, or when the next scheduled send is about to start.
+
 To change a broadcast that is scheduled and hasn't sent, use **Stop and edit**. See [change or stop a scheduled broadcast](/docs/workflows/broadcasts/scheduling#change-or-stop-a-scheduled-broadcast).
 
 ## Turn it into an automation
