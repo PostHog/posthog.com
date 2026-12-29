@@ -29,25 +29,28 @@ The `~> 1.0` constraint accepts any release in major version 1. The [Terraform R
 
 ## Authenticate
 
-The provider calls the PostHog API with a [personal API key](/docs/api/personal-api-keys). You can set each of its arguments in the provider block or with an environment variable:
+The provider calls the PostHog API with the API key of a [service account](/docs/api/service-accounts). The [activity log](/docs/settings/activity-logs) shows Terraform's changes under the account's name.
+
+You can set each of the provider's arguments in the provider block or with an environment variable:
 
 | Argument | Environment variable | Description |
 | --- | --- | --- |
-| `api_key` | `POSTHOG_API_KEY` | Your personal API key. Required. |
+| `api_key` | `POSTHOG_API_KEY` | Your service account's API key. Required. |
 | `host` | `POSTHOG_HOST` | The PostHog URL to call. Defaults to `https://us.posthog.com`. Use `https://eu.posthog.com` for EU Cloud, or your instance's URL if you self-host. |
 | `project_id` | `POSTHOG_PROJECT_ID` | The project that project-level resources, such as feature flags and insights, belong to. Each resource can override it with its own `project_id`. |
 | `organization_id` | `POSTHOG_ORGANIZATION_ID` | The organization that organization-level resources, such as projects, members, roles, and proxy records, belong to. Accepts the organization's UUID or slug. Each resource can override it with its own `organization_id`. |
 
 To set up authentication:
 
-1. [Create a personal API key](https://app.posthog.com/settings/user-api-keys). Give it the [scopes](/docs/api/scopes) for the resource types you manage, and limit it to the organization or projects your configuration covers.
-2. Copy your project ID from [**Settings** > **Project** > **General**](https://app.posthog.com/settings/project#variables).
-3. If you manage organization-level resources, copy your organization ID from [**Settings** > **Organization** > **General**](https://app.posthog.com/settings/organization-details#organization-id).
+1. [Create a service account](https://app.posthog.com/settings/organization-service-accounts) and name it after its job, such as `Terraform`. You need to be an organization admin or owner.
+2. On the account's page, click **Create API key**. Give the key the [scopes](/docs/api/scopes) for the resource types you manage, and restrict it to the projects your configuration covers.
+3. Copy your project ID from [**Settings** > **Project** > **General**](https://app.posthog.com/settings/project#variables).
+4. If you manage organization-level resources, copy your organization ID from [**Settings** > **Organization** > **General**](https://app.posthog.com/settings/organization-details#organization-id).
 
 Keep the API key out of your configuration files. Pass it as an environment variable and set the other arguments in the provider block:
 
 ```bash
-export POSTHOG_API_KEY="<your-personal-api-key>"
+export POSTHOG_API_KEY="<your-service-account-api-key>"
 ```
 
 ```hcl
@@ -57,6 +60,24 @@ provider "posthog" {
   organization_id = "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b"
 }
 ```
+
+### What a service account can manage
+
+A service account always has member access to your organization. If you use [access control](/docs/settings/access-control), its access rules also apply to Terraform:
+
+- To manage a project's resources, the account needs access to that project and to those resources.
+- To manage a project's access rules, the account needs admin access to that project.
+
+You set both in the project's **Settings** > **Access control** > **Service accounts**.
+
+These changes need an organization admin or owner, so make them in the PostHog app instead:
+
+- Changing roles, role memberships, and organization members
+- Changing [managed reverse proxies](/docs/advanced/proxy/managed-reverse-proxy)
+- Managing [trusted workloads](/docs/workload-identity/trusted-workloads)
+- Creating projects, unless your organization lets members create them
+
+Terraform can still look up existing roles, as the [error tracking example](#manage-error-tracking-rules) does.
 
 ## Examples
 
@@ -162,7 +183,7 @@ To post to Slack instead, use `template_id = "template-slack"`. The provider rep
 
 ### Manage error tracking rules
 
-Error Tracking [assignment](/docs/error-tracking/assigning-issues#automatic-issue-assignment), [grouping](/docs/error-tracking/grouping-issues#option-1-custom-grouping-rule), [suppression](/docs/error-tracking/capture#suppressing-exceptions), severity, and tag rules each have a resource. They need provider version 1.1.6 or later, and a personal API key with the `error_tracking:write` scope.
+Error Tracking [assignment](/docs/error-tracking/assigning-issues#automatic-issue-assignment), [grouping](/docs/error-tracking/grouping-issues#option-1-custom-grouping-rule), [suppression](/docs/error-tracking/capture#suppressing-exceptions), severity, and tag rules each have a resource. They need provider version 1.1.6 or later, and an API key with the `error_tracking:write` scope.
 
 This assigns exceptions from the billing code to the Billing role, and drops a known noisy exception before PostHog stores it:
 
