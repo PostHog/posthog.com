@@ -236,7 +236,8 @@ Once a run passes with OIDC, the old key has nothing left to do: the person dele
 
 ### Every other CI provider
 
-These providers have no OIDC login for PostHog yet, so the job keeps a personal API key.
+These providers have no OIDC login for PostHog yet, so the job keeps a stored API key.
+If that key belongs to a person, an organization admin can [move it to a service account](/docs/api/service-accounts#move-a-personal-api-key-to-a-service-account), so uploads keep working when that person leaves. The key keeps its value.
 Rename the variables the job sets, with [the table below](#environment-variables).
 The secret keeps its value. Only the variable the job sets changes, so the job can set `HOG_PERSONAL_API_KEY` from the same secret until someone renames it.
 Give the key only the `error_tracking:write` scope, or the scopes the job needs, and only the project it uploads to.

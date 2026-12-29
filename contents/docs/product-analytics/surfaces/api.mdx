@@ -11,7 +11,7 @@ There are two things worth knowing about. The **query endpoint** runs any analyt
 ## Before you start
 
 1. **Set up Product Analytics** – [install a PostHog SDK](/docs/product-analytics/installation) so events are captured.
-2. **Get API access** – [create a personal API key](/docs/api/personal-api-keys) with the scopes you need. See [authentication](#authentication) below.
+2. **Get API access** – create an API key with the scopes you need. Use a [service account](/docs/api/service-accounts) for anything your team relies on, or a [personal API key](/docs/api/personal-api-keys) for scripts only you run. See [authentication](#authentication) below.
 
 ## Run a query
 
@@ -32,7 +32,7 @@ See the [query API reference](/docs/api/query) for the full request and response
 
 ## Authentication
 
-Use a [personal API key](/docs/api#authentication) passed as a bearer token, scoped to the smallest set of permissions the job needs. Reading insights needs `insight:read`; creating or updating them needs `insight:write`.
+Use a [service account or personal API key](/docs/api#authentication) passed as a bearer token, scoped to the smallest set of permissions the job needs. Reading insights needs `insight:read`; creating or updating them needs `insight:write`.
 
 ## Related
 

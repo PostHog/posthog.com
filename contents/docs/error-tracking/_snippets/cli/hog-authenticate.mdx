@@ -22,7 +22,7 @@ hog auth login
 </Tab.Panel>
 <Tab.Panel>
 
-These CI providers can upload with the job's [OIDC token](/docs/workload-identity), so you don't store a personal API key in CI.
+These CI providers can upload with the job's [OIDC token](/docs/workload-identity), so you don't store an API key in CI.
 
 1. Logged in with `hog auth login`, run this once in the repository:
 
@@ -47,7 +47,7 @@ jobs:
       # Your build steps
 ```
 
-Remove any personal API key from the job. A key wins over the OIDC token.
+Remove any API key from the job. A key wins over the OIDC token.
 
 </Tab.Panel>
 <Tab.Panel>
@@ -60,7 +60,7 @@ Set these environment variables in the job:
 | --- | --- | --- |
 | `HOG_HOST` | The PostHog host to connect to, such as `https://eu.posthog.com` [default: https://us.posthog.com] | [Project settings](https://app.posthog.com/settings/project#variables) |
 | `HOG_PROJECT_ID` | PostHog project ID | [Project settings](https://app.posthog.com/settings/project#variables) |
-| `HOG_PERSONAL_API_KEY` | **Personal API key** with the `error_tracking:write` scope | [API key settings](https://app.posthog.com/settings/user-api-keys#variables) |
+| `HOG_PERSONAL_API_KEY` | API key of a [service account](/docs/api/service-accounts) with the `error_tracking:write` scope. A personal API key also works, but uploads stop if its owner leaves your organization. | [Service account settings](https://app.posthog.com/settings/organization-service-accounts) |
 
 </div>
 

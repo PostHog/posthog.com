@@ -11,7 +11,7 @@ Reading surveys requires the `survey:read` scope; creating, updating, launching,
 ## Before you start
 
 1. **Set up Surveys** – [install a PostHog SDK](/docs/surveys/installation) so they can be shown to users.
-2. **Get API access** – [create a personal API key](/docs/api/personal-api-keys) with the scopes you need. See [authentication](#authentication) below.
+2. **Get API access** – create an API key with the scopes you need. Use a [service account](/docs/api/service-accounts) for anything your team relies on, or a [personal API key](/docs/api/personal-api-keys) for scripts only you run. See [authentication](#authentication) below.
 
 ## What you can do here
 
@@ -29,7 +29,7 @@ For a headless implementation, use the `api` survey type and fetch the active su
 
 ## Authentication
 
-Use a [personal API key](/docs/api#authentication) with the scopes above, passed as a bearer token:
+Use a [service account or personal API key](/docs/api#authentication) with the scopes above, passed as a bearer token:
 
 ```bash
 curl -H "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \

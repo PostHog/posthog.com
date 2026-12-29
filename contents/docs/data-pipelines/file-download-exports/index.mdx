@@ -42,7 +42,7 @@ You can also export the results of an arbitrary [SQL](/docs/sql) query using the
 
 ## Creating an export
 
-Start an export with a `POST` request to the `file_download_batch_exports` endpoint. You need a [personal API key](/docs/api/personal-api-keys) with the `batch_export:write` scope (and `batch_export:read` to poll and download).
+Start an export with a `POST` request to the `file_download_batch_exports` endpoint. You need an API key with the `batch_export:write` scope (and `batch_export:read` to poll and download). For a recurring export, use a [service account](/docs/api/service-accounts). For an export you run yourself, use a [personal API key](/docs/api/personal-api-keys).
 
 For example, to export all `$pageview` events from a single day as zstd-compressed Parquet:
 
