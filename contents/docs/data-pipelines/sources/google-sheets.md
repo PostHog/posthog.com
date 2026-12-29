@@ -27,7 +27,18 @@ To connect to your Google Sheet, PostHog uses a Google Cloud service account. Th
 
 1. Open your Google Sheet.
 2. Navigate to **Share**.
-3. Share the sheet with our service account by entering `google-sheets@posthog-external.iam.gserviceaccount.com` into the **Add people** field. We only require "Viewer" permissions to sync the sheet.
+3. Enter the service account for your PostHog region into the **Add people** field. We only require "Viewer" permissions to sync the sheet.
+
+| Region | Service account |
+| --- | --- |
+| US | `google-sheets-us@posthog-external.iam.gserviceaccount.com` |
+| EU | `google-sheets-eu@posthog-external.iam.gserviceaccount.com` |
+
+The form for a new source in PostHog also shows the service account to use.
+
+> **Existing sources:** Sources that you created with `google-sheets@posthog-external.iam.gserviceaccount.com` keep using that service account. If you change such a source to a different sheet, share the new sheet with the service account for your region.
+
+Only one PostHog organization can sync a sheet at a time. To sync the same data to a second organization, make a copy of the sheet and connect the copy. When you delete a source, remove the service account from the sheet's sharing settings.
 
 ### Configuring PostHog
 
