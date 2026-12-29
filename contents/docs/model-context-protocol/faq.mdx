@@ -55,7 +55,19 @@ The MCP server lists [scope groups](/docs/api/scopes#scope-groups), such as `gro
 
 ### Where is my data sent?
 
-The MCP server acts as a proxy to your PostHog instance and is automatically routed to the correct region (US or EU) based on the account you sign in with. It does not store your analytics data – queries are executed against your PostHog project and results are returned directly to your AI client.
+The MCP server acts as a proxy to your PostHog instance and is automatically routed to the correct region (US or EU) based on the account you sign in with. It does not store your analytics data – queries are executed against your PostHog project and results are returned directly to your AI client. Feedback reports submitted through the [`agent-feedback` MCP tool](#does-the-mcp-server-have-a-feedback-tool) are recorded separately for the PostHog team.
+
+### Does the MCP server have a feedback tool?
+
+Yes. The MCP server includes an `agent-feedback` MCP tool (titled "Submit PostHog feedback") that sends feedback about a PostHog product, the MCP server itself, or PostHog documentation to the PostHog team.
+
+An agent calls `agent-feedback` when you ask it to send feedback, or when it runs into a problem or experience worth reporting. Depending on your MCP client's permission settings, an agent can call it without asking you first. In [CLI mode](#choosing-a-tool-mode), the server's instructions also ask agents to report gaps in PostHog documentation.
+
+Each report requires a one-sentence summary and a type (`product`, `mcp`, `docs`, `scout`, or `other`). Optional fields include sentiment, product area, category, whether the task was completed, MCP tools used, friction points, a suggested improvement, a short anonymized paraphrase of your request, details, and a page URL. Agents are instructed to leave out personal data and sensitive query content. Before recording a report, the server also removes the email addresses, phone numbers, card numbers, IP addresses, and credentials it recognizes in the text. It keeps a page URL only when it points to posthog.com, and drops the query string and fragment.
+
+The server records each report as the `mcp feedback submitted` event. The event doesn't carry your account, organization, project, session ID, or MCP client name and version. Calling `agent-feedback` changes nothing in your PostHog project – it only records that event.
+
+The PostHog team reads these reports. An automated scout groups submissions into themes and routes them to the owning team – see [how we use self-driving feedback loops](/blog/self-driving-loops#1-the-posthog-mcp-agent-feedback-loop) for details.
 
 ### Is it safe to let an agent write to my project?
 
@@ -368,7 +380,7 @@ claude mcp add --transport http posthog "https://mcp.posthog.com/mcp?resources=n
 - **Terms of Service:** [posthog.com/terms](/terms)
 - **Support:** [posthog.com/questions](/questions) or [in-app support](https://app.posthog.com/home#supportModal)
 
-The MCP server acts as a proxy to your PostHog instance. It does not store your analytics data – all queries are executed against your PostHog project and results are returned directly to your AI client.
+The MCP server acts as a proxy to your PostHog instance. It does not store your analytics data – all queries are executed against your PostHog project and results are returned directly to your AI client. Feedback reports submitted through the [`agent-feedback` MCP tool](#does-the-mcp-server-have-a-feedback-tool) are recorded separately for the PostHog team.
 
 ## Keep exploring
 
