@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- The PostHog browser extension reads this page's URL to finish signing in, then closes the window. The URL holds the authorization code, so this page must not redirect, run scripts, or load anything. -->
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex" />
+        <title>PostHog browser extension</title>
+        <style>
+            :root {
+                color-scheme: light dark;
+            }
+            body {
+                display: grid;
+                place-content: center;
+                min-height: 100vh;
+                margin: 0;
+                padding: 0 24px;
+                box-sizing: border-box;
+                font: 16px/1.5 system-ui, sans-serif;
+                text-align: center;
+            }
+            h1 {
+                margin: 0 0 8px;
+                font-size: 20px;
+            }
+            p {
+                margin: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <h1>Return to the PostHog extension</h1>
+            <p>This window closes by itself. If it stays open, close it and connect again.</p>
+        </main>
+    </body>
+</html>
