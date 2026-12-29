@@ -1556,13 +1556,14 @@ function Privacy() {
                         </p>
 
                         <p>
-                            privacy@posthog.com is only for questions about this Privacy Policy, privacy rights
-                            requests, and privacy complaints. We do not respond to other requests sent to it, including:
+                            <a href="mailto:privacy@posthog.com">privacy@posthog.com</a> is only for questions about
+                            this Privacy Policy, privacy rights requests, and privacy complaints. We do not respond to
+                            other requests sent to it, including:
                         </p>
                         <ul className="mt-4 list-disc pl-4 space-y-1 text-[15px]">
                             <li>
                                 <strong>Product, technical, or billing support:</strong> use{' '}
-                                <Link href="/support">support</Link>
+                                <Link href="/handbook/support/customer-support">support</Link>
                             </li>
                             <li>
                                 <strong>
@@ -1606,8 +1607,9 @@ function Privacy() {
                         </p>
 
                         <p>
-                            In most cases, we will respond within 30 days of receiving your message but please note for
-                            promptest response, we recommend emailing us.
+                            In most cases, we will respond within 30 days of receiving your message. For product or
+                            billing questions, we recommend reaching out to{' '}
+                            <Link href="/handbook/support/customer-support">support</Link>.
                         </p>
                     </div>
                     <div>
@@ -1618,7 +1620,8 @@ function Privacy() {
                         <p>
                             You can delete your account or data yourself with our{' '}
                             <Link href="/docs/privacy/data-storage#data-deletion">data deletion guide</Link>. We don't
-                            reply to support, security questionnaire, or procurement requests sent to privacy@.
+                            reply to support, security questionnaire, or procurement requests sent to{' '}
+                            <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>.
                         </p>
                         <p>
                             For job applications, email <a href="mailto:careers@posthog.com">careers@posthog.com</a>.
