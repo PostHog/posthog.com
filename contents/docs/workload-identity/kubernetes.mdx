@@ -124,6 +124,20 @@ posthog = Posthog(
 )
 ```
 
+In Node, use `fileSubjectToken`:
+
+```node
+import { PostHog, fileSubjectToken } from "posthog-node";
+
+const client = new PostHog("<ph_project_token>", {
+  host: "https://us.i.posthog.com",
+  workloadIdentity: {
+    projectId: 12345,
+    subjectToken: fileSubjectToken("/var/run/secrets/posthog/token"),
+  },
+});
+```
+
 See [server SDKs](/docs/workload-identity/server-sdks) for every option.
 
 ## Troubleshooting

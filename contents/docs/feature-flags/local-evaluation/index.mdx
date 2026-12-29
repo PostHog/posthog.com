@@ -8,7 +8,7 @@ availability:
   enterprise: full
 ---
 
-> **Note:** Local evaluation is only available in the [Node](/docs/libraries/node), [Ruby](/docs/libraries/ruby), [Go](/docs/libraries/go), [Python](/docs/libraries/python), [C#/.NET](/docs/libraries/dotnet), [PHP](/docs/libraries/php), [Java](/docs/libraries/java), [Rust](/docs/libraries/rust), [C/C++](/docs/libraries/c-cpp), and [Elixir](/docs/libraries/elixir) SDKs. It requires a [secret API key](#step-1-get-a-secret-api-key), which must **not** be used in the frontend or exposed to users. In the Go SDK, a server can use [workload identity](/docs/workload-identity/server-sdks) instead, so it stores no key.
+> **Note:** Local evaluation is only available in the [Node](/docs/libraries/node), [Ruby](/docs/libraries/ruby), [Go](/docs/libraries/go), [Python](/docs/libraries/python), [C#/.NET](/docs/libraries/dotnet), [PHP](/docs/libraries/php), [Java](/docs/libraries/java), [Rust](/docs/libraries/rust), [C/C++](/docs/libraries/c-cpp), and [Elixir](/docs/libraries/elixir) SDKs. It requires a [secret API key](#step-1-get-a-secret-api-key), which must **not** be used in the frontend or exposed to users. In the Go, Python, and Node SDKs, a server can use [workload identity](/docs/workload-identity/server-sdks) instead, so it stores no key.
 
 > **Note:** Creating a client for each invocation in edge/Lambda environments or stateless PHP applications loses the default in-memory flag cache between requests. This adds fetches and cold-start latency. A shared module/process client retains its cache while that runtime lives. Use an [external cache provider](/docs/feature-flags/local-evaluation/distributed-environments) to share definitions across runtimes or retain them across runtime replacement, or use regular remote flag evaluation instead.
 
@@ -68,7 +68,7 @@ import ObtainSecretAPIKey from "../../integrate/_snippets/obtain-secret-api-key.
 
 <ObtainSecretAPIKey />
 
-> **Use workload identity instead of a key:** In the [Go](/docs/libraries/go) and [Python](/docs/libraries/python) SDKs, a server on Kubernetes, Google Cloud or any platform that issues OIDC tokens can fetch flag definitions with a short-lived PostHog token. You store no secret API key on the server. See [workload identity for server SDKs](/docs/workload-identity/server-sdks).
+> **Use workload identity instead of a key:** In the [Go](/docs/libraries/go), [Python](/docs/libraries/python), and [Node](/docs/libraries/node) SDKs, a server on Kubernetes, Google Cloud or any platform that issues OIDC tokens can fetch flag definitions with a short-lived PostHog token. You store no secret API key on the server. See [workload identity for server SDKs](/docs/workload-identity/server-sdks).
 
 <a id="step-2-initialize-posthog-with-your-feature-flags-secure-api-key" />
 
@@ -103,7 +103,7 @@ import ConfigureSecretAPIKey from "../../integrate/_snippets/configure-secret-ap
 
 ### With workload identity
 
-In the Go SDK, set `WorkloadIdentity` instead of `SecretKey`. In the Python SDK, set `workload_identity` instead of `secret_key`. The SDK exchanges the platform's OIDC token for a short-lived PostHog token and uses it to fetch flag definitions. A trusted workload with the `feature_flag:read` scope must match the server. See [workload identity for server SDKs](/docs/workload-identity/server-sdks).
+In the Go SDK, set `WorkloadIdentity` instead of `SecretKey`. In the Python SDK, set `workload_identity` instead of `secret_key`. In the Node SDK, set `workloadIdentity` instead of `secretKey`. The SDK exchanges the platform's OIDC token for a short-lived PostHog token and uses it to fetch flag definitions. A trusted workload with the `feature_flag:read` scope must match the server. See [workload identity for server SDKs](/docs/workload-identity/server-sdks).
 
 <MultiLanguage>
 
@@ -128,6 +128,18 @@ posthog = Posthog(
         subject_token=file_subject_token("/var/run/secrets/posthog/token"),  # Or gcp_subject_token() on Google Cloud
     ),
 )
+```
+
+```node
+import { PostHog, fileSubjectToken } from "posthog-node";
+
+const client = new PostHog("<ph_project_token>", {
+  host: "<ph_client_api_host>",
+  workloadIdentity: {
+    projectId: 12345, // Your project ID
+    subjectToken: fileSubjectToken("/var/run/secrets/posthog/token"), // Or gcpSubjectToken() on Google Cloud
+  },
+});
 ```
 
 </MultiLanguage>

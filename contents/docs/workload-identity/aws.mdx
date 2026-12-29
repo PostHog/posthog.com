@@ -172,6 +172,35 @@ posthog = Posthog(
 )
 ```
 
+In Node, use the AWS SDK for JavaScript v3:
+
+```node
+import { GetWebIdentityTokenCommand, STSClient } from "@aws-sdk/client-sts";
+import { PostHog } from "posthog-node";
+
+const sts = new STSClient({ region: "us-east-1" });
+
+async function awsSubjectToken(audience, signal) {
+  const { WebIdentityToken } = await sts.send(
+    new GetWebIdentityTokenCommand({
+      Audience: [audience],
+      SigningAlgorithm: "ES384",
+      DurationSeconds: 300,
+    }),
+    { abortSignal: signal }
+  );
+  return WebIdentityToken;
+}
+
+const client = new PostHog("<ph_project_token>", {
+  host: "https://us.i.posthog.com",
+  workloadIdentity: {
+    projectId: 12345,
+    subjectToken: awsSubjectToken,
+  },
+});
+```
+
 Use the region your workload runs in. See [server SDKs](/docs/workload-identity/server-sdks) for every option.
 
 ## Call the API without the SDK
