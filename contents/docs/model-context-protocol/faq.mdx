@@ -84,6 +84,8 @@ If your MCP client doesn't support OAuth, you can authenticate manually:
 
 If the agent runs without a person, such as in CI or on a server, use a key from a [service account](/docs/api/service-accounts) instead. An organization admin can [create one with the same preset](https://app.posthog.com/settings/organization-service-accounts?preset=mcp_server). The agent then has its own access, and its changes show up under its own name.
 
+Put the key in your MCP configuration, not in a chat message. Your AI client sends chat messages to its model provider.
+
 Example for Cursor (add to `.cursor/mcp.json`):
 
 ```json
