@@ -36,10 +36,10 @@ The API is read-only. `push` is not exposed. Send logs with the [OpenTelemetry e
 
 ## Authentication
 
-Authenticate with a [service account or personal API key](/docs/api#authentication) that has the `logs:read` scope. For a shared tool such as Grafana, use a service account, so it keeps working when a teammate leaves. Send it as a bearer token:
+Authenticate with a [service account](/docs/api/service-accounts) API key that has the `logs:read` scope. Send it as a bearer token:
 
 ```bash
-curl --header "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \
+curl --header "Authorization: Bearer $POSTHOG_SERVICE_ACCOUNT_KEY" \
   --get "https://us.posthog.com/api/projects/$PROJECT_ID/logs/loki/api/v1/query_range" \
   --data-urlencode 'query={service_name="api"} |= "error"' \
   --data-urlencode 'start=2026-09-01T00:00:00Z' \

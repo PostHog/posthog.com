@@ -6,12 +6,12 @@ showTitle: true
 
 PostHog's REST API exposes session recordings and playlists, so you can pull replay metadata into your own systems, automate cleanup, or wire recordings into an internal tool. It's the same API the PostHog web app uses, and the same one the [MCP server](/docs/session-replay/surfaces/mcp) wraps.
 
-Authenticate with a [service account or personal API key](/docs/api#authentication) scoped to `session_recording` and `session_recording_playlist`. Reads need the `:read` scopes; writes and deletes need `:write`.
+Authenticate with a [service account](/docs/api/service-accounts) API key scoped to `session_recording` and `session_recording_playlist`. Reads need the `:read` scopes; writes and deletes need `:write`.
 
 ## Before you start
 
 1. **Set up Session Replay** – [install and enable recording](/docs/session-replay/installation) so there are sessions to watch.
-2. **Get API access** – create an API key with the scopes you need. Use a [service account](/docs/api/service-accounts) for anything your team relies on, or a [personal API key](/docs/api/personal-api-keys) for scripts only you run.
+2. **Get API access** – create a [service account](/docs/api/service-accounts) and give its API key the scopes you need.
 
 ## What you can do here
 

@@ -33,7 +33,7 @@ The package ships a `posthog-definitions` CLI that runs via `npx`.
 
 ## Authenticate
 
-Create an API key for a [service account](/docs/api/service-accounts), so `apply` keeps working in CI when a teammate leaves. To try Definitions on your own machine, a [personal API key](/docs/api/personal-api-keys) works too. Give the key read/write scopes for every resource you define. The full set: `dashboard`, `insight`, `feature_flag`, `action`, `endpoint`, `event_definition` (also covers property groups), `experiment` (also covers experiment holdouts), and `experiment_saved_metric`.
+Create an API key for a [service account](/docs/api/service-accounts) and give it read/write scopes for every resource you define. The full set: `dashboard`, `insight`, `feature_flag`, `action`, `endpoint`, `event_definition` (also covers property groups), `experiment` (also covers experiment holdouts), and `experiment_saved_metric`.
 
 Then set the key and your numeric project ID in a `.env` (or `.envrc`) file:
 

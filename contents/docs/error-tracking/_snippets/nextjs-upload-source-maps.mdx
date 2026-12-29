@@ -17,7 +17,7 @@ const nextConfig = {
 };
 
 export default withPostHogConfig(nextConfig, {
-  personalApiKey: process.env.POSTHOG_API_KEY, // Service account or personal API key
+  personalApiKey: process.env.POSTHOG_API_KEY, // Service account API key
   projectId: process.env.POSTHOG_PROJECT_ID, // Project ID
   host: process.env.NEXT_PUBLIC_POSTHOG_HOST, // (optional), defaults to https://us.posthog.com
   sourcemaps: { // (optional)
@@ -34,7 +34,7 @@ Where you should set the following environment variables:
 
 | Environment Variable | Description |
 | --- | --- |
-| `POSTHOG_API_KEY` | API key with at least `write` access on `error tracking`. In CI, use a [service account](/docs/api/service-accounts). On your own machine, a [personal API key](https://app.posthog.com/settings/user-api-keys#variables) works too. |
+| `POSTHOG_API_KEY` | API key of a [service account](/docs/api/service-accounts) with at least `write` access on `error tracking` |
 | `POSTHOG_PROJECT_ID` | Project ID you can find in your [project settings](https://app.posthog.com/settings/project#variables) |
 | `NEXT_PUBLIC_POSTHOG_HOST` | Your PostHog instance URL. Defaults to `https://us.posthog.com` |
 

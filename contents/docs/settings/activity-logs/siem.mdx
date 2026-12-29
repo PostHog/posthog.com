@@ -23,7 +23,7 @@ There are two ways to configure a SIEM integration:
 You need:
 
 - An API key with the `activity_log:read` scope. The right kind depends on the activity you want:
-  - **One project:** use a [service account](/docs/api/service-accounts), so the integration keeps working when a teammate leaves. Put your project ID in the URL instead of `@current`.
+  - **One project:** use a [service account](/docs/api/service-accounts). Put your project ID in the URL instead of `@current`.
   - **Every project in the organization:** use a [personal API key](/docs/api/personal-api-keys) that belongs to an organization admin or owner. A service account can't read this endpoint, because it always has member access.
 
 ## Recommended setup

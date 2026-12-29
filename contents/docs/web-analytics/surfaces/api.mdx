@@ -11,7 +11,7 @@ Use it when you want traffic data somewhere PostHog isn't – a status page, an 
 ## Before you start
 
 1. **Set up Web Analytics** – [install PostHog on your site](/docs/web-analytics/installation) so pageviews are captured.
-2. **Get API access** – create an API key with the scopes you need. Use a [service account](/docs/api/service-accounts) for anything your team relies on, or a [personal API key](/docs/api/personal-api-keys) for scripts only you run. See [authentication](#authentication) below.
+2. **Get API access** – create a [service account](/docs/api/service-accounts) and give its API key the scopes you need. See [authentication](#authentication) below.
 
 ## What you can do here
 
@@ -33,7 +33,7 @@ List, create, and delete your project's [custom bot rules](/docs/web-analytics/b
 
 ```bash
 curl -X POST \
-  -H "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \
+  -H "Authorization: Bearer $POSTHOG_SERVICE_ACCOUNT_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Load test",
@@ -51,10 +51,10 @@ Filter presets – the saved combinations of filters your team reuses on the das
 
 ## Authentication
 
-Use a [service account or personal API key](/docs/api#authentication) passed as a bearer token, scoped to the least it needs. Reading traffic data needs the `web_analytics` scope, and heatmap data needs `heatmap`.
+Use a [service account](/docs/api/service-accounts) API key passed as a bearer token, scoped to the least it needs. Reading traffic data needs the `web_analytics` scope, and heatmap data needs `heatmap`.
 
 ```bash
-curl -H "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \
+curl -H "Authorization: Bearer $POSTHOG_SERVICE_ACCOUNT_KEY" \
   https://us.posthog.com/api/projects/:project_id/query/
 ```
 
