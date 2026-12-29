@@ -85,6 +85,8 @@ Don't write your own client bean. If your app already declares a `PostHogInterfa
 
 **Other Java apps:** create one client when your app starts, and close it in a shutdown hook, so it sends the events that are still in the queue. Don't close it in a `finally` block of `main`: a crash in `main` would then find the client closed.
 
+In Spring without the starter, such as Spring Boot before 3.5, make the client a `@Bean(destroyMethod = "close")` instead of adding a shutdown hook. Spring then closes it after the web server has stopped.
+
 - `captureUncaughtExceptions(true)` captures every exception that ends a thread, such as a crash in `main` or in a thread that you start.
 - `inAppIncludes` lists the package prefixes of your code. PostHog uses them to tell your frames from library frames. Replace `com.example` with your app's base package.
 
