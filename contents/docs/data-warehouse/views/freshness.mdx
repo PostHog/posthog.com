@@ -29,6 +29,8 @@ The cadence is the freshness you're asking for. Each run picks up whatever its i
 
 A view you materialize without picking a cadence refreshes once a day.
 
+After you change the cadence of a materialized view, click **Save** below the settings on its **Refreshes** tab to apply it, or **Discard** to undo the change. Until you save or discard, you can't start a refresh by hand.
+
 Pick the slowest cadence that still answers your question. Each run reads the data again, so a faster cadence costs more and puts more load on your sources. A dashboard people check each morning rarely needs a view that refreshes every 15 minutes.
 
 To stop scheduled refreshes, choose **Pause refreshes** from the menu next to **Sync now**. A paused view keeps its last table and still answers queries. **Sync now** refreshes it once. To start scheduled refreshes again, pick a cadence.

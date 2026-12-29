@@ -23,7 +23,7 @@ The [**Models** page](https://app.posthog.com/models) shows every materialized v
 - **Lineage.** A graph of which views read which sources and other views.
 - **Data quality.** The results of your [data quality checks](/docs/data-warehouse/data-quality).
 
-Click a view to open it. Its **Refreshes** tab has the refresh cadence, **Sync now**, and the run history.
+Click a view to open it on its **Query** tab. Its **Refreshes** tab has the refresh cadence, **Sync now**, and the run history.
 
 <ProductScreenshot
   imageLight="/images/docs/data-warehouse/views/models-overview-light-mode.png"
@@ -85,7 +85,7 @@ You can **pin** a view's cadence to prevent it from being sped up by downstream 
 1. Open the view in the [SQL editor](https://app.posthog.com/sql) and select the **Refreshes** tab.
 2. In the refresh frequency picker, select a cadence slower than what downstream views demand.
 3. PostHog shows which downstream views are affected and lets you confirm the pin.
-4. Click **Save** to apply the pinned cadence.
+4. Click **Save** below the settings to apply the pinned cadence.
 
 A pinned view displays a pin icon next to its refresh frequency. Hover over the pinned cadence to see an unpin button and a preview of the cadence the view returns to if unpinned.
 
@@ -121,7 +121,7 @@ You can turn it on when you save a view, or later on an existing one.
 1. Open the view in the [SQL editor](https://app.posthog.com/sql).
 2. Select the **Refreshes** tab below the query.
 3. Under **Refresh mode**, select **Incremental**.
-4. Fill in the settings below, then save.
+4. Fill in the settings below, then click **Save** below the settings. To undo your changes, click **Discard**.
 
 The same settings appear in the **Save as view** dialog when you check **Materialize this view**.
 
