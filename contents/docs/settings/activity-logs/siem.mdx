@@ -22,8 +22,9 @@ There are two ways to configure a SIEM integration:
 
 You need:
 
-- A personal API key with the `activity_log:read` scope. See [API authentication](/docs/api).
-- Organization admin or owner access, if you want activity across every project rather than one.
+- An API key with the `activity_log:read` scope. The right kind depends on the activity you want:
+  - **One project:** use a [service account](/docs/api/service-accounts). Put your project ID in the URL instead of `@current`.
+  - **Every project in the organization:** use a [personal API key](/docs/api/personal-api-keys) that belongs to an organization admin or owner. A service account can't read this endpoint, because it always has member access.
 
 ## Recommended setup
 
@@ -187,8 +188,8 @@ The add-on writes its own log, which you can search in Splunk with `index=_inter
 
 | Problem                  | Cause                                                                        |
 | ------------------------ | ---------------------------------------------------------------------------- |
-| `401` from PostHog       | The personal API key is wrong or was revoked                                 |
-| `403` from PostHog       | The key does not have the `activity_log:read` scope                          |
+| `401` from PostHog       | The API key is wrong or was revoked                                 |
+| `403` from PostHog       | The key does not have the `activity_log:read` scope, or the organization endpoint got a key whose owner is not an admin or owner                        |
 | Runs but indexes nothing | The input is up to date. Make a change in PostHog and wait for the next poll |
 
 To re-read history from the beginning, add a new input with a different name. The collection position is stored per input name and is not removed when you delete an input, so an input recreated under the same name resumes where the old one stopped and collects nothing.

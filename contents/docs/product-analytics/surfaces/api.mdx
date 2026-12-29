@@ -11,14 +11,14 @@ There are two things worth knowing about. The **query endpoint** runs any analyt
 ## Before you start
 
 1. **Set up Product Analytics** – [install a PostHog SDK](/docs/product-analytics/installation) so events are captured.
-2. **Get API access** – [create a personal API key](/docs/api/personal-api-keys) with the scopes you need. See [authentication](#authentication) below.
+2. **Get API access** – create a [service account](/docs/api/service-accounts) and give its API key the scopes you need. See [authentication](#authentication) below.
 
 ## Run a query
 
 `POST /api/projects/:project_id/query/` takes a query node – trends, funnels, retention, paths, stickiness, lifecycle, or raw [SQL](/docs/data-warehouse/sql) – and returns the results. This is the same endpoint the web app uses, so anything you can build as an insight you can run over the API.
 
 ```bash
-curl -H "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \
+curl -H "Authorization: Bearer $POSTHOG_SERVICE_ACCOUNT_KEY" \
   -H "Content-Type: application/json" \
   -d '{"query": {"kind": "HogQLQuery", "query": "select event, count() from events group by event order by count() desc limit 10"}}' \
   https://us.posthog.com/api/projects/:project_id/query/
@@ -32,7 +32,7 @@ See the [query API reference](/docs/api/query) for the full request and response
 
 ## Authentication
 
-Use a [personal API key](/docs/api#authentication) passed as a bearer token, scoped to the smallest set of permissions the job needs. Reading insights needs `insight:read`; creating or updating them needs `insight:write`.
+Use a [service account](/docs/api/service-accounts) API key passed as a bearer token, scoped to the smallest set of permissions the job needs. Reading insights needs `insight:read`; creating or updating them needs `insight:write`.
 
 ## Related
 

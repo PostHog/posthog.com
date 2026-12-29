@@ -30,7 +30,7 @@ import WizardSection from './_snippets/wizard-section.mdx'
   };
 
   export default withPostHogConfig(nextConfig, {
-    personalApiKey: process.env.POSTHOG_API_KEY!, // Personal API Key
+    personalApiKey: process.env.POSTHOG_API_KEY!, // Service account API key
     projectId: process.env.POSTHOG_PROJECT_ID, // Project ID
     host: process.env.NEXT_PUBLIC_POSTHOG_HOST, // (optional), defaults to https://us.posthog.com
     sourcemaps: { // (optional)
@@ -54,7 +54,7 @@ import WizardSection from './_snippets/wizard-section.mdx'
 
   | Environment Variable | Description |
   | --- | --- |
-  | `POSTHOG_API_KEY` | [Personal API key](https://app.posthog.com/settings/user-api-keys#variables) with at least `write` access on `error tracking` |
+  | `POSTHOG_API_KEY` | API key of a [service account](/docs/api/service-accounts) with at least `write` access on `error tracking` |
   | `POSTHOG_PROJECT_ID` | Project ID you can find in your [project settings](https://app.posthog.com/settings/project#variables) |
   | `NEXT_PUBLIC_POSTHOG_HOST` | Your PostHog instance URL. Defaults to `https://us.posthog.com` |
 

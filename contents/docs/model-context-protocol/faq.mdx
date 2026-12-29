@@ -82,6 +82,8 @@ If your MCP client doesn't support OAuth, you can authenticate manually:
 1. Create a [personal API key](https://app.posthog.com/settings/user-api-keys?preset=mcp_server) using the **MCP Server** preset (this scopes access to a specific project)
 2. Add the `Authorization: Bearer YOUR_API_KEY` header to your MCP configuration
 
+If the agent runs without a person, such as in CI or on a server, use a key from a [service account](/docs/api/service-accounts) instead. An organization admin can [create one with the same preset](https://app.posthog.com/settings/organization-service-accounts?preset=mcp_server). The agent then has its own access, and its changes show up under its own name.
+
 Example for Cursor (add to `.cursor/mcp.json`):
 
 ```json
@@ -150,7 +152,7 @@ With OAuth, leave out the `Authorization` header. You can pin with either a head
 To keep an agent out of other projects, limit what its login can reach:
 
 - **OAuth:** On the authorization screen, under **Organization & project access**, choose **Projects** and select the projects the agent should reach. Requests for other projects are refused with a `403`.
-- **Personal API key:** Use a project-scoped key, as described in [using an API key instead of OAuth](#using-an-api-key-instead-of-oauth).
+- **API key:** Use a project-scoped key, as described in [using an API key instead of OAuth](#using-an-api-key-instead-of-oauth).
 
 If the login can reach more than one project, add a [pin](#pinning-to-a-specific-organization-or-project) so the agent starts in the right one.
 

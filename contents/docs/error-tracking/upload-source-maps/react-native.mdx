@@ -157,7 +157,7 @@ Example skipping duplicate JavaScript source map uploads:
 }
 ```
 
-On your machine, `hog auth login` is enough. In a CI provider that `hog ci setup` doesn't support, such as EAS Build, you can read a personal API key from a gitignored `.env` file at build time:
+On your machine, `hog auth login` is enough. In a CI provider that `hog ci setup` doesn't support, such as EAS Build, you can read a [service account](/docs/api/service-accounts) key from a gitignored `.env` file at build time:
 
 ```json
 {
