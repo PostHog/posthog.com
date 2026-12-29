@@ -164,6 +164,23 @@
             ]
         },
         {
+            "source": "/oauth/browser-extension/callback",
+            "headers": [
+                {
+                    "key": "Content-Security-Policy",
+                    "value": "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+                },
+                {
+                    "key": "Referrer-Policy",
+                    "value": "no-referrer"
+                },
+                {
+                    "key": "Cache-Control",
+                    "value": "no-store"
+                }
+            ]
+        },
+        {
             "source": "/(.*)",
             "headers": [
                 {
@@ -178,6 +195,10 @@
         }
     ],
     "rewrites": [
+        {
+            "source": "/oauth/browser-extension/callback",
+            "destination": "/oauth/browser-extension/callback.html"
+        },
         {
             "source": "/install.sh",
             "destination": "https://releases.posthog.com/hog/install.sh"

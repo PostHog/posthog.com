@@ -5,7 +5,8 @@
     "logo_uri": "https://posthog.com/.well-known/oauth/browser-extension/logo.png",
     "redirect_uris": [
         "https://khajokjedaapggnioajbdaoaaedaaoeg.chromiumapp.org/",
-        "https://0fcf7801b0630b8dd302c9836fa93039fe3bbeb9.extensions.allizom.org/"
+        "https://0fcf7801b0630b8dd302c9836fa93039fe3bbeb9.extensions.allizom.org/",
+        "https://posthog.com/oauth/browser-extension/callback"
     ],
     "grant_types": ["authorization_code", "refresh_token"],
     "response_types": ["code"],
