@@ -3953,6 +3953,10 @@ export const docsMenu = {
                             name: 'Google Cloud',
                             url: '/docs/workload-identity/google-cloud',
                         },
+                        {
+                            name: 'AWS',
+                            url: '/docs/workload-identity/aws',
+                        },
                     ],
                 },
                 {

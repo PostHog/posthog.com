@@ -10,7 +10,7 @@ Custom OIDC issuers are behind a feature flag while we roll them out, so you may
 
 </CalloutBox>
 
-A trusted workload doesn't have to run in CI. Your own identity provider can issue OpenID Connect (OIDC) tokens to your services, such as internal tools, scheduled jobs or services in your cluster. PostHog can trust that provider as a custom issuer. A cloud platform's issuer works too. See the guides for [Kubernetes](/docs/workload-identity/kubernetes) and [Google Cloud](/docs/workload-identity/google-cloud).
+A trusted workload doesn't have to run in CI. Your own identity provider can issue OpenID Connect (OIDC) tokens to your services, such as internal tools, scheduled jobs or services in your cluster. PostHog can trust that provider as a custom issuer. A cloud platform's issuer works too. See the guides for [Kubernetes](/docs/workload-identity/kubernetes), [Google Cloud](/docs/workload-identity/google-cloud) and [AWS](/docs/workload-identity/aws).
 
 Each service exchanges its token for a short-lived PostHog token for one project. You don't store a personal API key. The [overview](/docs/workload-identity) explains how workload identity works for all providers.
 
@@ -121,7 +121,7 @@ A required claim that starts with `/` is a [JSON Pointer](https://datatracker.ie
 - Each `/` starts the next level. A dot is part of the name, so `kubernetes.io` is one name.
 - A pointer names 2 to 4 levels, such as `/a/b` or `/a/b/c/d`. For a top-level claim, write its name without the `/`.
 - No name can be empty, so `//` isn't allowed.
-- Inside a name, write `/` as `~1` and `~` as `~0`.
+- Inside a name, write `/` as `~1` and `~` as `~0`. For example, [AWS](/docs/workload-identity/aws) puts `aws_account` inside an object named `https://sts.amazonaws.com/`, so its pointer is `/https:~1~1sts.amazonaws.com~1/aws_account`.
 - PostHog reads at most 100 values inside a token's objects. A token with more is refused.
 - The first name can't be a claim that a required claim can't use, such as `sub`.
 - The value the pointer finds must be text, `true`, `false` or a whole number. A list, an object or a missing value never matches.

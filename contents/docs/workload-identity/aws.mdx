@@ -1,0 +1,216 @@
+---
+title: Use workload identity on AWS
+sidebar: Docs
+showTitle: true
+---
+
+import { CalloutBox } from 'components/Docs/CalloutBox'
+
+<CalloutBox icon="IconInfo" title="Not available to everyone yet" type="fyi">
+
+This guide uses a [custom OIDC issuer](/docs/workload-identity/custom-issuer). Custom issuers require the [Scale or Enterprise plan](/platform-packages), and they're behind a feature flag while we roll them out. To turn them on for your organization, [contact support](https://app.posthog.com/#panel=support).
+
+</CalloutBox>
+
+Code on AWS can call PostHog without a stored API key. AWS IAM's [outbound identity federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound.html) issues an OIDC token for the workload's IAM role. PostHog trusts your AWS account as a custom issuer and exchanges that token for a short-lived PostHog token.
+
+This works wherever your code has an IAM role, such as ECS, EC2 and Lambda. On EKS, you can also mount a token from the cluster as a file, which needs no call to AWS. See [Kubernetes](/docs/workload-identity/kubernetes).
+
+## What you need
+
+- An IAM role attached to the workload.
+- Permission to change IAM settings in your AWS account.
+- Admin access to your PostHog organization, to add the trusted workload.
+- A recent version of the AWS CLI or SDK. Older versions don't have `GetWebIdentityToken`.
+
+## Turn on outbound identity federation
+
+Do this once for each AWS account:
+
+```bash
+aws iam enable-outbound-web-identity-federation
+```
+
+Then get your account's issuer URL:
+
+```bash
+aws iam get-outbound-web-identity-federation-info --query IssuerIdentifier --output text
+```
+
+It looks like `https://<id>.tokens.sts.global.api.aws`. Each AWS account has its own.
+
+## Let the role get a token
+
+Add this policy to the workload's IAM role. It only allows tokens for PostHog. On EU Cloud, use `https://eu.posthog.com`.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "sts:GetWebIdentityToken",
+      "Resource": "*",
+      "Condition": {
+        "ForAllValues:StringEquals": {
+          "sts:IdentityTokenAudience": "https://us.posthog.com"
+        },
+        "Null": {
+          "sts:IdentityTokenAudience": "false"
+        }
+      }
+    }
+  ]
+}
+```
+
+## Add a trusted workload
+
+1. In your project settings, go to **Trusted workloads** and click **Add trusted workload**.
+2. Under **Provider**, select **Custom OIDC issuer**.
+3. Enter your AWS account's issuer URL as the **Issuer URL**.
+4. Enter the role's ARN as the **Subject**, such as `arn:aws:iam::123456789012:role/billing-api`. Use the ARN of the role, not of an assumed-role session (`arn:aws:sts::...`).
+5. Under **Required claims**, add this claim name, with your 12-digit AWS account ID as the value:
+
+   ```text
+   /https:~1~1sts.amazonaws.com~1/aws_account
+   ```
+
+6. Enter a **Name** and select the **Scopes**. For feature flag local evaluation, select `feature_flag:read`. To create or update flags through the API, also select `feature_flag:write`.
+7. Under **Service account**, select the PostHog [service account](/docs/workload-identity#act-as-a-service-account) that the workload acts as.
+8. Click **Add trusted workload**.
+
+Copy the claim name exactly. AWS puts its claims inside an object whose name is a URL, `https://sts.amazonaws.com/`. In a [nested claim](/docs/workload-identity/custom-issuer#nested-claims), `~1` stands for a `/` inside a name.
+
+The subject contains the role's name. If someone deletes the role and creates a new one with the same name in the same account, the new role matches too.
+
+## Configure the SDK
+
+A [server SDK that supports workload identity](/docs/workload-identity/server-sdks#sdk-support) can use the token for feature flag local evaluation. Pass a function that gets the token from AWS. The SDK gives it the audience and calls it each time it needs a new token.
+
+In Go, use the AWS SDK for Go v2:
+
+```go
+package main
+
+import (
+	"context"
+	"log"
+
+	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/config"
+	"github.com/aws/aws-sdk-go-v2/service/sts"
+	posthog "github.com/posthog/posthog-go/v2"
+)
+
+func awsSubjectToken(client *sts.Client) posthog.SubjectTokenFunc {
+	return func(ctx context.Context, audience string) (string, error) {
+		out, err := client.GetWebIdentityToken(ctx, &sts.GetWebIdentityTokenInput{
+			Audience:         []string{audience},
+			SigningAlgorithm: aws.String("ES384"),
+			DurationSeconds:  aws.Int32(300),
+		})
+		if err != nil {
+			return "", err
+		}
+		return aws.ToString(out.WebIdentityToken), nil
+	}
+}
+
+func main() {
+	cfg, err := config.LoadDefaultConfig(context.Background(), config.WithRegion("us-east-1"))
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	client, err := posthog.NewWithConfig("<ph_project_token>", posthog.Config{
+		Endpoint: "https://us.i.posthog.com",
+		WorkloadIdentity: &posthog.WorkloadIdentity{
+			ProjectID:    12345,
+			SubjectToken: awsSubjectToken(sts.NewFromConfig(cfg)),
+		},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer client.Close()
+}
+```
+
+In Python, use `boto3`:
+
+```python
+import boto3
+from posthog import Posthog, WorkloadIdentity
+
+# GetWebIdentityToken needs a regional STS endpoint.
+sts = boto3.client(
+    "sts",
+    region_name="us-east-1",
+    endpoint_url="https://sts.us-east-1.amazonaws.com",
+)
+
+
+def aws_subject_token(audience: str) -> str:
+    response = sts.get_web_identity_token(
+        Audience=[audience],
+        SigningAlgorithm="ES384",
+        DurationSeconds=300,
+    )
+    return response["WebIdentityToken"]
+
+
+posthog = Posthog(
+    "<ph_project_token>",
+    host="https://us.i.posthog.com",
+    workload_identity=WorkloadIdentity(
+        project_id=12345,
+        subject_token=aws_subject_token,
+    ),
+)
+```
+
+Use the region your workload runs in. See [server SDKs](/docs/workload-identity/server-sdks) for every option.
+
+## Call the API without the SDK
+
+The SDK only uses the token to fetch flag definitions. To call the PostHog API, such as to update a feature flag, exchange the token yourself:
+
+```bash
+AWS_TOKEN=$(aws sts get-web-identity-token \
+  --region us-east-1 \
+  --endpoint-url https://sts.us-east-1.amazonaws.com \
+  --audience https://us.posthog.com \
+  --signing-algorithm ES384 \
+  --duration-seconds 300 \
+  --query WebIdentityToken --output text)
+
+POSTHOG_TOKEN=$(curl -s -X POST "https://us.posthog.com/oauth/token/" \
+  -d "grant_type=urn:ietf:params:oauth:grant-type:token-exchange" \
+  -d "subject_token_type=urn:ietf:params:oauth:token-type:id_token" \
+  -d "subject_token=$AWS_TOKEN" \
+  -d "resource=https://us.posthog.com/api/projects/<project_id>" | jq -r .access_token)
+
+curl -X PATCH "https://us.posthog.com/api/projects/<project_id>/feature_flags/<flag_id>/" \
+  -H "Authorization: Bearer $POSTHOG_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"active": true}'
+```
+
+The PostHog token expires after at most 10 minutes, and never after the AWS token. When it expires, get a new AWS token and exchange it again. See [token exchange](/docs/workload-identity/token-exchange).
+
+## Troubleshooting
+
+To see the claims in your token, decode its payload:
+
+```bash
+echo "$AWS_TOKEN" | jq -R 'split(".")[1] | gsub("-"; "+") | gsub("_"; "/") | @base64d | fromjson'
+```
+
+| Problem | What to do |
+| --- | --- |
+| AWS returns `OutboundWebIdentityFederationDisabled` | [Turn on outbound identity federation](#turn-on-outbound-identity-federation) in the account that owns the role. |
+| AWS returns `AccessDenied` | Check the role's policy, and that its `sts:IdentityTokenAudience` is the address you open PostHog at. An organization's service control policy can also block the call. |
+| [`subject_token_unavailable`](/docs/workload-identity/server-sdks#error-codes) | The SDK's call to AWS failed. Check that the code runs with the role, and that it calls a regional STS endpoint. |
+| [`workload_issuer_not_allowed`](/docs/workload-identity/token-exchange#workload_issuer_not_allowed) | Check that the policy's issuer is the token's `iss`, that its subject is the role's ARN, and that the token's `aud` is the address you open PostHog at. |
+| [`workload_no_matching_policy`](/docs/workload-identity/token-exchange#workload_no_matching_policy) | Check that the required claim's name is exactly `/https:~1~1sts.amazonaws.com~1/aws_account`, and that its value is the account ID with no dashes. |
