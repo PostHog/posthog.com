@@ -86,7 +86,9 @@ The subject contains the role's name. If someone deletes the role and creates a 
 
 ## Configure the SDK
 
-A [server SDK that supports workload identity](/docs/workload-identity/server-sdks#sdk-support) can use the token for feature flag local evaluation. Pass a function that gets the token from AWS. The SDK gives it the audience and calls it each time it needs a new token.
+A [server SDK that supports workload identity](/docs/workload-identity/server-sdks#sdk-support) can use the token for feature flag local evaluation.
+
+The PostHog SDKs have no built-in token source for AWS. AWS doesn't write this token to a file or serve it from a metadata server. Your code gets it with a signed call to AWS STS, and the AWS SDK already does the signing and finds the role's credentials. So you write a short function that calls the AWS SDK, and pass it as [your own token source](/docs/workload-identity/server-sdks#use-your-own-token-source). The PostHog SDK gives the function the audience and calls it each time it needs a new token.
 
 In Go, use the AWS SDK for Go v2:
 

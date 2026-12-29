@@ -85,7 +85,7 @@ The SDK has three token sources:
 
 - `posthog.FileSubjectToken(path)` reads the token from a file on every exchange. Use it when the platform writes the token to a file and rotates it, such as a [Kubernetes](/docs/workload-identity/kubernetes) projected service account token.
 - `posthog.GCPSubjectToken()` gets an identity token for the attached service account from the [Google Cloud](/docs/workload-identity/google-cloud) metadata server.
-- Your own function, for any other platform or identity provider, such as [AWS](/docs/workload-identity/aws). See [Use your own token source](#use-your-own-token-source).
+- Your own function, for any other platform or identity provider. See [Use your own token source](#use-your-own-token-source). For AWS IAM roles, copy the function from the [AWS](/docs/workload-identity/aws#configure-the-sdk) guide.
 
 ### Use your own token source
 
