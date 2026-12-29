@@ -127,7 +127,7 @@ Use request context to apply a distinct ID, session ID, and common properties to
 
 If you're using [PostHog JS](/docs/libraries/js) on the frontend, configure [`tracing_headers`](/docs/libraries/js/config#tracing-headers) for your Java backend hostname so browser requests include the session and distinct ID headers.
 
-Then read the incoming headers in your Java request scope:
+In Spring Boot servlet apps, the [starter](#spring-boot) opens the request context for you. In other apps, read the incoming headers in your Java request scope:
 
 ```java
 Map<String, Object> headers = new HashMap<>();
