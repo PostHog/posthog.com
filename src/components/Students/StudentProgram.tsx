@@ -10,6 +10,7 @@ import Input from 'components/OSForm/input'
 import Textarea from 'components/OSForm/textarea'
 import OSSelect from 'components/OSForm/select'
 import CampusPhotoStack from 'components/Students/CampusPhotoStack'
+import CampusWordmark from 'components/Students/CampusWordmark'
 import { CAMPUS_LOGOS, CLUBS } from 'components/Students/clubs'
 import usePostHog from 'hooks/usePostHog'
 import { HedgehogCodingGroup } from '@posthog/brand/hoggies'
@@ -370,7 +371,7 @@ export default function StudentProgram(): JSX.Element {
                     <section className="not-prose w-full tracking-[-0.0125em]">
                         <div className="flex flex-col items-center gap-8 @2xl/reader-content:flex-row">
                             <div className="min-w-0 @2xl/reader-content:flex-1">
-                                <p className="!m-0 mb-2 text-sm font-bold text-secondary">PostHog on Campus</p>
+                                <CampusWordmark className="mb-4" />
                                 <h1 className="!mt-0 mb-4 text-2xl font-bold leading-tight @xl/reader-content:text-3xl @3xl/reader-content:text-4xl">
                                     For the builders hacking{' '}
                                     <RoughAnnotation
@@ -391,7 +392,7 @@ export default function StudentProgram(): JSX.Element {
                                     campus startup life?
                                 </p>
                                 <p className="mt-0 mb-2 text-pretty">
-                                    <b>Let's find a way to spotlight you.</b> We can support you with:
+                                    <b>We can support you with:</b>
                                 </p>
                                 <ul className="mb-6 list-none space-y-0.5 p-0 text-[15px]">
                                     {heroBullets.map((item, i) => (
@@ -440,7 +441,8 @@ export default function StudentProgram(): JSX.Element {
                     <p>
                         Our ambassadors have always been the people already running something on campus: a CS club, a
                         founder community, an AI society, an incubator. Apply as an org, and your whole crew becomes
-                        PostHog on Campus. Teaming up with another club? Even better, co-host a party.
+                        PostHog on Campus. Want to team up with another club for a campus-wide event? Even better, we'll
+                        back you.
                     </p>
                     <div className="not-prose my-6 grid grid-cols-2 gap-3 @2xl/reader-content:grid-cols-4">
                         {FORMATS.map(({ title, copy }) => (
@@ -571,18 +573,17 @@ export default function StudentProgram(): JSX.Element {
                     <div className="flex flex-col items-start gap-6 @2xl/reader-content:flex-row @2xl/reader-content:gap-8">
                         <div className="min-w-0 @2xl/reader-content:flex-1">
                             <p className="mt-0">
-                                We love meeting builders on campus. Invite us to your club or org and we'll back you: a{' '}
-                                <strong>$1,000 cash grant</strong> for food and drinks,{' '}
-                                <strong>$1,000 in PostHog merch</strong> to give away, and a PostHog team member to
-                                speak and hang out.
+                                We love meeting builders on campus. Invite us to your club event and we'll back you with
+                                a <strong>$1,000 cash grant</strong> for food and drinks, <strong>$1,000</strong> in{' '}
+                                <Link to="/merch">merch</Link> to give away, and a <Link to="/people">team member</Link>{' '}
+                                to speak and hang out.
                             </p>
                             <p>
-                                The best hosts already run something. A CS club, a founder community, an AI society, an
-                                incubator. Sound like you?{' '}
+                                The best hosts already run something. Sound like you?{' '}
                                 <Link className="text-red dark:text-yellow" to="#campus">
                                     Apply below
                                 </Link>{' '}
-                                and tell us what you'd put on.
+                                and tell us more.
                             </p>
                         </div>
                         <div className="hidden @2xl/reader-content:flex @2xl/reader-content:flex-[0_0_200px] justify-center self-center">
