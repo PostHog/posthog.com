@@ -41,6 +41,12 @@ If there are specific elements you don't want to capture, add the [`ph-no-captur
 <button class='ph-no-capture'>Sensitive information here</button>
 ```
 
+If you want to keep the event but not the element's content, add the `ph-sensitive` class name instead. PostHog still captures interactions with the element, but it does not collect the text or attribute values of the element or any element inside it.
+
+```html
+<button class='ph-sensitive'>Sensitive information here</button>
+```
+
 ## Sanitize properties on the client
 
 You can sanitize properties on the client side by setting the `before_send` [config](/docs/libraries/js/config) option. This is a function that enables you to modify the properties before they are sent to PostHog. You can even reject events by returning `null`. For example:
