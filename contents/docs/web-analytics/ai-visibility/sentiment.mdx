@@ -1,0 +1,42 @@
+---
+title: Sentiment
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. Scoring rules from PostHog/posthog#148421 (aspect model; thresholds 0.35 positive, 0.95 negative, mixed stored as positive). -->
+
+Sentiment says how the answers speak about a brand: positively, neutrally, or negatively.
+
+## How an answer is scored
+
+1. PostHog finds the sentences in the answer about the brand, up to 20 of them. A sentence is about the brand when it names the brand outside a link, or when it sits under a heading that names the brand, as in a list of pros and cons.
+2. A sentiment model reads each sentence together with the brand's name, and judges how that sentence speaks about the brand.
+3. The answer is **positive** when at least one sentence is clearly positive about the brand. It's **negative** when one sentence is strongly negative and none is positive. Otherwise it's **neutral**.
+
+Only sentences about the brand are scored, so praise of another product in the same answer doesn't count as praise of yours. A brand that appears only in a link isn't scored.
+An answer that recommends the brand with a caveat counts as positive. A negative label needs much more confidence than a positive one, so plain facts about a product's limits usually stay neutral.
+
+An answer that doesn't name the brand isn't scored.
+
+Each brand in an answer is scored on its own sentences, so you and your competitors each get your own label for the same answer.
+
+## Where you see it
+
+- **Rankings** show **Positive sentiment** for you and each competitor: a bar with the positive, neutral, and negative shares of the scored answers naming the brand, and the positive share as a number.
+- **The prompt page** has a **Sentiment** tab with the positive, neutral, and negative shares per engine, and the sentences that were scored.
+
+Most answers that name a product describe it neutrally, so a high neutral share is normal.
+
+## When scores appear
+
+Answers are scored after each run. Any that weren't scored are picked up every 10 minutes, going back 30 days.
+Until an answer is scored, it doesn't count toward positive sentiment, and a brand with no scored answers shows a blank rather than 0%.
+
+When you edit your own brand, the affected answers are scored again for the brand as it is now.
+When PostHog changes how sentiment is scored, older answers are scored again on their own, newest first, so labels can shift for a while after such a change.
+
+## Next steps
+
+- [Read the Overview and Rankings](/docs/web-analytics/ai-visibility/overview-and-rankings)
+- [Brands and competitors](/docs/web-analytics/ai-visibility/brands-and-competitors)

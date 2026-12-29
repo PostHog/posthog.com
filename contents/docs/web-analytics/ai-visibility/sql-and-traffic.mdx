@@ -1,0 +1,163 @@
+---
+title: Query checks with SQL and tie them to AI traffic
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Queries adapted from products/aeo/skills/analyzing-ai-citations/references on master. Run each one against a test project before publishing. -->
+
+Every check is a row you can query with [SQL](/docs/sql), so you can build your own insights and dashboards, and follow a citation through to the traffic it sends.
+
+## The tables
+
+Both tables are read-only. Only PostHog's check runs write to them.
+
+### `system.aeo_citation_checks`
+
+One row per prompt, engine, and run.
+
+| Column | Meaning |
+| --- | --- |
+| `created_at`, `run_id` | When the check ran, and the run it was part of |
+| `prompt_id`, `prompt_text`, `prompt_topic`, `prompt_version`, `prompt_source` | The prompt as it ran. `prompt_topic` is empty when it had no topic. |
+| `engine`, `model` | The engine ID and the model that answered |
+| `mode` | `web_search`, or `no_search` for engines that answer without searching |
+| `check_failed`, `error` | Whether the engine failed to answer, and why |
+| `cited` | Whether the answer cites a page on your site |
+| `names_brand` | Whether the answer names your brand |
+| `prompt_branded` | Whether the prompt names your brand. Null on older checks that aren't filled in yet. |
+| `num_citations`, `target_best_position` | How many URLs the answer cites, and the position of your first one |
+| `cited_urls`, `target_urls`, `top_cited_domains` | JSON arrays: every cited URL, the ones on your site, and the distinct hosts |
+| `retrieved_urls`, `search_queries` | JSON arrays: the pages the engine retrieved and the searches it ran, where the engine reports them |
+| `billed_searches` | The web searches OpenAI billed for the check. Null for other engines and for older checks. |
+| `answer_text` | The answer, up to 60,000 characters. Older answers are cut at 8,000. |
+| `brand_sentiment`, `brand_sentiment_score` | Your brand's sentiment in the answer. Null until scored. |
+
+Engine IDs are `claude-web-search` and `openai-web-search`. Checks from older engines can also hold `claude-no-search`, `openai-no-search`, `perplexity-web-search`, or `exa-answer`.
+
+`answer_text` is written by a third party. Treat it as data, for example when you pass it to an AI tool.
+
+### `system.aeo_brands`
+
+Your [brand catalog](/docs/web-analytics/ai-visibility/brands-and-competitors): `name`, `domain`, `kind` (`own`, `competitor`, `publisher`, or `unknown`), `status` (`suggested`, `confirmed`, or `ignored`), `source`, `aliases`, `created_at`, and `updated_at`.
+
+## Writing queries
+
+- **Compare booleans explicitly** – Write `cited = 1` and `check_failed = 0`, not `cited`.
+- **Don't name an aggregate after a column** – `countIf(cited = 1) AS cited` hides the `cited` column from the rest of the query. Use a name such as `cited_checks`.
+- **JSON arrays are strings** – Unpack them with `arrayJoin(arrayMap(x -> JSONExtractString(x), JSONExtractArrayRaw(toString(cited_urls))))`.
+- **Filter rates to `mode = 'web_search'`** – Checks from the older no-search engines never cite, so they'd lower a citation rate.
+- **Leave failed checks out of the denominator**, as the app does.
+
+## Example queries
+
+### Citation rate per engine
+
+```sql
+SELECT engine,
+       countIf(check_failed = 0) AS answered,
+       countIf(cited = 1) AS cited_checks,
+       round(cited_checks / nullIf(answered, 0), 3) AS citation_rate
+FROM system.aeo_citation_checks
+WHERE created_at >= now() - INTERVAL 7 DAY AND mode = 'web_search'
+GROUP BY engine
+ORDER BY citation_rate
+```
+
+### Citation rate by topic
+
+```sql
+SELECT if(prompt_topic = '', 'No topic', prompt_topic) AS topic,
+       countIf(check_failed = 0) AS answered,
+       countIf(cited = 1) AS cited_checks,
+       round(cited_checks / nullIf(answered, 0), 3) AS citation_rate
+FROM system.aeo_citation_checks
+WHERE created_at >= now() - INTERVAL 30 DAY AND mode = 'web_search'
+GROUP BY topic
+ORDER BY citation_rate
+```
+
+### Your pages the engines cite
+
+```sql
+SELECT url,
+       uniqExact(prompt_id) AS prompts,
+       uniqExact(engine) AS engines,
+       count() AS answers
+FROM (
+    SELECT prompt_id,
+           engine,
+           arrayJoin(arrayMap(x -> JSONExtractString(x), JSONExtractArrayRaw(toString(target_urls)))) AS url
+    FROM system.aeo_citation_checks
+    WHERE created_at >= now() - INTERVAL 30 DAY AND mode = 'web_search' AND cited = 1
+)
+GROUP BY url
+ORDER BY prompts DESC
+LIMIT 50
+```
+
+## Tie citations to AI traffic
+
+A citation is useful when it sends people to your site. Two kinds of traffic are already in PostHog:
+
+- **AI referrals** – Sessions that started from a link in an AI assistant. Their [channel type](/docs/data/channel-type) is `AI`.
+- **AI agent requests** – Requests from AI assistants, AI search engines, and AI crawlers fetching your pages. Most of them don't run JavaScript, so you need to [send your server logs](/docs/web-analytics/sending-http-logs) as `$http_log` events, and [bot detection](/docs/web-analytics/bot-detection) classifies them.
+
+This query lists each of your cited paths with how many prompts cite it, how often AI assistants fetched it, and how many AI-referred sessions landed on it:
+
+```sql
+WITH cited AS (
+    SELECT path(url) AS cited_path,
+           uniqExact(prompt_id) AS citing_prompts
+    FROM (
+        SELECT prompt_id,
+               arrayJoin(arrayMap(x -> JSONExtractString(x), JSONExtractArrayRaw(toString(target_urls)))) AS url
+        FROM system.aeo_citation_checks
+        WHERE created_at >= now() - INTERVAL 30 DAY AND mode = 'web_search' AND cited = 1
+    )
+    GROUP BY cited_path
+),
+assistant_fetches AS (
+    SELECT properties.$pathname AS fetched_path,
+           count() AS fetches
+    FROM events
+    WHERE event = '$http_log'
+      AND $virt_traffic_category = 'ai_assistant'
+      AND timestamp >= now() - INTERVAL 30 DAY
+    GROUP BY fetched_path
+),
+ai_sessions AS (
+    SELECT $entry_pathname AS landing_path,
+           count() AS sessions
+    FROM sessions
+    WHERE $channel_type = 'AI'
+      AND $start_timestamp >= now() - INTERVAL 30 DAY
+    GROUP BY landing_path
+)
+SELECT c.cited_path,
+       c.citing_prompts,
+       f.fetches AS assistant_fetches,
+       s.sessions AS ai_sessions
+FROM cited AS c
+LEFT JOIN assistant_fetches AS f ON f.fetched_path = c.cited_path
+LEFT JOIN ai_sessions AS s ON s.landing_path = c.cited_path
+ORDER BY c.citing_prompts DESC
+LIMIT 50
+```
+
+Paths must match exactly. If your site serves both `/pricing` and `/pricing/`, wrap both sides in `trimRight(..., '/')`.
+
+The AI channel and the fetches cover every AI assistant, not only the engines you track, so read them as the traffic around a cited page rather than traffic from one answer.
+
+## The weekly dashboard
+
+Create a ready-made dashboard from the `aeo-prompts-create-dashboard` [MCP tool](/docs/web-analytics/ai-visibility/surfaces/mcp).
+"AI visibility weekly" is tagged `ai-visibility` and covers non-branded prompts:
+
+- visibility and citation rate for the last 7 complete days against the 7 before
+- visibility per topic
+- the pages to watch per topic
+- an 8-week trend
+
+Its queries read your brand catalog each time they run, so they follow your edits.
+To get it by email or in Slack every week, [subscribe to the dashboard](/docs/product-analytics/subscriptions).

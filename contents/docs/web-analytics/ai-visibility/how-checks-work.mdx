@@ -1,0 +1,113 @@
+---
+title: How checks run
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. Engine list: the two direct engines on master since PostHog/posthog#145055, with their labels from #148701. Closed-alpha engines behind a feature flag (ChatGPT App, Gemini App, Google AI Mode, Google AI Overview, Perplexity API, Gemini API (No Search)) are left out until they launch; #148701 shows them as Proxy engines answered by a third-party data provider. -->
+
+A **check** is one prompt answered by one engine in one run.
+Every number in AI visibility is counted from checks, so it helps to know how they're collected.
+
+## What a check records
+
+For each answer, PostHog stores:
+
+- the answer text, up to 60,000 characters
+- the URLs the answer cites, up to 40, in the order the answer cites them
+- the URLs the engine retrieved and the searches it ran, up to 10 searches, for the engines that report them
+- whether the answer cites a page on your site, and the position of your first cited page
+- whether the answer names your brand, and which other brands it names
+- how the answer speaks about your brand (see [Sentiment](/docs/web-analytics/ai-visibility/sentiment))
+- the prompt's text, version, and topic as it ran
+- whether the check failed, and why
+
+## Engines
+
+Each project chooses its engines in **Settings**, under **Engines**.
+
+| Engine | What answers |
+| --- | --- |
+| **Anthropic API** | Claude through Anthropic's API, with its web search tool, up to 3 searches per answer |
+| **OpenAI API** | OpenAI's model through its Responses API, with its web search tool, asked to stop at 3 searches per answer |
+
+<!-- Models today: claude-sonnet-5 (AEO_ANTHROPIC_MODEL) and gpt-6-luna (AEO_OPENAI_MODEL). Decide whether the docs name models. -->
+
+The **Access** column shows **Direct** for both: PostHog calls the provider's API itself.
+Each engine that's on gets the full text of your prompts, so don't put personal data in them. AI data processing must be approved for your organization to use any engine.
+
+An engine that isn't available on your PostHog instance shows "This engine isn't set up for this project yet" and doesn't run, whatever its setting says.
+
+Setup turns on both engines. A project that ran OpenAI's model without search before keeps that engine in Settings, as **OpenAI API (No Search)**, until it's turned off. See [Checks from older engines](#checks-from-older-engines).
+
+### Checks from older engines
+
+Projects that tried AI visibility early could also run Claude and OpenAI models without search, Perplexity, and Exa. Their past checks stay in your history with their engine labels.
+The no-search engines answered from the model's training data alone and never cited a page. Their checks are left out of the Overview, Rankings, and the prompt page totals, so they never lower your citation rate.
+
+### How each engine is collected
+
+Every engine is called through its provider's API, with a new request for each check, so no answer depends on a previous one.
+This is a different thing from a person typing into the ChatGPT or Claude app:
+
+- The apps can use a different default model than the API.
+- The apps personalize answers with memory, history, and location. The API calls have none of these.
+- The apps decide for themselves whether to search the web. Both engines here always have search available.
+
+So **OpenAI API** in AI visibility measures OpenAI's model with web search, asked through the API, not the ChatGPT app. Compare trends rather than single answers with what you see in the app.
+
+## What models know vs what they search
+
+An answer can come from two places:
+
+- **What the model already knows** – A model learns from data collected up to its training cutoff. A page you published after that date isn't part of what it knows.
+- **What it finds when it searches** – With web search on, the model searches, reads the pages it finds, and cites some of them. This is how a new page reaches answers.
+
+New models usually ship some months after their training cutoff, and recent ones have shipped about five months after it, sooner than the nine months people often assume.
+
+Until a model trained after your page was published ships, the page can only reach that model's answers through web search.
+
+Both engines answer with web search on, so they measure what a model finds and cites live, on top of what it already knows. Improving and publishing pages moves these numbers.
+
+## How often checks run
+
+Each engine runs on its own schedule. Choose one per engine in **Settings**, under **Engines**:
+
+- **Daily** – Every active prompt is checked every day.
+- **Every 72 hours** – About a third of your prompts are checked each day, so every prompt gets one check every 3 days.
+- **Weekly** – About a seventh of your prompts are checked each day, so every prompt gets one check a week.
+
+With the 72-hour and weekly schedules, each prompt keeps the same day in the cycle, so the results stay evenly spread.
+
+### When checks run
+
+The run day starts at 07:00 UTC.
+The first run of the day starts at about 07:30 UTC, and later attempts each hour until 15:30 UTC resume a run that was interrupted. They never check a prompt twice in one day on the same engine.
+
+A run takes one prompt from each topic in turn, so every topic is covered even in a very large set. Within a topic, prompts that were never checked go first, then the ones checked least recently.
+
+A prompt you add or turn on is checked at the next scheduled run.
+Setup's first check runs straight away.
+
+### When results update
+
+- **Overview and Rankings** update as a run's answers come in, and as soon as you change prompts, brands, or settings. The **Updated** label in the filter bar shows when the latest run finished.
+- **Sentiment** is scored after each run, and checks that weren't scored are picked up every 10 minutes.
+- **Editing your own brand** recalculates your history about a minute later. See [Brands and competitors](/docs/web-analytics/ai-visibility/brands-and-competitors#editing-your-own-brand).
+
+## Failed checks
+
+A check fails when the engine returns an error, an empty answer, or a malformed response.
+Failed checks are kept, with the error, but left out of every rate, so an outage doesn't look like a drop in visibility.
+The Overview says how many checks failed in the date range.
+
+## Which checks need to happen first
+
+A project's checks only run when all of these are true:
+
+- the project has an own brand (see [Brands and competitors](/docs/web-analytics/ai-visibility/brands-and-competitors))
+- the project has at least one active prompt
+- AI data processing is approved for the organization
+- checks are enabled for the organization
+
+See [Troubleshooting](/docs/web-analytics/ai-visibility/troubleshooting#no-checks-yet) if checks don't run.

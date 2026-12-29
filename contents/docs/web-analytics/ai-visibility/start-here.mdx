@@ -1,0 +1,95 @@
+---
+title: Set up AI visibility
+sidebar: Docs
+showTitle: true
+---
+
+<!-- DRAFT for launch. Written against PostHog/posthog master. -->
+
+Setup takes a few minutes.
+PostHog reads your site, writes the prompts and keywords to track, and runs the first check, so you see your first results without writing anything yourself.
+
+## Before you start
+
+- **AI data processing must be approved for your organization** – Setup sends your site to an AI model to write prompts, so it can't start without it. An organization admin can approve it in [organization settings](https://app.posthog.com/settings/organization). Setup shows a warning when it's missing.
+- **You need access to AI visibility** – While it's in early access, turn it on from [feature previews](https://app.posthog.com/settings/user-feature-previews). If the Prompts tab says "Prompt tracking is not turned on", ask PostHog support to enable checks for your organization.
+
+<Steps>
+
+<Step title="Enter your website" badge="required">
+
+Open **AI visibility** under **Analytics** in the sidebar, or open [Web analytics](https://app.posthog.com/web) and choose **AI visibility**. Then enter your site, for example `hedgebox.net`.
+
+PostHog suggests a site from what the project already knows, and says where the suggestion came from:
+
+- your brand in AI visibility settings
+- your project's authorized URLs
+- the domains allowed to record sessions
+- the site with the most pageviews in the last 7 days
+
+Change it if the suggestion is wrong, then choose **Set up and run the first check**.
+
+PostHog then works through these steps, and shows each one as it goes:
+
+1. **Saving your site as your brand** – Answers that name or link to this site count as yours.
+2. **Reading your site to find your category and competitors** – The competitors it finds are saved as suggestions for you to confirm.
+3. **Writing prompts** – PostHog writes 20 questions your buyers might ask an AI assistant, each with a topic.
+4. **Queuing the first checks** – The Anthropic API and OpenAI API engines answer every prompt once.
+5. **Picking keywords** – PostHog picks 20 keywords to count in prompts, searches, and answers.
+
+You can leave the page while it runs. What PostHog saves stays saved, even if you cancel.
+
+If the project already has an own brand, 10 or more prompts, 10 or more keywords, or any checks, setup skips that step and keeps what you have.
+
+</Step>
+
+<Step title="Review engines, prompts, and keywords" badge="required">
+
+While the first check runs, review what PostHog set up:
+
+- **Engines** – Setup turns on the Anthropic API and OpenAI API engines. Choose how often each one checks your prompts: daily, every 72 hours, or weekly. You can change this later in [Settings](#change-engines-later).
+- **Prompts** – Turn off any prompt you don't want to track. A prompt that's off isn't checked. You can add your own prompts once setup and its first check finish.
+- **Keywords** – Turn off any keyword you don't want, or type one in **Add a keyword** to add it. A keyword can be up to 100 characters. Keywords don't add checks, they only change what the Keywords tab counts.
+
+Each engine that's on answers every active prompt on its schedule, so the number of engines and prompts decides how many checks run.
+The cost panel shows how many checks a run makes per engine.
+
+<!-- Pricing is left out on purpose until it is settled. See the open questions in the PR description. -->
+
+</Step>
+
+<Step checkpoint title="Confirm competitors and open your results" badge="required">
+
+When every check is in, choose **Next** to see the first results. If you started the first check yourself with **Run the first check**, the results open on their own when it ends.
+Before you go to the overview, confirm your competitors: PostHog lists the brands that answers to your non-branded prompts named, with the likely competitors already selected.
+Rankings compares you against the ones you keep. You can change them later in **Settings**, under **Brands**. See [Brands and competitors](/docs/web-analytics/ai-visibility/brands-and-competitors).
+
+Then choose **Go to the overview**.
+
+If the first check didn't run, for example because you stopped it, choose **Run the first check**. Otherwise each engine checks your prompts at its next scheduled run.
+
+</Step>
+
+</Steps>
+
+## Stop, cancel, or start again
+
+- **Cancel setup** stops setup before it finishes. The brand, prompts, and keywords it already saved stay.
+- **Stop the checks** stops the first run. Checks already under way finish and are kept, and the rest don't run.
+- **Start again with another website** removes the prompts and keywords setup created, so it can set up a different site from scratch. Answers already collected stay in your history, and engine settings don't change.
+
+## Change engines later
+
+Go to **Settings** and find **Engines** to turn engines on or off and change how often each one runs.
+See [How checks run](/docs/web-analytics/ai-visibility/how-checks-work) for what each engine is and how often it runs.
+
+## Set up with an agent or the API
+
+The same setup is available as the `aeo-setup-start` [MCP tool](/docs/web-analytics/ai-visibility/surfaces/mcp).
+When it's called without asking for a first check, it saves the new prompts paused, so nothing runs until you turn them on.
+The app then shows "Your prompts are saved, paused" with a **Turn on and run once** button.
+
+## Next steps
+
+- [Read the Overview and Rankings](/docs/web-analytics/ai-visibility/overview-and-rankings)
+- [Add and organize prompts](/docs/web-analytics/ai-visibility/prompts)
