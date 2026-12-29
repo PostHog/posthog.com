@@ -278,9 +278,9 @@ await client.shutdown();
 
 The token sources are `fileSubjectToken(path)`, `gcpSubjectToken()`, and your own function. They work as in the Go SDK. The two built-in sources need a runtime with Node's file system and HTTP modules. On an edge runtime without them, use your own function.
 
-Your own function takes the audience and returns the token or a promise of it. The [rules for your own token source](#use-your-own-token-source) apply, with these differences:
+Your own function takes the audience and an optional `AbortSignal`, and returns the token or a promise of it. The [rules for your own token source](#use-your-own-token-source) apply, with these differences:
 
-- It must return within 10 seconds, or within `requestTimeout` if that's shorter. The SDK can't cancel a function that takes longer. It ignores the late result and calls the function again on the next exchange.
+- It must return within 10 seconds, or within `requestTimeout` if that's shorter. The signal aborts at that time, and when the client shuts down. Pass it to the requests your function makes, so that a stalled request doesn't keep the process running. The SDK can't stop a function that ignores the signal. It ignores the late result and calls the function again on the next exchange.
 - To report that it has no token, throw an error. The SDK reports only the name and code of the error, because its message can contain the token.
 
 This example gets a token from an internal identity service:
@@ -288,10 +288,10 @@ This example gets a token from an internal identity service:
 ```node
 import { PostHog } from "posthog-node";
 
-async function identityServiceToken(audience) {
+async function identityServiceToken(audience, signal) {
   const url = new URL("https://identity.internal.example.com/token");
   url.searchParams.set("audience", audience);
-  const response = await fetch(url, { signal: AbortSignal.timeout(5000) });
+  const response = await fetch(url, { signal });
   if (!response.ok) {
     throw new Error(`identity service returned ${response.status}`);
   }

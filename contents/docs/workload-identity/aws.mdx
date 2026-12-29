@@ -180,13 +180,14 @@ import { PostHog } from "posthog-node";
 
 const sts = new STSClient({ region: "us-east-1" });
 
-async function awsSubjectToken(audience) {
+async function awsSubjectToken(audience, signal) {
   const { WebIdentityToken } = await sts.send(
     new GetWebIdentityTokenCommand({
       Audience: [audience],
       SigningAlgorithm: "ES384",
       DurationSeconds: 300,
-    })
+    }),
+    { abortSignal: signal }
   );
   return WebIdentityToken;
 }
