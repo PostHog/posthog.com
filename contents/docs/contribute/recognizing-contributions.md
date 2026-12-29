@@ -4,13 +4,13 @@ sidebar: Docs
 showTitle: true
 ---
 
-At PostHog we aim to recognize all contributions made to our open source codebases. If you get a pull request merged into a repository under the `PostHog` organization, we'd like to send you a code for [our merch store](https://merch.posthog.com) as a thank you.
+We love thanking people who take the time to improve PostHog, whether that's through a thoughtful feature or bug fix, a clear bug report, real product feedback, or helping others in the community. When a contribution stands out, someone on the PostHog team may send you a single-use code for [our merch store](https://merch.posthog.com) as a thank you.
 
-## How to get your merch code
+## How it works
 
-Once your pull request is merged, ask the person who reviewed it for a merch code in a comment on the PR. If you have a PostHog account, you can also [open a support request](https://us.posthog.com/#panel=support%3Asupport%3A%3A%3Atrue) with a link to the PR and your GitHub handle. Either way, someone on the PostHog team will send you a code.
+Merch codes are a discretionary thank-you from the team, not an automatic reward for every merged pull request. If a maintainer wants to send you one, they'll follow up in the thread and ask for an email address so they can share the code privately.
 
-The amount is at our discretion and depends on the size of your contribution. Codes are single use and don't expire.
+Amounts are at the team's discretion based on the contribution. Codes are single use and don't expire.
 
 ## For the PostHog team
 
