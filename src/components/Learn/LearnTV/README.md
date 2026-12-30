@@ -8,8 +8,10 @@ The video plays from Wistia in the site's `MediaPlayer`. Its captions and the tr
 
 | File | Contents |
 | --- | --- |
-| `index.tsx` | `LearnTV`: the Learn TV window body. A visually hidden `h1` with the video title, `MediaPlayer` with captions, the details with Up next, and the transcript |
+| `index.tsx` | `LearnTV`: the Learn TV window body. A visually hidden `h1` with the video title, `MediaPlayer` with captions, the details with Up next (`UpNext`), and the transcript |
 | `Transcript.tsx` | The transcript list. Each line is a button that plays from that line |
+| `TimRunner.tsx` | `TimRunnerLoop` and `TimRunnerSwitch`. See [Tim Runner mode](#tim-runner-mode) |
+| `useTimRunnerMode.ts` | `useTimRunnerMode`: the Tim Runner mode setting, kept in localStorage |
 | `wistiaCaptions.ts` | `useWistiaCaptions` loads and parses a Wistia media's English WebVTT captions. Also `wistiaCaptionsUrl`, `parseVtt`, and `activeLineIds` |
 | `videoTracking.ts` | `addVideoPosition`: the watched seconds and the progress milestones of one watch. See [Analytics](#analytics) |
 | `LearnTVPage.tsx` | `LearnTVPage`: the page for one video, by `slug`. It sets the SEO tags and the window title ("Learn TV") |
@@ -52,6 +54,14 @@ To show a new video on `/learn/videos`, add it to `LEARN_VIDEOS` (see [Add a vid
 - `MediaPlayer` reports the position with `onTimeUpdate`. The transcript highlights every cue that is on screen at that time, and keeps the current line in view inside its own box, without scrolling the page.
 - Each transcript line is a button. It calls `playFrom` on the `MediaPlayer` ref, which seeks and plays.
 - If the captions do not load, the transcript says so. The video still plays.
+
+## Tim Runner mode
+
+An easter egg for community members who finish the Learn home checklist (`useCommunityChecklist` in `Learn/Home/Corkboard`). For them, the details show a **Tim Runner mode** switch. When it is on, a silent loop of the Tim Runner game (from the PostHog Unreal SDK demo, on Cloudinary) plays picture in picture at the top left of the lesson, clear of the player's controls and its unmute button, in a window wide enough for `@md`. Clicks pass through it to the player. The switch also shows for anyone who has the mode on, so they can turn it off.
+
+- The setting is in localStorage (`tim-runner-mode-enabled`), so it is the same on every video. The checklist only decides who sees the switch. If the browser blocks storage, the switch still works until the page closes.
+- The loop is a plain `<video>`, rendered only while the mode is on, so a visitor who has the mode off downloads nothing.
+- A change of the switch sends `learn_tim_runner_toggled` with `enabled`.
 
 ## Window
 
