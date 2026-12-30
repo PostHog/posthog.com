@@ -105,7 +105,7 @@ export const contentsquare = {
             },
         },
         experiments: {
-            available: false,
+            available: 'Beta on Pro and Enterprise',
         },
         feature_flags: {
             available: false,

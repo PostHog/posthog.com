@@ -37,8 +37,8 @@ export const uxcam = {
             },
             analysis: {
                 features: {
-                    console_logs: false,
-                    network_monitor: false,
+                    console_logs: 'Mobile app logs',
+                    network_monitor: 'iOS SDK 3.7.9+ (opt-in)',
                 },
             },
             platform_support: {
