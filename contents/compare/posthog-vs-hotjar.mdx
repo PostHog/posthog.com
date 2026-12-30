@@ -35,7 +35,7 @@ PostHog goes beyond [replays](/session-replay) and [user surveys](/surveys) by i
 
 ### 2. It's a platform built for developers
 
-PostHog offers [documented APIs](/docs/api) and a [SQL query builder](/docs/data-warehouse/sql). Its open-source core is available [on GitHub](https://github.com/PostHog/posthog), and it publishes its operating practices in the [public handbook](/handbook).
+PostHog offers [documented APIs](/docs/api) and a [SQL query builder](/docs/data-warehouse/sql). If users drop out of an onboarding funnel, you can open the recordings for that step and inspect console logs and network requests to see what happened.
 
 Agents can use PostHog through the [MCP server](/docs/model-context-protocol), [Slack app](/slack), and [CLI](/docs/cli). Their access depends on the permissions and tools you make available.
 
@@ -328,7 +328,7 @@ Choosing between PostHog and Hotjar (now Contentsquare) depends on what you need
 ## Recommendations by team type
 
 **For engineering-led product teams**
-- **PostHog** – SQL access, open-source codebase, and SDKs for every major framework. Tightly integrated feature flags, experiments, error tracking, and AI observability mean fewer tools to manage.
+- **PostHog** – SQL access and SDKs for web, mobile, and backend events. Use feature flags to roll out changes, experiments to measure their impact, and error tracking and AI observability to investigate failures.
 
 **For UX research and design teams**
 - **Hotjar / Contentsquare** – Built for qualitative user research with AI-generated surveys, feedback widgets, and zone-based heatmaps. On the Growth plan and up, the Sense AI assistant summarizes session replays and heatmaps.
