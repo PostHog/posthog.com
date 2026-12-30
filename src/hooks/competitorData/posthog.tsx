@@ -77,6 +77,9 @@ export const posthog = {
         },
         heatmaps: {
             available: true,
+            pricing: {
+                free_tier: 'Up to 3 pages',
+            },
             features: {
                 clickmaps: true,
                 dead_taps: true,
@@ -85,8 +88,8 @@ export const posthog = {
                 movement_maps: true,
                 rage_clicks: true,
                 rage_taps: true,
-                save_heatmaps: false,
-                toolbar: true,
+                save_heatmaps: true,
+                toolbar: 'Pay-as-you-go',
             },
         },
         error_tracking: {
@@ -301,6 +304,9 @@ export const posthog = {
                 trends: {
                     available: true,
                     features: {},
+                },
+                retention: {
+                    available: true,
                 },
                 funnels: {
                     available: true,
@@ -931,7 +937,7 @@ export const posthog = {
             data_retention: '2 years',
             dpa: true,
             gdpr_ready: true,
-            hipaa_ready: true,
+            hipaa_ready: 'BAA on Boost, Scale, or Enterprise',
             history_audit_logs: 'Boost',
             role_based_access_control: 'Enterprise',
             saml_sso: 'Scale',
