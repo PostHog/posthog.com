@@ -84,7 +84,7 @@ For example, you could create:
 
 To create a trigger group, go to the [replay ingestion settings page](https://app.posthog.com/replay/settings#selectedSetting=replay-triggers) and click **Add** in the **Trigger groups** section.
 
-If you delete your last trigger group, PostHog automatically replaces it with a default "Record all sessions" group at 100% sampling with no conditions. This keeps your project on trigger groups rather than reverting to legacy recording settings. To stop recording instead, turn on [**Only record sessions that match a condition**](#only-record-sessions-that-match-a-condition) first.
+If you delete your last trigger group, PostHog automatically replaces it with a default "Record all sessions" group at 100% sampling with no conditions. This keeps your project on trigger groups rather than reverting to legacy recording settings. To avoid recording every session, turn on [**Only record sessions that match a condition**](#only-record-sessions-that-match-a-condition) first. Your [legacy controls](#legacy-controls) then decide what to record, and recording stops if they have no conditions.
 
 <CalloutBox icon="IconInfo" title="No conditions means every session matches" type="fyi">
 
