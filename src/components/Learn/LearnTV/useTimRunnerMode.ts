@@ -4,11 +4,12 @@ const TIM_RUNNER_STORAGE_KEY = 'tim-runner-mode-enabled'
 const listeners = new Set<() => void>()
 let unsavedTimRunnerMode: boolean | null = null
 
-function readStoredTimRunnerMode(): boolean {
+function readStoredTimRunnerMode(): boolean | null {
     try {
-        return window.localStorage.getItem(TIM_RUNNER_STORAGE_KEY) === 'true'
+        const storedMode = window.localStorage.getItem(TIM_RUNNER_STORAGE_KEY)
+        return storedMode === null ? null : storedMode === 'true'
     } catch {
-        return false
+        return null
     }
 }
 
@@ -21,7 +22,7 @@ function didStoreTimRunnerMode(isEnabled: boolean): boolean {
     }
 }
 
-const getTimRunnerMode = (): boolean => unsavedTimRunnerMode ?? readStoredTimRunnerMode()
+const getTimRunnerMode = (): boolean | null => unsavedTimRunnerMode ?? readStoredTimRunnerMode()
 
 const setTimRunnerMode = (isEnabled: boolean): void => {
     unsavedTimRunnerMode = didStoreTimRunnerMode(isEnabled) ? null : isEnabled
@@ -33,6 +34,11 @@ const subscribe = (listener: () => void): (() => void) => {
     return () => listeners.delete(listener)
 }
 
-export function useTimRunnerMode(): [boolean, (isEnabled: boolean) => void] {
-    return [useSyncExternalStore(subscribe, getTimRunnerMode, () => false), setTimRunnerMode]
+export function useTimRunnerMode(): {
+    isTimRunnerOn: boolean
+    hasSetTimRunnerMode: boolean
+    setTimRunnerMode: (isEnabled: boolean) => void
+} {
+    const timRunnerMode = useSyncExternalStore(subscribe, getTimRunnerMode, () => null)
+    return { isTimRunnerOn: timRunnerMode === true, hasSetTimRunnerMode: timRunnerMode !== null, setTimRunnerMode }
 }

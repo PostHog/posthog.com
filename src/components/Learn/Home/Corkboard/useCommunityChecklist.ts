@@ -28,10 +28,14 @@ function useHasForumActivity(profileId?: number): boolean {
     return (data?.meta?.pagination?.total ?? 0) > 0
 }
 
-export function useCommunityChecklist(): { steps: ChecklistStep[]; isComplete: boolean; firstName?: string } {
+export function useCommunityChecklist({ shouldDeferForumCheck = false } = {}): {
+    steps: ChecklistStep[]
+    isComplete: boolean
+    firstName?: string
+} {
     const { user } = useUser()
     const profile = user?.profile
-    const hasPosted = useHasForumActivity(profile?.id)
+    const hasPosted = useHasForumActivity(shouldDeferForumCheck && !profile?.discordId ? undefined : profile?.id)
     const steps: ChecklistStep[] = [
         { id: 'visit', label: 'Visit PostHog.com', isDone: true },
         { id: 'profile', label: 'Create community profile', isDone: !!user },

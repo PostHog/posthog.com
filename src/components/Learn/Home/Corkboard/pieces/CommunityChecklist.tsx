@@ -10,6 +10,7 @@ const CHECKLIST_PAD = '#9DCFDE'
 /** Coral from @posthog/brand, `darker`: the red marker that ticks the boxes and says hello. */
 const MARKER_RED = colors.coral.darker
 const CHECKLIST_WIDTH = 305
+const MARKER_FONT = { fontFamily: "'Permanent Marker', sans-serif" }
 
 /** A checkbox, ticked in red marker when the step is done. */
 function Checkbox({ isDone }: { isDone: boolean }): JSX.Element {
@@ -30,6 +31,17 @@ function Checkbox({ isDone }: { isDone: boolean }): JSX.Element {
     )
 }
 
+function ChecklistReward({ isComplete }: { isComplete: boolean }): JSX.Element {
+    return (
+        <li
+            className="m-0 pt-3 text-[16px] leading-6"
+            style={{ ...MARKER_FONT, color: isComplete ? MARKER_RED : undefined }}
+        >
+            {isComplete ? 'Unlocked: Tim Runner mode in Learn TV!' : 'Finish the list to unlock a Learn TV secret'}
+        </li>
+    )
+}
+
 /**
  * The steps into the community, as a to-do list on a notepad hanging off the bottom of the board. It reads the
  * signed-in profile: visiting PostHog.com is always done, the profile is done once someone is signed in, the forum
@@ -39,7 +51,7 @@ function Checkbox({ isDone }: { isDone: boolean }): JSX.Element {
  */
 export default function CommunityChecklist(): JSX.Element {
     const { openSignIn } = useApp()
-    const { steps: checklist, firstName } = useCommunityChecklist()
+    const { steps: checklist, isComplete, firstName } = useCommunityChecklist()
     const steps: { label: string; isDone: boolean; onClick?: () => void; hello?: string }[] = checklist.map((step) =>
         step.id === 'profile'
             ? {
@@ -52,7 +64,6 @@ export default function CommunityChecklist(): JSX.Element {
               }
             : step
     )
-    const marker = { fontFamily: "'Permanent Marker', sans-serif" }
     return (
         <div className="relative -rotate-[0.5deg] !text-black" style={{ width: CHECKLIST_WIDTH + 4 }}>
             {/* The pad: the next sheet, peeking out behind. */}
@@ -70,7 +81,7 @@ export default function CommunityChecklist(): JSX.Element {
                     const row = (
                         <>
                             <Checkbox isDone={isDone} />
-                            <span className="flex min-w-0 flex-col gap-0.5" style={marker}>
+                            <span className="flex min-w-0 flex-col gap-0.5" style={MARKER_FONT}>
                                 <span className="text-[18px] leading-6 group-hover:underline">{label}</span>
                                 {isDone && hello && (
                                     <span
@@ -101,6 +112,7 @@ export default function CommunityChecklist(): JSX.Element {
                         </li>
                     )
                 })}
+                <ChecklistReward isComplete={isComplete} />
             </ul>
             <Pin color="orange" />
         </div>
