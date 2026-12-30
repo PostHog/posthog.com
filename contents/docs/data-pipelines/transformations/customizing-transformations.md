@@ -159,7 +159,7 @@ For more details and inspiration, you can always view the source code of any tra
 
 ### Guidelines for modifying a transformation
 
-- **Start from an existing template:** You can either choose the "Custom transformation" transformation from our transformations list, or check out existing transformations that are close to the problem you're solving and work from there.
+- **Start from an existing template:** You can either choose the "Custom transformation" transformation from the [event transformations list](https://app.posthog.com/data-management/transformations), or check out existing transformations that are close to the problem you're solving and work from there.
 
 - **Rely on filters:** Offload as much as possible to the built in `filters` and `inputs`. This will make modifying your transformation later much simpler (as well as being more performant). Remember that your transformation will only be applied to events that match the filter criteria.
 
