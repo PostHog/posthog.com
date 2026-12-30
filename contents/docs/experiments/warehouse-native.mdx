@@ -1,0 +1,88 @@
+---
+title: Run warehouse-native experiments on BigQuery
+sidebar: Docs
+showTitle: true
+---
+
+import { CalloutBox } from 'components/Docs/CalloutBox'
+
+<CalloutBox icon="IconFlask" title="Warehouse-native experiments are in beta" type="action">
+
+We turn on the beta for each organization. [Contact support](https://app.posthog.com/home#supportModal) to get access or share feedback.
+
+</CalloutBox>
+
+PostHog can analyze an experiment with SQL queries that run in your own BigQuery project. PostHog doesn't sync your tables, and only aggregated results leave your warehouse.
+
+You can assign users with [Feature Flags](/docs/feature-flags) or with another tool. Either way, BigQuery needs a table that records which user saw which variant, and when.
+
+## Step 1: Connect BigQuery
+
+1. In Google Cloud, create a service account with the **BigQuery Job User** role on your project and the **BigQuery Data Viewer** role on the datasets you want to query.
+2. In PostHog, [add a BigQuery source](https://app.posthog.com/data-warehouse/new-source) and select **Query directly**. The sync options don't work for warehouse-native experiments.
+3. Connect the service account or upload its JSON key file. Then enter a name and your dataset ID.
+
+> **Note:** Google bills you for the queries. If you use on-demand pricing, set a [daily query quota](https://docs.cloud.google.com/bigquery/docs/custom-quotas) to limit the cost.
+
+## Step 2: Create an experiment with an exposure query
+
+[Create an experiment](/docs/experiments/creating-an-experiment) with the same variant keys as your exposure data. In the exposure settings, select **Warehouse-native query** and your BigQuery connection. Then fill in these fields:
+
+- **Randomization unit** – What you assign to a variant, such as `user`
+- **ID type** – Which ID your queries return, such as `user_id`
+- **Exposure query** – A query that returns the columns `entity_id`, `variant`, and `timestamp`
+
+For example, this query maps another tool's variation IDs to PostHog variant keys:
+
+```sql
+SELECT
+  user_id AS entity_id,
+  CASE CAST(variation_id AS STRING)
+    WHEN '0' THEN 'control'
+    WHEN '1' THEN 'test'
+  END AS variant,
+  timestamp
+FROM `my-project.analytics.experiment_viewed`
+WHERE experiment_id = 'new-checkout'
+  AND timestamp >= TIMESTAMP '2027-01-04'
+```
+
+Filter by date in every query. If the table is partitioned by that column, BigQuery reads less data.
+
+PostHog also creates a feature flag for the experiment. If another tool assigns your users, don't use this flag in your code.
+
+## Step 3: Add a metric
+
+Add a metric and select **Warehouse-native** as its data source. The query must return `entity_id` and `timestamp`, plus a numeric column if you want to sum it:
+
+```sql
+SELECT
+  user_id AS entity_id,
+  created_at AS timestamp,
+  amount
+FROM `my-project.analytics.orders`
+WHERE created_at >= TIMESTAMP '2027-01-04'
+```
+
+| To measure | Value per unit | Extra setting |
+|------------|----------------|---------------|
+| Revenue per user | **Sum of a column** | Enter `amount` as the column |
+| Orders per user | **Count of rows** | None |
+| Conversion rate | **Count of rows** | Set the threshold to `1` |
+
+## Step 4: Launch the experiment
+
+Launch the experiment to see its results. If it already runs in another tool, change the start date in PostHog to the date it started there.
+
+PostHog leaves out exposures with an empty ID or a variant that isn't in the experiment. If the number of exposed users looks low, check these first.
+
+## Limitations
+
+The beta doesn't support:
+
+- Warehouses other than BigQuery
+- Funnel and retention metrics
+- Breakdowns, outlier handling, and [CUPED](/docs/experiments/cuped)
+- PostHog events and warehouse-native metrics in the same experiment
+
+To use synced tables or PostHog events in your metrics, see [data warehouse metrics](/docs/experiments/data-warehouse).
