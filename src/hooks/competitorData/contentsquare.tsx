@@ -1,5 +1,3 @@
-import { surveys } from 'hooks/productData/surveys'
-
 export const contentsquare = {
     name: 'Contentsquare',
     key: 'contentsquare',
@@ -57,20 +55,26 @@ export const contentsquare = {
         },
         session_replay: {
             available: true,
+            pricing: {
+                free_tier: '5% of sessions, up to 10,000 per month',
+            },
             features: {
+                ai_summaries: 'Growth and up',
                 canvas_recording: false,
                 crash_reports: true,
-                console_logs: false,
                 conditional_recording: true,
-                network_monitor: true,
+                event_timeline: true,
             },
             platform_support: {
                 features: {
-                    mobile_app_recordings: true,
+                    web_app_recordings: true,
+                    mobile_app_recordings: 'Mobile App Analytics',
                 },
             },
             analysis: {
                 features: {
+                    console_logs: 'Enterprise or Pro add-on',
+                    network_monitor: 'Enterprise or Pro add-on',
                     performance_monitoring: true,
                 },
             },
@@ -87,7 +91,7 @@ export const contentsquare = {
             },
             ai: {
                 features: {
-                    ai_summaries: true,
+                    ai_summaries: 'Growth and up',
                 },
             },
         },
@@ -107,7 +111,7 @@ export const contentsquare = {
             available: false,
         },
         surveys: {
-            available: false,
+            available: true,
         },
         error_tracking: {
             available: true,
@@ -124,8 +128,8 @@ export const contentsquare = {
             eu_hosting: true,
         },
         pricing: {
-            self_serve: false,
-            transparent_pricing: false,
+            self_serve: true,
+            transparent_pricing: true,
             free_tier: true,
         },
         security: {

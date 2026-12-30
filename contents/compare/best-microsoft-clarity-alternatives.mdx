@@ -19,9 +19,9 @@ seo:
 
 import { ProductComparisonTable } from 'components/ProductComparisonTable'
 
-Microsoft Clarity is hard to beat on price – it's completely free with no paid tiers, and it records up to 100,000 sessions per project per day. It offers heatmaps, session recordings, rage click detection, and an AI-powered Copilot that generates session takeaways. It also supports web, Android, iOS, React Native, and Flutter.
+Microsoft Clarity is free, with no paid tiers. It tracks all sessions and can record up to 100,000 sessions per project per day. It offers heatmaps, session recordings, rage click detection, and Copilot summaries. It supports websites and mobile apps on Android, iOS, React Native, and Flutter. [Clarity FAQ](https://learn.microsoft.com/en-us/clarity/faq) · [Mobile SDK support](https://learn.microsoft.com/en-us/clarity/mobile-sdk/mobile-sdk-overview)
 
-It's worth noting that Clarity is free because Microsoft uses the anonymized behavioral data it collects to improve its own machine learning models – that's the trade-off. 
+Microsoft acts as a data controller for Clarity. It documents what it collects, which data you can mask, and how it handles consent. [Clarity privacy FAQ](https://learn.microsoft.com/en-us/clarity/faq#privacy)
 
 You'll also need another tool if you want more than basic behavior analysis, deeper debugging tools, mobile analytics, or a full product development platform.
 
@@ -37,10 +37,10 @@ This guide compares the best Microsoft Clarity alternatives: what they do better
 | **Fullstory** | Larger product and support teams | 30,000 sessions a month | Paid add-on |
 | **UXCam** | Mobile app teams | No (14-day trial) | Yes |
 | **Lucky Orange** | Small e-commerce stores | 100 sessions a month | No |
-| **Hotjar (now Contentsquare)** | Marketers and designers | Up to 200,000 sessions a month, replays on 5% | Higher plans only |
+| **Hotjar (now Contentsquare)** | Marketers and designers | Up to 200,000 sessions a month, replays on 5% | Yes, with Mobile App Analytics |
 | **Mouseflow** | Marketing and UX teams | 500 sessions a month | No |
 
-**PostHog** is the pick if you want to act on what you see in a replay. You can jump from a [recording](/session-replay) to the [funnel](/product-analytics) it belongs to, the [error](/error-tracking) the user hit, and the [feature flag](/feature-flags) they had on, then [A/B test](/experiments) a fix. Your coding agent can read all of it through [the MCP](/mcp), and 5,000 web replays and [1 million events](/pricing) are free every month.
+**PostHog** is the pick if you want to act on what you see in a replay. You can watch [recordings](/session-replay) from [funnel](/product-analytics) steps, investigate [errors](/error-tracking) from the session, and [A/B test](/experiments) a fix. Your coding agent can read this data through [the MCP](/mcp). PostHog includes 5,000 web replays and [1 million analytics events](/pricing) free every month.
 
 **LogRocket** and **Fullstory** go deeper than Clarity on replay itself. LogRocket is built for debugging, and Fullstory is the enterprise option with a free plan to start on.
 
@@ -69,10 +69,10 @@ Typical PostHog users are engineers and product managers at startups and mid-siz
 
 ### What does PostHog include?
 
--   **Session replays:** Including event timelines, console logs, network activity.
+-   **Session replays:** Review event timelines, console logs, and network requests.
 -   **Heatmaps:** Visualize user and rage clicks anywhere on your site for free.
 -   **Product analytics:** Analyze funnels, user paths, retention, trends, create user cohorts.
--   **Feature flags & A/B testing:** Rollout features safely, run multivariate A/B tests.
+-   **Feature flags & A/B testing:** Roll out features in stages and run experiments with multiple variants.
 -   **Surveys:** Run customer satisfaction, NPS, and PMF surveys.
 -   **Error tracking:** Capture exceptions linked directly to session replays and user context.
 -   **Agent access:** The [MCP server](/mcp) lets your coding agent find and read replays from your editor.
@@ -81,7 +81,7 @@ Typical PostHog users are engineers and product managers at startups and mid-siz
 
 PostHog goes significantly further than Clarity – it adds product analytics, feature flags, A/B testing, error tracking, surveys, and more that Clarity doesn't have. 
 
-On session replay specifically, PostHog includes console logs, network monitoring, and performance metrics that Clarity lacks. 
+PostHog attaches console logs and network requests to replays. Clarity reports Core Web Vitals for websites and lets you open related recordings from its performance dashboard. [Clarity performance metrics](https://learn.microsoft.com/en-us/clarity/insights/performance-widget)
 
 PostHog isn't totally free like Clarity, but has a [generous free plan](/pricing): all users get 5,000 web and 2,500 mobile replays, and 1 million analytics events free every month.
 
@@ -99,7 +99,7 @@ rows={[
 'heatmaps',
 'heatmaps.features.rage_clicks',
 'heatmaps.features.scrollmaps',
-{ label: 'Product analytics', description: 'Funnels, retention, cohorts, and user paths', values: [true, 'Funnels only'] },
+'product_analytics.summary',
 'error_tracking',
 'experiments',
 'surveys',
@@ -112,8 +112,8 @@ rows={[
 
 - PostHog includes a built-in [data warehouse](/warehouse); you can import data from Stripe, HubSpot, Postgres, Snowflake, and more, then query it with SQL alongside your product analytics and session data in one place. Clarity has no equivalent.
 - PostHog supports group analytics for account-level analysis (useful for B2B SaaS). Clarity only tracks individual visitors.
-- [PostHog offers EU hosting](/blog/posthog-cloud-eu). Clarity stores data in Microsoft's US-based Azure cloud; EU customers are covered by cross-border data transfer agreements (SCCs) but have no data residency option.
-- PostHog is open source with a public roadmap. Clarity publishes its tracking library on GitHub, but the product itself is closed source.
+- PostHog offers a choice of US or EU cloud hosting. Microsoft says Clarity stores data in Azure and uses standard contractual clauses for EU-to-US transfers. [PostHog data storage](/docs/privacy/data-storage) · [Clarity FAQ](https://learn.microsoft.com/en-us/clarity/faq#privacy)
+- PostHog publishes its source code under MIT and enterprise licenses. Microsoft publishes the Clarity browser tracking library under MIT. [PostHog license](https://github.com/PostHog/posthog/blob/master/LICENSE) · [Clarity source](https://github.com/microsoft/clarity)
 
 </details>
 
@@ -124,7 +124,7 @@ rows={[
 - Both support heatmaps (click and scroll).
 - Both have AI-powered insights, AI session summaries, and MCP servers.
 - Both support web and mobile apps (Android, iOS, React Native, Flutter).
-- Both are easy to set up – paste a snippet and data flows immediately.
+- Both offer a JavaScript snippet for websites and separate SDKs for mobile apps.
 
 </details>
 
@@ -143,7 +143,7 @@ rows={[
 - **Founded:** 2016
 - **Who it's for:** Engineering, product, and support teams who want replays with console logs, network requests, and errors attached.
 - **Who it isn't for:** Teams that just want free recordings and heatmaps. The free plan stops at 1,000 sessions a month, and AI summaries need the Pro plan.
-- **Free plan:** 1,000 sessions a month
+- **Free plan:** 1,000 sessions a month. [LogRocket pricing](https://logrocket.com/pricing)
 
 ![LogRocket](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/best-fullstory-alternatives/logrocket.webp)
 
@@ -173,12 +173,12 @@ rows={[
 'session_replay.features.event_timeline',
 'session_replay.analysis.network_monitor',
 'session_replay.analysis.console_logs',
-{ label: 'AI summaries', description: 'AI-generated summaries of session recordings', values: ['Pro and Enterprise', true] },
+'session_replay.features.ai_summaries',
 'session_replay.features.canvas_recording',
 'heatmaps',
 'heatmaps.features.rage_clicks',
 'heatmaps.features.scrollmaps',
-{ label: 'Product analytics', description: 'Funnels, retention, cohorts, and user paths', values: [true, 'Funnels only'] },
+'product_analytics.summary',
 'error_tracking',
 'experiments',
 'surveys',
@@ -190,9 +190,9 @@ rows={[
 <summary>Main differences between LogRocket and Microsoft Clarity</summary>
 
 - LogRocket captures console logs, network requests, and JavaScript errors with stack traces. Clarity lets you filter sessions by JavaScript error, but doesn't capture console logs or network requests.
-- LogRocket's Galileo AI proactively surfaces struggle patterns; Clarity's Copilot generates per-session takeaways reactively.
-- Clarity is free and records up to 100,000 sessions per project per day. LogRocket's free plan covers 1,000 sessions/month; its Core plan starts at $83/month for 10k sessions, billed annually. LogRocket doesn't publish month-to-month prices.
-- Clarity has Brand Agents (in beta for Shopify and WooCommerce stores), an AI shopping assistant that answers shoppers' questions and guides them to checkout. LogRocket has no equivalent.
+- Galileo AI flags issues and summarizes replays. Clarity Copilot summarizes individual sessions or groups of sessions on demand. [LogRocket pricing](https://logrocket.com/pricing) · [Clarity Copilot](https://learn.microsoft.com/en-us/clarity/copilot/overview)
+- Clarity records up to 100,000 sessions per project per day for free. LogRocket Core starts at $83 a month for 10,000 sessions, billed annually. [LogRocket pricing](https://logrocket.com/pricing)
+- Clarity offers Brand Agents, an AI shopping assistant for Shopify and WooCommerce stores. [Microsoft Brand Agents documentation](https://learn.microsoft.com/en-us/clarity/brand-agents/brand-agents-overview)
 
 </details>
 
@@ -214,7 +214,7 @@ rows={[
 - **Founded:** 2014
 - **Who it's for:** Larger product, support, and e-commerce teams who want replay, product analytics, and in-app guides from one vendor.
 - **Who it isn't for:** Small teams watching costs. Mobile replay is a paid add-on, and paid plans have no public prices.
-- **Free plan:** 30,000 sessions a month, without mobile apps or AI summaries
+- **Free plan:** 30,000 web sessions a month with 12 months of replay retention. [FullstoryFree](https://www.fullstory.com/fullstoryfree/)
 
 ![Fullstory](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/best-logrocket-alternatives/fullstory.png)
 
@@ -226,7 +226,7 @@ rows={[
 
 -   **Session replay:** Watch and analyze real user sessions on web and mobile apps.
 -   **Product analytics:** Understand user paths and struggle points.
--   **Fullcapture:** Autocaptures every interaction, so you can define and analyze events retroactively.
+-   **Fullcapture:** Captures supported interactions automatically so you can define events and analyze them using data you already collected.
 -   **Heatmaps:** Find out where users click and frustration points.
 -   **Guides and Surveys:** No-code in-app product tours, banners, and surveys (a paid add-on).
 -   **StoryAI:** AI-powered session summaries and behavioral opportunity detection.
@@ -244,15 +244,15 @@ rows={[
 'session_replay.features.event_timeline',
 'session_replay.analysis.network_monitor',
 'session_replay.analysis.console_logs',
-{ label: 'AI summaries', description: 'AI-generated summaries of session recordings', values: ['Advanced and Enterprise', true] },
-{ label: 'Canvas recording', description: 'Capture canvas elements in your app', values: ['Limited, paid plans only', false] },
+'session_replay.features.ai_summaries',
+'session_replay.features.canvas_recording',
 'heatmaps',
 'heatmaps.features.rage_clicks',
 'heatmaps.features.scrollmaps',
-{ label: 'Product analytics', description: 'Funnels, retention, cohorts, and user paths', values: [true, 'Funnels only'] },
+'product_analytics.summary',
 'error_tracking',
 'experiments',
-{ label: 'Surveys', description: 'Collect product feedback with no-code surveys and customizable targeting', values: ['Add-on', false] },
+'surveys.summary',
 ]}
 />
 </p>
@@ -261,7 +261,7 @@ rows={[
 <summary>Main differences between Fullstory and Microsoft Clarity</summary>
 
 - Fullstory offers retroactive analysis through Fullcapture, StoryAI session summaries, Guides and Surveys, and more mature frustration signal detection. Clarity has AI Copilot for session insights but none of the broader tooling.
-- Fullstory Free includes 30,000 sessions/month with 12-month retention. Clarity is free and records up to 100,000 sessions per project per day.
+- FullstoryFree includes 30,000 sessions a month with 12 months of replay retention. Fullstory says it can use anonymized data from the free plan for AI model training. [FullstoryFree](https://www.fullstory.com/fullstoryfree/)
 - Fullstory doesn't publish prices for its paid plans. Clarity is free forever.
 
 </details>
@@ -271,8 +271,8 @@ rows={[
 
 - Both offer session replay with autocapture.
 - Both detect frustration signals (rage clicks, dead clicks).
-- Both have AI-powered session summaries – Clarity's Copilot and Fullstory's StoryAI.
-- Neither offers feature flags, A/B testing, or error tracking – both are focused on behavioral observation rather than the full product development lifecycle.
+- Both have AI-powered session summaries. Fullstory's StoryAI session summaries require Advanced or Enterprise. [Fullstory StoryAI documentation](https://help.fullstory.com/hc/en-us/articles/30876437918231-StoryAI-Session-Summaries)
+- Both show JavaScript errors in session context. Fullstory also surfaces console errors, network errors, and uncaught exceptions, and offers crash reporting with its mobile add-on. [Fullstory error documentation](https://help.fullstory.com/hc/en-us/articles/360020827313-Can-Fullstory-show-me-where-customers-are-experiencing-errors) · [Mobile crash reporting](https://help.fullstory.com/hc/en-us/articles/24730772415511-Native-Mobile-Crash-Error-Reporting)
 
 </details>
 
@@ -285,19 +285,19 @@ rows={[
 - **Founded:** 2014
 - **Who it's for:** Mobile app teams who want replays, heatmaps, funnels, and crash analytics from one SDK.
 - **Who it isn't for:** Teams that want a free plan or a public price list. There's a 14-day trial, then a custom quote.
-- **Free plan:** No (14-day trial with up to 100,000 sessions)
+- **Free plan:** No (14-day trial with up to 100,000 sessions). [UXCam plans](https://uxcam.com/plans/)
 
 ![uxcam](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/clarity-alternatives/uxcam.png)
 
 ### What is UXCam?
 
-[UXCam](/compare/best-uxcam-alternatives) is built for mobile apps first, and added web analytics and web session replay in March 2025. It combines basic product analytics with session replay and heatmap tools to help its users understand how people use their apps, and optimize conversions.
+[UXCam](/compare/best-uxcam-alternatives) started as a mobile analytics tool. It also offers website analytics, web session replay, and heatmaps. You can buy web analytics on its own or with mobile analytics. [UXCam web analytics](https://uxcam.com/web-analytics/)
 
 It offers SDKs for iOS (Swift and Objective C) and Android (Kotlin and Java), but also supports popular cross-platform frameworks, such as React Native and Flutter.
 
 ### What does UXCam include?
 
--   **Session replay:** Replay videos of users using your app and analyze their behavior.
+-   **Session replay:** Reconstruct user sessions and analyze how people use your app.
 -   **Crash analytics:** See what causes app crashes and freezes.
 -   **Funnel analysis:** See where users drop off, optimize conversion.
 -   **Retention analysis:** Detect churn patterns and improve retention.
@@ -317,13 +317,13 @@ rows={[
 'session_replay.features.event_timeline',
 'session_replay.analysis.network_monitor',
 'session_replay.analysis.console_logs',
-{ label: 'AI summaries', description: 'AI-generated summaries of session recordings', values: [true, true] },
+'session_replay.features.ai_summaries',
 'session_replay.features.canvas_recording',
 'heatmaps',
 'heatmaps.features.rage_clicks',
 'heatmaps.features.scrollmaps',
-{ label: 'Product analytics', description: 'Funnels, retention, cohorts, and user paths', values: [true, 'Funnels only'] },
-{ label: 'Error tracking', description: 'Track and monitor errors and exceptions in your code', values: ['Crashes and UI freezes', false] },
+'product_analytics.summary',
+'error_tracking.summary',
 'experiments',
 'surveys',
 ]}
@@ -335,7 +335,7 @@ rows={[
 
 - UXCam includes retention analysis and cohort analysis as core features. Clarity has funnels and smart events, but neither retention nor cohort analysis.
 - Clarity is free and records up to 100,000 sessions per project per day. UXCam has no free plan: you get a 14-day trial, then a custom quote.
-- UXCam's AI analyst, Tara, proactively watches session recordings and surfaces insights automatically. Clarity's Copilot generates summaries on demand but doesn't monitor sessions autonomously.
+- UXCam's AI analyst Tara flags changes each week and links to relevant replays. Clarity's Copilot generates summaries on demand. [UXCam web analytics](https://uxcam.com/web-analytics/) · [Clarity Copilot](https://learn.microsoft.com/en-us/clarity/copilot/overview)
 
 </details>
 
@@ -358,7 +358,7 @@ rows={[
 - **Founded:** 2010
 - **Who it's for:** Small e-commerce stores, especially on Shopify, and the agencies that run them.
 - **Who it isn't for:** SaaS and mobile app teams. It only works on websites and has no product analytics beyond funnels.
-- **Free plan:** 100 sessions a month, which you switch to from the 7-day trial
+- **Free plan:** 100 sessions a month. You can select it after the 7-day trial. [Lucky Orange free plan](https://www.luckyorange.com/blog/posts/free-plan-benefits)
 
 ![luckyorange](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/clarity-alternatives/luckyorange.png)
 
@@ -373,7 +373,7 @@ Lucky Orange is a popular [alternative to Hotjar](/compare/best-hotjar-alternati
 -   **Conversion funnels:** Basic funnel analysis for tracking conversions.
 -   **Dashboards:** Create simple dashboards using pre-defined reports.
 -   **Surveys and live chat:** Gather feedback and engage visitors directly.
--   **Discovery AI:** AI assistant that answers questions about visitor behavior and guides you to relevant features.
+-   **Discovery AI:** An add-on that answers questions about visitor behavior. [Lucky Orange pricing](https://www.luckyorange.com/pricing)
 
 ### How does Lucky Orange compare to Clarity?
 
@@ -393,7 +393,7 @@ rows={[
 'heatmaps',
 'heatmaps.features.rage_clicks',
 'heatmaps.features.scrollmaps',
-{ label: 'Product analytics', description: 'Funnels, retention, cohorts, and user paths', values: ['Funnels only', 'Funnels only'] },
+'product_analytics.summary',
 'error_tracking',
 'experiments',
 'surveys',
@@ -405,7 +405,7 @@ rows={[
 <summary>Main differences between Lucky Orange and Microsoft Clarity</summary>
 
 - Lucky Orange adds form analytics, live chat, and surveys that Clarity doesn't have, making it more useful for e-commerce optimization.
-- Clarity is free and records up to 100,000 sessions per project per day. Lucky Orange's free tier covers 100 sessions/month; paid plans start at $32/month, billed annually.
+- Clarity records up to 100,000 sessions per project per day for free. Lucky Orange's paid plans start at $32 a month with annual billing or $39 with monthly billing. [Lucky Orange pricing](https://www.luckyorange.com/pricing)
 
 </details>
 
@@ -414,9 +414,9 @@ rows={[
 
 - Both integrate natively with Google Analytics.
 - Both support Shopify, making them popular choices for e-commerce store owners.
-- Both track Shopify Plus checkout pages: Lucky Orange with recordings, heatmaps, and form analytics, and Clarity through Shopify's Pixel.
+- Both track Shopify Plus checkout pages. Lucky Orange supports recordings and heatmaps, and Clarity uses Shopify's Pixel. [Lucky Orange checkout tracking](https://www.luckyorange.com/blog/posts/lucky-orange-shopify-checkout-tracking) · [Clarity for Shopify](https://learn.microsoft.com/en-us/clarity/third-party-integrations/shopify)
 - Both have AI features that surface insights without manual analysis.
-- Both support GDPR and CCPA compliance, and both mask what visitors type into form fields by default.
+- Both provide privacy controls for masking page content in recordings.
 
 </details>
 
@@ -428,45 +428,46 @@ rows={[
 
 - **Founded:** 2014 (acquired by Contentsquare in 2021)
 - **Who it's for:** Marketers, designers, and researchers who want heatmaps, replays, and surveys in one tool.
-- **Who it isn't for:** Engineers who need console logs and network requests, or mobile app teams. Both sit in Contentsquare's higher plans.
-- **Free plan:** Up to 200,000 sessions a month, with replays on 5% of them (10,000 at most)
+- **Who it isn't for:** Teams that need full console logs and network request details on a self-serve plan. Contentsquare includes these in Enterprise and offers them as a Pro add-on.
+- **Free plan:** Up to 200,000 sessions a month, with replays on 5% of them (10,000 at most). [Contentsquare pricing](https://contentsquare.com/pricing/)
 
-![Hotjar](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/best-logrocket-alternatives/hotjar.png)
+![Legacy Hotjar dashboard](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/best-logrocket-alternatives/hotjar.png)
 
 ### What is Hotjar?
 
-[Hotjar](/compare/posthog-vs-hotjar) focuses on user behavior rather than analytics. This means using heatmaps, replays, and feedback to understand the qualitative aspects of your site and app. It's popular among product designers and marketers, but not so useful for software engineers.
+[Hotjar](/compare/posthog-vs-hotjar) built its name on website heatmaps, replays, and feedback tools for designers and marketers. Contentsquare adds funnels, journey analysis, error monitoring, and a separate Mobile App Analytics product. [Hotjar on Contentsquare](https://contentsquare.com/hotjar/)
 
-Hotjar is now part of [Contentsquare](/compare/best-contentsquare-alternatives). New customers can't create a Hotjar account anymore – they sign up for Contentsquare's free plan instead – and existing accounts are being moved over in phases.
+Hotjar is now part of [Contentsquare](/compare/best-contentsquare-alternatives). New customers sign up for Contentsquare, and existing Hotjar customers move in phases. [Hotjar migration FAQ](https://support.contentsquare.com/hc/en-us/articles/46690997637137-Moving-from-Hotjar-to-Contentsquare-FAQs)
 
-### What does Hotjar include?
+### What does Contentsquare include?
 
 -   **Heatmaps:** See what parts of your pages get attention and how far they scroll
 -   **Recordings:** Replay real user sessions and see what they see.
 -   **Feedback:** Learn what your users are thinking. Find out their likes and dislikes.
 -   **Surveys:** Gather info on user preferences using questionnaires.
 -   **Funnels and journeys:** See where visitors drop off. Journey analysis needs the Growth plan.
--   **AI summaries:** Summaries of session replays and heatmaps on the Growth plan and up.
+-   **Error monitoring:** Find JavaScript errors and see which user sessions they affected.
+-   **AI summaries:** Growth includes summaries of individual replays and heatmaps. Pro and Enterprise also summarize groups of replays. [Contentsquare feature comparison](https://contentsquare.com/pricing/)
 
-### How does Hotjar compare to Clarity?
+### How does Contentsquare compare to Clarity?
 
-In many ways, [Hotjar](/compare/best-hotjar-alternatives) is a more mature version of Clarity. It lacks the depth of analysis of PostHog or LogRocket, but it offers a few useful enhancements compared to Clarity. For example, it has built-in surveys and feedback widgets. The free plan, now Contentsquare's, covers up to 200,000 sessions a month, with replays captured on 5% of them (10,000 at most).
+Contentsquare adds surveys, feedback tools, and JavaScript error monitoring to the web behavior tools readers may know from Hotjar. Its free plan tracks up to 200,000 sessions a month and records replays for up to 10,000 of them. [Contentsquare pricing](https://contentsquare.com/pricing/)
 
 <p>
 <ProductComparisonTable
-competitors={['hotjar', 'clarity']}
+competitors={['contentsquare', 'clarity']}
 rows={[
 'session_replay.platform_support.web_app_recordings',
 'session_replay.platform_support.mobile_app_recordings',
 'session_replay.features.event_timeline',
 'session_replay.analysis.network_monitor',
-{ label: 'Console logs', description: 'Capture console output from the browser for debugging', values: ['JS errors only', false] },
-{ label: 'AI summaries', description: 'AI-generated summaries of session recordings', values: ['Growth plan and up', true] },
+'session_replay.analysis.console_logs',
+'session_replay.features.ai_summaries',
 'session_replay.features.canvas_recording',
 'heatmaps',
 'heatmaps.features.rage_clicks',
 'heatmaps.features.scrollmaps',
-{ label: 'Product analytics', description: 'Funnels, retention, cohorts, and user paths', values: ['Funnels and journeys', 'Funnels only'] },
+'product_analytics.summary',
 'error_tracking',
 'experiments',
 'surveys',
@@ -475,34 +476,33 @@ rows={[
 </p>
 
 <details>
-<summary>Main differences between Hotjar and Microsoft Clarity</summary>
+<summary>Main differences between Contentsquare and Microsoft Clarity</summary>
 
-- Hotjar adds surveys and feedback widgets that Clarity doesn't have.
-- Hotjar is now fully absorbed into Contentsquare – new users must go through the Contentsquare platform. Clarity is a standalone Microsoft product.
-- Clarity is free and records up to 100,000 sessions per project per day. The free plan covers up to 200,000 sessions/month but only captures replays for 5% of them (10,000 at most), and paid plans start at $39/month, billed annually.
+- Contentsquare adds surveys and feedback widgets.
+- Clarity is free and records up to 100,000 sessions per project per day. Contentsquare Growth starts at $39 a month with annual billing or $49 with monthly billing. [Contentsquare pricing](https://contentsquare.com/pricing/)
 
 </details>
 
 <details>
-<summary>Main similarities between Hotjar and Microsoft Clarity</summary>
+<summary>Main similarities between Contentsquare and Microsoft Clarity</summary>
 
 - Both offer session replay, heatmaps, and scrollmaps for website behavior analysis.
 - Both target non-technical users – easy to set up and interpret.
 - Both support rage click detection and basic frustration signals.
-- Both now have AI features: Clarity has Copilot for session insights; Hotjar/Contentsquare has AI survey generation and session summaries.
+- Both offer AI summaries of replays. Clarity includes them for free, and Contentsquare offers them on Growth and higher plans.
 
 </details>
 
 > #### Bottom line
 >
-> Hotjar is a sensible option for non-technical users, though it only offers marginal upgrades on what Clarity offers for free.
+> Contentsquare is worth considering for teams that want surveys and user feedback alongside replays and heatmaps.
 
 ## 7. Mouseflow
 
 - **Founded:** 2009
 - **Who it's for:** Marketing and UX teams who want replays, heatmaps, funnels, and form analytics for websites.
 - **Who it isn't for:** Mobile app teams, since there's no mobile SDK, or anyone who needs more than 500 free sessions a month.
-- **Free plan:** 500 sessions a month
+- **Free plan:** 500 sessions a month. [Mouseflow pricing](https://mouseflow.com/pricing/)
 
 ![mouseflow](https://res.cloudinary.com/dmukukwp6/image/upload/v1710055416/posthog.com/contents/images/blog/clarity-alternatives/mouseflow.png)
 
@@ -515,9 +515,9 @@ rows={[
 -   **Session replay:** Watch user sessions to learn what helps and hurts.
 -   **Friction scores:** Identify sessions where users experience frustration.
 -   **Heatmaps:** See where users click and scroll on your website.
--   **User feedback:** Gather feedback and ratings from users.
--   **Form analytics:** Reduce abandonment on signup forms.
--   **Mina AI:** Ask questions about your sessions, funnels, and forms in plain language (paid plans).
+-   **User feedback:** Gather feedback and ratings from users on Advanced and higher plans.
+-   **Form analytics:** Track where visitors abandon forms on Premium and higher plans.
+-   **Mina AI:** Ask questions about replays and heatmaps on paid plans. [Mouseflow pricing](https://mouseflow.com/pricing/)
 
 ### How does Mouseflow compare to Clarity?
 
@@ -531,13 +531,13 @@ rows={[
 'session_replay.platform_support.mobile_app_recordings',
 'session_replay.features.event_timeline',
 'session_replay.analysis.network_monitor',
-{ label: 'Console logs', description: 'Capture console output from the browser for debugging', values: ['JS errors only', false] },
-{ label: 'AI summaries', description: 'AI-generated summaries of session recordings', values: ['Via Ask Mina, paid plans', true] },
+'session_replay.analysis.console_logs',
+'session_replay.features.ai_summaries',
 'session_replay.features.canvas_recording',
 'heatmaps',
 'heatmaps.features.rage_clicks',
 'heatmaps.features.scrollmaps',
-{ label: 'Product analytics', description: 'Funnels, retention, cohorts, and user paths', values: ['Funnels only', 'Funnels only'] },
+'product_analytics.summary',
 'error_tracking',
 'experiments',
 'surveys',
@@ -548,7 +548,7 @@ rows={[
 <details>
 <summary>Main differences between Mouseflow and Microsoft Clarity</summary>
 
-- Mouseflow offers seven heatmap types – click, scroll, movement, attention, friction, interactive, and geo – though its free and Essential plans only include click, scroll, and geo. Clarity has click, scroll, area, attention, and conversion maps.
+- Mouseflow includes click, scroll, and geographic heatmaps on Free and Essential. Advanced adds attention, movement, and friction heatmaps. Clarity offers click, scroll, area, attention, and conversion maps. [Mouseflow pricing](https://mouseflow.com/pricing/) · [Clarity heatmaps](https://learn.microsoft.com/en-us/clarity/heatmaps/heatmaps-overview)
 - Mouseflow includes form analytics to track field-level abandonment and completion rates (Premium plan and up). Clarity has no equivalent.
 - Clarity's Copilot summarizes sessions for free. Mouseflow's AI assistant, Mina, is limited to paid plans.
 - Clarity is free and records up to 100,000 sessions per project per day. Mouseflow's free tier covers 500 sessions/month with paid plans starting at $25/month, billed annually.
@@ -559,9 +559,9 @@ rows={[
 <summary>Main similarities between Mouseflow and Microsoft Clarity</summary>
 
 - Both offer session replay, heatmaps, and scrollmaps for website behavior analysis.
-- Both integrate with Google Analytics and Google Ads for richer context.
+- Both integrate with Google Analytics.
 - Both support rage click detection and basic frustration signals.
-- Both support GDPR and CCPA compliance, and both mask what visitors type into form fields by default.
+- Both show JavaScript errors in the context of a recording. Mouseflow can display the error message and stack trace for click errors. [Mouseflow JavaScript error documentation](https://help.mouseflow.com/en/articles/4291757-how-to-debug-javascript-errors-using-session-replay)
 
 </details>
 
@@ -572,7 +572,7 @@ rows={[
 ## Which Microsoft Clarity alternative should you choose?
 
 - Want replays and heatmaps connected to product analytics, feature flags, experiments, and error tracking, in a platform your agents can query via the MCP, with 5,000 web replays and 1 million events free every month? Go with **PostHog**.
-- Spend more time debugging than optimizing conversion? **LogRocket** attaches console logs, network requests, and errors to every replay.
+- Spend more time debugging than optimizing conversion? **LogRocket** connects replays to console logs, network requests, and errors.
 - Run a large product or e-commerce team that wants replay, product analytics, and in-app guides from one vendor? Consider **Fullstory**.
 - Building a mobile app first and a website second? **UXCam** is built for that.
 - Run a small Shopify store and want live chat and surveys next to your recordings? Try **Lucky Orange**.
@@ -628,7 +628,7 @@ You can steer it from [Slack](/slack), the [web app](/ai), or your own editor vi
 Microsoft Clarity is a free behavior analytics tool for websites and mobile apps. Core features include:
 
 - **Session replay:** Watch recordings of real user sessions with rage click and dead click detection.
-- **Heatmaps:** Click, scroll, and area heatmaps for any page, generated automatically.
+- **Heatmaps:** Click, scroll, area, attention, and conversion maps for supported pages.
 - **Copilot AI:** AI-generated session takeaways and behavioral insights in natural language.
 - **Mobile support:** SDKs for Android, iOS, React Native, and Flutter, plus Cordova and Ionic on Android only.
 - **Google Analytics integration:** Connect Clarity sessions to GA4 data for additional user context.
@@ -640,9 +640,7 @@ Microsoft Clarity is a free behavior analytics tool for websites and mobile apps
 
 Yes. Microsoft Clarity is free with no paid tiers. It records up to 100,000 sessions per project per day, and includes heatmaps and Copilot AI insights. 
 
-It's free because Microsoft uses the anonymized behavioral data it collects to train and improve the machine learning models that power its own products and services. 
-
-Clarity is, in part, how Microsoft gathers that data at scale. If that trade-off gives your team pause, PostHog is open source with transparent data handling, and offers EU hosting for teams with stricter data residency requirements.
+Microsoft acts as a data controller for Clarity. Its privacy FAQ explains what it collects and how customers can control what they share. [Clarity privacy FAQ](https://learn.microsoft.com/en-us/clarity/faq#privacy)
 
 See our guide to the [best open source session replay tools](/compare/best-open-source-session-replay-tools) for more privacy-friendly options.
 
@@ -651,7 +649,7 @@ See our guide to the [best open source session replay tools](/compare/best-open-
 <details>
 <summary>Does Microsoft Clarity support mobile apps?</summary>
 
-Yes. Clarity has SDKs for Android, iOS, React Native, and Flutter, plus Cordova and Ionic on Android only – so both web and mobile apps are covered. iOS support was added in 2024 and Flutter in 2025. The mobile SDKs are free like the web version.
+Yes. Clarity has free SDKs for Android, iOS, React Native, and Flutter. It also supports Cordova and Ionic on Android. [Clarity mobile SDK support](https://learn.microsoft.com/en-us/clarity/mobile-sdk/mobile-sdk-overview)
 
 </details>
 
@@ -660,7 +658,7 @@ Yes. Clarity has SDKs for Android, iOS, React Native, and Flutter, plus Cordova 
 
 Clarity has funnels and smart events, but it isn't a full product analytics tool – there's no retention analysis and no cohort analysis. It also has no feature flags, no A/B testing, no surveys or feedback tools, no error tracking, and no console log or network request capture. 
 
-Its funnels are code-free and session-based, and they report conversion rate, sessions converted, and median time to convert. That's enough to see where users drop off, but not to segment the users behind the drop-off.
+You can build funnels without code and filter funnel steps. Clarity reports conversion rate, the number of sessions that convert, and the median time to convert. You can open the recordings and heatmaps for a funnel step. [Clarity funnels](https://learn.microsoft.com/en-us/clarity/setup-and-installation/funnels)
 
 It's focused primarily on behavior analysis through session replay and heatmaps.
 
@@ -682,9 +680,9 @@ For teams who need more than basic behavior analysis, PostHog replaces Clarity a
 
 Choose **Clarity** if you only need free session recordings and heatmaps for a website. Choose **PostHog** if you want to act on what you see.
 
-PostHog's [session replay](/session-replay) comes with console logs, network requests, and canvas recording, and it's connected to [product analytics](/product-analytics), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), and [surveys](/surveys). You can go from a replay to the funnel, the error, or the A/B test behind it. Clarity has funnels and AI summaries, but no retention, cohorts, feature flags, experiments, or error tracking.
+PostHog's [session replay](/session-replay) supports console logs, network requests, and canvas recording. You can watch replays from [funnels](/product-analytics) and link them to [error tracking](/error-tracking). The same platform includes [feature flags](/feature-flags), [experiments](/experiments), and [surveys](/surveys). Clarity includes funnels and AI summaries.
 
-On price, Clarity is free at any volume. PostHog includes 5,000 web replays, 2,500 mobile replays, and 1 million events free every month, then charges for usage.
+Clarity is free and caps recordings at 100,000 sessions per project per day. PostHog includes 5,000 web replays, 2,500 mobile replays, and 1 million analytics events per month. Pay-as-you-go customers pay for usage above those limits.
 
 Nothing stops you from running both: Clarity on your marketing site and PostHog in your product.
 
@@ -695,7 +693,7 @@ Nothing stops you from running both: Clarity on your marketing site and PostHog 
 
 For pure session replay and heatmaps, Clarity itself is hard to beat – it's free and records up to 100,000 sessions per project per day. 
 
-PostHog has one of the strongest free tiers with 5,000 web and 2,500 mobile recordings free per month. Unlike many of the other tools, this includes all the features. 
+PostHog includes 5,000 web and 2,500 mobile recordings per month on its free plan, with one month of replay retention. [PostHog pricing](/pricing)
 
 If you need more than just replay, PostHog's free tier includes 1 million analytics events, feature flags, error tracking, surveys, and more every month. Startups accepted into the [PostHog for Startups](/startups) program also get an additional $50k in credits on top of that.
 
@@ -706,7 +704,7 @@ If you specifically need enterprise-grade session replay, Fullstory's free plan 
 <details>
 <summary>How much do Microsoft Clarity alternatives cost?</summary>
 
-Clarity is free at any volume, so none of these is cheaper. Here's where each one starts:
+Clarity is free to use and records up to 100,000 sessions per project per day. These are the starting prices for the alternatives.
 
 | Tool | Free plan | Paid plans start at |
 |---|---|---|
@@ -714,8 +712,8 @@ Clarity is free at any volume, so none of these is cheaper. Here's where each on
 | **LogRocket** | 1,000 sessions a month | $83 a month for 10,000 sessions, billed annually |
 | **Fullstory** | 30,000 sessions a month | Not published |
 | **UXCam** | No (14-day trial) | Custom quote |
-| **Lucky Orange** | 100 sessions a month | $32 a month, billed annually |
-| **Hotjar (now Contentsquare)** | Up to 200,000 sessions a month, replays on 5% | $39 a month, billed annually |
+| **Lucky Orange** | 100 sessions a month | $32 a month, billed annually, or $39 with monthly billing |
+| **Hotjar (now Contentsquare)** | Up to 200,000 sessions a month, replays on 5% | $39 a month, billed annually, or $49 with monthly billing |
 | **Mouseflow** | 500 sessions a month | $25 a month, billed annually |
 
 </details>
@@ -747,7 +745,7 @@ Pick Clarity for free recordings and heatmaps. Pick Hotjar if you need surveys a
 
 [Hotjar](/compare/posthog-vs-hotjar) was acquired by Contentsquare in 2021 and is now part of the Contentsquare platform.
 
-New customers can't create a Hotjar account anymore: sign-ups go to Contentsquare's free plan. Existing Hotjar accounts are being moved to Contentsquare in phases. After the move, the old Hotjar account becomes read-only and is later deleted.
+New customers sign up for Contentsquare. Existing Hotjar accounts become read-only for 12 months after the switch. Contentsquare then deletes the Hotjar account and its data. [Hotjar migration FAQ](https://support.contentsquare.com/hc/en-us/articles/46690997637137-Moving-from-Hotjar-to-Contentsquare-FAQs)
 
 If you're [considering Hotjar](/compare/best-hotjar-alternatives) today, compare Contentsquare's Free and Growth plans instead.
 

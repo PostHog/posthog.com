@@ -71,10 +71,10 @@ export const logrocket = {
         session_replay: {
             available: true,
             pricing: {
-                free_tier: true,
+                free_tier: '1,000 sessions per month',
             },
             features: {
-                ai_summaries: true,
+                ai_summaries: 'Pro and Enterprise',
                 canvas_recording: true,
                 chat_with_recordings: false,
                 clickmaps: true,

@@ -6,7 +6,7 @@ export const lucky_orange = {
     },
     products: {
         product_analytics: {
-            available: false,
+            available: 'Conversion funnels',
             features: {
                 ai_analysis: false,
             },
