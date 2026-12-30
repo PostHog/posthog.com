@@ -12,8 +12,9 @@ The site's video player for YouTube and Wistia videos, with its own control bar.
 | `borderRadius` | `true` | Set `false` for a square Wistia player |
 | `captions` | `false` | Wistia only. Shows the captions uploaded to the Wistia media, on by default, and adds a CC toggle to the control bar |
 | `onTimeUpdate` | – | Called with the playback position in seconds, for example to follow along in a transcript |
+| `extraControls` | – | More controls for the control bar, shown before the speed menu |
 
-Pages that do not pass `captions` or `onTimeUpdate` do not change.
+Pages that do not pass `captions`, `onTimeUpdate`, or `extraControls` do not change.
 
 ## Ref
 
