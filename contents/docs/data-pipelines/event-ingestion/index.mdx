@@ -1,0 +1,26 @@
+---
+title: Event ingestion
+sidebar: Docs
+showTitle: true
+---
+
+Event ingestion is how PostHog receives events from your app and prepares them for storage. Open [**Event ingestion**](https://app.posthog.com/event-ingestion) in your project to find your project token, set up tracking, and decide which events and properties to keep.
+
+## Start with a PostHog SDK
+
+For most apps, the easiest way to send events is to [install PostHog](/docs/getting-started/install?tab=manual). Choose the SDK for your platform and follow its setup instructions with the project token from **SDK tracking**.
+
+[Send an event](/docs/getting-started/send-events), then click **View events** in **SDK tracking**. Check that the event arrived in the right project and that its properties have the values you expect.
+
+## Choose which events to keep
+
+PostHog applies two optional steps before it stores an event. The order matters.
+
+1. [Event filtering](/docs/data-pipelines/event-ingestion/event-filtering) checks the event name and distinct ID. Start with a dry run to count matches. A live filter drops matching events before any transformations run.
+2. [Event transformations](/docs/data-pipelines/transformations) run in the order you choose on the remaining events. Use them to remove sensitive properties, add information, or drop events based on other properties.
+
+For example, you can filter out events from a test account by its distinct ID, then remove the `email` property from every remaining event.
+
+## Receive events from other systems
+
+If a service can send webhooks but can't use a PostHog SDK or the [capture API](/docs/api/capture), set up an [incoming webhook](/docs/data-pipelines/sources/incoming-webhooks). Map the service's payload to a PostHog event name, distinct ID, and properties. The same filters and transformations apply to these events.

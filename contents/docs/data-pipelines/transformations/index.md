@@ -3,7 +3,7 @@ title: Event transformations
 showTitle: true
 ---
 
-Event transformations run after [event filtering](/docs/data/event-filtering) and before PostHog stores events. Use them to remove sensitive properties, add location data, or drop events based on their properties.
+Event transformations run after [event filtering](/docs/data-pipelines/event-ingestion/event-filtering) and before PostHog stores events. Use them to remove sensitive properties, add location data, or drop events based on their properties.
 
 ## Create an event transformation
 

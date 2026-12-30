@@ -177,7 +177,7 @@ For a custom event, you choose how to delete it:
 
 When you choose **Delete and stop ingesting**, PostHog:
 
-1. Adds an `event_name` equals condition to the [event ingestion filter](/docs/data/event-filtering) of each environment in the project, and sets each filter to live.
+1. Adds an `event_name` equals condition to the [event ingestion filter](/docs/data-pipelines/event-ingestion/event-filtering) of each environment in the project, and sets each filter to live.
 2. Hides the event definition.
 3. Deletes the definition about two hours later. Before it deletes the definition, PostHog checks that each filter still drops the event and that no event with this name arrived in the last 90 minutes. If either check fails, PostHog tries again an hour later. After seven days, it stops trying and the definition stays hidden.
 

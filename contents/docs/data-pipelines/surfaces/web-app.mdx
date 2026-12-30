@@ -22,7 +22,7 @@ Connect a [source](/docs/data-pipelines/sources) to sync data on a schedule. Syn
 Open [**Event ingestion**](https://app.posthog.com/event-ingestion) to set up each step.
 
 1. **SDK tracking** shows your project token, SDK setup instructions, and whether your project has received events. If an external service sends events in its own format, use [HTTP webhook ingestion](/docs/data-pipelines/sources/incoming-webhooks).
-2. [**Event filtering**](/docs/data/event-filtering) drops unwanted events by name or distinct ID. Start with a dry run to check how many events match.
+2. [**Event filtering**](/docs/data-pipelines/event-ingestion/event-filtering) drops unwanted events by name or distinct ID. Start with a dry run to check how many events match.
 3. [**Event transformations**](/docs/data-pipelines/transformations) run in the order you choose on the remaining events. Use them to redact a property, add a label, or [drop events](/docs/data-pipelines/transformations/drop-events) based on other properties.
 
 ### Send data to destinations

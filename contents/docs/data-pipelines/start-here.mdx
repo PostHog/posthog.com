@@ -12,9 +12,9 @@ Start with what you want to do with your data.
 
 **Syncing data from another tool** starts with a [source](/docs/data-pipelines/sources). You can join the synced tables to events and persons in the [data warehouse](/docs/data-warehouse).
 
-**Tracking events** starts in [**Event ingestion**](https://app.posthog.com/event-ingestion). Set up a [PostHog SDK](/docs/libraries) or use an [incoming webhook](/docs/data-pipelines/sources/incoming-webhooks) if the sender uses its own format.
+**Tracking events** starts with [event ingestion](/docs/data-pipelines/event-ingestion). [Install PostHog](/docs/getting-started/install?tab=manual) to send events from your app. If an external service only sends webhooks, set up an [incoming webhook](/docs/data-pipelines/sources/incoming-webhooks).
 
-**Changing events before storage** also happens in **Event ingestion**. Use [event filtering](/docs/data/event-filtering) to drop events by name or distinct ID. Then use [event transformations](/docs/data-pipelines/transformations) to change properties or drop events based on their properties.
+**Changing events before storage** also happens in **Event ingestion**. Use [event filtering](/docs/data-pipelines/event-ingestion/event-filtering) to drop events by name or distinct ID. Then use [event transformations](/docs/data-pipelines/transformations) to change properties or drop events based on their properties.
 
 ## 2. Create it from a template
 

@@ -1457,6 +1457,11 @@
             "statusCode": 301
         },
         {
+            "source": "/docs/data/event-filtering:ext(\\.md)?",
+            "destination": "/docs/data-pipelines/event-ingestion/event-filtering:ext?",
+            "statusCode": 301
+        },
+        {
             "source": "/docs/data/activity-log:ext(\\.md)?",
             "destination": "/docs/settings/activity-logs:ext?",
             "statusCode": 301

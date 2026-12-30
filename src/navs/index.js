@@ -360,14 +360,15 @@ export const dataPipelines = {
             name: 'Event ingestion',
         },
         {
-            name: 'Incoming webhooks',
-            url: '/docs/data-pipelines/sources/incoming-webhooks',
-            icon: 'IconPlug',
-            color: 'blue',
+            name: 'Overview',
+            url: '/docs/data-pipelines/event-ingestion',
+            icon: 'IconBook',
+            color: 'yellow',
+            featured: true,
         },
         {
             name: 'Event filtering',
-            url: '/docs/data/event-filtering',
+            url: '/docs/data-pipelines/event-ingestion/event-filtering',
             icon: 'IconFilter',
             color: 'yellow',
         },
@@ -395,6 +396,12 @@ export const dataPipelines = {
                 },
             ],
             dynamicChildren: 'data-pipeline-transformations',
+        },
+        {
+            name: 'Incoming webhooks',
+            url: '/docs/data-pipelines/sources/incoming-webhooks',
+            icon: 'IconPlug',
+            color: 'blue',
         },
 
         {
@@ -4338,10 +4345,6 @@ export const docsMenu = {
                         {
                             name: 'Data import and export',
                             url: '/docs/getting-started/data-import-export',
-                        },
-                        {
-                            name: 'Event filtering',
-                            url: '/docs/data/event-filtering',
                         },
                         {
                             name: 'Ingestion warnings',

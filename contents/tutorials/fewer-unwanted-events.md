@@ -160,7 +160,7 @@ PostHog has [transformations](/docs/data-pipelines/transformations) that modify 
 
 The transformation to use is [Drop events](/docs/data-pipelines/transformations/drop-events). It drops events that match the event names and property filters you choose, such as events from `localhost` or a staging domain.
 
-If you only need to match event names or distinct IDs, start with [event filtering](/docs/data/event-filtering).
+If you only need to match event names or distinct IDs, start with [event filtering](/docs/data-pipelines/event-ingestion/event-filtering).
 
 To filter by other properties, open **Event ingestion** and click [**New event transformation**](https://app.posthog.com/event-ingestion?section=transformations&action=new). Search for **Drop Events** and select it. Choose the events you want to drop under **Match events**, add property filters to narrow them down, and press **Create & enable**.
 

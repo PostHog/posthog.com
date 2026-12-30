@@ -13,7 +13,7 @@ Data pipelines is how you move data from one place to another. You can move data
 It's made up of three parts:
 
 - **[Sources](/docs/data-pipelines/sources)** move data from anywhere to anywhere, including syncing data from external tools and databases into PostHog, so you can query it alongside your product data.
-- **[Event ingestion](https://app.posthog.com/event-ingestion)** lets you set up SDKs and [incoming webhooks](/docs/data-pipelines/sources/incoming-webhooks), [filter unwanted events](/docs/data/event-filtering), and [transform the remaining events](/docs/data-pipelines/transformations) before storage.
+- **[Event ingestion](/docs/data-pipelines/event-ingestion)** collects events from SDKs and webhooks. You can filter and transform events before PostHog stores them.
 - **[Destinations](/docs/data-pipelines/destinations)** send data out of PostHog – events to tools like Slack or HubSpot in realtime, [batch exports](/docs/data-pipelines/batch-exports) of your PostHog data to a warehouse, or synced source data written to [your own database](/docs/data-pipelines/destinations/elt-destinations).
 
 Realtime destinations and transformations are built from [Hog functions](/docs/hog), which you can configure from a template, write yourself, or have [PostHog AI](/docs/data-pipelines/hog-functions-ai) write for you.
@@ -76,7 +76,7 @@ Data pipelines covers the data already in your PostHog project and anything you 
     <div>
       <p className="m-0 font-bold text-primary">Event ingestion</p>
       <p className="m-0 mt-0.5 text-sm text-secondary">Track events with SDKs or webhooks, filter out unwanted events, and transform the rest.</p>
-      <a href="/docs/data-pipelines/transformations" className="inline-flex items-center gap-1 mt-1.5 text-sm font-semibold">Transform events →</a>
+      <a href="/docs/data-pipelines/event-ingestion" className="inline-flex items-center gap-1 mt-1.5 text-sm font-semibold">Set up event ingestion →</a>
     </div>
   </div>
 
