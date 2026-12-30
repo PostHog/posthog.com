@@ -1557,28 +1557,42 @@ function Privacy() {
 
                         <p>
                             <a href="mailto:privacy@posthog.com">privacy@posthog.com</a> is only for questions about
-                            this Privacy Policy, privacy rights requests, and privacy complaints. We do not respond to
-                            other requests sent to it, including:
+                            this Privacy Policy, privacy rights requests, and privacy complaints.{' '}
+                            <strong>It is not a support inbox.</strong> Please do not email this address about anything
+                            else. We do not monitor it for unrelated matters, and you will not receive a reply.
+                            Unrelated matters include:
                         </p>
                         <ul className="mt-4 list-disc pl-4 space-y-1 text-[15px]">
                             <li>
-                                <strong>Product, technical, or billing support:</strong> use{' '}
-                                <Link href="/handbook/support/customer-support">support</Link>
+                                <strong>Product, technical, or billing support:</strong> if your plan includes support,
+                                the fastest way to get a response is to open a ticket through our{' '}
+                                <Link href="https://app.posthog.com/home#supportModal">in-app support modal</Link>. If
+                                it does not, use our <Link href="/docs">docs</Link> or{' '}
+                                <Link href="/questions">community questions</Link>. Emails to this inbox are not routed
+                                to our support engineers and will not get you access to them. See our{' '}
+                                <Link href="/docs/support-options">support options</Link> for details.
                             </li>
                             <li>
                                 <strong>
                                     Security questionnaires, penetration test reports, or compliance reports (such as
                                     SOC 2):
                                 </strong>{' '}
-                                visit <Link href="https://trust.posthog.com">trust.posthog.com</Link>
+                                visit <Link href="https://trust.posthog.com">trust.posthog.com</Link>.
                             </li>
                             <li>
-                                <strong>Data processing agreements:</strong> generate one at{' '}
-                                <Link href="/dpa">posthog.com/dpa</Link>
+                                <strong>Data processing agreements (DPAs):</strong> generate one at{' '}
+                                <Link href="/dpa">posthog.com/dpa</Link>. Our standard template is available to all
+                                PostHog Cloud customers and already includes the EU and UK Standard Contractual Clauses
+                                (SCCs). We do not change the template outside of a long-term contract negotiated with
+                                our sales team, including by adding custom terms, using customer-provided or modified
+                                SCCs, or expanding the applicable law beyond what the document states. Requests for
+                                these changes sent to this inbox will not be considered. You are responsible for
+                                deciding, with your own legal counsel, whether the template works for your use case.
                             </li>
                             <li>
                                 <strong>Vendor onboarding and procurement forms:</strong> we only complete these as part
-                                of an active sales process
+                                of an active sales process. For detailed technical information about how our products
+                                work, see our <Link href="/docs">public documentation</Link>.
                             </li>
                         </ul>
 
@@ -1607,9 +1621,8 @@ function Privacy() {
                         </p>
 
                         <p>
-                            In most cases, we will respond within 30 days of receiving your message. For product or
-                            billing questions, we recommend reaching out to{' '}
-                            <Link href="/handbook/support/customer-support">support</Link>.
+                            In most cases, we will respond to privacy rights requests, privacy questions, and privacy
+                            complaints within 30 days of receiving them. This does not apply to unrelated matters.
                         </p>
                     </div>
                     <div>
@@ -1619,9 +1632,9 @@ function Privacy() {
                         </p>
                         <p>
                             You can delete your account or data yourself with our{' '}
-                            <Link href="/docs/privacy/data-storage#data-deletion">data deletion guide</Link>. We don't
-                            reply to support, security questionnaire, or procurement requests sent to{' '}
-                            <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>.
+                            <Link href="/docs/privacy/data-storage#data-deletion">data deletion guide</Link>. Our
+                            privacy inbox is not a support inbox. We don't reply to product, support, billing, security
+                            questionnaire, or procurement emails sent to it.
                         </p>
                         <p>
                             For job applications, email <a href="mailto:careers@posthog.com">careers@posthog.com</a>.
