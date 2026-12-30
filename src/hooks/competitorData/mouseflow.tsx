@@ -37,7 +37,7 @@ export const mouseflow = {
         heatmaps: {
             available: true,
             features: {
-                rage_clicks: true,
+                rage_clicks: 'Friction heatmaps on Advanced and up',
                 scrollmaps: true,
             },
         },

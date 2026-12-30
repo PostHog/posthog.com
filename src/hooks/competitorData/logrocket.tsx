@@ -75,7 +75,7 @@ export const logrocket = {
             },
             features: {
                 ai_summaries: 'Pro and Enterprise',
-                canvas_recording: true,
+                canvas_recording: 'Not documented',
                 chat_with_recordings: false,
                 clickmaps: true,
                 conditional_recording: 'Add-on',
