@@ -34,7 +34,7 @@ You can assign users with [Feature Flags](/docs/feature-flags) or with another t
 
 For example, this query maps another tool's variation IDs to PostHog variant keys:
 
-```sql
+```sql runInPostHog=false
 SELECT
   user_id AS entity_id,
   CASE CAST(variation_id AS STRING)
@@ -55,7 +55,7 @@ PostHog also creates a feature flag for the experiment. If another tool assigns 
 
 Add a metric and select **Warehouse-native** as its data source. The query must return `entity_id` and `timestamp`, plus a numeric column if you want to sum it:
 
-```sql
+```sql runInPostHog=false
 SELECT
   user_id AS entity_id,
   created_at AS timestamp,
