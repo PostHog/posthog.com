@@ -28,7 +28,7 @@ Alternatively, PostHog offers an [integrated data warehouse](/docs/data-warehous
 
 ## What does PostHog not support today?
 
-PostHog does not execute queries directly on an external warehouse (e.g. Snowflake, BigQuery, or Databricks). If your requirement is "run my analytics queries inside my existing warehouse," that isn't how PostHog works today. We run queries on PostHog infrastructure—either in our integrated warehouse or on data synced into PostHog via our warehouse sources.
+PostHog does not execute queries directly on an external warehouse (e.g. Snowflake, BigQuery, or Databricks). The exception is [warehouse-native experiments](/docs/experiments/warehouse-native), a beta that runs experiment queries in your BigQuery project. If your requirement is "run my analytics queries inside my existing warehouse," that isn't how PostHog works today. We run queries on PostHog infrastructure—either in our integrated warehouse or on data synced into PostHog via our warehouse sources.
 
 ## Why this approach?
 
