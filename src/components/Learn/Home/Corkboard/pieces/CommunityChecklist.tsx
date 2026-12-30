@@ -31,17 +31,6 @@ function Checkbox({ isDone }: { isDone: boolean }): JSX.Element {
     )
 }
 
-function ChecklistReward({ isComplete }: { isComplete: boolean }): JSX.Element {
-    return (
-        <li
-            className="m-0 pt-3 text-[16px] leading-6"
-            style={{ ...MARKER_FONT, color: isComplete ? MARKER_RED : undefined }}
-        >
-            {isComplete ? 'Unlocked: Tim Runner mode in Learn TV!' : 'Finish the list to unlock a Learn TV secret'}
-        </li>
-    )
-}
-
 /**
  * The steps into the community, as a to-do list on a notepad hanging off the bottom of the board. It reads the
  * signed-in profile: visiting PostHog.com is always done, the profile is done once someone is signed in, the forum
@@ -51,7 +40,7 @@ function ChecklistReward({ isComplete }: { isComplete: boolean }): JSX.Element {
  */
 export default function CommunityChecklist(): JSX.Element {
     const { openSignIn } = useApp()
-    const { steps: checklist, isComplete, firstName } = useCommunityChecklist()
+    const { steps: checklist, firstName } = useCommunityChecklist()
     const steps: { label: string; isDone: boolean; onClick?: () => void; hello?: string }[] = checklist.map((step) =>
         step.id === 'profile'
             ? {
@@ -112,7 +101,6 @@ export default function CommunityChecklist(): JSX.Element {
                         </li>
                     )
                 })}
-                <ChecklistReward isComplete={isComplete} />
             </ul>
             <Pin color="orange" />
         </div>
