@@ -263,7 +263,7 @@ export const dataPipelines = {
             {
                 label: 'Postgres CDC',
                 description: 'Row-level changes in near real time',
-                values: ['Alpha', NO, YES, NO],
+                values: [YES, NO, YES, NO],
             },
             {
                 label: 'Product events included',
