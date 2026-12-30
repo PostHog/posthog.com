@@ -24,6 +24,8 @@ import ForumStickyNote from './pieces/ForumStickyNote'
 import HelpWantedAd from './pieces/HelpWantedAd'
 import HogpatchMap from './pieces/HogpatchMap'
 import StartupCoupon from './pieces/StartupCoupon'
+import TimRunnerPolaroid from './pieces/TimRunnerPolaroid'
+import { useCommunityChecklist } from './useCommunityChecklist'
 import '../Show/show.css'
 
 const PINNED_PIECES: PieceId[] = ['map', 'coupon', 'ticket']
@@ -34,6 +36,23 @@ function SwingFromPin({ id, children }: { id: PieceId; children: React.ReactNode
         <div data-card-index={index} style={{ rotate: `var(--tilt-${index}, 0deg)`, transformOrigin: '50% 0' }}>
             {children}
         </div>
+    )
+}
+
+function HangingPieces({ place }: { place: (id: PieceId) => React.CSSProperties | undefined }): JSX.Element {
+    const { isComplete } = useCommunityChecklist()
+    return (
+        <>
+            {/* Hangs off the bottom of the board, in front of the frame. */}
+            <div className="relative z-10" style={place('checklist')}>
+                <CommunityChecklist />
+            </div>
+            {isComplete && (
+                <div className="relative z-10" style={place('polaroid')}>
+                    <TimRunnerPolaroid />
+                </div>
+            )}
+        </>
     )
 }
 
@@ -130,10 +149,7 @@ export default function Corkboard(): JSX.Element {
                             <div className="relative z-10" style={place('flyer')}>
                                 <BuildModeFlyer />
                             </div>
-                            {/* Hangs off the bottom of the board, in front of the frame. */}
-                            <div className="relative z-10" style={place('checklist')}>
-                                <CommunityChecklist />
-                            </div>
+                            <HangingPieces place={place} />
                         </div>
                     </div>
                 </div>

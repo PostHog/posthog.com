@@ -19,6 +19,7 @@ export const PLACES = {
     flyer: { x: 391, y: 82 },
     ad: { x: 604, y: 93 },
     checklist: { x: 273, y: 555 },
+    polaroid: { x: 640, y: 548 },
 }
 /** Pieces drawn 10% bigger than their own size: everything but the sign, the ticket, and the checklist. */
 export const PIECE_SCALE = 1.1

@@ -1,11 +1,8 @@
 import React from 'react'
-import qs from 'qs'
-import useSWR from 'swr'
-import { useUser } from 'hooks/useUser'
-import { SQUEAK_HOST } from 'lib/strapi'
 import { colors } from '@posthog/brand/colors'
 import { useApp } from '../../../../../context/App'
 import { LINE, INK, SHADOW, Pin } from '../ink'
+import { useCommunityChecklist } from '../useCommunityChecklist'
 
 /** Corn blue from @posthog/brand, `lighter`: the checklist's paper. The pad under it is the same paper, 8% darker. */
 const CHECKLIST_PAPER = colors['corn-blue'].lighter
@@ -13,29 +10,7 @@ const CHECKLIST_PAD = '#9DCFDE'
 /** Coral from @posthog/brand, `darker`: the red marker that ticks the boxes and says hello. */
 const MARKER_RED = colors.coral.darker
 const CHECKLIST_WIDTH = 305
-
-/**
- * Whether a profile has posted or replied in the forum. One row is enough: the count comes back with it. Nothing is
- * fetched until there's a profile to ask about.
- */
-function useHasForumActivity(profileId?: number): boolean {
-    const query = qs.stringify(
-        {
-            pagination: { limit: 1 },
-            fields: ['id'],
-            filters: {
-                $or: [{ profile: { id: { $eq: profileId } } }, { replies: { profile: { id: { $eq: profileId } } } }],
-            },
-        },
-        { encodeValuesOnly: true }
-    )
-    const { data } = useSWR<{ meta?: { pagination?: { total?: number } } }>(
-        profileId ? `${SQUEAK_HOST}/api/questions?${query}` : null,
-        (url: string) => fetch(url).then((response) => response.json()),
-        { revalidateOnFocus: false }
-    )
-    return (data?.meta?.pagination?.total ?? 0) > 0
-}
+const MARKER_FONT = { fontFamily: "'Permanent Marker', sans-serif" }
 
 /** A checkbox, ticked in red marker when the step is done. */
 function Checkbox({ isDone }: { isDone: boolean }): JSX.Element {
@@ -64,25 +39,20 @@ function Checkbox({ isDone }: { isDone: boolean }): JSX.Element {
  * the Discord steps aren't links: the sticky note and the personals ad on the board already are.
  */
 export default function CommunityChecklist(): JSX.Element {
-    const { user } = useUser()
     const { openSignIn } = useApp()
-    const profile = user?.profile
-    const hasPosted = useHasForumActivity(profile?.id)
-    const steps: { label: string; isDone: boolean; onClick?: () => void; hello?: string }[] = [
-        { label: 'Visit PostHog.com', isDone: true },
-        {
-            label: 'Create community profile',
-            isDone: !!user,
-            onClick: () => {
-                window.posthog?.capture('learn_community_action', { action: 'create_profile_click' })
-                openSignIn()
-            },
-            hello: profile?.firstName ? `Hi ${profile.firstName}!` : undefined,
-        },
-        { label: 'Post in the forum', isDone: hasPosted },
-        { label: 'Connect Discord', isDone: !!profile?.discordId },
-    ]
-    const marker = { fontFamily: "'Permanent Marker', sans-serif" }
+    const { steps: checklist, firstName } = useCommunityChecklist()
+    const steps: { label: string; isDone: boolean; onClick?: () => void; hello?: string }[] = checklist.map((step) =>
+        step.id === 'profile'
+            ? {
+                  ...step,
+                  onClick: () => {
+                      window.posthog?.capture('learn_community_action', { action: 'create_profile_click' })
+                      openSignIn()
+                  },
+                  hello: firstName ? `Hi ${firstName}!` : undefined,
+              }
+            : step
+    )
     return (
         <div className="relative -rotate-[0.5deg] !text-black" style={{ width: CHECKLIST_WIDTH + 4 }}>
             {/* The pad: the next sheet, peeking out behind. */}
@@ -100,7 +70,7 @@ export default function CommunityChecklist(): JSX.Element {
                     const row = (
                         <>
                             <Checkbox isDone={isDone} />
-                            <span className="flex min-w-0 flex-col gap-0.5" style={marker}>
+                            <span className="flex min-w-0 flex-col gap-0.5" style={MARKER_FONT}>
                                 <span className="text-[18px] leading-6 group-hover:underline">{label}</span>
                                 {isDone && hello && (
                                     <span
