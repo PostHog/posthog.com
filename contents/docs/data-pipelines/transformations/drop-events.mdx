@@ -22,11 +22,13 @@ It can also be useful when you want more granular control over _bundled_ autocap
 
 ## Installation
 
-1. In PostHog, click the [Data pipeline](https://app.posthog.com/data-management/transformations) tab in the left sidebar.
-2. Click the [Transformations](https://app.posthog.com/data-management/transformations) tab.
-3. Search for **Drop events** and click **+ Create**.
+If you only need to match event names or distinct IDs, start with [event filtering](/docs/data/event-filtering). It runs before transformations.
+
+1. Open [**Event ingestion**](https://app.posthog.com/event-ingestion?section=transformations) and go to **Event transformations**.
+2. Click [**New event transformation**](https://app.posthog.com/event-ingestion?section=transformations&action=new).
+3. Search for **Drop Events** and select the template.
 4. Configure your filters to target the events you want to drop.
-5. Press **Create & Enable** to start dropping matching events.
+5. Click **Create & enable** to start dropping matching events.
 
 <HideOnCDPIndex>
 

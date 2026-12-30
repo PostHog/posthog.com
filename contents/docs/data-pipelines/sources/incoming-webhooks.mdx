@@ -7,17 +7,17 @@ availability:
   selfServe: full
   enterprise: full
 ---
-import { ProductScreenshot } from 'components/ProductScreenshot'
+Use a [PostHog SDK](/docs/libraries) or the [capture API](/docs/api/capture) when you control how an application sends events. Use an incoming webhook when another system sends data in its own format and you need to map it to PostHog events.
 
-<CalloutBox icon="IconFlask" title="Feature preview" type="action">
+For automations that need delays or branching, use a [workflow with a webhook trigger](/docs/workflows/automations/triggers#webhook-triggers).
 
-Incoming webhook sources are experimental and available behind a [feature preview](https://us.posthog.com/settings/user-feature-previews#cdp-hog-sources). For most use cases, we recommend using a [workflow with a webhook trigger](/docs/workflows/automations/triggers#webhook-triggers) combined with a **capture event** action instead — it's more flexible, doesn't require code, and gives you access to delays, branching, and other workflow features.
+## Create an incoming webhook
 
-</CalloutBox>
-
-Incoming webhooks enable you to send data from external systems directly into PostHog. This is useful for integrating with custom applications, third-party services, or any system that can make HTTP requests.
-
-In general, we recommend using our [SDKs](/docs/libraries) or [capture API](/docs/api/capture) but this is useful when you don't have control over the sender format and need to perform some transformation to match PostHog's event format.
+1. Open [**Event ingestion**](https://app.posthog.com/event-ingestion?section=webhooks) and expand **HTTP webhook ingestion** if it's collapsed.
+2. Click [**New incoming webhook**](https://app.posthog.com/event-ingestion?section=webhooks&action=new).
+3. Choose **HTTP Incoming Webhook** to map a request to an event, or **Tracking pixel** to capture an image request. **Stripe webhook** is experimental.
+4. Configure the event name, distinct ID, and properties for your payload. Save the webhook and copy its URL into the sending system.
+5. [Test your webhook](#testing-your-webhook) and check the logs.
 
 ## How it works
 

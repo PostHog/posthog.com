@@ -83,10 +83,6 @@ export const dataPipelines = {
                     url: '/docs/data-pipelines/sources/file-upload',
                 },
                 {
-                    name: 'Incoming webhooks',
-                    url: '/docs/data-pipelines/sources/incoming-webhooks',
-                },
-                {
                     name: 'Sources',
                 },
             ],
@@ -361,10 +357,22 @@ export const dataPipelines = {
             featured: true,
         },
         {
-            name: 'Transformations',
+            name: 'Event ingestion',
         },
         {
-            name: 'Transformations',
+            name: 'Incoming webhooks',
+            url: '/docs/data-pipelines/sources/incoming-webhooks',
+            icon: 'IconPlug',
+            color: 'blue',
+        },
+        {
+            name: 'Event filtering',
+            url: '/docs/data/event-filtering',
+            icon: 'IconFilter',
+            color: 'yellow',
+        },
+        {
+            name: 'Event transformations',
             url: '/docs/data-pipelines/transformations',
             icon: 'IconWrench',
             color: 'yellow',
@@ -375,7 +383,7 @@ export const dataPipelines = {
                     url: '/docs/data-pipelines/transformations',
                 },
                 {
-                    name: 'Transformations',
+                    name: 'Templates',
                 },
                 {
                     name: 'Customization',
@@ -4332,7 +4340,7 @@ export const docsMenu = {
                             url: '/docs/getting-started/data-import-export',
                         },
                         {
-                            name: 'Event ingestion filtering',
+                            name: 'Event filtering',
                             url: '/docs/data/event-filtering',
                         },
                         {
