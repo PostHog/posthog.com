@@ -34,7 +34,7 @@ const Switch = ({
                 }}
                 className="relative h-[27px] w-[44px] cursor-default border border-primary rounded-full bg-primary outline-none focus-visible:shadow-[0_0_0_2px] focus-visible:shadow-black data-[state=checked]:bg-green"
                 id={id}
-                style={{ WebkitTapHighlightColor: 'rgba(0, 0, 0, 0)' }}
+                style={{ '-webkit-tap-highlight-color': 'rgba(0, 0, 0, 0)' }}
             >
                 <RadixSwitch.Thumb className="block size-[21px] translate-x-0.5 rounded-full bg-dark dark:bg-light transition-transform duration-100 will-change-transform data-[state=checked]:bg-white data-[state=checked]:translate-x-[19px]" />
             </RadixSwitch.Root>
