@@ -37,7 +37,6 @@ export default function LearnTV({ video }: { video: LearnVideo }): JSX.Element {
             {/* The primary scheme, so bg-primary and bg-accent are the panel (#FDFDF8) and chrome (#E5E7E0) neutrals of the
                 Learn TV design. Without it, the window's tertiary scheme makes the player chrome a darker grey. */}
             <div data-scheme="primary" className="flex flex-col bg-primary">
-                <TimRunnerSwitch />
                 <section aria-label={`Video: ${video.title}`} className="relative">
                     <MediaPlayer
                         ref={player}
@@ -46,6 +45,7 @@ export default function LearnTV({ video }: { video: LearnVideo }): JSX.Element {
                         borderRadius={false}
                         captions
                         onTimeUpdate={trackPosition}
+                        extraControls={<TimRunnerSwitch />}
                     />
                     <TimRunnerLoop />
                 </section>

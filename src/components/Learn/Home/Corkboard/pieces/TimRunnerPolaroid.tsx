@@ -25,7 +25,7 @@ export default function TimRunnerPolaroid(): JSX.Element {
                 className="flex flex-col text-center text-[15px] leading-5"
                 style={{ fontFamily: "'Permanent Marker', sans-serif" }}
             >
-                <span>Psst...</span>
+                <span>Spotted on</span>
                 <span>Learn TV</span>
             </span>
             <Pin color="red" />

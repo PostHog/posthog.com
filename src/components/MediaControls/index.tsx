@@ -45,6 +45,55 @@ export interface MediaControlsProps {
     onFullscreen: () => void
     /** Shows a captions toggle. Omit it for players without captions. */
     captions?: { on: boolean; onToggle: () => void }
+    extraControls?: React.ReactNode
+}
+
+function ControlBarEnd({
+    playbackRate,
+    onPlaybackRateChange,
+    onFullscreen,
+    captions,
+    extraControls,
+}: Pick<
+    MediaControlsProps,
+    'playbackRate' | 'onPlaybackRateChange' | 'onFullscreen' | 'captions' | 'extraControls'
+>): JSX.Element {
+    return (
+        <div className="flex flex-row gap-1 @md:gap-2 justify-end items-center shrink-0">
+            {extraControls}
+            <div className="hidden @md:block">
+                <Select
+                    value={playbackRate.toString()}
+                    onValueChange={(value) => onPlaybackRateChange(parseFloat(value))}
+                    groups={[
+                        {
+                            label: 'Playback Speed',
+                            items: PLAYBACK_RATES.map((rate) => ({ value: rate, label: `${rate}x` })),
+                        },
+                    ]}
+                    className={barButton}
+                />
+            </div>
+            {captions && (
+                <button
+                    onClick={captions.onToggle}
+                    className={barButton}
+                    aria-label="Captions"
+                    aria-pressed={captions.on}
+                    title={captions.on ? 'Hide captions' : 'Show captions'}
+                >
+                    {captions.on ? (
+                        <IconClosedCaptionsFilled className="size-6" />
+                    ) : (
+                        <IconClosedCaptions className="size-6" />
+                    )}
+                </button>
+            )}
+            <button onClick={onFullscreen} className={barButton} aria-label="Full screen">
+                <IconFullScreen className="size-5" />
+            </button>
+        </div>
+    )
 }
 
 /**
@@ -67,6 +116,7 @@ export default function MediaControls({
     onPlaybackRateChange,
     onFullscreen,
     captions,
+    extraControls,
 }: MediaControlsProps): JSX.Element {
     // While the pointer drags the scrubber, show the drag position and seek only on release.
     const [isScrubbing, setIsScrubbing] = useState(false)
@@ -206,39 +256,13 @@ export default function MediaControls({
                         </button>
                     </ZoomHover>
                 </div>
-                <div className="flex flex-row gap-1 @md:gap-2 justify-end items-center shrink-0">
-                    <div className="hidden @md:block">
-                        <Select
-                            value={playbackRate.toString()}
-                            onValueChange={(value) => onPlaybackRateChange(parseFloat(value))}
-                            groups={[
-                                {
-                                    label: 'Playback Speed',
-                                    items: PLAYBACK_RATES.map((rate) => ({ value: rate, label: `${rate}x` })),
-                                },
-                            ]}
-                            className={barButton}
-                        />
-                    </div>
-                    {captions && (
-                        <button
-                            onClick={captions.onToggle}
-                            className={barButton}
-                            aria-label="Captions"
-                            aria-pressed={captions.on}
-                            title={captions.on ? 'Hide captions' : 'Show captions'}
-                        >
-                            {captions.on ? (
-                                <IconClosedCaptionsFilled className="size-6" />
-                            ) : (
-                                <IconClosedCaptions className="size-6" />
-                            )}
-                        </button>
-                    )}
-                    <button onClick={onFullscreen} className={barButton} aria-label="Full screen">
-                        <IconFullScreen className="size-5" />
-                    </button>
-                </div>
+                <ControlBarEnd
+                    playbackRate={playbackRate}
+                    onPlaybackRateChange={onPlaybackRateChange}
+                    onFullscreen={onFullscreen}
+                    captions={captions}
+                    extraControls={extraControls}
+                />
             </div>
         </>
     )

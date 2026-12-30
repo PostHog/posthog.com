@@ -28,16 +28,14 @@ export const TimRunnerSwitch = React.memo(function TimRunnerSwitch(): JSX.Elemen
     const { isComplete } = useCommunityChecklist({ shouldDeferForumCheck: true })
     if (!isComplete && !hasSetTimRunnerMode) return null
     return (
-        <div className="flex justify-end border-b border-primary px-4 py-1.5 @2xl:px-6">
-            <Switch
-                label="Tim Runner mode"
-                checked={isTimRunnerOn}
-                onChange={(isEnabled) => {
-                    setTimRunnerMode(isEnabled)
-                    posthog?.capture('learn_tim_runner_toggled', { enabled: isEnabled })
-                }}
-                className="font-rounded [&_label]:text-[13px] [&_label]:font-bold [&_label]:pr-2"
-            />
-        </div>
+        <Switch
+            label="Tim Runner mode"
+            checked={isTimRunnerOn}
+            onChange={(isEnabled) => {
+                setTimRunnerMode(isEnabled)
+                posthog?.capture('learn_tim_runner_toggled', { enabled: isEnabled })
+            }}
+            className="hidden @md:inline-flex [&_label]:text-sm [&_label]:font-semibold [&_label]:dark:text-white [&_label]:sr-only @2xl:[&_label]:not-sr-only @2xl:[&_label]:pr-2"
+        />
     )
 })

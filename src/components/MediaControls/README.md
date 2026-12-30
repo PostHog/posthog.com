@@ -21,6 +21,7 @@ The player owns playback. It passes its state and callbacks:
     onPlaybackRateChange={(rate) => setRate(rate)}
     onFullscreen={toggleFullscreen}
     captions={{ on: captionsOn, onToggle: () => setCaptionsOn((on) => !on) }} // optional
+    extraControls={<MySwitch />} // optional, shown before the speed menu
 />
 ```
 
