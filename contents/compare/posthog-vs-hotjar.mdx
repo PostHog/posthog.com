@@ -10,6 +10,7 @@ featuredImage: >-
 featuredImageType: full
 author:
     - natalia-amorim
+category: General
 tags:
     - Comparisons
 seo:
@@ -35,7 +36,7 @@ PostHog goes beyond [replays](/session-replay) and [user surveys](/surveys) by i
 
 ### 2. It's a platform built for developers
 
-PostHog offers [documented APIs](/docs/api) and a [SQL query builder](/docs/data-warehouse/sql). If users drop out of an onboarding funnel, you can open the recordings for that step and inspect console logs and network requests to see what happened.
+PostHog offers [documented APIs](/docs/api) and a [SQL query builder](/docs/data-warehouse/sql). If users drop out of an onboarding funnel, you can open the recordings for that step and inspect [console logs](/docs/session-replay/console-log-recording) and [network requests](/docs/session-replay/network-recording) to see what happened.
 
 Agents can use PostHog through the [MCP server](/docs/model-context-protocol), [Slack app](/slack), and [CLI](/docs/cli). Their access depends on the permissions and tools you make available.
 
@@ -51,9 +52,9 @@ Our [free tier](/pricing) means 97% of companies use PostHog for free. The prici
 <summary>PostHog vs Hotjar: the short version</summary>
 
 - **Choose Hotjar (now Contentsquare)** if your team wants heatmaps, journey analysis, and surveys in a no-code tool. Its free Experience Analytics plan tracks up to 200,000 sessions a month and records up to 10,000 of them. Growth adds zone-based heatmaps and journey analysis. Mobile replay is part of Mobile App Analytics, and Pro and Enterprise include beta A/B testing.
-- **Choose PostHog** if engineers and product teams need to act on what they see. Session replay comes with console logs and network requests, and sits next to [product analytics](/product-analytics), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), and [surveys](/surveys) on the same users. Mobile replay is on every plan, and a built-in [data warehouse](/warehouse) brings in sources like Stripe and HubSpot.
+- **Choose PostHog** if engineers and product teams need to act on what they see. Web session replay can capture console logs and network requests, and sits next to [product analytics](/product-analytics), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), and [surveys](/surveys) on the same users. Mobile replay is on every plan, and a built-in [data warehouse](/warehouse) brings in sources like Stripe and HubSpot.
 
-Both offer session replay, heatmaps, surveys, funnels, AI summaries of replays, and an MCP server. Contentsquare includes single-replay summaries from Growth.
+Both offer session replay, heatmaps, surveys, funnels, AI summaries of replays (from Growth on Contentsquare), and an MCP server.
 
 </details>
 
@@ -65,7 +66,7 @@ Both offer session replay, heatmaps, surveys, funnels, AI summaries of replays, 
 
 ## Comparing PostHog and Hotjar
 
-The best way to imagine PostHog is as an [alternative to Hotjar](/compare/best-hotjar-alternatives), [Heap](/compare/best-heap-alternatives), and [LaunchDarkly](/compare/best-launchdarkly-alternatives) rolled into one.
+PostHog combines the replays and surveys you get from [Hotjar](/compare/best-hotjar-alternatives), product analytics like [Heap](/compare/best-heap-alternatives), and feature flags like [LaunchDarkly](/compare/best-launchdarkly-alternatives).
 
 <p>
 <ProductComparisonTable
@@ -84,12 +85,12 @@ The best way to imagine PostHog is as an [alternative to Hotjar](/compare/best-h
         {
             label: 'Research interviews',
             description: 'Recruit participants and schedule research calls',
-            values: ['Recruit with surveys', 'Contentsquare Interviews'],
+            values: ['Recruit with surveys', 'Existing paying customers only'],
         },
         {
             label: 'Interview transcriptions',
             description: 'Transcribe recorded research calls',
-            values: [false, 'Contentsquare Interviews'],
+            values: [false, 'Existing paying customers only'],
         },
     ]}
 />
@@ -99,11 +100,15 @@ The best way to imagine PostHog is as an [alternative to Hotjar](/compare/best-h
 
 Since Hotjar is now part of Contentsquare, the analytics picture has changed. 
 
-Hotjar already offered funnels, but since the merge, broader product analytics features – like retention, user paths, and custom dashboards – are now available through Contentsquare's plans.
+Hotjar offered funnels. Contentsquare adds retention analysis, user paths, and custom dashboards.
 
-Contentsquare's Experience Analytics includes funnels, heatmaps, and dashboards. Its free plan tracks up to 200,000 sessions a month. Growth adds journey analysis, replay summaries, and Sense Chat. The separate Product Analytics offering adds more options for trends, retention, and feature adoption. Its free tier covers up to 10,000 sessions per month.
+Contentsquare splits analytics across two products:
 
-PostHog lets you use funnels, paths, trends, and retention with the same product events. Its [product analytics free tier](/pricing) includes 1 million events a month.
+- **Experience Analytics** includes funnels, heatmaps, and dashboards. Its free plan tracks up to 200,000 sessions a month. Growth adds journey analysis, replay summaries, and Sense Chat.
+
+- **Product Analytics** adds more options for trends, retention, and feature adoption. Its free tier covers up to 10,000 sessions a month.
+
+PostHog lets you use [funnels](/funnels), [paths](/user-paths), trends, and [retention](/retention) with the same product events. Its [product analytics free tier](/pricing) includes 1 million events a month.
 
 <p>
 <ProductComparisonTable
@@ -132,7 +137,7 @@ Contentsquare includes JavaScript error monitoring on Free and Growth. Growth ad
 
 PostHog supports [mobile session replay](/docs/session-replay/mobile) with 2,500 recordings free every month, including [Android](/docs/session-replay/installation/android), [iOS](/docs/session-replay/installation/ios), [React Native](/docs/session-replay/installation/react-native), and [Flutter](/docs/session-replay/installation/flutter).
 
-PostHog also has [Replay Vision](/replay-vision). Describe what you want to find in plain language, then run a scanner on selected replays or set it to run automatically. The scanner records its findings as events. You can chart those events, set alerts, and open the recordings at the relevant moment.
+PostHog also has [Replay Vision](/replay-vision). Describe what you want to find in plain language, then run a scanner on selected replays or set it to run automatically. The scanner records its findings as events. You can chart those events, [set alerts](/docs/replay-vision/alerts), and open the recordings at the relevant moment.
 
 Both PostHog and Hotjar are good options if you're looking for a [Fullstory](/compare/best-fullstory-alternatives), [LogRocket](/compare/best-logrocket-alternatives), or [Microsoft Clarity alternative](/blog/best-microsoft-clarity-alternatives).
 
@@ -162,7 +167,7 @@ Both PostHog and Hotjar are good options if you're looking for a [Fullstory](/co
 
 ### Heatmaps
 
-Heatmaps show where visitors click or scroll. Both products offer website heatmaps. Contentsquare also offers native-app heatmaps through Mobile App Analytics. PostHog collects website heatmap data for up to three pages on its free plan.
+Heatmaps show where visitors click or scroll. Both products offer website heatmaps. Contentsquare also offers native-app heatmaps through Mobile App Analytics. PostHog collects [website heatmap data](/docs/toolbar/heatmaps) for up to three pages on its free plan.
 
 <p>
 <ProductComparisonTable
@@ -182,7 +187,7 @@ Heatmaps show where visitors click or scroll. Both products offer website heatma
 
 Hotjar's surveys are now part of Contentsquare's Voice of Customer offering. It includes AI survey generation and summary reports. Its free plan includes 100 responses per month, with up to three surveys or feedback widgets.
 
-Contentsquare offers moderated interviews and unmoderated user tests. Its documentation says these tools are unavailable on free accounts. PostHog can recruit users for interviews with a survey and a booking link. It also supports targeting surveys by feature flag.
+Contentsquare limits moderated interviews and unmoderated user tests to paying customers who already have those features. PostHog can [recruit users for interviews](/tutorials/feedback-interviews-site-apps) with a survey and a booking link. You can also [target in-app surveys by feature flag](/docs/surveys/creating-surveys#display-conditions).
 
 <p>
 <ProductComparisonTable
@@ -229,7 +234,7 @@ PostHog publishes usage rates for its core products. You can estimate costs for 
 | | Contentsquare | PostHog |
 | --- | --- | --- |
 | **Session replays** | Up to 10,000/mo (5% of sessions) | 5,000 web and 2,500 mobile/mo |
-| **Heatmaps** | Included, on up to 200,000 sessions/mo | Free ingestion, data for up to 3 pages |
+| **Heatmaps** | Included, on up to 200,000 sessions/mo | Up to 3 pages |
 | **Product analytics allowance** | Up to 10,000 sessions/mo | 1,000,000 events/mo |
 | **Survey responses** | 100/mo | 1,500/mo |
 | **Analytics data access** | 1 month in Experience Analytics and 7 months in Product Analytics | 1 year for events |
@@ -240,7 +245,7 @@ PostHog publishes usage rates for its core products. You can estimate costs for 
 
 Contentsquare's free Experience Analytics plan tracks up to 200,000 sessions per month. It samples 5% for replay, up to 10,000 recordings. Its separate Product Analytics tier covers up to 10,000 sessions with seven months of data access. Voice of Customer includes 100 responses a month.
 
-PostHog gives you 1 million analytics events, 5,000 web and 2,500 mobile replays, 1,500 survey responses, and 1 million feature flag requests – all on the same platform.
+Contentsquare lists separate allowances for Experience Analytics, Product Analytics, and Voice of Customer. PostHog lists its per-product allowances on one [pricing page](/pricing).
 
 ### Paid pricing
 
@@ -258,7 +263,7 @@ These examples use PostHog's published pay-as-you-go rates. Each row shows the c
 | **1M analytics events** | $0 (free tier) |
 | **5M analytics events** | $152.90 anonymous, $560 identified |
 
-With annual billing, Contentsquare Experience Analytics Growth starts at $39 a month for 7,000 sessions, and Voice of Customer Growth starts at $79 a month for 500 responses. Monthly billing starts at $49 and $99, respectively. Product Analytics paid prices are available through sales.
+With annual billing, Contentsquare Experience Analytics Growth starts at $39 a month for 7,000 sessions, and Voice of Customer Growth starts at $79 a month for 500 responses. Monthly billing starts at $49 and $99, respectively.
 
 Use the [PostHog pricing calculator](/pricing) to estimate the combined cost for your usage.
 
@@ -266,7 +271,7 @@ Use the [PostHog pricing calculator](/pricing) to estimate the combined cost for
 
 ### Data sources
 
-PostHog's [data warehouse](/warehouse) lets you query analytics events alongside data from sources such as [HubSpot](/tutorials/hubspot-reports), [Stripe](/tutorials/stripe-reports), and [Zendesk](/tutorials/zendesk-reports). Contentsquare documents using Segment to install its web tag on Voice of Customer Growth.
+PostHog's [data warehouse](/warehouse) lets you query analytics events alongside data from sources such as [HubSpot](/tutorials/hubspot-reports), [Stripe](/tutorials/stripe-reports), and [Zendesk](/tutorials/zendesk-reports). Contentsquare supports installing its web tag through Segment on Voice of Customer Growth.
 
 <p>
 <ProductComparisonTable
@@ -280,7 +285,7 @@ PostHog's [data warehouse](/warehouse) lets you query analytics events alongside
 
 ### Data destinations
 
-Contentsquare's Data Connect exports behavioral data to Snowflake, BigQuery, Redshift, S3, and Databricks. Its Experience Analytics pricing lists Data Connect as included on Enterprise and available as a Pro add-on. PostHog [batch exports](/docs/data-pipelines/destinations) can send PostHog data to destinations such as S3, BigQuery, and Snowflake.
+Contentsquare's Data Connect exports behavioral data to Snowflake, BigQuery, Redshift, S3, and Databricks. For Experience Analytics, it's included on Enterprise and available as a Pro add-on. PostHog [batch exports](/docs/data-pipelines/destinations) can send PostHog data to S3, BigQuery, and Snowflake.
 
 <p>
 <ProductComparisonTable
@@ -321,7 +326,7 @@ Both platforms offer EU hosting and data masking. PostHog Cloud offers a [BAA fo
 
 Choosing between PostHog and Hotjar (now Contentsquare) depends on what you need beyond session replay and heatmaps. Here's a quick guide:
 
-- Want one platform that goes beyond user research with [product analytics](/product-analytics), [feature flags](/feature-flags), [A/B testing](/experiments), [error tracking](/error-tracking), [AI observability](/ai-observability), and [MCP analytics](/mcp-analytics), plus a [data warehouse](/warehouse) for your business data and agents that work from [Slack](/slack) or [the MCP](/mcp), with transparent pricing? Go with **PostHog**.
+- Want [product analytics](/product-analytics), [feature flags](/feature-flags), [A/B testing](/experiments), [error tracking](/error-tracking), [AI observability](/ai-observability), and a [data warehouse](/warehouse) alongside your replays and surveys, with agents that work from [Slack](/slack) or [the MCP](/mcp)? Go with **PostHog**.
 
 - Need a focused UX research tool with heatmaps, session replays, AI-powered surveys, and journey analysis, in a no-code interface built for marketers and designers? **Hotjar/Contentsquare** is a solid choice.
 
@@ -343,7 +348,7 @@ Choosing between PostHog and Hotjar (now Contentsquare) depends on what you need
 - **PostHog** – [AI observability](/ai-observability) tracks model calls, latency, token costs, and errors.
 
 **For privacy-conscious and regulated organizations**
-- Both hold SOC 2 Type 2 reports and offer EU hosting. See [PostHog's HIPAA guidance](/docs/privacy/hipaa-compliance) for BAA coverage and product exclusions.
+- **Either one** for EU hosting and SOC 2 Type 2. See [PostHog's HIPAA guidance](/docs/privacy/hipaa-compliance) for BAA coverage and product exclusions.
 
 **For early-stage startups**
 - **PostHog** – A single platform that scales from MVP to growth stage. The generous free tier includes 1 million analytics events, 5,000 web and 2,500 mobile replays, and 1,500 survey responses per month. [Startups can also qualify for $50k in free credits](/startups).
@@ -370,7 +375,7 @@ The [data warehouse](/warehouse) and [data pipelines](/data-pipelines) bring in 
 
 It means PostHog digs through your product data, finds what's worth fixing, and has agents do the work.
 
-It starts with context. A full suite of developer tools – [session replay](/session-replay), [product analytics](/product-analytics), [feature flags](/feature-flags), [experiments](/experiments), [error tracking](/error-tracking), [logs](/logs), [AI observability](/ai-observability), [MCP analytics](/mcp-analytics), and more – captures everything happening in your product, and a [data warehouse](/warehouse) unifies it into one source agents can read across.
+Your agents can use the [replays](/session-replay), [product events](/product-analytics), [errors](/error-tracking), and [logs](/logs) you capture, along with business data you sync into the [data warehouse](/warehouse).
 
 [Scouts](/blog/what-is-a-scout) look for patterns in your product data and create reports in the inbox. With a connected codebase, you can use an agent to investigate a report and open a pull request for review.
 
@@ -388,7 +393,7 @@ You can steer it from [Slack](/slack), the [web app](/ai), or your own editor vi
 <details>
     <summary>Is Hotjar still available or is it just Contentsquare now?</summary>
 
-Contentsquare acquired Hotjar in 2021. Hotjar Ltd. merged into the Contentsquare Group in July 2025. New customers sign up for Contentsquare, and existing Hotjar customers move in phases.
+Contentsquare acquired Hotjar in 2021. Hotjar Ltd. merged into the Contentsquare Group in July 2025. New customers sign up for Contentsquare, and existing Hotjar accounts are being moved over in phases.
 
 </details>
 
@@ -431,7 +436,7 @@ Contentsquare's Free and Growth plans include JavaScript error monitoring. Exper
 
 Yes. Contentsquare's [Heap](/compare/posthog-vs-heap)-based Product Analytics offering includes trends and retention. Its free tier supports up to 10,000 sessions a month. Contentsquare also offers funnels and dashboards in Experience Analytics, with journey analysis from Growth.
 
-PostHog's product analytics is fully integrated with all other tools on the same platform and same data.
+PostHog lets you use the same product events in analytics, replays, and experiments.
 
 </details>
 
@@ -465,7 +470,7 @@ The top Hotjar alternatives in 2026 include:
 <details>
     <summary>Which is better for B2B SaaS – PostHog or Contentsquare?</summary>
 
-**PostHog** supports account-level analysis through [group analytics](/docs/product-analytics/group-analytics), targeted feature rollouts, and a [data warehouse](/warehouse) that can combine Stripe billing data, HubSpot contacts, and Zendesk tickets with product events.
+Choose **PostHog** if you need to analyze accounts as well as individual users. Use [group analytics](/docs/product-analytics/group-analytics) for account-level analysis and the [data warehouse](/warehouse) to query Stripe billing data, HubSpot contacts, and Zendesk tickets alongside product events.
 
 </details>
 

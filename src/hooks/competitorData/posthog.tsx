@@ -558,7 +558,7 @@ export const posthog = {
             },
             presentation: {
                 features: {
-                    hosted_surveys: 'Beta',
+                    hosted_surveys: true,
                     custom_ui: true,
                 },
             },

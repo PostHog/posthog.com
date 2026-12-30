@@ -53,7 +53,7 @@ export const contentsquare = {
                 available: true,
             },
             user_paths: {
-                available: 'Growth and up',
+                available: 'Journey Analysis from Growth',
             },
             retention: {
                 available: 'Product Analytics',
@@ -119,7 +119,7 @@ export const contentsquare = {
                 heatmaps: true,
                 clickmaps: true,
                 dead_taps: false,
-                rage_clicks: true,
+                rage_clicks: 'Growth and up',
                 rage_taps: false,
                 scrollmaps: true,
                 save_heatmaps: true,
@@ -158,7 +158,7 @@ export const contentsquare = {
             presentation: {
                 features: {
                     feedback_button: true,
-                    hosted_surveys: true,
+                    hosted_surveys: 'Shareable links, embeds from Growth',
                 },
             },
             templates: {
