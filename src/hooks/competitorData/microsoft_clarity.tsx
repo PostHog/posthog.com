@@ -3,7 +3,7 @@ export const microsoft_clarity = {
     key: 'microsoft_clarity',
     assets: {
         icon: '/images/competitors/microsoft-clarity.svg',
-        comparisonArticle: 'blog/best-microsoft-clarity-alternatives',
+        comparisonArticle: '/compare/best-microsoft-clarity-alternatives',
     },
     products: {
         product_analytics: {
