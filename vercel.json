@@ -1200,6 +1200,14 @@
             "destination": "/compare/best-matomo-alternatives"
         },
         {
+            "source": "/blog/best-microsoft-clarity-alternatives",
+            "destination": "/compare/best-microsoft-clarity-alternatives"
+        },
+        {
+            "source": "/blog/best-microsoft-clarity-alternatives.md",
+            "destination": "/compare/best-microsoft-clarity-alternatives.md"
+        },
+        {
             "source": "/blog/best-mixpanel-alternatives",
             "destination": "/compare/best-mixpanel-alternatives"
         },
