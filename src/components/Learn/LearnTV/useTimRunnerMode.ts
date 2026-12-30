@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'components/UI/utils'
 
 const TIM_RUNNER_STORAGE_KEY = 'tim-runner-mode-enabled'
 const listeners = new Set<() => void>()
