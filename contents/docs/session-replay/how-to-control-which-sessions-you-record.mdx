@@ -84,11 +84,32 @@ For example, you could create:
 
 To create a trigger group, go to the [replay ingestion settings page](https://app.posthog.com/replay/settings#selectedSetting=replay-triggers) and click **Add** in the **Trigger groups** section.
 
-If you delete your last trigger group, PostHog automatically replaces it with a default "Record all sessions" group at 100% sampling with no conditions. This keeps your project on trigger groups rather than reverting to legacy recording settings.
+If you delete your last trigger group, PostHog automatically replaces it with a default "Record all sessions" group at 100% sampling with no conditions. This keeps your project on trigger groups rather than reverting to legacy recording settings. To stop recording instead, turn on [**Only record sessions that match a condition**](#only-record-sessions-that-match-a-condition) first.
 
 <CalloutBox icon="IconInfo" title="No conditions means every session matches" type="fyi">
 
 A trigger group with no conditions matches every session, so its sample rate becomes the recording rate for your whole project.
+
+</CalloutBox>
+
+### Only record sessions that match a condition
+
+By default, PostHog can record every session when your project has no recording conditions, e.g. after you delete your last trigger group. If you only want to record specific sessions, turn on **Only record sessions that match a condition** at the top of the [replay ingestion settings page](https://app.posthog.com/replay/settings#selectedSetting=replay-triggers). It's off by default, and only project admins can change it.
+
+A condition is an event trigger, a URL trigger, or a feature flag. Sample rate and minimum duration don't count as conditions.
+
+When the setting is on:
+
+- A project with no conditions records nothing until you add one.
+- You can't save a trigger group without a condition. Groups that already have no condition stop recording sessions.
+- Deleting your last trigger group doesn't add a default "Record all sessions" group. Your [legacy controls](#legacy-controls) decide what to record. If they have no conditions either, recording stops.
+
+SDK versions without [trigger group support](#trigger-groups) use the legacy controls. If your conditions are only in trigger groups, these versions record nothing. To record on them, add conditions to the legacy controls too.
+
+<CalloutBox icon="IconWarning" title="Some mobile SDKs can still record unmatched sessions" type="caution">
+
+- **Legacy URL triggers:** mobile SDKs ignore URL triggers in the legacy controls. If those are your only legacy conditions, mobile SDKs that use the legacy controls still record sessions that match nothing. Add a legacy event trigger or feature flag to limit them.
+- **Older versions:** versions older than those listed for [sampling](#sampling) and [event triggers](#event-triggers) ignore those controls, so they can still record every session. Upgrade them to stop this.
 
 </CalloutBox>
 
@@ -384,6 +405,11 @@ For example if you set an event trigger for Exception events, a URL trigger for 
 **With any matching**, you'll capture 20% of every session, and any session that has an exception event or is on the checkout page.
 
 **With all matching**, you'll capture 20% of any session on the checkout page that has an exception event.
+
+If you turn on [**Only record sessions that match a condition**](#only-record-sessions-that-match-a-condition), "any" matching no longer records a sample of unmatched sessions:
+
+- **With an event trigger or feature flag**, the sample rate has no effect, and every matching session is recorded. To sample matching sessions, switch to "all" matching.
+- **With only URL triggers**, the sample rate limits how many matching sessions are recorded.
 
 <CalloutBox icon="IconWarning" title="Legacy only: 100% sampling with ANY matching records every session" type="caution">
 
