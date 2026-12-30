@@ -90,6 +90,8 @@ PostHog then calls the Stripe API on your behalf to create and register a webhoo
 
 If creation succeeds, you don't need to do anything else – the signing secret is stored automatically and PostHog starts ingesting events immediately. When you enable additional tables later, PostHog automatically updates the webhook subscription to include the required events, so no manual intervention is needed.
 
+If you deleted the webhook before, setting a table to webhook sync registers a new webhook in Stripe with a new signing secret, instead of reusing the deleted one. This needs the same **Write** access to **Webhooks** as the first webhook.
+
 ### Updating your restricted API key permissions
 
 If you connected with OAuth, PostHog can't create the webhook for you, because Stripe doesn't give apps write access to webhooks. Reconnecting doesn't change this. [Create the webhook manually](#creating-the-webhook-manually-in-stripe) instead.
