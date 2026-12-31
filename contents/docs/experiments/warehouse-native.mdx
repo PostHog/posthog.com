@@ -21,6 +21,7 @@ You can assign users with [Feature Flags](/docs/feature-flags) or with another t
 1. In Google Cloud, create a service account with the **BigQuery Job User** role on your project and the **BigQuery Data Viewer** role on the datasets you want to query.
 2. In PostHog, [add a BigQuery source](https://app.posthog.com/data-warehouse/new-source) and select **Query directly**. The sync options don't work for warehouse-native experiments.
 3. Connect the service account or upload its JSON key file. Then enter a name and your dataset ID.
+4. Select the tables your queries read, and save.
 
 > **Note:** Google bills you for the queries. If you use on-demand pricing, set a [daily query quota](https://docs.cloud.google.com/bigquery/docs/custom-quotas) to limit the cost.
 
@@ -72,7 +73,7 @@ WHERE created_at >= TIMESTAMP '2027-01-04'
 
 ## Step 4: Launch the experiment
 
-Launch the experiment to see its results. If it already runs in another tool, change the start date in PostHog to the date it started there.
+Launch the experiment to see its results. If it already runs in another tool, change the start date in PostHog to the date and time it started there. The date picker keeps the current time until you change it, and PostHog leaves out exposures from before the start.
 
 PostHog leaves out exposures with an empty ID or a variant that isn't in the experiment. If the number of exposed users looks low, check these first.
 
@@ -81,7 +82,7 @@ PostHog leaves out exposures with an empty ID or a variant that isn't in the exp
 The beta doesn't support:
 
 - Warehouses other than BigQuery
-- Funnel and retention metrics
+- Funnel, retention, and percentile metrics
 - Breakdowns, outlier handling, and [CUPED](/docs/experiments/cuped)
 - PostHog events and warehouse-native metrics in the same experiment
 
