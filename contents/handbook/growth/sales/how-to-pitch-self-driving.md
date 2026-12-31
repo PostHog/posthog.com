@@ -88,11 +88,11 @@ AI products are an easy self-driving pitch: they already know their agent misbeh
 | What they say | How to handle it |
 |---|---|
 | "Will it automatically merge PRs?" | No. Agents open PRs, humans review and merge. Autonomy is from instruction, not from the engineer. Never soften this one. |
-| "Won't this be noisy?" | Yes, definitely. Quality of the sources and scouts matters, but not ever report or PR is a hit. Explain the three dials: dismiss or snooze a report with a note and later runs read it, leave a [scout note](/docs/self-driving/scouts#steering-a-scout-with-a-note) in plain English, or slow the schedule. . |
+| "Won't this be noisy?" | Yes, definitely. Quality of the sources and scouts matters, but not ever report or PR is a hit. Explain the three dials: dismiss or snooze a report with a note and later runs read it, leave a [scout note](/docs/self-driving/configuring-a-scout#steering-a-scout-with-a-note) in plain English, or slow the schedule. . |
 | "How is this different from alerts we already have?" | Alerts fire on thresholds. Scouts hold judgement, remember what they already said, and weigh how much something matters. Sometimes an alert is a suitable solution |
 | "Can it watch _X_?" (something not in PostHog) | If it can land in PostHog – warehouse table, connector, Slack relay – yes. If it can't, say so. "Get it into PostHog first" is the answer |
 | "What does it cost to run?" | Runs come out of a project's daily run budget, and the schedule is the main dial. Frame it honestly: a tighter cadence mostly pays to re-confirm nothing changed. Slow a chatty scout down before turning it off. See [self-driving pricing](/docs/self-driving/pricing) for the current numbers – check it rather than quoting from memory, it's still moving. |
-| "Can we try it without it doing anything?" | Yes – [dry run](/docs/self-driving/scouts#dry-runs) mode runs the scout and records everything it would have filed without writing to the inbox. Great for cautious or high-stakes teams. |
+| "Can we try it without it doing anything?" | Yes – [dry run](/docs/self-driving/configuring-a-scout#dry-runs) mode runs the scout and records everything it would have filed without writing to the inbox. Great for cautious or high-stakes teams. |
 
 
 ## Cheat sheet

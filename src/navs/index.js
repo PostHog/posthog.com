@@ -2763,6 +2763,14 @@ export const docsMenu = {
                             url: '/docs/self-driving/scouts',
                         },
                         {
+                            name: 'Why run a scout?',
+                            url: '/docs/self-driving/why-run-a-scout',
+                        },
+                        {
+                            name: 'How scouts work',
+                            url: '/docs/self-driving/whats-in-a-scout',
+                        },
+                        {
                             name: 'Examples',
                             url: '/docs/self-driving/scout-examples',
                             children: [
@@ -2781,15 +2789,15 @@ export const docsMenu = {
                             ],
                         },
                         {
-                            name: 'Why run a scout?',
-                            url: '/docs/self-driving/why-run-a-scout',
+                            name: 'Creating a scout',
+                            url: '/docs/self-driving/creating-a-scout',
                         },
                         {
-                            name: "What's in a scout?",
-                            url: '/docs/self-driving/whats-in-a-scout',
+                            name: 'Configuring a scout',
+                            url: '/docs/self-driving/configuring-a-scout',
                         },
                         {
-                            name: 'Recipes',
+                            name: 'Guides',
                             url: '/docs/self-driving/scout-recipes',
                             children: [
                                 {
@@ -2797,8 +2805,24 @@ export const docsMenu = {
                                     url: '/docs/self-driving/scout-recipes',
                                 },
                                 {
+                                    name: 'Send findings to Slack',
+                                    url: '/docs/self-driving/scout-recipes/send-findings-to-slack',
+                                },
+                                {
                                     name: 'Create a Jira issue',
                                     url: '/docs/self-driving/scout-recipes/create-jira-issue',
+                                },
+                                {
+                                    name: 'Turn findings into metrics',
+                                    url: '/docs/self-driving/scout-recipes/turn-findings-into-metrics',
+                                },
+                                {
+                                    name: 'Trigger a scout from a workflow',
+                                    url: '/docs/self-driving/scout-recipes/trigger-from-workflow',
+                                },
+                                {
+                                    name: 'Review a feature flag rollout',
+                                    url: '/docs/self-driving/scout-recipes/review-a-rollout',
                                 },
                             ],
                         },

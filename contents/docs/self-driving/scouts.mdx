@@ -5,362 +5,13 @@ sidebar: Docs
 showTitle: true
 ---
 
-import { CallToAction } from "components/CallToAction";
-
-A scout is an agent that checks your PostHog data and tells you when something needs attention. It can check your signup funnel every morning or [start from a workflow](#start-a-scout-from-a-workflow) when a signup fails.
-
-[Choose a built-in scout](/docs/self-driving/scout-examples/canonical) or [create your own](/docs/self-driving/scout-examples/custom#make-your-own). If you already run an agent on a schedule, [compare it with a scout](/docs/self-driving/why-run-a-scout).
-
-## How a scout works
-
-Each run uses the [PostHog MCP](/docs/model-context-protocol) to read events, insights, dashboards, and [Data Warehouse](/docs/data-warehouse) tables. That includes data you've synced from tools like Slack or your billing system.
-
-The scout compares what it finds with its [memory](/docs/self-driving/whats-in-a-scout#memory) of earlier runs. It can remember what's normal, what it already reported, and what needs another look.
-
-### What a run can produce
-
-- **A [report](/docs/self-driving/reports)** when there's enough evidence to act. Most built-in scouts file reports directly in your [inbox](/docs/self-driving/inbox). Each report names the scout and explains what it found and what to do next.
-- **A [signal](/docs/self-driving/signals)** when a finding needs more context. PostHog groups related signals, removes duplicates, and combines the evidence into a report.
-- **A [measurement](#turn-a-scouts-judgment-into-a-metric)** when you want to track a score or classification over time. PostHog checks the record against your schema and captures it as an event. It skips the inbox.
-
-Reports and signals feed the [self-improving loop](/docs/self-driving/self-improving-loop). You can also [send findings to Slack](#sending-a-scouts-output-to-slack).
-
-Most runs finish without a report. If you need to process every item as it arrives, use a [signal source](/docs/self-driving/inbox/sources). You can run both together.
-
-## Configuring a scout
-
-Open [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts) and select a scout.
-
-- **Instructions** shows the active skill. Use **Contents** to jump to a section or **Files** to read the reference files. You can also set [instructions for all scouts](#instructions-for-all-scouts).
-- **Settings** controls how the scout runs. Changes take effect on the next run.
-
-### Timing and cost
-
-- **Schedule** – [Run at an interval or a specific time](#setting-a-scouts-schedule).
-- **Model** – If your project has a model picker, choose a model for this scout or keep the default.
-- **Run only when** – [Skip a run](#run-only-when-there-is-new-work) if a query finds no new work.
-- **Spend limit** – [Cap spending](#setting-a-spend-limit) over a rolling day, week, or month. There's no per-scout limit by default.
-- **Opt out of auto-pause** – Prevent [inactivity checks](#dry-runs) from flagging a quiet scout or pausing one whose reports nobody acts on.
-
-### Reports and notifications
-
-- **Write signals to the inbox** – On by default. Turn it off for a [dry run](#dry-runs).
-- **Show in inbox** – On by default. Turn it off to [hide reports from the shared inbox](#keeping-a-scouts-reports-out-of-the-inbox).
-- **Slack destination** – Send findings to a [channel or direct message](#sending-a-scouts-output-to-slack).
-- **Messages** – Let the scout [write a Slack message](#custom-slack-messages) when a finding meets a condition you describe.
-
-### Tools and permissions
-
-- **Network access** – **Trusted domains** (default) includes PostHog, GitHub, and common package registries. Choose **Full access** if the scout needs to reach other sites.
-- **Tools** – Select **Chosen tools** to start from a preset or pick individual PostHog MCP tools. The tools you choose determine the scout's write scopes. With **All tools**, you control those scopes under **Write access**.
-- **MCP servers** – Add an external server like Jira, choose a connection your team has shared with scouts, and save. Expand the tool list to see which tools the scout can use and why others are restricted. See [MCP gateway tool policies](/docs/model-context-protocol/gateway-tool-policies).
-- **Repositories** – Select up to 20 read-only repositories from your connected GitHub account. The sandbox clones them before each run.
-- **Write access** – Choose [what the scout can change](#letting-a-scout-maintain-things) beyond its own reports and memory. Off by default.
-- **Report actions** – Choose [which actions the scout can start](#letting-a-scout-start-report-actions) on pull requests for its reports. Off by default.
-
-See [task environment detection](/docs/tasks/agent-environment) for the variables available inside the scout's sandbox.
-
-### Managing scouts
-
-- **Tags** – Group scouts and filter the list by tag.
-- **Delete scout** – Permanently delete a scout your team created. To pause it, turn it off instead.
-
-### Keeping a scout's reports out of the inbox
-
-Some scouts, like a digest you read in Slack, file reports that nobody needs to triage in the inbox. To hide a scout's reports from the shared inbox, open its **Settings** and turn off **Show in inbox**.
-
-This is not a [dry run](#dry-runs). The scout still creates real reports, and they still work like any other report: you can open one from its link, it can still start implementation work, and the scout's [Slack destination](#sending-a-scouts-output-to-slack) still receives it. The reports just stay out of the inbox list and the project's inbox Slack notifications. Turn the switch back on and the scout's earlier reports appear in the inbox again.
-
-To stop a scout from filing reports at all, turn off **Write signals to the inbox** instead.
-
-### Instructions for all scouts
-
-A scout's settings and brief apply to that scout only. To give the same guidance to every scout in the project, open [**Settings > Self-driving**](https://app.posthog.com/settings/environment-self-driving#self-driving-steering), find **Steering**, and write instructions in the **Scouts** tab. The same section has separate tabs for **Research** and **Implementation** agents.
-
-These instructions supplement your shared project instructions and each scout's brief. New and resumed runs receive them. See [steer Self-driving agents](/docs/self-driving/steering) for details and examples.
-
-## Setting a scout's schedule
-
-Every scout runs on its own schedule, which you set per scout without touching its instructions. There are two ways to express one:
-
-| Format                | Description                                                                                                                                                                                                                                                            |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **An interval**       | How long to wait between runs, from every 30 minutes to every 30 days. This is the default, and a new scout starts at every 24 hours. Use it when you care about frequency rather than timing.                                                                         |
-| **A cron expression** | A standard five-field expression that anchors runs to wall-clock slots, like `30 9 * * *` for every day at 09:30, `0 9,17 * * *` for twice a day, or `0 9 * * 1-5` on weekdays only. Occurrences have to be at least 30 minutes apart, the same floor as the interval. |
-
-Cron expressions are evaluated in your project's timezone, so a scout scheduled for 09:00 stays at 09:00 through daylight saving changes. Setting a cron expression takes precedence over the interval.
-
-Interval scheduling drifts – a run that starts late pushes the next one later – so reach for cron when the timing itself matters: a [digest scout](/docs/self-driving/scout-examples/custom#dashboards-and-data-quality) that should land before standup, or a scout that should look at a full day of data rather than a rolling window.
-
-Since every run costs a share of your project's daily run budget, the schedule is also the main dial on what a scout costs. Most scouts close out without finding anything, so a tighter cadence mostly pays to re-confirm that nothing changed. Slow a chatty or expensive scout down before you turn it off.
-
-### Run only when there is new work
-
-A pre-check lets a scheduled run skip when there is nothing new to look at. Open the scout's [settings](#configuring-a-scout) and expand **Run only when**. Write a HogQL `SELECT` query, click **Test query** to see what the next scheduled run would do, then click **Save query**.
-
-Before each scheduled run, PostHog runs the query:
-
-- If the query returns no rows, or one row with one false value (`false`, `0`, `null`, or an empty string), PostHog skips the run. A skipped run creates no run record, no sandbox, and no model call.
-- Any other result starts the run, and the run receives the rows that the query found.
-- If the query fails, the run starts. An error never stops a scout.
-
-Use these placeholders in the query:
-
-| Placeholder          | Value                                                                                                   |
-| -------------------- | ------------------------------------------------------------------------------------------------------- |
-| `{since}`            | The start of the last run that actually ran. Before the first run, the time that you created the scout. |
-| `{now}`              | The time of the check.                                                                                  |
-| `{interval_minutes}` | The minutes between scheduled runs.                                                                     |
-
-For example, `SELECT count() FROM events WHERE event = 'signed_up' AND timestamp > {since}` skips the run when there are no new signups. To make sure that the scout runs at least once a week, add `OR {since} < {now} - INTERVAL 7 DAY`.
-
-Only scheduled runs use the pre-check. Manual, workflow, and report-check runs skip it. [Spend limits](#setting-a-spend-limit) still apply.
-
-A built-in scout can use a default pre-check. To stop all pre-checks for a scout, click **Turn off**. Agents can set the query with the `scout-config-update` MCP tool (`precheck_query`, or `precheck_disabled: true` to turn it off) and test it with `scout-config-precheck-test`. The test changes nothing.
-
-### Start a scout from a workflow
-
-In [Workflows](/docs/workflows), choose an event trigger, add a **Run scout** step, and select an enabled scout. This gives the scout an extra way to start. Its regular schedule stays in place.
-
-For example, trigger on `signup_failed` and use the step's note to pass the error code from the event. Ask the scout to check whether other people hit the same error. The scout sees only the event details you include in the note. Without a note, it follows its usual instructions.
-
-If the scout is busy or a workflow started it in the last 30 minutes, PostHog queues the trigger by default. One run can pick up several waiting notes.
-
-## Setting a spend limit
-
-A spend limit caps what one scout can spend, without a change to its schedule or to the other scouts in your project. Open the scout's [settings](#configuring-a-scout) and find the **Spend limit** row:
-
-1. Enter an amount in US dollars.
-2. Select a window: **per day**, **per week**, or **per month**. The default is **per week**.
-
-The limit saves when you press Enter or click out of the field. To change a limit, enter a new amount or select a new window. To remove a limit, click **Remove limit** or clear the amount. A scout with no limit runs on its schedule, whatever it spends.
-
-<!-- TODO(screenshot): the Spend limit row in the scout settings, with a limit set and the spend in the window below it -->
-
-The windows are rolling, not calendar periods. **Per day** is the last 24 hours, **per week** is the last 7 days, and **per month** is the last 30 days. Under the row, the settings show what the scout spent in the window, for example "$2.14 of $5.00 spent in the last 7 days". The scout list shows the same spend for each scout that has a limit.
-
-PostHog checks the limit before each run starts, and never during a run. So a scout can go over its limit by the cost of one run. Private trial runs do not count toward the limit.
-
-When a scout reaches its limit:
-
-- The scout stays enabled, and the scout list shows a **Spend limit reached** tag.
-- Scheduled runs are skipped.
-- Manual runs, workflow runs, and report-check runs are refused, with a message that names the limit. **Run now** is not available.
-- The settings show about when runs can start again. This time is an estimate, because a run in progress can still add cost.
-
-The scout runs again when earlier spend leaves the window, or when you raise or remove the limit.
-
-A spend limit applies to one scout only. The project [billing limit and daily report limit](/docs/self-driving/pricing#limits) still apply to all scouts, and a scout stops at whichever limit it reaches first.
-
-Agents can set a limit with the `scout-config-update` MCP tool. Set `spend_limit_usd` (the amount) and `spend_limit_window` (`day`, `week`, or `month`) together. To remove the limit, set both to `null`. Use `scout-config-retrieve` to read these read-only fields:
-
-| Field                    | What it shows                                                     |
-| ------------------------ | ----------------------------------------------------------------- |
-| `spend_in_window_usd`    | What the scout spent in the current window                        |
-| `spend_limit_reached`    | `true` when the scout is at or over its limit                     |
-| `spend_limit_resumes_at` | About when runs can start again, when the scout is at its limit   |
-
-## Running a scout on demand
-
-Scouts run themselves on their schedule, but you can also trigger a run on demand – useful to test a scout right after authoring it, or to refresh its findings without waiting for the next scheduled run. Open the scout from [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts) and click **Run now**. A scout that's still disabled can be run this way too, so you can see what it would surface before turning it on.
-
-To cancel a live run, open the scout and click **Stop run**. The button shows **Stopping…** until the run ends. You cannot use **Run now** or **Run with a note** while a run is live or stopping.
-
-On-demand runs count against the same daily run budget as scheduled runs, so repeatedly re-running the same scout can use up your project's daily allowance.
-
-### Dry runs
-
-A scout writes its findings to your inbox by default, which is usually what you want – seeing what actually lands is the fastest way to tell whether a scout is calibrated. For a scout you expect to be chatty, expensive, or high-stakes, you can put it in **dry run** instead: it still runs and still records its full reasoning, but writes nothing to your inbox. Read back what it _would_ have filed, tune it, then switch it to writing for real.
-
-A dry run consumes a run from your daily budget like any other, so it's a safety net rather than an iteration loop.
-
-<CalloutBox icon="IconInfo" title="When PostHog flags or pauses a scout" type="fyi">
-
-PostHog checks whether a scout's output is being used. A scout that stays quiet is flagged for review but keeps running, because a quiet watchdog may be doing its job. If a scout has established reports that nobody acts on, PostHog warns you first and pauses it after a week unless someone engages with its reports.
-
-An inactivity pause never retries on its own – it stays in place until you enable the scout again, which also exempts it from later inactivity checks. That's separate from the failure safeguard: a scout that fails five runs in a row pauses so a broken configuration doesn't keep consuming runs, then retries once a day until a successful retry resumes it.
-
-</CalloutBox>
-
-## Ask a scout about its work
-
-Open a scout from [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts) and type a question in the box below its header. Click **Ask** to send it to PostHog AI. The answer opens in the side panel. A starter question, such as "What have you found lately?", only fills the box, so you can edit it before you send it.
-
-The conversation already knows which scout you selected, so you do not need to name it again. Ask about its recent findings, its runs, or why it reported nothing. If you give guidance for later runs, such as "ignore staging from now on", PostHog AI offers to save it as a [scout note](#steering-a-scout-with-a-note). It shows the note text and saves the note only after you confirm.
-
-## Steering a scout with a note
-
-Sometimes you don't want to change a scout – you want to tell it something. **Scout notes** are short steering messages you leave for the fleet, which every run reads as context alongside its own memory:
-
-| Type                         | Example                                                                                 |
-| ---------------------------- | --------------------------------------------------------------------------------------- |
-| **Feedback on its output**   | "the staging traffic spike you keep flagging is known noise, stop reporting it."        |
-| **A pointer**                | "dig into the EU signup funnel this week, we think something regressed."                |
-| **Context it couldn't know** | "we shipped a new checkout on Tuesday, treat conversion shifts after that as expected." |
-
-A note can address one scout by name or the whole fleet, and you can give it an expiry date so time-boxed steering ("watch this closely this week") retires itself.
-
-A note can also target a report-pipeline stage with a reserved `pipeline:*` audience. Use `pipeline:report-research` for guidance about how reports are researched, judged, and routed. The note reaches that stage and no scout. It is the only pipeline audience available today. Other `pipeline:*` values are rejected.
-
-Notes are advisory. They direct a scout's attention, but they don't lower its evidence bar or force it to file anything – a note saying "report X" still gets an honest investigation. Each run says which notes it acted on and how, and folds anything durable into its memory.
-
-A note is the right tool for steering _this project, right now_, and for trying a nudge before committing to it. Once a steer becomes permanent policy – a threshold, a disqualifier, a change of scope – edit the scout instead. A note you keep re-leaving is a scout edit waiting to happen.
-
-### Your inbox feedback steers scouts too
-
-Suppose you dismiss a [report](/docs/self-driving/reports) and write "We always see this spike during the Monday load test." PostHog passes that explanation to the scout as a note. Next Monday, the scout can check for the load test before raising the same issue.
-
-If you have permission to leave scout notes, PostHog can also turn these actions into notes automatically:
-
-- Explain why you snoozed or restored a report.
-- Leave a comment with a thumbs up or down. A rating alone doesn't create a note.
-- Start a discussion with **Discuss**. The scout gets your opening question.
-- Correct a suggested reviewer or claim a report. That helps scouts learn who handles similar issues.
-
-These notes expire after 30 days. Resolving a report on its own doesn't create a note.
-
-### Dreaming
-
-Where available, **Dreaming** is a built-in scout that runs automatically. It looks for patterns in feedback and report outcomes across scouts and saves shared lessons for future runs. It also checks older memories against current data and updates stale entries.
-
-For example, if several scouts mistake the same Monday load test for customer traffic, Dreaming can save that pattern once for all of them. It works in the background without filing reports.
-
-## Sending a scout's output to Slack
-
-Each scout can send what it finds to a Slack channel or as a direct message to selected Slack members. This is per scout and separate from the project-wide **#posthog-inbox** notifications.
-
-To set it up, [connect your Slack workspace](/docs/self-driving/setup) once. Then open the scout's [settings](#configuring-a-scout), go to **Slack destination**, pick the workspace, and choose **Channel** or **Direct message**:
-
-- **Channel** – pick the channel to post in. Only the first page of channels is listed, so type to search for a specific one. PostHog has to be in the channel, so invite it with `/invite @PostHog` first.
-- **Direct message** – pick up to five members of the connected workspace. Each person gets their own message from the PostHog app.
-
-With a channel selected, you can also turn on **Post reports as a thread**. PostHog then posts a short lead message in the channel and splits the rest of the report by its headings into replies, so the channel stays readable and a long summary isn't cut off.
-
-A scout can also write a one-line summary for its report. When it does, Slack shows that summary line in plain text under the report title, and Slack notifications show it too. In a threaded post, the channel message then carries the title, the summary line, any charts, and the **View report in PostHog** button, and every section of the report goes into the thread. Without threading, the summary line sits above the report. When a scout edits the content of a report, PostHog updates the Slack message and its replies in place instead of posting the report again.
-
-To stop sending a scout's output to Slack, click the trash button next to the channel or member picker.
-
-### Custom Slack messages
-
-You can ask a scout to decide when a finding warrants a message. For example, send every signup report to a team channel, but message the on-call engineer only when customers are still blocked.
-
-1. In the scout's **Settings**, open **Messages** and select **Add route**.
-2. Under **Send a message when**, describe the condition in plain language. For example, "People are still failing to sign up after retrying, and there's no workaround."
-3. Choose a Slack channel or people to message directly. Set a daily limit and choose whether to combine messages to the same destination.
-
-The scout decides whether the condition applies, writes the message, and links to the report. You control who it can reach. A [dry run](#dry-runs) sends nothing.
-
-## Letting a scout maintain things
-
-Every scout can read your project and write to the inbox. Some jobs need more than that. Dashboards go stale as instrumentation changes, alerts keep firing on a metric that moved, warehouse views stop materializing, and a Replay Vision scanner prompt names UI that has since been renamed. A scout that only describes those problems leaves the fix to you. A scout with **write access** can make the fix itself, in the same run it finds the problem.
-
-Open the scout's [settings](#configuring-a-scout). If you picked **Chosen tools**, edit the [tool list](#tools-and-permissions) to change what the scout can write. With **All tools**, expand **Write access** to grant access by object type:
-
-| Group             | Objects                           | What the scout can do                                                                             |
-| ----------------- | --------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Analytics         | Dashboards, insights, annotations | Create, update, and delete dashboards and their tiles, saved insights, and annotations            |
-| Monitoring        | Alerts                            | Create, update, and delete insight alerts, and post them to a connected Slack channel             |
-| Scouts and skills | Skills                            | Create, update, and archive shared skills and their files                                         |
-| Data              | Warehouse views, warehouse tables | Create, update, run, and materialize views, refresh table schemas, and manage data quality checks |
-| Replay vision     | Scanners                          | Create and update scanners and rate observations                                                  |
-| Support           | Support tickets                   | Update tickets, manage saved views, and add private notes                                         |
-| Data management   | Event tags                        | Add and remove tags on event definitions                                                          |
-
-Notebooks, reports, and the scout's own memory are always writable and don't need a grant.
-
-A few things to know before you turn a switch on:
-
-- **Write access covers the whole project.** A scout that can write dashboards can change or delete any dashboard in the project, not only the ones it created. Annotations include organization-wide ones that other projects see, and skills include the ones your other scouts run from. Grant only what the scout's job needs.
-- **Ticket access has limits.** A scout with **Support tickets** can update ticket fields and add private notes. It can't send public replies, compose emails, edit or delete existing notes, change customer identity fields, or delete tickets. A change to a ticket's status, priority, or assignee can still start a [workflow](/docs/workflows) that messages the customer, so check your workflows before you grant it.
-- **Most deletes can be undone.** Deleted alerts and deleted data quality checks cannot.
-- **A dry run never holds the grant.** Switch a scout to [dry run](#dry-runs) and its writes stop, so you can preview a maintaining scout without it changing anything.
-- **Changes apply from the scout's next run**, and each grant is recorded in your project's activity log. So is every change the scout makes: look for edits by the scout's owner marked as made via MCP inside the run's time window.
-- **Only the scout's author or a project admin can grant write access.** The scout runs as its author, so it can never do more than that person could.
-
-A well-built maintaining scout keeps a curated list of what it looks after, applies small, verified fixes itself (re-running a stale view, retuning an alert it has back-tested, repairing a dead dashboard tile), caps how many changes it makes per run, and hands anything that drops data or changes meaning to a person with the exact change spelled out. Ask your agent to build one with the [authoring skill](https://github.com/PostHog/posthog/blob/master/products/signals/skills/authoring-scouts/SKILL.md), which carries the pattern.
-
-## Letting a scout start report actions
-
-A scout can also start an agent run that repairs the pull request of one of its reports. Report actions are separate from [write access](#letting-a-scout-maintain-things), and no actions are granted by default.
-
-Open the scout's [settings](#configuring-a-scout) and expand **Report actions**:
-
-| Action                | What the agent run does                                                                       |
-| --------------------- | --------------------------------------------------------------------------------------------- |
-| **Make it green**     | Fixes failing CI and merge conflicts on the report's open pull request. It does not merge it. |
-| **Resolve conflicts** | Updates the report's open pull request from its base branch and resolves the conflicts.       |
-
-Turn on the actions the scout needs, set the **Daily limit**, and click **Save report actions**.
-
-- **Each action runs with full access.** The agent run has the full access of the person that the scout's runs act as. Only that person can add an action or raise the daily limit. A project admin can remove an action or lower the limit.
-- **The daily limit counts a rolling 24 hours** across all of the scout's runs. The default is 3. You can set it from 0 to 20.
-- **A dry run never holds the grant.** Switch a scout to [dry run](#dry-runs) and it cannot start report actions.
-- **Changes apply from the scout's next run.**
-
-## Every report is also an event
-
-When a scout emits a report, PostHog also captures a `$scout_report_emitted` event into your project (and a `$scout_report_edited` event when a scout later updates one). The event carries the scout's name, the report's title, summary, priority, and actionability, whether it surfaced in your inbox or was held back, and a `report_url` link straight to the report.
-
-You can chart reports, start a [workflow](/docs/workflows), or forward the title, summary, and link to a [destination](/docs/data-pipelines).
-
-For email notifications, create a trends insight that counts `$scout_report_emitted` events. Filter by `skill_name` to watch one scout. Set an [alert](/docs/alerts#notifications) on the count and add email recipients. The email goes out when the alert fires.
-
-Use [SQL](/docs/sql) to list your scouts' most recent findings.
-
-```sql
-SELECT properties.skill_name AS scout, properties.title, properties.priority, properties.report_url
-FROM events
-WHERE event = '$scout_report_emitted'
-ORDER BY timestamp DESC
-LIMIT 20
-```
-
-A scout can also change its decision on a report after it files it. When new evidence changes its judgment, it can revise the report's actionability and priority. These edits run the automatic pull request check again, but they do not change the report's status in your inbox. When a fix has landed or is in progress, the scout can mark the report as already addressed. This stops PostHog from opening a duplicate pull request.
-
-Scout report events are captured against a synthetic per-scout ID with person processing off, so they never create person profiles or mix into your user analytics.
-
-## Turn a scout's judgment into a metric
-
-You can ask a scout to score or classify items on each run. For example, rate how urgent each support request is. Chart the results or send each record to another system with a [webhook destination](/docs/data-pipelines/destinations/webhook).
-
-Give a scout a **structured output schema**: a JSON Schema describing one record, set on the scout alongside its schedule. Each run, the scout judges a sample of whatever it watches and records one record per judged item – a classification, a score, a verdict with a reason. Every record is validated against the schema before it's written, so the series stays clean.
-
-Records land in your project as `$scout_structured_output` events, with each field of the record flattened to an `output_<field>` property, a `subject` property naming the item that was judged, and a `skill_name` property naming the scout that recorded it. Because they're ordinary events, the metric works everywhere in PostHog with nothing to wire up: chart the share of items judged `critical` in an insight, break down by any field, set an [alert](/docs/alerts) on a shift, or query the raw records with [SQL](/docs/sql). Filter on `skill_name` whenever more than one scout records measurements, so each scout's series stays its own.
-
-```sql
-SELECT toDate(timestamp) AS day,
-       countIf(properties.output_verdict = 'good') / count() AS good_rate
-FROM events
-WHERE event = '$scout_structured_output'
-  AND properties.skill_name = 'signals-scout-your-scout'
-GROUP BY day
-ORDER BY day DESC
-```
-
-Reach for this when the thing you want to measure is real but too subjective for a query to compute: whether a support reply resolved the question, whether a generated summary sticks to its sources, whether a session looks like a genuine evaluation or a bot. The scout's judgment is the measuring instrument, and the schedule turns it into a time series.
-
-Judging is the headline use, but the channel itself is general: a record is any structured object matching the schema, so a scout can turn anything it reads into events. Extract typed fields from free text, like the product areas and requested features in a support channel. Snapshot state nothing else captures, like a vendor's API health or your own fleet's configuration, so its history becomes chartable. Or land a number from a system that has no SDK. If a scout can see it, the schema can shape it, and it arrives as events.
-
-A few things to know:
-
-- The schema owns the record's shape. The scout's instructions decide what to sample, how to judge it, and how many records a run produces.
-- Small enumerations chart better than 1-to-5 scores, and a free-text reason field on each record keeps individual judgments auditable.
-- A scout in [dry run](#dry-runs) records nothing. Measurements follow the same switch as reports.
-- Measurements and reports combine well: record every judgment, and file a report only when a rate moves enough to need a human.
-
-Like scout report events, these are captured with person processing off, so they never create person profiles or mix into your user analytics.
-
-### Compare experiment variants
-
-For a [Replay Vision](/docs/replay-vision) scanner that watches an experiment, create a **Variant analysis** scout from the scanner's scout templates. Each run compares the themes in session summaries across the experiment's variants, and records the comparison as structured output. The comparison shows in the scanner's **Variants** view. A scanner can have one variant analysis scout.
-
-The scout describes what users do in each variant. It does not choose a winner. Use your [experiment](/docs/experiments) metrics to decide which variant performs better.
+A scout is an agent that checks your PostHog data and tells you when something needs attention. For example, a scout can investigate payment failures every hour and report when several customers still can't pay after retrying.
 
 ## Built-in and custom scouts
 
-PostHog ships with a set of scouts that watch common patterns out of the box. You can turn each on or off per project, and teams can add their own scouts for the patterns specific to their product. See [scout examples](/docs/self-driving/scout-examples) for the scouts PostHog ships with and ideas for your own.
-
-To watch Slack channels, you do not have to write a scout. Create a [Slack channel scout](/docs/self-driving/inbox/sources#slack-channel-scouts) from the inbox **Sources** tab, and PostHog writes it from the channels and the goal that you pick.
+- [Browse canonical scouts](/docs/self-driving/scout-examples/canonical) to see the checks PostHog maintains. You can turn individual scouts on or off for your project.
+- [Explore custom scouts](/docs/self-driving/scout-examples/custom) for ideas, or [create a checkout scout](/docs/self-driving/creating-a-scout) with your own rules.
+- To watch Slack channels, choose channels and a goal in the inbox **Sources** tab. PostHog writes a [Slack channel scout](/docs/self-driving/inbox/sources#slack-channel-scouts) for you.
 
 ### Suggested for your project
 
@@ -371,36 +22,41 @@ To watch Slack channels, you do not have to write a scout. Create a [Slack chann
 - How confident PostHog is in the suggestion.
 - How often the scout runs, and whether it is a dry run.
 
-Click a suggestion to see the draft in the create form before anything runs. From there you can enable a built-in scout or create the new one. Click **Refine with AI** to change the draft with an agent, or dismiss a suggestion so it does not come back. Click **Refresh** to scan your project again. To build a scout from scratch, see [make your own](/docs/self-driving/scout-examples/custom#make-your-own).
+Click a suggestion to see the draft in the create form before anything runs. From there you can enable a built-in scout or create the new one. Click **Refine with AI** to change the draft with an agent, or dismiss a suggestion so it does not come back. Click **Refresh** to scan your project again. To build a scout from scratch, see [Creating a scout](/docs/self-driving/creating-a-scout).
 
-## Custom scouts suggest improvements to themselves
+## How a scout works
 
-A custom scout can spot problems in its own instructions. Suppose you ask it to count signups using an event your team renamed. The scout can remember the correct event and suggest an edit, with evidence from the run.
+A scout can run on a schedule, [start from a workflow](/docs/self-driving/scout-recipes/trigger-from-workflow), or run when you ask it to. It can read events, insights, dashboards, and [Data Warehouse](/docs/data-warehouse) tables through the [PostHog MCP](/docs/model-context-protocol). It compares the evidence with notes and earlier runs before deciding what to do.
 
-If the problem keeps coming up or wastes most of a run's budget, the scout can file a **Scout self-improvement** report in your [inbox](/docs/self-driving/inbox). You decide whether to apply the edit. A scout that only emits signals keeps suggestions in its memory.
+[Follow a checkout investigation](/docs/self-driving/whats-in-a-scout) to see how a scout remembers findings and checks whether a fix worked. If you already run an agent on a schedule, [compare it with a scout](/docs/self-driving/why-run-a-scout).
 
-You can track these reports with the `$scout_report_emitted` event by filtering for `report_kind` equal to `self_improvement`.
+### What a run can produce
 
-PostHog maintains built-in scouts. If you customize one, it can suggest edits just like any other custom scout.
+- **A [report](/docs/self-driving/reports)** when there's enough evidence to act. Most built-in scouts file reports directly in your [inbox](/docs/self-driving/inbox). Each report names the scout and explains what it found and what to do next.
+- **A [signal](/docs/self-driving/signals)** when a finding needs more context. PostHog groups related signals, removes duplicates, and combines the evidence into a report.
+- **A [measurement](/docs/self-driving/scout-recipes/turn-findings-into-metrics)** when you want to track a score or classification over time. PostHog checks the record against your schema and captures it as an event. It skips the inbox.
 
-### Cost suggestions
+Reports and signals feed the [self-improving loop](/docs/self-driving/self-improving-loop).
 
-On projects with this feature, scouts can use their recent spend to spot wasted work. For example, a scout can narrow a query or finish early when the data hasn't changed.
-
-If a custom scout keeps finding nothing new on weekends, it can suggest a weekday schedule or a [pre-check](#run-only-when-there-is-new-work). It can estimate what you'd save and explain what you might miss. You decide whether to change the settings.
+Most runs finish without a report. A scout can also [notify your team in Slack](/docs/self-driving/scout-recipes/send-findings-to-slack) or [make changes with write access](/docs/self-driving/configuring-a-scout#letting-a-scout-maintain-things).
 
 ## Scouts and signal sources
 
-Scouts aren't the only thing that emits [signals](/docs/self-driving/signals). PostHog also has **signal sources**: built-in pipelines that watch one specific stream continuously, like error tracking, session replay, Zendesk, GitHub Issues, and Linear.
+Use a [signal source](/docs/self-driving/inbox/sources) to process every qualifying item in a stream, such as a new support ticket. Use a scout to investigate a question across several sources, such as whether the checkout errors in those tickets affect other customers. You can run both. PostHog groups related findings into reports. See [sources or scouts?](/docs/self-driving/signals#sources-or-scouts).
 
-The difference is how they look, and what you get for it. A signal source watches a single stream continuously and processes every qualifying item in it – deterministic and exhaustive, with no bar to clear. A scout runs on a schedule, explores more holistically, and decides what's worth surfacing – judgement and steerability, at the cost of being selective rather than exhaustive.
+## Configuring a scout
 
-Neither is the upgrade from the other and most projects run both. You turn them on independently, and both feed the same pipeline, where their signals are deduplicated and grouped into reports. The more data you capture, the more both have to work with. For a side-by-side breakdown and when to reach for which, see [sources or scouts?](/docs/self-driving/signals#sources-or-scouts).
+[Open the configuration reference](/docs/self-driving/configuring-a-scout) to see all settings.
 
-## Next step
-
-Meet the scouts PostHog ships with, and steal ideas for your own.
-
-<CallToAction type="primary" to="/docs/self-driving/scout-examples">
-  Scout examples
-</CallToAction>
+| Task | Where to start |
+| --- | --- |
+| Manage a scout | <span id="managing-scouts">[Manage scouts](/docs/self-driving/configuring-a-scout#managing-scouts)</span>, <span id="timing-and-cost">[Timing and cost](/docs/self-driving/configuring-a-scout#timing-and-cost)</span>, <span id="tools-and-permissions">[Tools and permissions](/docs/self-driving/configuring-a-scout#tools-and-permissions)</span> |
+| Control when it runs | <span id="setting-a-scouts-schedule">[Schedules](/docs/self-driving/configuring-a-scout#setting-a-scouts-schedule)</span>, <span id="run-only-when-there-is-new-work">[Pre-checks](/docs/self-driving/configuring-a-scout#run-only-when-there-is-new-work)</span>, <span id="setting-a-spend-limit">[Spend limits](/docs/self-driving/configuring-a-scout#setting-a-spend-limit)</span> |
+| Test a change | <span id="running-a-scout-on-demand">[Run on demand](/docs/self-driving/configuring-a-scout#running-a-scout-on-demand)</span>, <span id="dry-runs">[Dry runs](/docs/self-driving/configuring-a-scout#dry-runs)</span>, <span id="ask-a-scout-about-its-work">[Ask about a run](/docs/self-driving/configuring-a-scout#ask-a-scout-about-its-work)</span> |
+| Give feedback | <span id="steering-a-scout-with-a-note">[Notes](/docs/self-driving/configuring-a-scout#steering-a-scout-with-a-note)</span>, <span id="your-inbox-feedback-steers-scouts-too">[Inbox feedback](/docs/self-driving/configuring-a-scout#your-inbox-feedback-steers-scouts-too)</span>, <span id="instructions-for-all-scouts">[Shared instructions](/docs/self-driving/configuring-a-scout#instructions-for-all-scouts)</span> |
+| Review what it learns | <span id="dreaming">[Dreaming](/docs/self-driving/configuring-a-scout#dreaming)</span>, <span id="custom-scouts-suggest-improvements-to-themselves">[Suggested edits](/docs/self-driving/configuring-a-scout#custom-scouts-suggest-improvements-to-themselves)</span>, <span id="cost-suggestions">[Cost suggestions](/docs/self-driving/configuring-a-scout#cost-suggestions)</span> |
+| Allow changes | <span id="letting-a-scout-maintain-things">[Write access](/docs/self-driving/configuring-a-scout#letting-a-scout-maintain-things)</span>, <span id="letting-a-scout-start-report-actions">[Report actions](/docs/self-driving/configuring-a-scout#letting-a-scout-start-report-actions)</span> |
+| Route reports | <span id="reports-and-notifications">[Notifications](/docs/self-driving/configuring-a-scout#reports-and-notifications)</span>, <span id="keeping-a-scouts-reports-out-of-the-inbox">[Hide reports from the inbox](/docs/self-driving/configuring-a-scout#keeping-a-scouts-reports-out-of-the-inbox)</span> |
+| Send messages | <span id="sending-a-scouts-output-to-slack">[Slack destinations](/docs/self-driving/scout-recipes/send-findings-to-slack)</span>, <span id="custom-slack-messages">[Custom messages](/docs/self-driving/scout-recipes/send-findings-to-slack#custom-slack-messages)</span> |
+| Track results | <span id="turn-a-scouts-judgment-into-a-metric">[Structured output](/docs/self-driving/scout-recipes/turn-findings-into-metrics)</span>, <span id="every-report-is-also-an-event">[Report events](/docs/self-driving/scout-recipes/turn-findings-into-metrics#every-report-is-also-an-event)</span>, <span id="compare-experiment-variants">[Compare variants](/docs/self-driving/scout-recipes/turn-findings-into-metrics#compare-experiment-variants)</span> |
+| Respond to an event | <span id="start-a-scout-from-a-workflow">[Run from a workflow](/docs/self-driving/scout-recipes/trigger-from-workflow)</span> |

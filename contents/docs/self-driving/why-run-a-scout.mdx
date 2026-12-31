@@ -11,44 +11,44 @@ A [scout](/docs/self-driving/scouts) is an agent that PostHog runs for your team
 
 | With a PostHog scout | With your own agent |
 | --- | --- |
-| **[Scheduling](/docs/self-driving/scouts#setting-a-scouts-schedule)** – Set an interval or cron schedule | Schedule a local job |
-| **[Event triggers](/docs/self-driving/scouts#start-a-scout-from-a-workflow)** – Run a scout from a workflow and pass it event details | Listen for events and queue jobs |
-| **[Pre-checks](/docs/self-driving/scouts#run-only-when-there-is-new-work)** – Skip the model call when a HogQL query finds no work | Run a query and handle empty results |
-| **[Hosting](/docs/self-driving/scouts#tools-and-permissions)** – Each run gets a cloud sandbox | Keep a machine online |
+| **[Scheduling](/docs/self-driving/configuring-a-scout#setting-a-scouts-schedule)** – Set an interval or cron schedule | Schedule a local job |
+| **[Event triggers](/docs/self-driving/scout-recipes/trigger-from-workflow)** – Run a scout from a workflow and pass it event details | Listen for events and queue jobs |
+| **[Pre-checks](/docs/self-driving/configuring-a-scout#run-only-when-there-is-new-work)** – Skip the model call when a HogQL query finds no work | Run a query and handle empty results |
+| **[Hosting](/docs/self-driving/configuring-a-scout#tools-and-permissions)** – Each run gets a cloud sandbox | Keep a machine online |
 | **[Data access](/docs/model-context-protocol)** – Query your project through the PostHog MCP | Connect the MCP and manage credentials |
 | **[Memory](/docs/self-driving/whats-in-a-scout#memory)** – Recall baselines and open issues across runs | Store and reload past findings |
-| **[Inbox feedback](/docs/self-driving/scouts#your-inbox-feedback-steers-scouts-too)** – Comments on ratings and dismissals become scout notes | Feed team feedback into later runs |
-| **[Dreaming](/docs/self-driving/scouts#dreaming)** – Turn recurring feedback into shared lessons automatically | Review and distill past findings |
-| **[Self-improvement](/docs/self-driving/scouts#custom-scouts-suggest-improvements-to-themselves)** – Custom scouts suggest fixes to their own instructions | Spot and fix gaps in your prompts |
-| **[Cost savings](/docs/self-driving/scouts#cost-suggestions)** – Scouts can finish early and suggest cheaper schedules | Review usage and tune each job |
-| **[Steering](/docs/self-driving/steering)** – Set shared instructions or [leave a note](/docs/self-driving/scouts#steering-a-scout-with-a-note) for one scout | Keep guidance in sync across prompts |
+| **[Inbox feedback](/docs/self-driving/configuring-a-scout#your-inbox-feedback-steers-scouts-too)** – Comments on ratings and dismissals become scout notes | Feed team feedback into later runs |
+| **[Dreaming](/docs/self-driving/configuring-a-scout#dreaming)** – Turn recurring feedback into shared lessons automatically | Review and distill past findings |
+| **[Self-improvement](/docs/self-driving/configuring-a-scout#custom-scouts-suggest-improvements-to-themselves)** – Custom scouts suggest fixes to their own instructions | Spot and fix gaps in your prompts |
+| **[Cost savings](/docs/self-driving/configuring-a-scout#cost-suggestions)** – Scouts can finish early and suggest cheaper schedules | Review usage and tune each job |
+| **[Steering](/docs/self-driving/steering)** – Set shared instructions or [leave a note](/docs/self-driving/configuring-a-scout#steering-a-scout-with-a-note) for one scout | Keep guidance in sync across prompts |
 | **[Built-in scouts](/docs/self-driving/scout-examples/canonical)** – PostHog maintains checks for errors, funnel drops, and more | Write and update prompts |
 | **[Suggestions](/docs/self-driving/scouts#suggested-for-your-project)** – Find gaps based on your data and existing scouts | Review what your jobs cover |
-| **[Custom scouts](/docs/self-driving/scout-examples/custom#make-your-own)** – Describe a check in chat and build it with an agent | Write and test a custom job |
+| **[Custom scouts](/docs/self-driving/creating-a-scout)** – Describe a check in chat and build it with an agent | Write and test a custom job |
 | **[Shared inbox](/docs/self-driving/inbox)** – Review reports with priorities and suggested reviewers | Route findings to teammates |
 | **[Signals](/docs/self-driving/signals)** – Group related findings into one report | Match and combine findings |
-| **[Report updates](/docs/self-driving/scouts#every-report-is-also-an-event)** – Add evidence and revise priorities as things change | Track and update open issues |
-| **[Slack](/docs/self-driving/scouts#sending-a-scouts-output-to-slack)** – Send reports to a channel, thread, or direct message | Connect Slack and route reports |
-| **[Email alerts](/docs/self-driving/scouts#every-report-is-also-an-event)** – Set an alert on report counts | Count reports and send email |
-| **[Custom messages](/docs/self-driving/scouts#custom-slack-messages)** – The scout decides when and what to send based on your rules | Build routing rules and rate limits |
-| **[Report events](/docs/self-driving/scouts#every-report-is-also-an-event)** – Chart findings or trigger a workflow | Send events to analytics |
-| **[Structured output](/docs/self-driving/scouts#turn-a-scouts-judgment-into-a-metric)** – Turn scores into events or send them to a webhook | Check results against a schema and forward them |
-| **[MCP tools](/docs/self-driving/scouts#tools-and-permissions)** – Pick a preset or choose individual PostHog tools | Limit which tools the agent can call |
-| **[Write scopes](/docs/self-driving/scouts#letting-a-scout-maintain-things)** – Allow specific edits and review the activity log | Scope access and log edits |
-| **[External MCP](/docs/self-driving/scouts#tools-and-permissions)** – Connect shared servers and inspect available tools | Manage server connections and access |
-| **[Code access](/docs/self-driving/scouts#tools-and-permissions)** – Attach up to 20 read-only repos | Fetch fresh code for each run |
-| **[Network access](/docs/self-driving/scouts#tools-and-permissions)** – Trusted domains by default | Restrict outbound requests |
-| **[Model choice](/docs/self-driving/scouts#timing-and-cost)** – Pick a model for each scout | Choose and configure a model |
-| **[Spend limits](/docs/self-driving/scouts#setting-a-spend-limit)** – See [run costs](/docs/self-driving/pricing#track-your-spend) and set a rolling budget | Track spend and block new runs |
-| **[Dry runs](/docs/self-driving/scouts#dry-runs)** – Preview findings without filing reports | Add a test mode |
-| **[Run controls](/docs/self-driving/scouts#running-a-scout-on-demand)** – Start or stop a run on demand | Manage running jobs |
-| **[Run history](/docs/self-driving/scouts#ask-a-scout-about-its-work)** – Ask why a run stayed quiet | Save and inspect run logs |
-| **[Tags](/docs/self-driving/scouts#managing-scouts)** – Group scouts and filter the list | Keep track of your jobs |
-| **[Auto-pause](/docs/self-driving/scouts#dry-runs)** – Pause after repeated failures or ignored reports | Monitor failures and report activity |
-| **[Retries](/docs/self-driving/scouts#dry-runs)** – Retry daily after five failed runs in a row | Build retry logic |
+| **[Report updates](/docs/self-driving/scout-recipes/turn-findings-into-metrics#every-report-is-also-an-event)** – Add evidence and revise priorities as things change | Track and update open issues |
+| **[Slack](/docs/self-driving/scout-recipes/send-findings-to-slack)** – Send reports to a channel, thread, or direct message | Connect Slack and route reports |
+| **[Email alerts](/docs/self-driving/scout-recipes/turn-findings-into-metrics#every-report-is-also-an-event)** – Set an alert on report counts | Count reports and send email |
+| **[Custom messages](/docs/self-driving/scout-recipes/send-findings-to-slack#custom-slack-messages)** – The scout decides when and what to send based on your rules | Build routing rules and rate limits |
+| **[Report events](/docs/self-driving/scout-recipes/turn-findings-into-metrics#every-report-is-also-an-event)** – Chart findings or trigger a workflow | Send events to analytics |
+| **[Structured output](/docs/self-driving/scout-recipes/turn-findings-into-metrics)** – Turn scores into events or send them to a webhook | Check results against a schema and forward them |
+| **[MCP tools](/docs/self-driving/configuring-a-scout#tools-and-permissions)** – Pick a preset or choose individual PostHog tools | Limit which tools the agent can call |
+| **[Write scopes](/docs/self-driving/configuring-a-scout#letting-a-scout-maintain-things)** – Allow specific edits and review the activity log | Scope access and log edits |
+| **[External MCP](/docs/self-driving/configuring-a-scout#tools-and-permissions)** – Connect shared servers and inspect available tools | Manage server connections and access |
+| **[Code access](/docs/self-driving/configuring-a-scout#tools-and-permissions)** – Attach up to 20 read-only repos | Fetch fresh code for each run |
+| **[Network access](/docs/self-driving/configuring-a-scout#tools-and-permissions)** – Trusted domains by default | Restrict outbound requests |
+| **[Model choice](/docs/self-driving/configuring-a-scout#timing-and-cost)** – Pick a model for each scout | Choose and configure a model |
+| **[Spend limits](/docs/self-driving/configuring-a-scout#setting-a-spend-limit)** – See [run costs](/docs/self-driving/pricing#track-your-spend) and set a rolling budget | Track spend and block new runs |
+| **[Dry runs](/docs/self-driving/configuring-a-scout#dry-runs)** – Preview findings without filing reports | Add a test mode |
+| **[Run controls](/docs/self-driving/configuring-a-scout#running-a-scout-on-demand)** – Start or stop a run on demand | Manage running jobs |
+| **[Run history](/docs/self-driving/configuring-a-scout#ask-a-scout-about-its-work)** – Ask why a run stayed quiet | Save and inspect run logs |
+| **[Tags](/docs/self-driving/configuring-a-scout#managing-scouts)** – Group scouts and filter the list | Keep track of your jobs |
+| **[Auto-pause](/docs/self-driving/configuring-a-scout#dry-runs)** – Pause after repeated failures or ignored reports | Monitor failures and report activity |
+| **[Retries](/docs/self-driving/configuring-a-scout#dry-runs)** – Retry daily after five failed runs in a row | Build retry logic |
 | **[Research](/docs/self-driving/inbox/research)** – Let Self-driving investigate reports | Run a follow-up investigation |
 | **[Pull requests](/docs/self-driving/inbox/implementation)** – Let Self-driving propose fixes for review | Connect a coding agent to your repo |
-| **[Report actions](/docs/self-driving/scouts#letting-a-scout-start-report-actions)** – Let a scout resolve conflicts or fix failing checks | Monitor and repair pull requests |
+| **[Report actions](/docs/self-driving/configuring-a-scout#letting-a-scout-start-report-actions)** – Let a scout resolve conflicts or fix failing checks | Monitor and repair pull requests |
 | **[Follow-up checks](/docs/self-driving/self-improving-loop#measure-and-improve)** – Check whether a fix moved the metric | Revisit the issue after shipping |
 
 Dreaming, cost suggestions, and model choice are available on some projects. You decide whether to apply suggested changes.

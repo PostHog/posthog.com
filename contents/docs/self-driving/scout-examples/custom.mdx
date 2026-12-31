@@ -30,10 +30,10 @@ Start with a question your team asks often. When you [make your own scout](#make
 ## Dashboards and data quality
 
 - **Watch a set of metrics.** Tag dashboards, insights, and alerts in PostHog. Ask the scout to check each tagged item against its own baseline.
-- **Maintain dashboards.** Grant [write access](/docs/self-driving/scouts#letting-a-scout-maintain-things) to fix broken tiles or refresh stale views. Limit changes per run and send edits that could remove data or change a metric's meaning to a person.
-- **Check for missing events.** Compare orders in your database with purchase events in PostHog. A change in the ratio can reveal a tracking issue.
+- **Maintain dashboards.** Grant [write access](/docs/self-driving/configuring-a-scout#letting-a-scout-maintain-things) to fix broken tiles or refresh stale views. Limit changes per run and send edits that could remove data or change a metric's meaning to a person.
+- **Check for missing events.** Match each order ID in your database to its purchase event in PostHog. Break down missing or duplicate events by app version.
 - **Test a prediction.** Have the scout save next week's forecast and its assumptions in memory. Ask it to explain the largest differences when the data arrives.
-- **Get a morning digest.** Summarize the previous day's activity. Ask for a short update even on quiet days.
+- **[Get a morning digest](/docs/self-driving/scout-recipes/send-findings-to-slack#send-a-daily-digest).** Summarize the previous day's activity. Ask for a short update even on quiet days.
 
 ## Reliability and operations
 
@@ -47,7 +47,7 @@ Start with a question your team asks often. When you [make your own scout](#make
 
 ## AI quality
 
-- **Score a sample.** Check whether support replies answer the question. [Record each verdict](/docs/self-driving/scouts#turn-a-scouts-judgment-into-a-metric) to chart quality over time.
+- **Score a sample.** Check whether support replies answer the question. [Record each verdict](/docs/self-driving/scout-recipes/turn-findings-into-metrics) to chart quality over time.
 - **Detect drift.** Track a classifier's decisions and confidence scores alongside user feedback that disputes them.
 - **Audit a judge.** Review rare positive decisions and a sample of negative ones. Record false positives and false negatives with examples of each failure.
 - **Check agent runs.** Compare tasks started with tasks completed. Group retries, failed deliveries, and rejected approvals by tool or channel.
@@ -64,9 +64,7 @@ Start with a question your team asks often. When you [make your own scout](#make
 
 ## Make your own
 
-1. Open [Scouts](https://app.posthog.com/inbox/scouts) and select **New scout**.
-2. Select **Chat with an agent** to describe what you want to watch. If you already know the instructions, schedule, and destination, select **Fill in the form**.
-3. [Run the scout on demand](/docs/self-driving/scouts#running-a-scout-on-demand) to check its findings before you enable it.
+[Create a checkout scout](/docs/self-driving/creating-a-scout) to work through a complete example, from the first prompt to a scheduled run.
 
 You can also give an agent connected to the [PostHog MCP](/docs/model-context-protocol) this prompt.
 
@@ -76,8 +74,8 @@ The [scout patterns cookbook](https://github.com/PostHog/posthog/blob/master/pro
 
 ## Next step
 
-See what a scout emits when it finds something.
+[Review a feature flag rollout](/docs/self-driving/scout-recipes/review-a-rollout) or pick a guide for your own scout.
 
-<CallToAction type="primary" to="/docs/self-driving/signals">
-  Signals
+<CallToAction type="primary" to="/docs/self-driving/scout-recipes">
+  Scout guides
 </CallToAction>

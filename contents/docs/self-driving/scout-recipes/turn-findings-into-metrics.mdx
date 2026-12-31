@@ -1,0 +1,87 @@
+---
+title: Turn scout findings into metrics
+sidebarTitle: Turn findings into metrics
+sidebar: Docs
+showTitle: true
+---
+
+A [checkout scout](/docs/self-driving/creating-a-scout) might file a report only when five customers can't pay. To see smaller changes, ask it to record a measurement every hour. Use the same approach to track a judgment, such as whether a support reply answered a question.
+
+## Define a record
+
+Ask the agent that created the scout to enable **structured output** with the following instructions and JSON schema. The schema describes one record.
+
+```text
+After each complete check, record one result per error code with
+scout-record-output. Use the hour and error code as the subject.
+Count distinct customers who saw that code and how many still hadn't
+completed an order 15 minutes later. Record the result even if the
+count is below the reporting threshold. Skip incomplete checks.
+```
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "error_code": { "type": "string" },
+    "affected": { "type": "integer" },
+    "blocked": { "type": "integer" }
+  },
+  "required": ["error_code", "affected", "blocked"],
+  "additionalProperties": false
+}
+```
+
+PostHog validates each record and captures a `$scout_structured_output` event. Each field becomes an event property with an `output_` prefix. The event also includes the `subject` and the scout's `skill_name`. A scout can record results and file a report in the same run.
+
+## Check the events
+
+Choose an hour with a known failure in a test project. A [dry run](/docs/self-driving/configuring-a-scout#dry-runs) records nothing. Turn on **Write signals to the inbox** and click **Run now** when you're ready for a live test. This can also file reports and send messages.
+
+Use [SQL](/docs/sql) to inspect the records. Replace the skill name with your scout's.
+
+```sql
+SELECT timestamp, properties.subject, properties.output_error_code,
+       properties.output_affected, properties.output_blocked
+FROM events
+WHERE event = '$scout_structured_output'
+  AND properties.skill_name = 'signals-scout-checkout-recovery'
+ORDER BY timestamp DESC
+LIMIT 20
+```
+
+For eight customers with the same error and three successful retries, expect one record with `output_affected` equal to 8 and `output_blocked` equal to 5. Check for repeated subjects before adding counts together. A rerun can cover the same hour, and a customer can encounter more than one code.
+
+## Chart the results
+
+In a [trends insight](/docs/product-analytics/trends/overview), select `$scout_structured_output`, filter by `skill_name`, and plot the maximum `output_blocked` per hour with a breakdown by `output_error_code`. This shows the highest recorded count per code in each hour the scout ran. An hour with no record could mean the scout skipped a check or saw no errors.
+
+You can also [set an alert](/docs/alerts), forward records to a [webhook](/docs/data-pipelines/destinations/webhook), or [create a Jira issue](/docs/self-driving/scout-recipes/create-jira-issue) through Workflows. Structured output events use a synthetic ID with person processing off.
+
+## Compare experiment variants
+
+For a [Replay Vision](/docs/replay-vision) scanner that watches an experiment, create a **Variant analysis** scout from the scanner's scout templates. Each run compares the themes in session summaries across the experiment's variants, and records the comparison as structured output. The comparison shows in the scanner's **Variants** view. A scanner can have one variant analysis scout.
+
+The scout describes what users do in each variant. It does not choose a winner. Use your [experiment](/docs/experiments) metrics to decide which variant performs better.
+
+## Every report is also an event
+
+When a scout emits a report, PostHog also captures a `$scout_report_emitted` event into your project (and a `$scout_report_edited` event when a scout later updates one). The event carries the scout's name, the report's title, summary, priority, and actionability, whether it surfaced in your inbox or was held back, and a `report_url` link straight to the report.
+
+You can chart reports, start a [workflow](/docs/workflows), or forward the title, summary, and link to a [destination](/docs/data-pipelines).
+
+For email notifications, create a trends insight that counts `$scout_report_emitted` events. Filter by `skill_name` to watch one scout. Set an [alert](/docs/alerts#notifications) on the count and add email recipients. The email goes out when the alert fires.
+
+Use [SQL](/docs/sql) to list your scouts' most recent findings.
+
+```sql
+SELECT properties.skill_name AS scout, properties.title, properties.priority, properties.report_url
+FROM events
+WHERE event = '$scout_report_emitted'
+ORDER BY timestamp DESC
+LIMIT 20
+```
+
+A scout can also change its decision on a report after it files it. When new evidence changes its judgment, it can revise the report's actionability and priority. These edits run the automatic pull request check again, but they do not change the report's status in your inbox. When a fix has landed or is in progress, the scout can mark the report as already addressed. This stops PostHog from opening a duplicate pull request.
+
+Scout report events are captured against a synthetic per-scout ID with person processing off, so they never create person profiles or mix into your user analytics.

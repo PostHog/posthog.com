@@ -29,7 +29,7 @@ Enable the corresponding source or scout to receive findings in your inbox.
 
 Feature flags, web analytics, surveys, data warehouse, and data pipelines use [scouts](/docs/self-driving/scouts).
 Enable the corresponding scout and keep **Write signals to the inbox** on.
-A paused scout or a scout in [dry run](/docs/self-driving/scouts#dry-runs) does not write findings to the inbox.
+A paused scout or a scout in [dry run](/docs/self-driving/configuring-a-scout#dry-runs) does not write findings to the inbox.
 
 Endpoints sends signals directly when an execution fails or a breakdown exceeds its limit.
 These signals require an enabled Endpoints source configuration.
@@ -191,7 +191,7 @@ To draft the scout in a chat instead, pick at least one channel, then click **Bu
 
 ### After you create the scout
 
-The scout shows in the **Slack channel scouts** section and in [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts). You change it like any other scout. The channels and the focus are in its **Instructions**, and the schedule and other options are in its **Settings**. See [configuring a scout](/docs/self-driving/scouts#configuring-a-scout).
+The scout shows in the **Slack channel scouts** section and in [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts). You change it like any other scout. The channels and the focus are in its **Instructions**, and the schedule and other options are in its **Settings**. See [configuring a scout](/docs/self-driving/configuring-a-scout).
 
 ## External sources
 
@@ -395,7 +395,7 @@ Some things to know:
 - Not every source supports guidance yet. A source that supports it shows the **Add guidance** button on its card.
 - Agents can set guidance too. Through the [PostHog MCP](/docs/model-context-protocol), an agent can read the source with `inbox-source-configs-list` and set `config_set.steering` with `inbox-source-configs-partial-update`. This changes only the guidance and keeps the other settings.
 
-To steer [scouts](/docs/self-driving/scouts) instead of sources, leave a [scout note](/docs/self-driving/scouts#steering-a-scout-with-a-note).
+To steer [scouts](/docs/self-driving/scouts) instead of sources, leave a [scout note](/docs/self-driving/configuring-a-scout#steering-a-scout-with-a-note).
 
 ## What happens next
 

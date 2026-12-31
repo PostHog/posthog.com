@@ -134,7 +134,7 @@ Every report a scout surfaces is also captured in your project as a `$scout_repo
 
 By default a scanner's scouts are read-only: they report on what the scanner found and recommend changes, but never change a scanner themselves.
 
-To let a scout fix what it finds, for example to update a scanner prompt that names UI you've since renamed, open the scout's settings in the [inbox](/docs/self-driving/scouts#letting-a-scout-maintain-things), expand **Write access**, and turn on **Replay vision scanners**. With that grant the scout can create and update any scanner in the project, and rate observations. Because scanners spend credits, PostHog holds a scout to stricter rules than a person:
+To let a scout fix what it finds, for example to update a scanner prompt that names UI you've since renamed, open the scout's settings in the [inbox](/docs/self-driving/configuring-a-scout#letting-a-scout-maintain-things), expand **Write access**, and turn on **Replay vision scanners**. With that grant the scout can create and update any scanner in the project, and rate observations. Because scanners spend credits, PostHog holds a scout to stricter rules than a person:
 
 - Any scanner a scout creates or enables needs a [credit limit](/docs/replay-vision/quota-and-limits), and so does a change to the targeting, sampling, or model of an enabled scanner.
 - A scout can raise a scanner's credit limit but never remove it, and the limit can't exceed your organization's Replay Vision credit quota.

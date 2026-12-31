@@ -1,0 +1,41 @@
+---
+title: Send scout findings to Slack
+sidebarTitle: Send findings to Slack
+sidebar: Docs
+showTitle: true
+---
+
+Suppose you [monitor checkout failures](/docs/self-driving/creating-a-scout). Your team wants to read every report in a channel, but the person on call only needs a message if customers still can't pay.
+
+## Send every report to a channel or person
+
+Each scout can send what it finds to a Slack channel or as a direct message to selected Slack members. This is per scout and separate from the project-wide **#posthog-inbox** notifications.
+
+To set it up, [connect your Slack workspace](/docs/self-driving/setup) once. Then open the scout's [settings](/docs/self-driving/configuring-a-scout), go to **Slack destination**, pick the workspace, and choose **Channel** or **Direct message**:
+
+- **Channel** – pick the channel to post in. Only the first page of channels is listed, so type to search for a specific one. PostHog has to be in the channel, so invite it with `/invite @PostHog` first.
+- **Direct message** – pick up to five members of the connected workspace. Each person gets their own message from the PostHog app.
+
+With a channel selected, you can also turn on **Post reports as a thread**. PostHog then posts a short lead message in the channel and splits the rest of the report by its headings into replies, so the channel stays readable and a long summary isn't cut off.
+
+A scout can also write a one-line summary for its report. When it does, Slack shows that summary line in plain text under the report title, and Slack notifications show it too. In a threaded post, the channel message then carries the title, the summary line, any charts, and the **View report in PostHog** button, and every section of the report goes into the thread. Without threading, the summary line sits above the report. When a scout edits the content of a report, PostHog updates the Slack message and its replies in place instead of posting the report again.
+
+To stop sending a scout's output to Slack, click the trash button next to the channel or member picker.
+
+## Send a daily digest
+
+For a morning digest, ask a separate scout to summarize the previous day's checkout reports, group them by error code, and file one report with links to the originals. [Schedule it](/docs/self-driving/configuring-a-scout#setting-a-scouts-schedule) for `0 9 * * *` in your project's timezone. To keep the extra summary out of the shared inbox, turn off [Show in inbox](/docs/self-driving/configuring-a-scout#keeping-a-scouts-reports-out-of-the-inbox).
+
+## Custom Slack messages
+
+You can ask a scout to decide when a finding warrants a message. For example, send every checkout report to a team channel, but message the on-call engineer only when customers are still blocked.
+
+1. In the scout's **Settings**, open **Messages** and select **Add route**.
+2. Under **Send a message when**, describe the condition in plain language. For example, "People are still unable to pay after retrying, and there's no workaround."
+3. Choose a Slack channel or people to message directly. Set a daily limit and choose whether to combine messages to the same destination.
+
+The scout decides whether the condition applies, writes the message, and links to the report. You control who it can reach. A [dry run](/docs/self-driving/configuring-a-scout#dry-runs) sends nothing.
+
+## Check delivery
+
+Use a test channel first. Check that PostHog can post there, then inspect a run that filed a report. Open the Slack link and confirm it leads to that report. If you only set up a message route, check whether the finding met the condition and whether the route reached its daily limit. A live test can send a real message.

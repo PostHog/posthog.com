@@ -1,23 +1,22 @@
 ---
-title: Scout recipes
-sidebarTitle: Recipes
+title: Scout guides
+sidebarTitle: Guides
 sidebar: Docs
 showTitle: true
 ---
 
-Looking to connect a [scout](/docs/self-driving/scouts) to another tool? These recipes walk through a specific job, with a prompt to try, the settings on both sides, and a way to check the result.
+Start with a [checkout scout](/docs/self-driving/creating-a-scout) or adapt a guide to a scout you already run. If you're still deciding what to watch, [browse scout examples](/docs/self-driving/scout-examples).
 
-<!-- To add a recipe, create a sibling MDX file, link it here, and add it under Recipes in src/navs/index.js. Use a test project, include a copyable example, and say what you verified and what can go wrong. Keep customer data and credentials out of examples. -->
+## Act on a finding
 
-## Create a Jira issue from a scout
+- [Send findings to Slack](/docs/self-driving/scout-recipes/send-findings-to-slack). Share a daily summary with your team or message the person on call when customers are still blocked.
+- [Create a Jira issue](/docs/self-driving/scout-recipes/create-jira-issue). Search for an existing issue before sending a finding to Jira through Workflows. Use the [Jira REST API](/docs/self-driving/scout-recipes/create-jira-issue#call-the-jira-rest-api) or [Jira Automation](/docs/self-driving/scout-recipes/create-jira-issue#use-jira-automation).
 
-A scout spots a problem and checks whether someone already filed it. If the search comes back empty, [PostHog Workflows](/docs/workflows) sends the finding to Jira Cloud.
+## Measure what happens
 
-[Try the Jira recipe](/docs/self-driving/scout-recipes/create-jira-issue) and choose where to configure the write.
+- [Turn findings into metrics](/docs/self-driving/scout-recipes/turn-findings-into-metrics). Record how many customers remain blocked each hour, even when the scout has nothing to report.
+- [Review a feature flag rollout](/docs/self-driving/scout-recipes/review-a-rollout). Compare checkout outcomes for two groups before your team decides whether to expand a rollout.
 
-| If you want to… | Use |
-| --- | --- |
-| Keep the project, work type, and field mapping in PostHog | [Jira REST API](/docs/self-driving/scout-recipes/create-jira-issue#call-the-jira-rest-api) |
-| Let Jira admins manage the rule and keep Jira API tokens out of PostHog | [Jira Automation](/docs/self-driving/scout-recipes/create-jira-issue#use-jira-automation) |
+## Start an investigation
 
-For ideas about what to monitor, browse [scout examples](/docs/self-driving/scout-examples).
+[Trigger a scout from a workflow](/docs/self-driving/scout-recipes/trigger-from-workflow) when a checkout fails. Pass the error code to the scout so it can check who else saw the problem.
