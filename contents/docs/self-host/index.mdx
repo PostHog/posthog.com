@@ -148,6 +148,7 @@ The installer asks for:
 
 -   The version. `latest` is the right choice for almost everyone. You can also enter a commit from the [PostHog repository](https://github.com/PostHog/posthog/commits/master).
 -   The domain that you connected to your server.
+-   The [products to run](#choosing-which-products-run). All of them are on by default.
 -   API keys for Anthropic and OpenAI. They are optional, and turn on PostHog AI.
 
 It then checks your server, installs Docker if it is missing, and starts PostHog. The first install downloads more than 10GB of images and runs all database migrations, so it can take a while. The installer shows its progress.
@@ -164,7 +165,37 @@ If the installer stops, fix the problem it shows and run it again. Don't delete 
 sudo ./hobby-installer --ci --domain posthog.yourdomain.com
 ```
 
+To run only some of the [optional products](#choosing-which-products-run), add `--products` with their names, for example `--products session-replay,logs`, or `--products none`.
+
 To choose a version, add `--version` with a full commit hash. This sets the version of the PostHog app. Other services, such as event capture, always run their latest version.
+
+### Choosing which products run
+
+Some products run in containers of their own. Turn off the ones you don't need to save memory:
+
+| Name | Product | Memory when idle |
+| --- | --- | --- |
+| `session-replay` | Session replay | 440 MB |
+| `error-tracking` | Error tracking | 270 MB |
+| `logs` | Logs and traces | 400 MB |
+| `ai-observability` | AI observability | 260 MB |
+| `heatmaps` | Heatmaps | 210 MB |
+| `live-events` | Live events | 40 MB |
+| `image-exports` | PNG and PDF exports, and images in subscriptions | 180 MB |
+
+Analytics, feature flags, experiments, and surveys always run.
+
+The installer asks for your choice when you install. To see or change it later, run:
+
+```bash
+sudo ./hobby-installer products
+sudo ./hobby-installer products --disable logs,heatmaps
+sudo ./hobby-installer products --enable logs
+```
+
+A change restarts PostHog. When a product is off, PostHog hides it and doesn't collect its data. The data it already has stays on your server, and you can see it again when you turn the product on. Upgrades keep your choice.
+
+You still need a server with 16GB of RAM when products are off.
 
 ### Checking the download
 
