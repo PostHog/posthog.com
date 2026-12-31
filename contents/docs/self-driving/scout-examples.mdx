@@ -5,139 +5,22 @@ sidebar: Docs
 showTitle: true
 ---
 
-import { CallToAction } from 'components/CallToAction'
-
 [Scouts](/docs/self-driving/scouts) can watch anything you capture in PostHog or sync to [Data Warehouse](/docs/data-warehouse).
-
-- [Browse built-in scouts](#canonical-scouts) to see what PostHog already checks.
-- [Explore custom ideas](#ideas-for-custom-scouts) by task, from finding empty searches to tracking overdue approvals.
-- [Make your own scout](#make-your-own) or follow a [step-by-step recipe](/docs/self-driving/scout-recipes).
-
-<CalloutBox icon="IconBook" title="Prefer to learn by use case?" type="fyi">
-
-The [pocket guides](/learn/pocket-guides) walk through real scouts end to end – the report each one files, the pull request it becomes, and a one-click way to add it to your own product.
-
-</CalloutBox>
 
 ## Canonical scouts
 
-Select a built-in scout below to read its instructions in GitHub. You can turn most scouts on or off per project. To start the Workflows scout, turn on **Suggest improvements** for a workflow.
-
-| Scout | What it looks for |
-|---|---|
-| [AI observability](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-ai-observability/SKILL.md) | Cost, latency, error, eval, and tool-usage trends and spikes across your AI traffic |
-| [Anomaly detection](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-anomaly-detection/SKILL.md) | Bursts, drops, flat-lines, and trend breaks in your most-viewed dashboards and insights |
-| [APM](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-apm/SKILL.md) | RED-metric regressions (error rate, p95 latency, volume) and new errors per service and operation |
-| [Billing](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-billing/SKILL.md) | Surprises on your own PostHog bill – a usage step that costs real money, projected spend running ahead of last period, a spending limit in reach, or a trial about to end |
-| [Business metrics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-business-metrics/SKILL.md) | Steps and drifts in approved data-catalog metrics, with key-driver analysis that names the segments behind each move |
-| [Conversations](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-conversations/SKILL.md) | Support delivery regressions – SLA breach rates, first-response latency, backlog inflow outpacing resolution, and channel or assignment concentration |
-| [CSP violations](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-csp-violations/SKILL.md) | Content Security Policy violation clusters, per-directive bursts, and suspicious third-party domains |
-| [Customer analytics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-customer-analytics/SKILL.md) | Churn-risk shapes on named accounts – engagement cliffs, dormancy, single-threaded champions |
-| [Customer analytics billing and usage](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-customer-analytics-billing-and-usage/SKILL.md) | Per-account product-mix shifts in usage and forecasted MRR that are masked by a stable account total |
-| [Data pipelines](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-data-pipelines/SKILL.md) | Delivery failures across CDP destinations, batch exports, and workflows, where config and reality disagree |
-| [Data warehouse](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-data-warehouse/SKILL.md) | Imports that quietly stop keeping their promise – failed source connections, stuck or silently stale syncs, row-volume cliffs, and failed materialized views |
-| [Dreaming](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-dreaming/SKILL.md) | Recurring feedback and stale memories across scouts. [Dreaming](/docs/self-driving/scouts#dreaming) runs automatically where available |
-| [Error tracking](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-error-tracking/SKILL.md) | Error spikes, stuck loops, and fingerprint clusters, triaged by how many users they hit |
-| [Experiments](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-experiments/SKILL.md) | Validity threats like sample-ratio mismatch, plus zombie experiments running past their useful life |
-| [Feature flags](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-feature-flags/SKILL.md) | Evaluation cliffs, ghost flags where code still calls a flag that no longer exists, and flag debt |
-| [General](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-general/SKILL.md) | Cross-product correlations and any surface no specialist covers |
-| [Health checks](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-health-checks/SKILL.md) | Setup health issues – no live events, outdated SDKs, missing reverse proxy, failing warehouse models |
-| [Inbox validation](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-inbox-validation/SKILL.md) | Whether a merged fix actually held, re-measured after a deployment soak window |
-| [Insight alerts](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-insight-alerts/SKILL.md) | Alert firings a human likely missed, especially ones the normal notification path stayed silent on |
-| [Logs](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-logs/SKILL.md) | Volume bursts, severity-distribution shifts, service silence, and new error message patterns |
-| [MCP tool calls](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-mcp-tool-calls/SKILL.md) | MCP tools that need improvement – broad failure rates, retry hammering, and slow or context-bloating responses |
-| [Missing analytics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-missing-analytics/SKILL.md) | Recently merged features that lack an event at the success point or a property needed to measure their outcome |
-| [Observability gaps](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-observability-gaps/SKILL.md) | Coverage gaps – high-volume events with no insight, dashboard, or alert |
-| [PR follow-up](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-pr-follow-up/SKILL.md) | Recently merged pull requests, checked after deploy to verify their claimed effect and catch attributable side effects |
-| [Product analytics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-product-analytics/SKILL.md) | Regressions in your funnels, retention, lifecycle, stickiness, and paths |
-| [Replay Vision](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-replay-vision/SKILL.md) | Whether Replay Vision scanners are still observing, and what their observations surface |
-| [Revenue analytics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-revenue-analytics/SKILL.md) | MRR and churn shifts, broken Stripe syncs, and revenue config drift |
-| [Session replay](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-session-replay/SKILL.md) | Recording capture integrity, plus rage-click and dead-click friction clusters |
-| [Skills store](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-skills-store/SKILL.md) | Static, verifiable skill-authoring problems such as vague descriptions, stale file links, bloated bodies, and committed secrets |
-| [Surveys](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-surveys/SKILL.md) | NPS and CSAT regressions, plus recurring themes in open-text responses |
-| [Tasks](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-tasks/SKILL.md) | Agent task delivery health – runs failing, clustered by repo and error class, retry storms, and recurring asks that point at a product gap |
-| [Unused features](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-unused-features/SKILL.md) | Clickable elements and pages with low use relative to their reach, with likely causes and suggestions for features people can reach but rarely use |
-| [Web analytics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-web-analytics/SKILL.md) | Acquisition channels diverging, attribution breakage, and 404 spikes |
-| [Web vitals](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-web-vitals/SKILL.md) | Core Web Vitals regressions and other recent performance shifts in web traffic |
-| [Workflows](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-workflows/SKILL.md) | Email steps in opted-in workflows that underperform on their own delivery metrics, with one suggested change per workflow that a person reviews before anything changes |
-
-Most are specialists that watch one surface in depth; the [general](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-general/SKILL.md) scout is the exception – it watches the seams between surfaces, like a deploy, then an error burst, then a conversion dip, that no single specialist would catch on its own. Browse them all in the [`products/signals/skills`](https://github.com/PostHog/posthog/tree/master/products/signals/skills) directory.
-
-To see the fleet at work on a real product, read how PostHog helped [Juno](/customers/juno) find friction in its medication log.
+PostHog maintains built-in scouts for common problems, like a spike in errors or a drop in signup conversion. [Browse canonical scouts](/docs/self-driving/scout-examples/canonical) to see what each one checks and read its instructions.
 
 ## Ideas for custom scouts
 
-Start with a question your team asks often. Tell the scout where to look, what counts as a change, and when to file a report.
-
-### Product usage
-
-- **Find drop-offs.** Compare each step in a funnel with its recent conversion rate. Suggest an [experiment](/docs/experiments) for the step that lost the most users.
-- **Spot a hidden decline.** Track each language's share of traffic. A broken route can cut visits in one language while total traffic stays flat.
-- **Find empty searches.** Rank search terms that return no results by the number of people who tried them. Use the list to prioritize missing docs.
-- **Look for frustration.** Check for spikes in manual refreshes, FAQ visits, or attempts to use a feature after hitting a usage limit.
-- **Watch a custom event.** Group feedback submissions by feature and flag a sudden rise in complaints.
-- **Track AI referrals.** Compare crawler visits and search referrals by AI engine to spot changes in how people find your site.
-
-### Customer feedback and accounts
-
-- **Find unanswered questions.** Sync the [Slack warehouse source](/docs/data-pipelines/sources/slack). In the inbox **Sources** tab, choose channels and a goal to create a [Slack channel scout](/docs/self-driving/inbox/sources#slack-channel-scouts).
-- **Group feedback.** Combine [survey responses](/docs/surveys) and support messages that describe the same checkout bug into one report.
-- **Watch your accounts.** Send each account owner a Slack message when an account stops using a key feature or a new stakeholder joins.
-- **Check commitments.** Match next steps from call notes to product events. Flag an account that planned to import data last week but hasn't started.
-- **Prepare an account brief.** When a customer qualifies for onboarding, summarize their usage, billing history, and contacts for the account owner.
-- **Follow up on requests.** Match a release to specific requests in support tickets so account owners know who to contact.
-
-### Dashboards and data quality
-
-- **Watch a set of metrics.** Tag dashboards, insights, and alerts in PostHog. Ask the scout to check each tagged item against its own baseline.
-- **Maintain dashboards.** Grant [write access](/docs/self-driving/scouts#letting-a-scout-maintain-things) to fix broken tiles or refresh stale views. Limit changes per run and send edits that could remove data or change a metric's meaning to a person.
-- **Check for missing events.** Compare orders in your database with purchase events in PostHog. A change in the ratio can reveal a tracking issue.
-- **Test a prediction.** Have the scout save next week's forecast and its assumptions in memory. Ask it to explain the largest differences when the data arrives.
-- **Get a morning digest.** Summarize the previous day's activity. Ask for a short update even on quiet days.
-
-### Reliability and operations
-
-- **Triage alerts.** Group alerts from the same incident and highlight issues that nobody has acknowledged.
-- **Watch an error budget.** Check whether a sudden spike or a sustained rise in failures puts a service's success rate below target.
-- **Detect a stopped job.** Flag a missing scheduled check when other jobs on the same system still run.
-- **Verify fulfillment.** Match each payment to its webhook. Report a rise in payments that never trigger one.
-- **Track a queue.** Match requests to approvals and flag items that have waited longer than your team's target.
-- **Spot suspicious usage.** Look for repeated trial signups with the same payment method. Send findings to a person for review. Never block customers automatically.
-- **Monitor devices.** Check when each kiosk last sent a heartbeat and whether it reported a fault before it went silent.
-
-### AI quality
-
-- **Score a sample.** Check whether support replies answer the question. [Record each verdict](/docs/self-driving/scouts#turn-a-scouts-judgment-into-a-metric) to chart quality over time.
-- **Detect drift.** Track a classifier's decisions and confidence scores alongside user feedback that disputes them.
-- **Audit a judge.** Review rare positive decisions and a sample of negative ones. Record false positives and false negatives with examples of each failure.
-- **Check agent runs.** Compare tasks started with tasks completed. Group retries, failed deliveries, and rejected approvals by tool or channel.
-
-### Engineering and follow-up
-
-- **Review a backlog.** Check synced GitHub or Linear issues for unassigned work that's now unblocked. Match the scout's schedule to the [source sync](/docs/self-driving/signals#sources-or-scouts) so it reads recent changes.
-- **Update a status report.** Keep one report of pull requests that need attention and whose turn it is to respond. Send a message only when that changes.
-- **Review code changes.** Look for outdated docs or new features that lack tracking events.
-- **Find stale flags.** Compare [Feature Flags](/docs/feature-flags) with your repository. Find code that still checks a flag after rollout finishes.
-- **Try a common task.** Ask the scout to use your API like a customer and report where it gets stuck.
-- **Review other scouts.** Check whether fixes held after reports closed. Leave notes for scouts that repeatedly file reports without a clear next step.
-- **Prioritize one fix per run.** Confirm the problem still exists, check that the fix fits the agreed scope, and describe how to test it in the report.
+Use a custom scout when you want to define what counts as a problem for your team. [Explore custom scouts](/docs/self-driving/scout-examples/custom) that find searches with no results, flag overdue approvals, or check whether every payment triggered a webhook.
 
 ## Make your own
 
-1. Open [Scouts](https://app.posthog.com/inbox/scouts) and select **New scout**.
-2. Select **Chat with an agent** to describe what you want to watch. If you already know the instructions, schedule, and destination, select **Fill in the form**.
-3. [Run the scout on demand](/docs/self-driving/scouts#running-a-scout-on-demand) to check its findings before you enable it.
+[Create a custom scout](/docs/self-driving/scout-examples/custom#make-your-own) or follow a [step-by-step recipe](/docs/self-driving/scout-recipes).
 
-You can also give an agent connected to the [PostHog MCP](/docs/model-context-protocol) this prompt.
+<CalloutBox icon="IconBook" title="Prefer to learn by use case?" type="fyi">
 
-> Look at my PostHog data and suggest three custom scouts. For each one, give me a name, what it watches, when it should report, and how often it should run. Then build the one I pick.
+The [pocket guides](/learn/pocket-guides) show you the report each scout files, the pull request it leads to, and how to add the scout to your product.
 
-The [scout patterns cookbook](https://github.com/PostHog/posthog/blob/master/products/signals/skills/authoring-scouts/references/scout-patterns.md) explains how to write the instructions and use memory for each pattern. For a video walkthrough of two scouts, see [What is a scout?](/blog/what-is-a-scout).
-
-## Next step
-
-See what a scout emits when it finds something.
-
-<CallToAction type="primary" to="/docs/self-driving/signals">
-  Signals
-</CallToAction>
+</CalloutBox>

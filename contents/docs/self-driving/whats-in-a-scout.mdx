@@ -5,26 +5,82 @@ sidebar: Docs
 showTitle: true
 ---
 
-A scout has two parts. Its **skill** tells the agent what to investigate and how to judge the evidence. Its **configuration** controls when it runs, how much it can spend, and where its findings go.
+A scout has two parts. Its **skill** tells the agent what to investigate and how to judge the evidence. Its **configuration** controls when it runs, how much it can spend, which [tools it can use](/docs/self-driving/scouts#tools-and-permissions), and where its findings go.
 
 To build one, open [Scouts](https://app.posthog.com/inbox/scouts) and select **New scout** → **Chat with an agent**. If you're using an agent connected to the [PostHog MCP](/docs/model-context-protocol), ask it to load the `posthog:authoring-scouts` skill.
 
 ## The shape of a scout
 
-Imagine you want to know when a checkout error starts blocking customers. A hundred failures could mean a hundred customers are stuck, or one browser keeps retrying. The skill tells the scout how to tell those cases apart.
+Imagine you set up a custom scout to check every hour for errors that block customers at checkout. A hundred failures could mean a hundred customers are stuck, or one browser keeps retrying. The scout counts distinct customers to tell those cases apart.
+
+Dashed arrows show optional steps.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 24, "rankSpacing": 36, "padding": 10}}}%%
+flowchart TD
+    accTitle: What a scout reads, does, and remembers
+    accDescr: The skill and configuration guide each run. The scout reads team notes, recent run summaries, and the scratchpad. It can also search Jira through an external MCP server when investigating checkout errors. It can file reports or signals, send Slack messages, record structured output events, and make changes with write access. It saves context for the next run. A custom scout can suggest edits for you to review.
+    skill["<b>Skill</b><br/>What to investigate"] --> start("<b>Start a run</b><br/>On a schedule, on demand,<br/>or from a workflow")
+    config["<b>Configuration</b><br/>Timing, budget, and tools"] --> start
+    start --> notes["<b>Scout notes</b><br/>Team guidance"]
+    start --> history["<b>Recent runs</b><br/>Previous findings"]
+    start --> memory["<b>Scratchpad</b><br/>Known patterns"]
+    start -.-> external["<b>External MCP</b><br/>Search Jira issues"]
+    notes & history & memory --> check("<b>Investigate checkout</b><br/>Count blocked customers")
+    external -.-> check
+    check --> report["<b>Findings</b><br/>File a report<br/>or send a signal"]
+    check -.-> event["<b>Metrics</b><br/>Record structured<br/>output events"]
+    check -.-> write["<b>Actions</b><br/>Fix a chart with<br/>write access"]
+    check --> save["<b>Memory</b><br/>Save a summary<br/>and observations"]
+    report -.-> slack["<b>Slack messages</b><br/>Notify your team"]
+    save -.-> suggest["<b>Self-improvement</b><br/>Propose a skill edit"]
+```
 
 1. **Check for new work.** An optional [pre-check](/docs/self-driving/scouts#run-only-when-there-is-new-work) can look for new checkout errors before a scheduled run. If the query returns no rows, PostHog skips the run without calling the model.
-2. **Investigate.** Group failures by error and count distinct customers. Compare that count with a typical hour and check whether affected customers eventually completed checkout.
-3. **Decide what to report.** If the error blocks several customers and nobody has reported it yet, file an inbox report. If an open report already covers it, add evidence when something changes, like the error spreading to a second browser. If the same browser keeps retrying, skip the duplicate.
-4. **Close out.** Summarize what the scout checked, what it ruled out, and why. That gives the next run context even when this run filed nothing.
+2. **Read the context.** Check [scout notes](/docs/self-driving/scouts#steering-a-scout-with-a-note) for guidance from your team, review recent run summaries, and search the [scratchpad](#memory). For example, a note might say a fix shipped at noon, and the last run might identify which browser to check.
+3. **Investigate.** Group failures by error and count distinct customers. Compare that count with a typical hour and check whether affected customers eventually completed checkout. To see if someone already filed a Jira issue for the error, connect an external MCP server in [Settings → MCP servers](/docs/self-driving/scouts#tools-and-permissions). Choose a Jira connection your team has shared with scouts.
+4. **Decide what to report.** If the error blocks several customers and nobody has reported it yet, file an inbox report. If an open report already covers it, add evidence when something changes, like the error spreading to a second browser. If the same browser keeps retrying, skip the duplicate.
+5. **Save context for the next run.** Summarize what the scout checked and ruled out, even if it filed nothing. Update the scratchpad with anything worth remembering, like which checkout errors the fix resolved.
 
-If you also want to track the impact over time, configure [structured output](/docs/self-driving/scouts#turn-a-scouts-judgment-into-a-metric). For example, record the number of affected customers per error each hour. Each record becomes a `$scout_structured_output` event you can chart in PostHog.
+## Optional outputs and actions
+
+A scout can file a [report](/docs/self-driving/reports) directly or send a [signal](/docs/self-driving/signals) for PostHog to group with related findings.
+
+- **[Structured output events](/docs/self-driving/scouts#turn-a-scouts-judgment-into-a-metric).** Define a schema and ask the scout to count blocked customers per error each hour. Each record becomes a `$scout_structured_output` event you can chart, even when the scout files no report.
+- **[Slack messages](/docs/self-driving/scouts#custom-slack-messages).** In **Settings** → **Messages**, add a route to message the on-call engineer only if customers are still blocked after retrying. The scout writes the message and includes a link to the report.
+- **[Write access](/docs/self-driving/scouts#letting-a-scout-maintain-things).** If your team renames the checkout event, a scout with permission to edit insights can fix the chart that still uses the old name. Write access applies across the project, so grant only the scopes the scout needs.
+
+## The monitoring loop
+
+A scout can attach a follow-up check to a report. For example, the checkout scout can check whether fewer than 1% of customers get stuck at checkout in the 24 hours after a fix ships.
+
+```mermaid
+%%{init: {"themeCSS": ".edgeLabel, .edgeLabel p, .labelBkg { background: transparent !important; } .edgeLabel foreignObject { transform-box: fill-box; transform: translateX(-65%); }", "flowchart": {"nodeSpacing": 32, "rankSpacing": 32, "padding": 10}}}%%
+flowchart TD
+    accTitle: How Monitoring checks a checkout fix
+    accDescr: A report includes a follow-up check. After a fix ships, PostHog checks whether checkout recovered. If it did, PostHog resolves the report. If the evidence does not confirm the fix, PostHog closes the report and requests research that may lead to a new report.
+    report["<b>Report</b><br/>Include a follow-up check"] --> ship("Your team ships a fix")
+    ship --> monitor("<b>Monitoring</b><br/>Did checkout recover?")
+    monitor --> passed["<b>Fix verified</b><br/>Resolve the report"]
+    monitor --> failed["<b>Fix not verified</b><br/>Close the report and<br/>request more research"]
+    failed -.->|New report| report
+```
+
+Where **Monitoring** is enabled, PostHog evaluates the report's checks at the end of the monitoring window. It can compare a metric with a target or run a scout to investigate. If the results are inconclusive, an agent looks for other evidence to decide whether the fix worked.
+
+If all checks pass, PostHog marks the report **Resolved**. If a check fails, PostHog marks it **Closed** and requests follow-up research. That research can lead to a new report and another fix.
 
 ## Memory
 
-A scout can save observations in a scratchpad between runs. For example, a `pattern:` entry can describe the usual checkout failure rate. A `dedupe:` entry can link an error tracking issue to its inbox report. Use the issue ID as the key so the scout recognizes the same error tomorrow.
+Scouts in a project share a scratchpad. A run summary describes one investigation. The scratchpad holds observations that other runs and scouts can reuse. For example, a `pattern:` entry can describe the usual checkout failure rate. A `dedupe:` entry can link an error tracking issue to its inbox report. Use the issue ID as the key so the scout recognizes the same error tomorrow.
 
 Keep instructions you need on every run in `SKILL.md`. Put longer material, like sample queries for each payment provider, in `references/` files the agent can read on demand.
+
+## Self-improvement
+
+What if the old checkout event name also appears in the scout's own instructions? The scout can verify the new name and save it in the scratchpad so the next run knows what to look for.
+
+If the outdated instructions keep causing problems, a custom scout can [suggest a skill edit](/docs/self-driving/scouts#custom-scouts-suggest-improvements-to-themselves) in a **Scout self-improvement** report. You decide whether to apply it.
 
 ## Reference shapes
 
@@ -32,6 +88,6 @@ The [scout patterns cookbook](https://github.com/PostHog/posthog/blob/master/pro
 
 ## Testing
 
-Try a [dry run](/docs/self-driving/scouts#dry-runs) and inspect the run history. For the checkout example, check whether the scout counted distinct customers and looked for an existing report. A dry run uses your run budget but doesn't file inbox reports or record structured output events.
+Try a [dry run](/docs/self-driving/scouts#dry-runs) and inspect the run history. For the checkout example, check whether the scout counted distinct customers and looked for an existing report. A dry run uses your run budget. It runs without write access and doesn't file inbox reports, record structured output events, or send Slack messages.
 
 Once a scout exists, steer it with [notes](/docs/self-driving/scouts#steering-a-scout-with-a-note) for short-lived guidance. Edit the skill when you want the change to apply on every run.

@@ -2765,6 +2765,20 @@ export const docsMenu = {
                         {
                             name: 'Examples',
                             url: '/docs/self-driving/scout-examples',
+                            children: [
+                                {
+                                    name: 'Overview',
+                                    url: '/docs/self-driving/scout-examples',
+                                },
+                                {
+                                    name: 'Canonical',
+                                    url: '/docs/self-driving/scout-examples/canonical',
+                                },
+                                {
+                                    name: 'Custom',
+                                    url: '/docs/self-driving/scout-examples/custom',
+                                },
+                            ],
                         },
                         {
                             name: 'Why run a scout?',

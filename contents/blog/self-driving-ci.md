@@ -95,6 +95,6 @@ We're continuing to shape Engineering Analytics as an internal beta product, but
 
 2. **Let your agent query it.** Connect your agent(s) to the [PostHog MCP](/docs/model-context-protocol#get-started-in-30-seconds) and try asking it something specific, like which CI workflow got slower this week.
 
-3. **Make it self-driving.** [Set up self-driving](/docs/self-driving/setup) and [connect the GitHub app](/docs/libraries/github) so agents can open pull requests on your behalf. Then, try writing a [scout](/docs/self-driving/scouts#built-in-and-custom-scouts) that watches your newly synced tables. Consider something like our deterministic detectors as a starting point, but there are more [ideas for custom scouts](/docs/self-driving/scout-examples#ideas-for-custom-scouts) in the docs.
+3. **Make it self-driving.** [Set up self-driving](/docs/self-driving/setup) and [connect the GitHub app](/docs/libraries/github) so agents can open pull requests on your behalf. Then, try writing a [scout](/docs/self-driving/scouts#built-in-and-custom-scouts) that watches your newly synced tables. Consider something like our deterministic detectors as a starting point, but there are more [ideas for custom scouts](/docs/self-driving/scout-examples/custom) in the docs.
 
 Your CI/CD platform is already collecting all this data. You might as well put it to work for you!

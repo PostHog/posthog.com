@@ -9,7 +9,7 @@ import { CallToAction } from "components/CallToAction";
 
 A scout is an agent that checks your PostHog data and tells you when something needs attention. It can check your signup funnel every morning or [start from a workflow](#start-a-scout-from-a-workflow) when a signup fails.
 
-[Choose a built-in scout](/docs/self-driving/scout-examples#canonical-scouts) or [create your own](/docs/self-driving/scout-examples#make-your-own). If you already run an agent on a schedule, [compare it with a scout](/docs/self-driving/why-run-a-scout).
+[Choose a built-in scout](/docs/self-driving/scout-examples/canonical) or [create your own](/docs/self-driving/scout-examples/custom#make-your-own). If you already run an agent on a schedule, [compare it with a scout](/docs/self-driving/why-run-a-scout).
 
 ## How a scout works
 
@@ -90,7 +90,7 @@ Every scout runs on its own schedule, which you set per scout without touching i
 
 Cron expressions are evaluated in your project's timezone, so a scout scheduled for 09:00 stays at 09:00 through daylight saving changes. Setting a cron expression takes precedence over the interval.
 
-Interval scheduling drifts – a run that starts late pushes the next one later – so reach for cron when the timing itself matters: a [digest scout](/docs/self-driving/scout-examples) that should land before standup, or a scout that should look at a full day of data rather than a rolling window.
+Interval scheduling drifts – a run that starts late pushes the next one later – so reach for cron when the timing itself matters: a [digest scout](/docs/self-driving/scout-examples/custom#dashboards-and-data-quality) that should land before standup, or a scout that should look at a full day of data rather than a rolling window.
 
 Since every run costs a share of your project's daily run budget, the schedule is also the main dial on what a scout costs. Most scouts close out without finding anything, so a tighter cadence mostly pays to re-confirm that nothing changed. Slow a chatty or expensive scout down before you turn it off.
 
@@ -371,7 +371,7 @@ To watch Slack channels, you do not have to write a scout. Create a [Slack chann
 - How confident PostHog is in the suggestion.
 - How often the scout runs, and whether it is a dry run.
 
-Click a suggestion to see the draft in the create form before anything runs. From there you can enable a built-in scout or create the new one. Click **Refine with AI** to change the draft with an agent, or dismiss a suggestion so it does not come back. Click **Refresh** to scan your project again. To build a scout from scratch, see [make your own](/docs/self-driving/scout-examples#make-your-own).
+Click a suggestion to see the draft in the create form before anything runs. From there you can enable a built-in scout or create the new one. Click **Refine with AI** to change the draft with an agent, or dismiss a suggestion so it does not come back. Click **Refresh** to scan your project again. To build a scout from scratch, see [make your own](/docs/self-driving/scout-examples/custom#make-your-own).
 
 ## Custom scouts suggest improvements to themselves
 
