@@ -143,7 +143,9 @@ Organization admins can also set a [custom events retention window](/docs/data/e
 
 <DistinctIdReuseWarning />
 
-Persons and events can be deleted using our API endpoints. This action requires a [personal API key](https://us.posthog.com/settings/user-api-keys).
+Persons and events can be deleted using our API endpoints. These endpoints accept a [personal API key](https://us.posthog.com/settings/user-api-keys). To delete persons, the key needs the `person:write` scope. To list persons or check the deletion status, it needs the `person:read` scope.
+
+The [bulk delete endpoint](/docs/api/persons#post-api-projects-project_id-persons-bulk_delete) also accepts a [project secret API key](/docs/api/project-secret-api-keys) with the `person:write` scope. This lets a server delete persons with a key that isn't tied to a user. The other persons endpoints, including `DELETE /api/projects/:project_id/persons/:id`, don't accept project secret API keys.
 
 To query all persons in your project, use the [GET Persons API endpoint](/docs/api/persons#get-api-projects-project_id-persons). You can filter for specific subsets of persons using the query parameters. For example, you can get a specific person by filtering by email:
 
@@ -225,6 +227,8 @@ print(response.json())
 </MultiLanguage>
 
 This request deletes all events of the person(s) that PostHog stored before the deletion request. When `delete_recordings=true` is set, all session recordings for the person are permanently destroyed using crypto-shredding, which irreversibly deletes the encryption keys making recordings unreadable. This process cannot be undone.
+
+If you don't set `delete_events=true`, PostHog deletes the person and their distinct IDs, but not their events. Those events keep the person properties that PostHog copied onto them when they were captured, such as an email address. To remove these copies, delete the events too, or see [removing properties from events](#removing-properties-from-events).
 
 #### Bulk delete response
 
@@ -334,7 +338,14 @@ Organization admins and owners can submit deletion requests. If your plan includ
        AND timestamp < '2026-11-08'
    ```
 
+   Select the `uuid` column itself, not a value made from it. If you get the error `The selected column must contain event UUIDs`, the column isn't a UUID column. For example, `SELECT event` and `SELECT toString(uuid)` both cause this error.
+
 3. Run the query to check the rows it returns, then click **Check matching events** to see how many events it matches.
+
+   **Run** and **Check matching events** can show different numbers of events:
+
+   - If your query has no `LIMIT`, **Run** returns only the first rows, but **Check matching events** counts every row.
+   - **Check matching events** also counts events older than your project's [retention period](/docs/data/events-retention), which **Run** might not return. Your request deletes these events too.
 
    If you get an error about `posthog.flag_evaluations`, your project stores some [feature flag calls](/docs/feature-flags/troubleshooting#where-does-posthog-store-flag-calls) in a separate table. Add this to the end of your query to leave those flag calls alone:
 
