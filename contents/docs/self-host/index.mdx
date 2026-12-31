@@ -215,6 +215,8 @@ sudo ./hobby-installer products --settings
 | SQL and regex assistants | `OPENAI_API_KEY` |
 | Data warehouse sources that you sign in to, such as HubSpot or Salesforce | The keys of an OAuth app that you register with that service. Its redirect URL is `https://<your domain>/integrations/<source>/callback`. |
 
+The end of an install, `enable`, and `doctor` also name the ones that are not set.
+
 Add the variables to `.env`, then run `docker compose up -d` in the same directory.
 
 ### Checking the download
@@ -325,6 +327,8 @@ sudo ./hobby-installer restore backups/<date>-<time>
 ```
 
 A restore replaces everything in the install. PostHog loses the events it received after the backup.
+
+The installer asks you to type `restore` before it starts. To skip this, add `--yes`. A restore keeps the `.env` it replaces as `.env.before-restore-<date>-<time>`. It renames an override file of this install in the same way, because the backup has its own.
 
 To move to another server, install nothing there first. Copy the backup and the installer into an empty directory on the new server, and run the same `restore` command. Then point your domain's `A` record to the new server.
 
