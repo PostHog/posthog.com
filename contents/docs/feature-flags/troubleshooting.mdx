@@ -232,11 +232,42 @@ When your app evaluates a feature flag, the SDK sends a `$feature_flag_called` e
 
 Flag calls [aren't billed](/docs/feature-flags/cutting-costs#understanding-your-bill), so the move doesn't change your bill.
 
-<CalloutBox icon="IconInfo" title="You don't need to do anything yet" type="info">
+<CalloutBox icon="IconInfo" title="On PostHog Cloud, you don't need to do anything yet" type="info">
 
 We'll email you before your organization moves. PostHog keeps writing flag calls to the `events` table until your organization moves to step 2.
 
 </CalloutBox>
+
+### If you self-host PostHog
+
+A hobby install writes each new flag call to both tables. Calls from before the upgrade that added this exist only in `events`. A later version of PostHog will read flag calls only from `flag_evaluations`. Without the copy, flag usage, experiment exposures and cohorts that use flag calls will then miss the older calls.
+
+To copy them, upgrade, wait for PostHog to come up, then run this from the directory that holds your `docker-compose.yml`:
+
+```bash
+sudo -E docker-compose exec web python manage.py backfill_flag_evaluations
+```
+
+If your host has only the Compose plugin, use `docker compose` instead of `docker-compose`. If Django answers `Unknown command`, your install is older than the command, so upgrade to the latest version first.
+
+Run it once, after the upgrade that adds the command. If you skip versions and land on one that already reads only `flag_evaluations`, run it right after that upgrade. Your older calls appear again once it finishes. A new install has nothing to copy.
+
+The command:
+
+- Copies the days that `flag_evaluations` keeps, about the last 90.
+- Copies only the calls that `flag_evaluations` lacks, so you can run it again, or after a run that failed.
+- Doesn't change or delete anything in `events`.
+- Waits 10 minutes at the start, so that calls still being ingested are not stored twice.
+
+If ClickHouse was down or out of disk space around the upgrade, let it catch up on ingestion before you run the command. To check, run this and look at the `LAG` column for the topics `clickhouse_events_json` and `clickhouse_flag_evaluations`:
+
+```bash
+sudo -E docker-compose exec kafka rpk group describe group1 clickhouse_flag_evaluations
+```
+
+ClickHouse has caught up when both values are at or near 0.
+
+A call that ClickHouse receives more than 10 minutes late can be missed, or stored twice. If you already ran the command, wait for ClickHouse to catch up, then run it again. The second run copies the missed calls, but it does not remove a call that is stored twice.
 
 ### What you can do now
 
