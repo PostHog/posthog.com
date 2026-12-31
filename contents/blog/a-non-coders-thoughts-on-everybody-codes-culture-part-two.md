@@ -16,7 +16,7 @@ One of PostHog’s values is that everybody codes. That doesn’t mean everyone 
 
 But, of course, you may know that already. [I wrote about it a year ago, when I joined PostHog](/blog/a-non-coders-thoughts-on-everybody-codes-culture). Back then, my coding knowledge was limited to just a smattering of HTML.
 
-Not anymore. PostHog is still unlikely to consider me a good candidate for [an engineering  role](/careers), but I’m _much_ more confident with code. GitHub is no longer foreign ground and yesterday I juggled React, Javascript and HTML in a way which _mostly_ worked! 
+Not anymore. PostHog is still unlikely to consider me a good candidate for [an engineering  role](/careers/site-reliability-engineer-(us-pacificmountain-time)), but I’m _much_ more confident with code. GitHub is no longer foreign ground and yesterday I juggled React, Javascript and HTML in a way which _mostly_ worked! 
 
 In my previous post I wrote about the three principles that set me up for success, but now it’s time to reflect on what’s helped me succeed since. 
 
