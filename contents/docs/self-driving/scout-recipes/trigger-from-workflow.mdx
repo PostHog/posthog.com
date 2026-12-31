@@ -1,0 +1,29 @@
+---
+title: Trigger a scout from a workflow
+sidebarTitle: Run from a workflow
+sidebar: Docs
+showTitle: true
+---
+
+Use a [workflow](/docs/workflows) to investigate a failure as it happens. For example, start a scout when a payment provider returns an unexpected error. The workflow supplies the error code and the scout checks whether other customers saw it too.
+
+## Set up the trigger
+
+1. Choose an enabled scout with access to the relevant events. If you use the [checkout scout](/docs/self-driving/creating-a-scout), add instructions for runs with a workflow note so it can investigate the current hour.
+2. In [Workflows](https://app.posthog.com/workflows), create an automation with an [Event trigger](/docs/workflows/automations/triggers). Select `checkout_failed` and filter to the error codes you want to investigate.
+3. Add the [Run scout](/docs/workflows/automations/ai-steps) step and select your scout. In the note, insert the triggering event's `error_code` property.
+
+```text
+Checkout just failed with error {event.properties.error_code}.
+Look for the same code in the last 30 minutes. Count distinct customers,
+check for successful retries, and update any existing report.
+List customers still inside the retry window as pending in the counts.
+```
+
+The scout only receives event details you include in the note. Without a note it follows its usual instructions. The workflow adds another way to start a run. It leaves the regular schedule in place.
+
+## Check a run
+
+Use a test project and trigger the workflow with a matching event. Check the workflow's activity and the scout's run history. Confirm the note contains the actual error code and the scout checked that code. A run can finish without a report.
+
+If the scout is busy or a workflow started it in the last 30 minutes, PostHog queues the trigger by default. One run can pick up several waiting notes. Workflow runs skip the [scheduled pre-check](/docs/self-driving/configuring-a-scout#run-only-when-there-is-new-work). [Spend limits](/docs/self-driving/configuring-a-scout#setting-a-spend-limit) still apply.

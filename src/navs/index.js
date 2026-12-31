@@ -2763,19 +2763,41 @@ export const docsMenu = {
                             url: '/docs/self-driving/scouts',
                         },
                         {
-                            name: 'Examples',
-                            url: '/docs/self-driving/scout-examples',
-                        },
-                        {
                             name: 'Why run a scout?',
                             url: '/docs/self-driving/why-run-a-scout',
                         },
                         {
-                            name: "What's in a scout?",
+                            name: 'How scouts work',
                             url: '/docs/self-driving/whats-in-a-scout',
                         },
                         {
-                            name: 'Recipes',
+                            name: 'Examples',
+                            url: '/docs/self-driving/scout-examples',
+                            children: [
+                                {
+                                    name: 'Overview',
+                                    url: '/docs/self-driving/scout-examples',
+                                },
+                                {
+                                    name: 'Canonical',
+                                    url: '/docs/self-driving/scout-examples/canonical',
+                                },
+                                {
+                                    name: 'Custom',
+                                    url: '/docs/self-driving/scout-examples/custom',
+                                },
+                            ],
+                        },
+                        {
+                            name: 'Creating a scout',
+                            url: '/docs/self-driving/creating-a-scout',
+                        },
+                        {
+                            name: 'Configuring a scout',
+                            url: '/docs/self-driving/configuring-a-scout',
+                        },
+                        {
+                            name: 'Guides',
                             url: '/docs/self-driving/scout-recipes',
                             children: [
                                 {
@@ -2783,8 +2805,24 @@ export const docsMenu = {
                                     url: '/docs/self-driving/scout-recipes',
                                 },
                                 {
+                                    name: 'Send findings to Slack',
+                                    url: '/docs/self-driving/scout-recipes/send-findings-to-slack',
+                                },
+                                {
                                     name: 'Create a Jira issue',
                                     url: '/docs/self-driving/scout-recipes/create-jira-issue',
+                                },
+                                {
+                                    name: 'Turn findings into metrics',
+                                    url: '/docs/self-driving/scout-recipes/turn-findings-into-metrics',
+                                },
+                                {
+                                    name: 'Run from a workflow',
+                                    url: '/docs/self-driving/scout-recipes/trigger-from-workflow',
+                                },
+                                {
+                                    name: 'Review a flag rollout',
+                                    url: '/docs/self-driving/scout-recipes/review-a-rollout',
                                 },
                             ],
                         },

@@ -1,0 +1,49 @@
+---
+title: Creating a scout
+sidebarTitle: Creating a scout
+sidebar: Docs
+showTitle: true
+---
+
+Build a scout that checks whether customers can finish checkout after an error. Start with a manual dry run so you can check the evidence before the scout sends anything to your team.
+
+## Choose a question
+
+A hundred checkout errors could mean one browser keeps retrying. To find out how many customers are stuck, you need an event for a failed attempt and one for a completed order. Check that you can match them to the same customer. This example uses `checkout_failed`, `order_completed`, and an `error_code` property. Substitute the names your project captures.
+
+If you haven't picked a question yet, [browse custom scout ideas](/docs/self-driving/scout-examples/custom) or check the [built-in scouts](/docs/self-driving/scout-examples/canonical) first.
+
+## Describe the check
+
+Open [**Self-driving > Scouts**](https://app.posthog.com/inbox/scouts) and select **New scout** → **Chat with an agent**. Give the agent these instructions. Adjust the time window and threshold to fit your traffic.
+
+```text
+Create a scout called Checkout recovery. Leave the schedule off and
+start in dry run mode. It only needs to read events.
+
+Check failures from the last full hour that ended at least 15 minutes
+ago. Group checkout_failed events by error_code. For each code, count
+each customer once, even if they retried. Look for an order_completed
+event from that customer within 15 minutes of their first failure.
+
+Report a code if at least five customers didn't complete an order.
+Include the time window, affected customer count, and how many recovered.
+Check for an existing report before filing a new one. If a required
+event or property is missing, explain the gap in the run summary.
+```
+
+Select **Fill in the form** instead if you already have instructions and know which settings you need. If you're working with an agent connected to the [PostHog MCP](/docs/model-context-protocol), ask it to load the `posthog:authoring-scouts` skill.
+
+## Check the first run
+
+1. Review the saved instructions and [tools](/docs/self-driving/configuring-a-scout#tools-and-permissions). Leave write access off. In **Settings**, check that **Write signals to the inbox** is off.
+2. Click **Run now**. A [dry run](/docs/self-driving/configuring-a-scout#dry-runs) uses your run budget.
+3. Open the run and compare the results with your events for the same hour. If eight customers saw the error and three recovered, the scout should propose a report for five. Eight retries by one customer should stay below the threshold.
+
+If you get an unexpected result, [ask the scout about its work](/docs/self-driving/configuring-a-scout#ask-a-scout-about-its-work). Check that failures and purchases have matching identifiers. Missing purchase events can make a successful checkout look like a failure.
+
+## Start regular checks
+
+Turn on **Write signals to the inbox** when you're ready to file reports. Set the [schedule](/docs/self-driving/configuring-a-scout#setting-a-scouts-schedule) to `15 * * * *` and enable the scout. At 10:15, it can check failures from 09:00 up to 10:00 and give even the last customer 15 minutes to finish. Review the [spend limit](/docs/self-driving/configuring-a-scout#setting-a-spend-limit) before you leave it running.
+
+Next, [send findings to Slack](/docs/self-driving/scout-recipes/send-findings-to-slack) or [chart checkout recovery](/docs/self-driving/scout-recipes/turn-findings-into-metrics).

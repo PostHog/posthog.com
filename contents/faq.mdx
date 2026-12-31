@@ -69,7 +69,7 @@ A [self-driving product](/self-driving) can prompt itself. Instead of an enginee
 
 It runs on a loop: [signals](/docs/self-driving/signals) from your product data get grouped into [reports](/docs/self-driving/reports), a background agent researches the problem and writes the code, and a pull request lands in your [inbox](/docs/self-driving/inbox). You review and merge – nothing ships on autopilot.
 
-Much of that noticing is done by [scouts](/docs/self-driving/scouts). A scout is an agent that runs on a schedule, explores your PostHog data, and files a signal or a report when it finds something worth knowing, like a funnel regression, an error spike, or a broken Stripe sync. PostHog ships with [built-in scouts](/docs/self-driving/scout-examples) for common patterns, and you can write your own for what matters to your product.
+Much of that noticing is done by [scouts](/docs/self-driving/scouts). A scout is an agent that runs on a schedule, explores your PostHog data, and files a signal or a report when it finds something worth knowing, like a funnel regression, an error spike, or a broken Stripe sync. PostHog ships with [built-in scouts](/docs/self-driving/scout-examples/canonical) for common patterns, and you can write your own for what matters to your product.
 
 Once a change ships, PostHog measures whether the metric actually moved, and the result feeds back in as a new signal. That feedback is what makes it a [loop](/docs/self-driving/self-improving-loop) rather than a one-shot – each pass works from better data than the last.
 

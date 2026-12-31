@@ -100,8 +100,8 @@ No data prep or pre-ingest needed. This makes it the better opener for an accoun
 
 1. In PostHog Web, go to **Self-driving > Scouts** and look at the [scouts suggested for their project](/docs/self-driving/scouts#suggested-for-your-project). PostHog picks them from their real data, which is itself the moment, because the suggestions are specific to them.
 2. Let them pick the one that makes them go "huh, yeah, I'd want to know that."
-3. [Run it on demand](/docs/self-driving/scouts#running-a-scout-on-demand) right there on the call. There is no waiting for a schedule, and a scout that's still disabled can be run this way.
-4. Read what it filed together. If it's good, turn it on. If it's noisy, that's a demo too. Show them the [dry run](/docs/self-driving/scouts#dry-runs) and [scout notes](/docs/self-driving/scouts#steering-a-scout-with-a-note), because "I can tell it that's known noise, in English" is often what closes it.
+3. [Run it on demand](/docs/self-driving/configuring-a-scout#running-a-scout-on-demand) right there on the call. There is no waiting for a schedule, and a scout that's still disabled can be run this way.
+4. Read what it filed together. If it's good, turn it on. If it's noisy, that's a demo too. Show them the [dry run](/docs/self-driving/configuring-a-scout#dry-runs) and [scout notes](/docs/self-driving/configuring-a-scout#steering-a-scout-with-a-note), because "I can tell it that's known noise, in English" is often what closes it.
 
 The thing to make land here is the memory. A scout reads back what earlier runs learned so it dedupes against itself and gets smarter.
 

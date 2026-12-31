@@ -1,0 +1,39 @@
+---
+title: Review a feature flag rollout
+sidebarTitle: Review a flag rollout
+sidebar: Docs
+showTitle: true
+---
+
+You're testing a shorter checkout behind a [feature flag](/docs/feature-flags). Before you show it to more people, use a scout to check whether customers who saw it could still pay. Your team decides whether to change the rollout.
+
+## Choose the comparison
+
+Find the flag key and the events for checkout starts and completed orders. Confirm you can tell which version each customer saw at the start of checkout. Check that both versions record the same events. A missing completion event in the new version can look like a drop in orders.
+
+## Create a read-only scout
+
+Open [Scouts](https://app.posthog.com/inbox/scouts), select **New scout** → **Chat with an agent**, and adapt this prompt. Replace the flag key, events, and minimum sample size with your own.
+
+```text
+Create a manual scout for the short-checkout flag. Start in dry run
+mode. Leave write access off. Never change the flag.
+
+For yesterday's checkout_started events, group customers by the flag
+value at their first checkout. Count how many placed an order within
+30 minutes using order_completed. Show each group's customer count,
+completion rate, and most common checkout error.
+
+Show missing flag values and people who saw both versions separately.
+If either group has fewer than 100 customers, or completion tracking
+looks incomplete, explain what evidence is missing. Otherwise, flag
+a drop of more than two percentage points for review.
+```
+
+## Verify the comparison
+
+Click **Run now** after the last checkout has had 30 minutes to finish. Compare the summary with a [funnel](/docs/product-analytics/funnels) for the same dates, event order, conversion window, and flag breakdown. Check one customer who retried to make sure they count once.
+
+If 94% of customers completed the original checkout and 91% completed the new one, the three-point gap warrants investigation under this rule. Check the errors and [session replays](/docs/session-replay) before changing the flag. This comparison alone can't establish what caused the gap. Use an [experiment](/docs/experiments) to measure the effect.
+
+Keep the scout on demand for rollout reviews, or [schedule it](/docs/self-driving/configuring-a-scout#setting-a-scouts-schedule) and turn on **Write signals to the inbox** to receive reports. Pause it when the rollout ends.

@@ -1,0 +1,81 @@
+---
+title: Custom scouts
+sidebarTitle: Custom
+sidebar: Docs
+showTitle: true
+---
+
+import { CallToAction } from "components/CallToAction"
+
+Start with a question your team asks often. When you [make your own scout](#make-your-own), tell it where to look, what counts as a change, and when to file a report.
+
+## Product usage
+
+- **Find drop-offs.** Compare each step in a funnel with its recent conversion rate. Suggest an [experiment](/docs/experiments) for the step that lost the most users.
+- **Spot a hidden decline.** Track each language's share of traffic. A broken route can cut visits in one language while total traffic stays flat.
+- **Find empty searches.** Rank search terms that return no results by the number of people who tried them. Use the list to prioritize missing docs.
+- **Look for frustration.** Check for spikes in manual refreshes, FAQ visits, or attempts to use a feature after hitting a usage limit.
+- **Watch a custom event.** Group feedback submissions by feature and flag a sudden rise in complaints.
+- **Track AI referrals.** Compare crawler visits and search referrals by AI engine to spot changes in how people find your site.
+
+## Customer feedback and accounts
+
+- **Find unanswered questions.** Sync the [Slack warehouse source](/docs/data-pipelines/sources/slack). In the inbox **Sources** tab, choose channels and a goal to create a [Slack channel scout](/docs/self-driving/inbox/sources#slack-channel-scouts).
+- **Group feedback.** Combine [survey responses](/docs/surveys) and support messages that describe the same checkout bug into one report.
+- **Watch your accounts.** Send each account owner a Slack message when an account stops using a key feature or a new stakeholder joins.
+- **Check commitments.** Match next steps from call notes to product events. Flag an account that planned to import data last week but hasn't started.
+- **Prepare an account brief.** When a customer qualifies for onboarding, summarize their usage, billing history, and contacts for the account owner.
+- **Follow up on requests.** Match a release to specific requests in support tickets so account owners know who to contact.
+
+## Dashboards and data quality
+
+- **Watch a set of metrics.** Tag dashboards, insights, and alerts in PostHog. Ask the scout to check each tagged item against its own baseline.
+- **Maintain dashboards.** Grant [write access](/docs/self-driving/configuring-a-scout#letting-a-scout-maintain-things) to fix broken tiles or refresh stale views. Limit changes per run and send edits that could remove data or change a metric's meaning to a person.
+- **Check for missing events.** Match each order ID in your database to its purchase event in PostHog. Break down missing or duplicate events by app version.
+- **Test a prediction.** Have the scout save next week's forecast and its assumptions in memory. Ask it to explain the largest differences when the data arrives.
+- **[Get a morning digest](/docs/self-driving/scout-recipes/send-findings-to-slack#send-a-daily-digest).** Summarize the previous day's activity. Ask for a short update even on quiet days.
+
+## Reliability and operations
+
+- **Triage alerts.** Group alerts from the same incident and highlight issues that nobody has acknowledged.
+- **Watch an error budget.** Check whether a sudden spike or a sustained rise in failures puts a service's success rate below target.
+- **Detect a stopped job.** Flag a missing scheduled check when other jobs on the same system still run.
+- **Verify fulfillment.** Match each payment to its webhook. Report a rise in payments that never trigger one.
+- **Track a queue.** Match requests to approvals and flag items that have waited longer than your team's target.
+- **Spot suspicious usage.** Look for repeated trial signups with the same payment method. Send findings to a person for review. Never block customers automatically.
+- **Monitor devices.** Check when each kiosk last sent a heartbeat and whether it reported a fault before it went silent.
+
+## AI quality
+
+- **Score a sample.** Check whether support replies answer the question. [Record each verdict](/docs/self-driving/scout-recipes/turn-findings-into-metrics) to chart quality over time.
+- **Detect drift.** Track a classifier's decisions and confidence scores alongside user feedback that disputes them.
+- **Audit a judge.** Review rare positive decisions and a sample of negative ones. Record false positives and false negatives with examples of each failure.
+- **Check agent runs.** Compare tasks started with tasks completed. Group retries, failed deliveries, and rejected approvals by tool or channel.
+
+## Engineering and follow-up
+
+- **Review a backlog.** Check synced GitHub or Linear issues for unassigned work that's now unblocked. Match the scout's schedule to the [source sync](/docs/self-driving/signals#sources-or-scouts) so it reads recent changes.
+- **Update a status report.** Keep one report of pull requests that need attention and whose turn it is to respond. Send a message only when that changes.
+- **Review code changes.** Look for outdated docs or new features that lack tracking events.
+- **Find stale flags.** Compare [Feature Flags](/docs/feature-flags) with your repository. Find code that still checks a flag after rollout finishes.
+- **Try a common task.** Ask the scout to use your API like a customer and report where it gets stuck.
+- **Review other scouts.** Check whether fixes held after reports closed. Leave notes for scouts that repeatedly file reports without a clear next step.
+- **Prioritize one fix per run.** Confirm the problem still exists, check that the fix fits the agreed scope, and describe how to test it in the report.
+
+## Make your own
+
+[Create a checkout scout](/docs/self-driving/creating-a-scout) to work through a complete example, from the first prompt to a scheduled run.
+
+You can also give an agent connected to the [PostHog MCP](/docs/model-context-protocol) this prompt.
+
+> Look at my PostHog data and suggest three custom scouts. For each one, give me a name, what it watches, when it should report, and how often it should run. Then build the one I pick.
+
+The [scout patterns cookbook](https://github.com/PostHog/posthog/blob/master/products/signals/skills/authoring-scouts/references/scout-patterns.md) explains how to write the instructions and use memory for each pattern. For a video walkthrough of two scouts, see [What is a scout?](/blog/what-is-a-scout).
+
+## Next step
+
+[Review a feature flag rollout](/docs/self-driving/scout-recipes/review-a-rollout) or pick a guide for your own scout.
+
+<CallToAction type="primary" to="/docs/self-driving/scout-recipes">
+  Scout guides
+</CallToAction>

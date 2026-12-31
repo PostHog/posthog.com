@@ -5,13 +5,13 @@ sidebar: Docs
 showTitle: true
 ---
 
-[Scout recipes](/docs/self-driving/scout-recipes) / Jira Cloud
+[Scout guides](/docs/self-driving/scout-recipes) / Jira Cloud
 
 Say your [scout](/docs/self-driving/scouts) finds that customers get stuck at checkout. You want a Jira task for the team, but only if nobody has filed one yet.
 
 A scout can search Jira through an external Model Context Protocol (MCP) server. External MCP access for scouts is read-only, even if you set a write tool to **Always allow**. Use [PostHog Workflows](/docs/workflows) to create the issue instead.
 
-This recipe uses a fixed test finding so you can check each step before using real data. We tested both routes with a manual scout run. Each created one Task in Jira Cloud.
+This guide uses a fixed test finding so you can check each step before using real data. We tested both routes with a manual scout run. Each created one Task in Jira Cloud.
 
 | Route | What you need | Who creates the issue |
 | --- | --- | --- |
@@ -67,13 +67,13 @@ the match count and whether PostHog accepted the record.
 }
 ```
 
-Check **MCP servers** in the [scout settings](/docs/self-driving/scouts#configuring-a-scout). Confirm that the scout uses your Atlassian connection. Copy the scout's skill name for the next step.
+Check **MCP servers** in the [scout settings](/docs/self-driving/configuring-a-scout). Confirm that the scout uses your Atlassian connection. Copy the scout's skill name for the next step.
 
 </Step>
 
 <Step titleSize="h3" title="Filter the event in Workflows">
 
-In [**Workflows**](https://app.posthog.com/workflows), create an automation with an [**Event** trigger](/docs/workflows/automations/triggers) for `$scout_structured_output`. PostHog captures this event when a scout records [structured output](/docs/self-driving/scouts#turn-a-scouts-judgment-into-a-metric). Filing an inbox report alone won't trigger it.
+In [**Workflows**](https://app.posthog.com/workflows), create an automation with an [**Event** trigger](/docs/workflows/automations/triggers) for `$scout_structured_output`. PostHog captures this event when a scout records [structured output](/docs/self-driving/scout-recipes/turn-findings-into-metrics). Filing an inbox report alone won't trigger it.
 
 Match **all** of these event properties exactly. PostHog adds `output_` to each field in the record.
 
@@ -144,7 +144,7 @@ Continue to [test the workflow](#test-the-workflow).
 
 ## Test the workflow
 
-If the event isn't available in the editor yet, run the scout once with the workflow disabled to capture a sample. Leave **Write signals to the inbox** on. A [dry run](/docs/self-driving/scouts#dry-runs) won't record the event.
+If the event isn't available in the editor yet, run the scout once with the workflow disabled to capture a sample. Leave **Write signals to the inbox** on. A [dry run](/docs/self-driving/configuring-a-scout#dry-runs) won't record the event.
 
 1. [Test the automation](/docs/workflows/automations/debug) with **Make real HTTP requests** off. Check that the matching event renders the expected JSON. Change the marker in the sample event and confirm that the trigger skips it.
 2. Enable the workflow. On the scout, leave the schedule off, keep **Write signals to the inbox** on, and click **Run now**. This can create a real Jira issue.

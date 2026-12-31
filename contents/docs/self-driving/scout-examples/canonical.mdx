@@ -1,0 +1,54 @@
+---
+title: Canonical scouts
+sidebarTitle: Canonical
+sidebar: Docs
+showTitle: true
+---
+
+PostHog builds and maintains these [scouts](/docs/self-driving/scouts). Select a scout to read its instructions on GitHub.
+
+You can turn most scouts on or off per project. To start the Workflows scout, turn on **Suggest improvements** for a workflow.
+
+| Scout | What it looks for |
+|---|---|
+| [AI observability](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-ai-observability/SKILL.md) | Cost, latency, error, eval, and tool-usage trends and spikes across your AI traffic |
+| [Anomaly detection](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-anomaly-detection/SKILL.md) | Bursts, drops, flat-lines, and trend breaks in your most-viewed dashboards and insights |
+| [APM](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-apm/SKILL.md) | RED-metric regressions (error rate, p95 latency, volume) and new errors per service and operation |
+| [Billing](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-billing/SKILL.md) | Surprises on your own PostHog bill – a usage step that costs real money, projected spend running ahead of last period, a spending limit in reach, or a trial about to end |
+| [Business metrics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-business-metrics/SKILL.md) | Steps and drifts in approved data-catalog metrics, with key-driver analysis that names the segments behind each move |
+| [Conversations](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-conversations/SKILL.md) | Support delivery regressions – SLA breach rates, first-response latency, backlog inflow outpacing resolution, and channel or assignment concentration |
+| [CSP violations](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-csp-violations/SKILL.md) | Content Security Policy violation clusters, per-directive bursts, and suspicious third-party domains |
+| [Customer analytics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-customer-analytics/SKILL.md) | Churn-risk shapes on named accounts – engagement cliffs, dormancy, single-threaded champions |
+| [Customer analytics billing and usage](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-customer-analytics-billing-and-usage/SKILL.md) | Per-account product-mix shifts in usage and forecasted MRR that are masked by a stable account total |
+| [Data pipelines](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-data-pipelines/SKILL.md) | Delivery failures across CDP destinations, batch exports, and workflows, where config and reality disagree |
+| [Data warehouse](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-data-warehouse/SKILL.md) | Imports that quietly stop keeping their promise – failed source connections, stuck or silently stale syncs, row-volume cliffs, and failed materialized views |
+| [Dreaming](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-dreaming/SKILL.md) | Recurring feedback and stale memories across scouts. [Dreaming](/docs/self-driving/configuring-a-scout#dreaming) runs automatically where available |
+| [Error tracking](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-error-tracking/SKILL.md) | Error spikes, stuck loops, and fingerprint clusters, triaged by how many users they hit |
+| [Experiments](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-experiments/SKILL.md) | Validity threats like sample-ratio mismatch, plus zombie experiments running past their useful life |
+| [Feature flags](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-feature-flags/SKILL.md) | Evaluation cliffs, ghost flags where code still calls a flag that no longer exists, and flag debt |
+| [General](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-general/SKILL.md) | Cross-product correlations and any surface no specialist covers |
+| [Health checks](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-health-checks/SKILL.md) | Setup health issues – no live events, outdated SDKs, missing reverse proxy, failing warehouse models |
+| [Inbox validation](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-inbox-validation/SKILL.md) | Whether a merged fix actually held, re-measured after a deployment soak window |
+| [Insight alerts](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-insight-alerts/SKILL.md) | Alert firings a human likely missed, especially ones the normal notification path stayed silent on |
+| [Logs](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-logs/SKILL.md) | Volume bursts, severity-distribution shifts, service silence, and new error message patterns |
+| [MCP tool calls](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-mcp-tool-calls/SKILL.md) | MCP tools that need improvement – broad failure rates, retry hammering, and slow or context-bloating responses |
+| [Missing analytics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-missing-analytics/SKILL.md) | Recently merged features that lack an event at the success point or a property needed to measure their outcome |
+| [Observability gaps](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-observability-gaps/SKILL.md) | Coverage gaps – high-volume events with no insight, dashboard, or alert |
+| [PR follow-up](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-pr-follow-up/SKILL.md) | Recently merged pull requests, checked after deploy to verify their claimed effect and catch attributable side effects |
+| [Product analytics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-product-analytics/SKILL.md) | Regressions in your funnels, retention, lifecycle, stickiness, and paths |
+| [Replay Vision](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-replay-vision/SKILL.md) | Whether Replay Vision scanners are still observing, and what their observations surface |
+| [Revenue analytics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-revenue-analytics/SKILL.md) | MRR and churn shifts, broken Stripe syncs, and revenue config drift |
+| [Session replay](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-session-replay/SKILL.md) | Recording capture integrity, plus rage-click and dead-click friction clusters |
+| [Skills store](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-skills-store/SKILL.md) | Static, verifiable skill-authoring problems such as vague descriptions, stale file links, bloated bodies, and committed secrets |
+| [Surveys](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-surveys/SKILL.md) | NPS and CSAT regressions, plus recurring themes in open-text responses |
+| [Tasks](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-tasks/SKILL.md) | Agent task delivery health – runs failing, clustered by repo and error class, retry storms, and recurring asks that point at a product gap |
+| [Unused features](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-unused-features/SKILL.md) | Clickable elements and pages with low use relative to their reach, with likely causes and suggestions for features people can reach but rarely use |
+| [Web analytics](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-web-analytics/SKILL.md) | Acquisition channels diverging, attribution breakage, and 404 spikes |
+| [Web vitals](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-web-vitals/SKILL.md) | Core Web Vitals regressions and other recent performance shifts in web traffic |
+| [Workflows](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-workflows/SKILL.md) | Email steps in opted-in workflows that underperform on their own delivery metrics, with one suggested change per workflow that a person reviews before anything changes |
+
+Most scouts focus on one product. The [general](https://github.com/PostHog/posthog/blob/master/products/signals/skills/signals-scout-general/SKILL.md) scout looks for connections across products. For example, it can spot a spike in errors after a deploy and a drop in conversion that follows. Browse all scout instructions in the [`products/signals/skills`](https://github.com/PostHog/posthog/tree/master/products/signals/skills) directory.
+
+Read how PostHog helped [Juno](/customers/juno) find friction in its medication log.
+
+If you need to watch something specific to your product, [explore custom scouts](/docs/self-driving/scout-examples/custom).
