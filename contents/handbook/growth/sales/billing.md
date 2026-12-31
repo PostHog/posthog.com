@@ -121,7 +121,7 @@ Reach out to all contacts letting them know that due to the failed payment we wi
 
 #### Step 5 - Cancelling their subscription
 
-Only the billing and finance teams can cancel a subscription in Stripe. Reply in the alert thread, tag `@billing-support`, and ask them to cancel the subscription. Include the link to the Stripe subscription.
+Only the billing and finance teams can cancel a subscription in Stripe. Reply in the alert thread, tag `@support-accounts-billing-folks`, and ask them to cancel the subscription. Include the link to the Stripe subscription.
 
 When the subscription is canceled, the billing service tells the customer automatically.
 
