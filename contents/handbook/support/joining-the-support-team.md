@@ -50,7 +50,7 @@ On the first day, you and your onboarding buddy go through the plan for the week
 
 ## Your first three months
 
-### Weeks 2–4
+### Weeks 2 to 4
 
 - Book calls to shadow everyone on the team you didn't meet in person. As the team grows, start with people in your SME area, then your [squad](/handbook/support/support-squads).
 - Keep working analytics and SME area tickets, and keep asking for reviews.
