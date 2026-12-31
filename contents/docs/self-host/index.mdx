@@ -97,6 +97,7 @@ You can follow the rest of the guide for instructions on how to set up self-host
 
 -   You have deployed a Linux Ubuntu Virtual Machine.
     -   You will need something equivalent to a Hetzner VM with 4 vCPU, 16GB RAM, and more than 30GB storage.
+    -   The installer stops a new install if the server has less than 16GB of memory.
     -   Both amd64 and arm64 servers work.
 -   Ports 80 and 443 are free on that server.
 -   You have set up an `A` record to connect a custom domain to your instance.
@@ -229,7 +230,9 @@ sha256sum hobby-installer
 
 The default configuration works for most deployments. To change it, edit `.env` in the install directory. See the [full list of environment variables](/docs/self-host/configure/environment-variables). Then run the installer again to apply your changes. It also upgrades PostHog to the version you choose.
 
-Don't edit `docker-compose.yml`. The installer replaces it on every run.
+Don't edit `docker-compose.yml`. The installer replaces it on every run. Keep local changes in `docker-compose.override.yml`. The installer and `docker compose` commands both load it.
+
+If the install directory has a `compose.yaml` or `compose.yml` file, and `.env` doesn't set `COMPOSE_FILE`, the installer stops. Compose would read that file instead of `docker-compose.yml`. Move your changes to `docker-compose.override.yml`, remove the file, and run the installer again.
 
 ## Troubleshooting
 
@@ -284,6 +287,8 @@ curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobb
 ```
 
 > **Warning:** An upgrade changes your databases, and older versions can't always read them. Leave out `--backup` only if you have another backup of all your data.
+
+If you stop an upgrade with Ctrl+C, or close the terminal, the installer puts back the configuration files and the PostHog code from before the upgrade. Then it starts the containers that it stopped. If the installer can't do this, for example because the server restarts, the next upgrade first goes back to the files from before the unfinished one.
 
 If you installed PostHog with the `deploy-hobby` script, or upgraded it with `upgrade-hobby`, the installer replaces both. Run it in the directory that holds your `docker-compose.yml`.
 
