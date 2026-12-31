@@ -226,6 +226,8 @@ print(response.json())
 
 This request deletes all events of the person(s) that PostHog stored before the deletion request. When `delete_recordings=true` is set, all session recordings for the person are permanently destroyed using crypto-shredding, which irreversibly deletes the encryption keys making recordings unreadable. This process cannot be undone.
 
+Deleting recordings needs editor access to session replay in the project. A personal or project secret API key also needs the `session_recording:write` scope. If either is missing, the request fails with a `403` and nothing is deleted, including the person.
+
 #### Bulk delete response
 
 The [bulk_delete endpoint](/docs/api/persons#post-api-projects-project_id-persons-bulk_delete) returns a `202` once the request is accepted. Person records are not removed during the request. They are queued and deleted in the background, usually within a few minutes, so a successful call reports the matched persons in `persons_queued_for_deletion` and `persons_deleted` stays `0`. Treat `persons_queued_for_deletion` as the success signal, not `persons_deleted`. The endpoint reports failures in `deletion_errors` rather than with an error status, so check that list: a `202` with entries means those persons were not deleted and you should retry them.

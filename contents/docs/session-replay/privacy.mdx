@@ -85,7 +85,7 @@ Deletion is a two-phase process:
 
 Recording deletion happens automatically when:
 
-- **A person is deleted** via the [Persons API](/docs/api/persons) with the `delete_recordings` parameter set to `true`
+- **A person is deleted** via the [Persons API](/docs/api/persons) with the `delete_recordings` parameter set to `true`. The caller needs editor access to session replay, and an API key also needs the `session_recording:write` scope
 - **A team, project, or organization is deleted** – all recordings for each affected team are queued for deletion
 
 ### Viewing deleted recordings
