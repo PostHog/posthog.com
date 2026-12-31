@@ -52,7 +52,7 @@ function useScaleStatus(): { status: ScaleStatus | null; failed: boolean } {
 function StatusBadge({ status, failed }: { status: ScaleStatus | null; failed: boolean }): JSX.Element {
     if (!status) {
         return failed ? (
-            <Badge href={STATUS_SITE} size="md" color="gray" appearance="soft">
+            <Badge to={STATUS_SITE} size="md" color="gray" appearance="soft">
                 Status unavailable
             </Badge>
         ) : (
@@ -67,7 +67,7 @@ function StatusBadge({ status, failed }: { status: ScaleStatus | null; failed: b
     if (incidents.length === 0 && status.active.length > 0) {
         return (
             <Badge
-                href={status.active.length === 1 ? status.active[0].url : STATUS_SITE}
+                to={status.active.length === 1 ? status.active[0].url : STATUS_SITE}
                 size="md"
                 color="blue"
                 appearance="soft"
@@ -78,7 +78,7 @@ function StatusBadge({ status, failed }: { status: ScaleStatus | null; failed: b
     }
     if (incidents.length === 0) {
         return (
-            <Badge href={STATUS_SITE} size="md" color="lime" appearance="solid">
+            <Badge to={STATUS_SITE} size="md" color="lime" appearance="solid">
                 All systems operational{live}
             </Badge>
         )
@@ -87,7 +87,7 @@ function StatusBadge({ status, failed }: { status: ScaleStatus | null; failed: b
     const single = incidents.length === 1
     return (
         <Badge
-            href={single ? worst.url : STATUS_SITE}
+            to={single ? worst.url : STATUS_SITE}
             size="md"
             color={impactColors[worst.impact] ?? 'yellow'}
             appearance="solid"

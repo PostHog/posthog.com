@@ -63,7 +63,7 @@ All this enables us to ship and get features into the hands of users faster at P
 
 ## How top companies decouple deployment from release
 
-- [Netflix](https://netflixtechblog.com/automated-canary-analysis-at-netflix-with-kayenta-3260bc7acc69) A/B tests [every change](https://netflixtechblog.com/its-all-a-bout-testing-the-netflix-experimentation-platform-4e1ca458c15) before release, and does [phased rollouts](/tutorials/phased-rollout) for [every release](https://netflixtechblog.com/safe-updates-of-client-applications-at-netflix-1d01c71a930c). They use a [canary](/tutorials/canary-release), where they direct a small number of users to the new version, while a majority stay on the old one. Netflix then uses automated canary analysis to compare key metrics, score each variant, and report to developers. This system reduces risk while increasing developer productivity.
+- [Netflix](https://netflixtechblog.com/automated-canary-analysis-at-netflix-with-kayenta-3260bc7acc69) A/B tests [every change](https://netflixtechblog.com/its-all-a-bout-testing-the-netflix-experimentation-platform-4e1ca458c15) before release, and does [phased rollouts](/docs/feature-flags/phased-rollout) for [every release](https://netflixtechblog.com/safe-updates-of-client-applications-at-netflix-1d01c71a930c). They use a [canary](/tutorials/canary-release), where they direct a small number of users to the new version, while a majority stay on the old one. Netflix then uses automated canary analysis to compare key metrics, score each variant, and report to developers. This system reduces risk while increasing developer productivity.
 
 - [Etsy](https://www.etsy.com/codeascraft/how-does-etsy-manage-development-and-operations/) practices continuous deployment. They rely heavily on feature flags to make small, frequent changes. They often leave features deployed but unreleased for weeks and let product managers do releases.
 
@@ -97,6 +97,6 @@ Decoupling deployment from release is an ever-moving goal post. What it means is
 
 - [Feature flag best practices and tips (with examples)](/blog/feature-flag-best-practices)
 - [What you can learn from how GitHub and GitLab use feature flags](/blog/github-gitlab-feature-flags)
-- [Why use feature flags? Benefits, types and use cases, explained](/blog/feature-flag-benefits-use-cases)
+- [Why use feature flags? Benefits, types and use cases, explained](/product-engineers/feature-flag-benefits-use-cases)
 
 <NewsletterForm />

@@ -82,7 +82,7 @@ For example, we used the [early access management feature](/docs/feature-flags/e
 
 Dogfooding also enables our team to collaborate in production. Instead of managing and jumping between in-progress branches, they ship to production and work off that. When someone requests feedback for a new feature, they simply add their teammates to the feature flag. 
 
-Once ready, this feature flag transitions to a way to do [phased rollouts](/tutorials/phased-rollout).
+Once ready, this feature flag transitions to a way to do [phased rollouts](/docs/feature-flags/phased-rollout).
 
 ### 3. No need to maintain a staging environment
 

@@ -1,12 +1,10 @@
 import React from 'react'
-import { Snippet } from 'components/UI/Snippet'
 import Link from 'components/Link'
 import type { ComponentDoc } from '../../types'
 import Confirm from './Confirm'
 import confirmSource from '!!../../rawSourceLoader!./Confirm.tsx?raw'
 import Delete from './Delete'
 import deleteSource from '!!../../rawSourceLoader!./Delete.tsx?raw'
-
 import LongContent from './LongContent'
 import longContentSource from '!!../../rawSourceLoader!./LongContent.tsx?raw'
 
@@ -21,7 +19,7 @@ export const doc: ComponentDoc = {
             id: 'confirm',
             title: 'Confirm an action',
             description:
-                'Use danger on the button that does the destructive act, not on the button that opens the dialog. The header has no close button.',
+                'AlertDialog takes the title, the text, and the action. Set variant to danger for a destructive act. It colors the confirm button, not the button that opens the dialog. The header has no close button.',
             Component: Confirm,
             source: confirmSource,
         },
@@ -29,7 +27,7 @@ export const doc: ComponentDoc = {
             id: 'async',
             title: 'Wait for the action',
             description:
-                'Control open to keep the dialog open while the delete runs. The button shows a spinner, and Escape does nothing until the delete ends.',
+                'Give onConfirm an async function. The confirm button shows a spinner, the dialog stays open while the delete runs, and it closes when the delete ends.',
             Component: Delete,
             source: deleteSource,
         },
@@ -37,7 +35,7 @@ export const doc: ComponentDoc = {
             id: 'long-content',
             title: 'Long content',
             description:
-                'The body scrolls, and the header and footer stay fixed. Set separator to draw a line above the actions.',
+                'Put more body content in children. It shows after the description. When the content is too long for the window, the body scrolls and the actions stay in view.',
             Component: LongContent,
             source: longContentSource,
         },
@@ -47,70 +45,40 @@ export const doc: ComponentDoc = {
             Use an alert dialog only when the user must decide before going on, such as confirming a delete. A click
             outside does not close it. For anything else, use <Link to="/components/ui/dialog">Dialog</Link>.
         </>,
-        <>
-            Name each action by what it does, such as &quot;Delete project&quot;, not &quot;OK&quot;. Put each one in{' '}
-            <Snippet.Inline>{'AlertDialog.Close'}</Snippet.Inline>, unless the dialog waits for the action.
-        </>,
-        <>
-            Every alert dialog needs an <Snippet.Inline>{'AlertDialog.Title'}</Snippet.Inline>, even when you leave out
-            the header.
-        </>,
+        <>Name each action by what it does, such as &quot;Delete project&quot;, not &quot;OK&quot;.</>,
     ],
     props: [
         {
-            component: 'AlertDialog.Body',
+            component: 'AlertDialog',
             rows: [
                 {
-                    name: 'className',
-                    type: 'string',
-                    description: 'Classes that replace the default layout or padding.',
+                    name: 'trigger',
+                    type: 'ReactElement',
+                    description: 'The element that opens the dialog, usually a Button.',
                 },
-                { name: 'children', type: 'ReactNode', description: 'The content of the dialog.' },
-            ],
-        },
-        {
-            component: 'AlertDialog.Footer',
-            rows: [
+                { name: 'title', type: 'ReactNode', description: 'The title in the header. Required.' },
+                { name: 'description', type: 'ReactNode', description: 'The text below the title.' },
+                { name: 'children', type: 'ReactNode', description: 'More body content, after the description.' },
+                { name: 'confirmLabel', type: 'ReactNode', description: 'The text of the confirm button. Required.' },
                 {
-                    name: 'separator',
-                    type: 'boolean',
-                    defaultValue: 'false',
-                    description:
-                        'Adds a top divider and equal padding above and below the actions. Use it with long content.',
-                },
-                {
-                    name: 'className',
-                    type: 'string',
-                    description: 'Classes that replace the default layout or padding.',
-                },
-                { name: 'children', type: 'ReactNode', description: 'The actions of the dialog.' },
-            ],
-        },
-        {
-            component: 'AlertDialog.Header',
-            rows: [
-                {
-                    name: 'children',
+                    name: 'cancelLabel',
                     type: 'ReactNode',
-                    description: 'The title text. The header labels the dialog with it.',
+                    defaultValue: "'Cancel'",
+                    description: 'The text of the cancel button.',
                 },
                 {
-                    name: 'showCloseButton',
-                    type: 'boolean',
-                    defaultValue: 'false',
-                    description: 'Shows a close button at the right of the header.',
+                    name: 'onConfirm',
+                    type: '() => unknown',
+                    description:
+                        'The action. Required. When it returns a promise, the dialog stays open until the promise settles. If it rejects, the dialog stays open.',
                 },
-                { name: 'className', type: 'string', description: 'Classes for the header.' },
-            ],
-        },
-        {
-            component: 'AlertDialog.Popup',
-            rows: [
                 {
-                    name: 'container',
-                    type: 'HTMLElement | ShadowRoot | RefObject | null',
-                    description: 'The element that the dialog renders into. The default is the document body.',
+                    name: 'variant',
+                    type: "'primary' | 'secondary' | 'danger'",
+                    defaultValue: "'primary'",
+                    description: 'The variant of the confirm button. Use danger for a destructive act.',
                 },
+                { name: 'className', type: 'string', description: 'Classes for the popup.' },
             ],
         },
     ],

@@ -63,7 +63,7 @@ X articles have performed very well for us on the platform, unlike on LinkedIn, 
 - For the banner image, create a 2000x800 frame in Figma, and adjust your artwork in it. Include an author icon inside the design.
 - Feel free to re-write headlines and any snippets of an article to be more appealing for the platform.
 
-We will often repurpose articles, breaking their main takeaways down into threads. Threads perform best when the opening post does not contain any media (text only) and is ended with a colon. We very clearly lay out what the reader can expect to get from opening the thread and avoid overtly clickbait-y lines and "🧵" emojis.
+We will often repurpose articles, including old ones, breaking their main takeaways down into threads. Threads perform best when the opening post does not contain any media (text only) and is ended with a colon. We very clearly lay out what the reader can expect to get from opening the thread and avoid overtly clickbait-y lines and "🧵" emojis.
 
 For "everything else", we follow the guidance above to optimize for mobile. Informative posts with a design or graphic will almost always outperform posts that do not have one. Copy should always be slightly unhinged.
 

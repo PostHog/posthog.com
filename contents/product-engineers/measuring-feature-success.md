@@ -133,8 +133,8 @@ We know that every team, inside and outside of PostHog, has different ways of ev
 
 ## Further reading
 
-- [The 80/20 of early-stage startup analytics](/blog/early-stage-analytics)
-- [Why use feature flags? Benefits, types and use cases, explained](/blog/feature-flag-benefits-use-cases)
+- [The 80/20 of early-stage startup analytics](/founders/early-stage-analytics)
+- [Why use feature flags? Benefits, types and use cases, explained](/product-engineers/feature-flag-benefits-use-cases)
 - [Master Feature Flags: Best practice, tips and examples](/blog/feature-flag-best-practices)
 
 <NewsletterForm />

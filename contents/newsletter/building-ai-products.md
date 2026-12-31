@@ -81,7 +81,7 @@ We’ve built 10 different AI products at PostHog, including [PostHog AI](/ai), 
 
 27. Many agent failures are actually context failures. Giving [an agent a lot more context](/newsletter/context-engineering#lesson-1-reasoning-isnt-the-bottleneck) improved wizard effectiveness more than improved reasoning, multi-step planning, subagents, pruning, and compaction.
 
-28. Make it easy for humans to create context agents wouldn’t know. PostHog AI has an [init command](/blog/8-learnings-from-1-year-of-agents-posthog-ai#5-wider-context-is-key) to research your company and industry. The [semantic layer](/blog/semantic-layer) sets vetted definitions of queries and data. Both help agents help you.
+28. Make it easy for humans to create context agents wouldn’t know. PostHog AI has an [init command](/blog/8-learnings-from-1-year-of-agents-posthog-ai#5-wider-context-is-key) to research your company and industry. The [semantic layer](/blog/what-is-a-semantic-layer) sets vetted definitions of queries and data. Both help agents help you.
 
 29. Don’t stuff the prompt. Let agents look things up instead. Our system prompt for PostHog AI used to include all the events and properties available, but now a taxonomy tool does that instead.
 

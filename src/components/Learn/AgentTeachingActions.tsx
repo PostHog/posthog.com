@@ -31,16 +31,19 @@ export default function AgentTeachingActions({
     prompt = AGENT_TEACHING_PROMPT,
     volume,
     resource = 'agent_teacher',
+    promptTitle,
 }: {
     prompt?: string
     /** Volume id for `learn_resource_selected`. */
     volume?: string
     /** Which prompt was opened, for `learn_resource_selected`. Matches the copy event's `resource`. */
     resource?: string
+    /** The prompt's title, for `learn_resource_selected`. Matches the copy event's `prompt_title`. */
+    promptTitle?: string
 }): JSX.Element {
     const posthog = usePostHog()
     const open = (option: string, url: string) => {
-        posthog?.capture('learn_resource_selected', { volume, resource, option })
+        posthog?.capture('learn_resource_selected', { volume, resource, option, prompt_title: promptTitle })
         window.location.assign(url)
     }
     return (

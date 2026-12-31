@@ -8,12 +8,7 @@ export default function Disabled(): JSX.Element {
     return (
         <DemoRows>
             <DemoRow label="Small controls">
-                <label className="flex items-center gap-2 text-sm text-muted">
-                    <Checkbox.Root disabled defaultChecked>
-                        <Checkbox.Indicator />
-                    </Checkbox.Root>
-                    Fades to 50%
-                </label>
+                <Checkbox disabled defaultChecked label="Fades to 50%" />
             </DemoRow>
             <DemoRow label="Fields">
                 <Input

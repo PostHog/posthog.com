@@ -52,7 +52,7 @@ export const aiObservabilityFeatures = {
             description: 'Create and manage system prompts from the PostHog UI',
         },
         clustering: {
-            name: 'Clustering',
+            name: 'Patterns',
             description: 'Automatic grouping of similar traces and outputs',
         },
         trace_summarization: {

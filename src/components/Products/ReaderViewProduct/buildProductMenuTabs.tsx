@@ -34,6 +34,14 @@ const HUB_PAGES: Record<LearnHubPage, { name: string; icon: React.ReactNode }> =
     'live-playground': { name: 'Live playground', icon: <IconCursorClick className="size-4" /> },
 }
 
+// Every product's Learn tab ends with a link to the Learn home. The arrow (`external`) opens it in its own window.
+const LEARN_HOME_ITEM = {
+    name: 'Learn more',
+    url: '/learn',
+    icon: <IconGraduationCap className="size-4" />,
+    external: true,
+}
+
 const TAB_ICON: Record<'product' | 'pricing' | 'docs' | 'learn', React.ReactNode> = {
     product: <IconPresent className="size-4" />,
     pricing: <IconPiggyBank className="size-4" />,
@@ -213,7 +221,7 @@ const LearnNav = ({
         // Master's Learn nav used taller rows (31px) than the docs sidebar; keep that spacing for Learn only.
         <div className="[&_a]:py-[5.5px]">
             <TreeMenu
-                items={items}
+                items={[...items, LEARN_HOME_ITEM]}
                 appearance="sidebar"
                 // A section-only tab opens its first page at the Learn root, so mark that page there.
                 activeUrl={

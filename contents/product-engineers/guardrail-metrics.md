@@ -19,7 +19,7 @@ crosspost:
 
 Guardrail metrics, also known as counter metrics, are business-critical metrics you want to monitor for negative change while conducting A/B tests.
 
-Most [A/B tests](/blog/ab-testing-guide-for-engineers) have a single goal metric you use to compare how two or more variants improve your product. But focusing on a single metric hides the impact a test has on other metrics, potentially harming the product experience overall.
+Most [A/B tests](/product-engineers/ab-testing-guide-for-engineers) have a single goal metric you use to compare how two or more variants improve your product. But focusing on a single metric hides the impact a test has on other metrics, potentially harming the product experience overall.
 
 Product and growth teams use guardrail metrics as an early warning system for A/B tests. For example, a team testing a simplified signup flow would include "conversion to paid" as a guardrail metric because any increase in signups is negated if fewer users end up paying for the product.
 
@@ -53,7 +53,7 @@ Out of the thousands of experiments that run at Airbnb each month, guardrails tr
 
 ## How to choose your guardrail metrics
 
-As a general guideline, you should pick metrics important to the entire product or company. These are often [north star](/blog/north-star-metrics) or [product health](/blog/product-health-metrics) metrics. Airbnb breaks guardrail metrics into three categories:
+As a general guideline, you should pick metrics important to the entire product or company. These are often [north star](/founders/north-star-metrics) or [product health](/product-engineers/product-health-metrics) metrics. Airbnb breaks guardrail metrics into three categories:
 
 - Key business metrics
 - User experience metrics

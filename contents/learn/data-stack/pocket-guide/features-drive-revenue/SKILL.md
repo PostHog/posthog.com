@@ -43,7 +43,7 @@ project's real schema. Everything below is the question-specific part.
 
 ### 2. Build and validate the query
 
-Start from this shape and adapt the event/property/column names to what actually exists. Validate with `query-run`
+Start from this shape and adapt the event/property/column names to what actually exists. Validate with `execute-sql`
 and iterate until it returns sensible rows.
 
 ```sql

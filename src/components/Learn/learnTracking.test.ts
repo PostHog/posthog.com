@@ -5,7 +5,14 @@ import { createRequire } from 'node:module'
 import { runInNewContext } from 'node:vm'
 import { fileURLToPath } from 'node:url'
 
-import { handOffToTwig, isReaderWindowActive, twigLearnUrl } from './learnTracking.ts'
+import {
+    captureLearnLinkClick,
+    handOffToTwig,
+    isReaderWindowActive,
+    learnLinkDestination,
+    twigLearnUrl,
+    useLearnSearchTracking,
+} from './learnTracking.ts'
 
 const requireDependency = createRequire(import.meta.url)
 const React = requireDependency('react')
@@ -141,6 +148,60 @@ test('a chapter pauses while its reader is behind another window or minimized', 
     assert.equal(isReaderWindowActive([reader, { ...other, minimized: true }], reader.key), true)
     assert.equal(isReaderWindowActive([{ ...reader, minimized: true }, other], reader.key), false)
     assert.equal(isReaderWindowActive([reader, other], other.key), true)
+})
+
+test('a Learn link destination drops the fragment, the Learn sidebar query, and profile IDs', () => {
+    const origin = 'https://posthog.example'
+    assert.equal(learnLinkDestination('/startups?sidenav=learn', origin), '/startups')
+    assert.equal(learnLinkDestination('/community/profiles/123?sidenav=learn', origin), '/community/profiles/:id')
+    assert.equal(
+        learnLinkDestination('https://twig.example/#learn_source=learn_home&distinct_id=visitor', origin),
+        'twig.example/'
+    )
+    assert.equal(learnLinkDestination('https://www.youtube.com/watch?v=abc', origin), 'www.youtube.com/watch?v=abc')
+    assert.equal(learnLinkDestination('mailto:someone@posthog.example', origin), 'mailto')
+})
+
+test('a link click sends its nearest area, and clicks outside a link or outside the surface send nothing', (t) => {
+    const { window } = browser(t)
+    const captures: unknown[][] = []
+    window.posthog = { capture: (...args: unknown[]) => captures.push(args) }
+    window.document.body.innerHTML = `
+        <div id="surface">
+            <a id="plain" href="/learn/forum">Forum</a>
+            <div data-learn-area="corkboard"><a href="/startups?sidenav=learn"><span id="nested">Coupon</span></a></div>
+            <button id="button">Play</button>
+        </div>
+        <a id="outside" href="/pricing">Pricing</a>`
+    const surface = window.document.getElementById('surface') as HTMLElement
+    const click = (id: string) =>
+        captureLearnLinkClick({ target: window.document.getElementById(id), currentTarget: surface }, 'home')
+    click('plain')
+    click('nested')
+    click('button')
+    click('outside')
+    assert.deepEqual(JSON.parse(JSON.stringify(captures)), [
+        ['learn_link_clicked', { area: 'home', destination: '/learn/forum' }],
+        ['learn_link_clicked', { area: 'corkboard', destination: '/startups' }],
+    ])
+})
+
+test('a Learn search sends its length and result count once, never its text', async (t) => {
+    const { window, root } = browser(t)
+    const captures: unknown[][] = []
+    window.posthog = { capture: (...args: unknown[]) => captures.push(args) }
+    const Search = ({ query }: { query: string }) => {
+        useLearnSearchTracking('prompt_library', query, 2)
+        return null
+    }
+    const query = ' Someone@Example.com flags '
+    act(() => root.render(React.createElement(Search, { query })))
+    await new Promise((resolve) => setTimeout(resolve, 1100))
+    act(() => root.render(React.createElement(Search, { query: query.toUpperCase() })))
+    await new Promise((resolve) => setTimeout(resolve, 1100))
+    assert.deepEqual(JSON.parse(JSON.stringify(captures)), [
+        ['learn_search_used', { surface: 'prompt_library', query_length: query.trim().length, results: 2 }],
+    ])
 })
 
 for (const consent of [null, 'no', 'undecided', 'unexpected']) {
@@ -365,3 +426,30 @@ for (const initiallyAvailable of [false, true]) {
         assert.equal(disconnected, true)
     })
 }
+
+test('a Learn video counts each played second once, not seeks, and sends each milestone once', async () => {
+    const { addVideoPosition, newVideoWatch } = await import('./LearnTV/videoTracking.ts')
+    const watch = newVideoWatch()
+    const play = (from: number, to: number) => {
+        const reached: number[] = []
+        for (let t = from; t <= to; t += 0.25) reached.push(...addVideoPosition(watch, t, 100, true))
+        return reached
+    }
+    const seek = (to: number) => addVideoPosition(watch, to, 100, false)
+    assert.deepEqual(addVideoPosition(watch, 0, 0, true), [])
+    // A small seek while paused is not playback.
+    assert.deepEqual(seek(1), [])
+    assert.deepEqual(seek(0), [])
+    assert.deepEqual(play(0.25, 30), [0, 25])
+    // Replaying the same part adds nothing.
+    for (let i = 0; i < 3; i++) {
+        assert.deepEqual(seek(0), [])
+        assert.deepEqual(play(0.25, 30), [])
+    }
+    // A jump to the end, then a jump back, adds no watched time.
+    assert.deepEqual(seek(99), [])
+    assert.deepEqual(seek(30), [])
+    assert.deepEqual(play(30.25, 96), [50, 75, 100])
+    // Watching again sends nothing new.
+    assert.deepEqual(play(0, 100), [])
+})

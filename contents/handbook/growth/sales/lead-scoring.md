@@ -53,7 +53,9 @@ Automated (Abhischek):
 1. Requests for Trust Center access that require an NDA
 2. Paused - <PrivateLink url="https://app.clay.com/workspaces/268768/workbooks/wb_0t9mfmifwKAqEGkwFC8/tables/t_0ta1652W6yS8tnSyUQF/views/gv_0ta1652BJM69kS4G3P2">Warmbound</PrivateLink> - $100-499 MRR at some point in the account's history (need to filter more)
 
-Anyone at PostHog can also manually flag an account as a high potential lead. This includes new or low spend accounts with strong net new potential or existing paying customers with credible expansion potential. To create a lead, go to the customer's Vitally record and add a Segment for `AM referral` (product-led sales) or `AE referral` (new business). 
+Anyone at PostHog can flag a potential lead, including a new customer who spends very little or an existing customer who could expand. See [how to forward a sales opportunity](/handbook/growth/sales/crm#forwarding-sales-opportunities) or [how to handle a lead from a support ticket](/handbook/growth/sales/crm#leads-from-support-tickets).
+
+For a new referral from Scaled Customer Success, add only the `ae referral` tag in Customer Analytics and leave a note for the AE. See [Sales handover](/handbook/scaled-customer-success/sales-handover#lead-creation).
 
 ### Demo booking
 

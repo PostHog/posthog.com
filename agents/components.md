@@ -6,7 +6,7 @@ Many commonly-used form components can be seen at [/components](src/pages/compon
 
 ## UI library (Base UI)
 
-New UI primitives live in `/src/components/UI`. They are built on [Base UI](https://base-ui.com/react/overview/quick-start) and keep its part names and props, so the Base UI docs apply. See them live at [/components/ui](src/pages/components/ui/index.tsx), one page per component, and read the [library README](src/components/UI/README.md) before you add or change one. Components in this library do not get their own `README.md`. Put anything a user must know in the "Things to know" notes of its docs page (`src/components/UILibraryDocs/docs/<slug>/index.tsx`), and add an example there for each new variant or state.
+New UI primitives live in `/src/components/UI`. Run `pnpm ui` to list them, `pnpm ui <Name>` for the props, an example, and the notes of a component, and `pnpm ui guide` for the conventions. Do this before you read the source. They are built on [Base UI](https://base-ui.com/react/overview/quick-start) and keep its part names and props, so the Base UI docs apply. See them live at [/components/ui](src/pages/components/ui/index.tsx), one page per component, and read the [library README](src/components/UI/README.md) before you add or change one. Components in this library do not get their own `README.md`. Put anything a user must know in the "Things to know" notes of its docs page (`src/components/UILibraryDocs/docs/<slug>/index.tsx`), and add an example there for each new variant or state.
 
 ```tsx
 import { Select } from "components/UI/Select"

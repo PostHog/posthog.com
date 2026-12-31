@@ -8,6 +8,7 @@ export const doc: ComponentDoc = {
     slug: 'menubar',
     importPath: 'components/UI/Menubar',
     importNames: ['Menubar'],
+    imports: [{ path: 'components/UI/Menu', names: ['Menu'] }],
     sourcePath: 'src/components/UI/Menubar',
     baseUi: [{ label: 'Base UI Menubar', url: 'https://base-ui.com/react/components/menubar' }],
     examples: [
@@ -15,7 +16,7 @@ export const doc: ComponentDoc = {
             id: 'surfaces',
             title: 'Surfaces',
             description:
-                'Use raised on the window background, plain inside a card so there is no box in a box, and outlined in a Section or other flat region.',
+                'Menubar takes one Menubar.Menu for each menu, with a label and Menu items as children. Use raised on the window background, plain inside a card so there is no box in a box, and outlined in a Section or other flat region.',
             Component: Surfaces,
             source: surfacesSource,
         },
@@ -28,13 +29,26 @@ export const doc: ComponentDoc = {
     ],
     props: [
         {
-            component: 'Menubar.Root',
+            component: 'Menubar',
             rows: [
                 {
                     name: 'appearance',
                     type: "'plain' | 'outlined' | 'raised'",
                     defaultValue: "'raised'",
                     description: 'Sets the bar surface. Raised adds a translucent fill and a shadow.',
+                },
+            ],
+        },
+        {
+            component: 'Menubar.Menu',
+            rows: [
+                { name: 'label', type: 'ReactNode', description: 'The text of the menu trigger. Required.' },
+                { name: 'disabled', type: 'boolean', description: 'Blocks the menu.' },
+                { name: 'children', type: 'ReactNode', description: 'The Menu items.' },
+                {
+                    name: '...props',
+                    type: 'Base UI Menu.Popup and Menu.Positioner props',
+                    description: 'All other props, such as align and className, go to the menu popup.',
                 },
             ],
         },

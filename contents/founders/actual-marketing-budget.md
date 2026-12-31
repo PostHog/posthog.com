@@ -98,7 +98,7 @@ Reduce:
 
 Increase:
 
-- Spend on developer influencers, as we’ve been running some small experiments here that are looking promising.
+- Spend on [developer influencers](/blog/influencer-marketing-in-saas), as we’ve been running some small experiments here that are looking promising.
 
 - Start doing events. We’re not sure what this looks like yet.
 
@@ -114,7 +114,7 @@ Let me know!
 
 ## Moar reading
 
-- Make sure you're covering [all your marketing bases](/blog/dev-marketing-for-startups).
+- Make sure you're covering [all your marketing bases](/founders/dev-marketing-for-startups).
 - Read about [how our marketing team uses PostHog](/blog/posthog-marketing).
 - Check out [PostHog’s marketing handbook](/handbook/marketing) – and copy it if you want to!
 

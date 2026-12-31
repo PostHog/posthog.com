@@ -6,7 +6,7 @@ showTitle: true
 
 This page explains what covering the online community involves: what to watch, when to reply, and what to do when something goes wrong.
 
-Almost nothing here is urgent. There is no response time target. If you are not sure about something, ask in <PrivateLink url="https://posthog.slack.com/archives/C0AB78YBCNA">#team-builder-relations</PrivateLink>.
+Almost nothing here is urgent. There is no response time target. The exception is the [community pager](#the-community-pager). If you are not sure about something, ask in <PrivateLink url="https://posthog.slack.com/archives/C0AB78YBCNA">#team-builder-relations</PrivateLink>.
 
 > These processes are new, and we still change them often. Read this page as the current state, not as a settled policy.
 
@@ -27,7 +27,9 @@ Slack shows everything for the forum and Discord. You do not need to open either
 | --- | --- |
 | <PrivateLink url="https://posthog.slack.com/archives/C03B04XGLAZ">#community-questions</PrivateLink> | Each new forum question, and a morning digest of the questions with no answer |
 | <PrivateLink url="https://posthog.slack.com/archives/C0AURNYBN4W">#discord-feed</PrivateLink> | Every Discord message, as a card with a "See message" button |
-| <PrivateLink url="https://posthog.slack.com/archives/C0BQX7MPYSF">#community-escalations</PrivateLink> | Anything a community moderator sends to us |
+| <PrivateLink url="https://posthog.slack.com/archives/C0BQX7MPYSF">#community-escalations</PrivateLink> | Forum questions a moderator escalates, and a card for each Discord emergency |
+| <PrivateLink url="https://posthog.slack.com/archives/C0C75LBQT0R">#alerts-builder-relations</PrivateLink> | Every community pager alert, whether it paged or not, and forum moderator actions |
+| <PrivateLink url="https://posthog.slack.com/archives/C09DK2X74RE">#community-spam-reports</PrivateLink> | Forum posts the spam check blocked, with buttons to unblock |
 
 ## External pull requests
 
@@ -129,6 +131,33 @@ Ban on sight for bad faith:
 For anything else, use the four steps in the [code of conduct](/docs/contribute/code-of-conduct#enforcement-guidelines): correction, warning, temporary ban, permanent ban. A first mistake that looks careless starts at correction. A first mistake that looks hostile does not.
 
 Always say why, and how to appeal. [Bans and grievances](/handbook/community/channels#bans-and-grievances) has the mechanics for Discord and for PostHog organizations.
+
+## The community pager
+
+Some things in Discord page the Builder Relations on-call. A page goes through incident.io to the person on the "Page team (emergency): Builder Relations" schedule, who has 15 minutes to acknowledge it. Every alert, paged or not, also posts in <PrivateLink url="https://posthog.slack.com/archives/C0C75LBQT0R">#alerts-builder-relations</PrivateLink>.
+
+Only some of the team is on the pager now. As we add more people, we will share more about how to get added to incident.io.
+
+The <PrivateLink url="https://claude.ai/artifact/BJ2YCwMT7NJHiUxxV35RUP">community pager details</PrivateLink> page (internal) has:
+
+- A video walkthrough of how the pager works
+- What triggers a page, and the rules behind each trigger
+- Which Slack channel each alert goes to
+- Links to the code and the PostHog destinations that send the alerts
+
+### When you're paged
+
+1. Acknowledge the page. The quickest way is the **Acknowledge** button on the incident.io alert in Slack. The alert looks similar to the one below, but it has an **Acknowledge** button until someone acknowledges it:
+
+   ![An incident.io alert in Slack, after it was acknowledged](https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/Clean_Shot_2026_12_23_at_4_16_45_PM_2x_0f979a638f.png)
+
+2. Open the Discord message from the alert's link.
+3. [Act first, write it down after](#act-first-write-it-down-after): delete, time out, or ban.
+4. Resolve the alert in incident.io.
+
+### Paging on-call yourself
+
+If something in Discord can't wait, such as hateful content you can't remove yourself, open the message's **⋯** menu › **Apps** › **Emergency: notify PostHog** and type what's wrong. Team and Champion members can use it.
 
 ## People who help you
 

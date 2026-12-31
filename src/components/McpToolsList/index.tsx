@@ -35,8 +35,8 @@ const AIO_FAMILIES: Family[] = [
     { title: 'Datasets', description: 'Curate datasets and dataset items', match: ['llma-dataset-'] },
     { title: 'Review queues', description: 'Human review queues and their items', match: ['llma-review-queue-'] },
     {
-        title: 'Clustering',
-        description: 'Configure clustering jobs and read their results',
+        title: 'Patterns',
+        description: 'Configure pattern configurations and read their results',
         match: ['llma-clustering-'],
     },
     { title: 'Prompts', description: 'Manage prompts and prompt labels', match: ['llma-prompt-'] },

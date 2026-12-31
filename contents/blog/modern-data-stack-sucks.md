@@ -33,7 +33,7 @@ devolves into this...
 
 When a product is forming, data needs and collection is straightforward. A typical pre-product-market fit startup doesn't need many tools. We call this the MVP data stack.
 
-The goal of the MVP data stack is to get a signal that what you are [building is working](/blog/early-stage-analytics). Teams need quick and easy tools that give them data for:
+The goal of the MVP data stack is to get a signal that what you are [building is working](/founders/early-stage-analytics). Teams need quick and easy tools that give them data for:
 
 - Site visitors
 - Leads, signups
@@ -57,7 +57,7 @@ Your data needs start to spiral once you reach Seed stage – as does the comple
 - What features should we prioritize developing?
 - How do we best serve our [ideal customer](/newsletter/ideal-customer-profile-framework)?
 - How do we optimize our [conversion funnel](/docs/product-analytics/funnels)?
-- What channels should we [be advertising on](/blog/dev-marketing-for-startups)?
+- What channels should we [be advertising on](/founders/dev-marketing-for-startups)?
 
 To answer these questions, you need to pull data from a growing number of sources - product analytics, CRM, help desk, ad platform, payment processors, and more. You also begin to utilize more of the features of these sources, such as customer engagement and session recordings, generating even more data.
 
@@ -102,7 +102,7 @@ The problem with the modern data stack is that it often fails the people it was 
 - Data security, safety, and privacy requirements.
 - Lack of knowledge of data available or how to use it.
 
-For example, engineers might need to write optimized SQL queries to understand customer feature usage. This requires an [understanding of SQL](/blog/sql-for-analytics), data availability, data structure, as well as access. All this does is slow down their work, blocking them from shipping new features and improvements efficiently.
+For example, engineers might need to write optimized SQL queries to understand customer feature usage. This requires an [understanding of SQL](/product-engineers/sql-for-analytics), data availability, data structure, as well as access. All this does is slow down their work, blocking them from shipping new features and improvements efficiently.
 
 ## How we are fixing the modern data stack
 
@@ -135,7 +135,7 @@ Integrating more of the startup data stack into PostHog enables engineers to con
 ## Further reading
 
 - [Our simpler goal: Help engineers to be better at product](/blog/helping-engineers-to-product)
-- [The 80/20 of early-stage startup analytics](/blog/early-stage-analytics)
+- [The 80/20 of early-stage startup analytics](/founders/early-stage-analytics)
 - [What is a product engineer (and why they're awesome)](/product-engineer/what-is-a-product-engineer)
 
 <NewsletterForm />

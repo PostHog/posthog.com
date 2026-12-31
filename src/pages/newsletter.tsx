@@ -2,6 +2,7 @@ import React from 'react'
 import { graphql } from 'gatsby'
 import SEO from 'components/seo'
 import ReaderView from 'components/ReaderView'
+import { useLearnSidebar } from 'components/Learn/Home/LearnSidebar'
 import FeaturedPost from 'components/PostsIndex/FeaturedPost'
 import Hero, { HeroHeader } from 'components/BuildMode/Hero'
 import PostsGallery from 'components/PostsIndex/PostsGallery'
@@ -10,6 +11,8 @@ import { PostSummary } from 'components/PostsIndex/types'
 export default function NewsletterPage({ data }: { data: { posts: { nodes: PostSummary[] } } }): JSX.Element {
     const posts = data.posts.nodes.filter((post) => post.frontmatter?.title)
     const featured = posts[0]
+    // Shows the Learn sidebar on /newsletter?sidenav=learn
+    const learnSidebar = useLearnSidebar()
 
     return (
         <>
@@ -17,7 +20,14 @@ export default function NewsletterPage({ data }: { data: { posts: { nodes: PostS
                 title="build mode – PostHog"
                 description="Tools, tactics, and taste for product builders. Advice on building great products, lessons (and mistakes) from building PostHog, and deep dives into the strategies of top startups."
             />
-            <ReaderView hideLeftSidebar hideRightSidebar showQuestions={false} hideMarkdownActions>
+            <ReaderView
+                leftSidebar={learnSidebar}
+                hideLeftSidebar={!learnSidebar}
+                hideSidebarSearch
+                hideRightSidebar
+                showQuestions={false}
+                hideMarkdownActions
+            >
                 <div className="@container not-prose text-pretty text-primary">
                     <div className="relative mx-auto w-full max-w-6xl px-4 pb-12 @2xl:pb-20 @xl:px-8">
                         <HeroHeader />

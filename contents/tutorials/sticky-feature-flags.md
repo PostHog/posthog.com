@@ -216,7 +216,7 @@ Avoid sticky flags for:
 ## Further reading
 
 - [How to do holdout testing](/tutorials/holdout-testing)
-- [How to do a phased rollout](/tutorials/phased-rollout)
+- [How to do a phased rollout](/docs/feature-flags/phased-rollout)
 - [Feature flag best practices and tips](/docs/feature-flags/best-practices)
 
 <NewsletterForm />

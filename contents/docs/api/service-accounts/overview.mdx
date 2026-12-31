@@ -14,7 +14,9 @@ A service account is an organization-owned identity for something that calls the
 - **Use a service account API key with the [PostHog Terraform provider](/docs/terraform).**
 - **Use a service account API key in a script.** For example, after each deployment, [create an annotation](/docs/data/annotations) in PostHog and [upload source maps](/docs/error-tracking/upload-source-maps) for Error Tracking.
 
-Use your own [personal API key](/docs/api/personal-api-keys) for scripts that should run with your permissions. If you already use a dedicated user account and its personal API keys for automation, keep using that account for now. We plan to let you convert it to a service account and preserve its history.
+A service account key has the same format as a personal API key, so you can also use it in settings named `personalApiKey` or `HOG_PERSONAL_API_KEY`. It can't call endpoints that need an organization admin or owner, because a service account always has [member access](#limits).
+
+Use your own [personal API key](/docs/api/personal-api-keys) for scripts that only you run and that should have your permissions. If you already use a dedicated user account and its personal API keys for automation, keep using that account for now. We plan to let you convert it to a service account and preserve its history.
 
 If an integration already runs on a personal API key, you can [move the key to a service account](#move-a-personal-api-key-to-a-service-account) without changing its value.
 
@@ -112,6 +114,6 @@ Service accounts are built for API access only, so they work differently from pe
 
 - **No sign in** - a service account has no password and can't log in to the PostHog app, through SSO, with a passkey, or with any other method. Nobody can log in as it.
 - **One organization** - a service account belongs to the organization that created it. It can't be invited to another organization, and it can't create an organization.
-- **Member level only** - a service account is always a member. It can't become an organization admin or owner, or perform actions that require either level.
+- **Member level only** - a service account is always a member. It can't become an organization admin or owner, or perform actions that require either level. Scopes don't change this. A key with the `billing:read` scope can only read the billing data that a member can read, so requests for billing usage or spend usually return a `403` error.
 - **No email** - a service account has a generated email address that receives no mail, so PostHog never emails it.
 - **Listed separately** - service accounts appear under **Service accounts**, not under **Members**. SCIM doesn't manage them, and verified domain rules don't remove them.

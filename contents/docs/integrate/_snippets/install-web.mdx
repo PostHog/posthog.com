@@ -156,7 +156,7 @@ import {
 posthog.init('<ph_project_token>', {
     api_host: '<ph_client_api_host>',
     defaults: '<ph_posthog_js_defaults>',
-    __extensionClasses: {
+    extensionClasses: {
         ...SessionReplayExtensions,
         ...AnalyticsExtensions,
     }

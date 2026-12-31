@@ -13,17 +13,15 @@ export const doc: ComponentDoc = {
     slug: 'split-button',
     importPath: 'components/UI/SplitButton',
     importNames: ['SplitButton'],
-    imports: [{ path: 'components/UI/Menu', names: ['Menu'] }],
     sourcePath: 'src/components/UI/SplitButton',
-    apiNote:
-        'SplitButton composes ButtonGroup, Button, and Menu. Root accepts Base UI Menu root props. Button accepts library Button props. Trigger accepts Menu trigger props except render and children. Popup accepts Menu popup props.',
+    apiNote: 'SplitButton composes ButtonGroup, Button, and Menu.',
     baseUi: [{ label: 'Base UI Menu', url: 'https://base-ui.com/react/components/menu' }],
     examples: [
         {
             id: 'basic',
             title: 'Save with related actions',
             description:
-                'Use this when the main action has a few close alternatives, such as Export CSV with other formats. Here the main button saves, and the menu offers other save actions.',
+                'Use this when the main action has a few close alternatives, such as Export CSV with other formats. The button props go to the main button, and items fills the menu.',
             Component: Basic,
             source: basicSource,
         },
@@ -39,7 +37,7 @@ export const doc: ComponentDoc = {
             id: 'states',
             title: 'States',
             description:
-                'Set disabled on the root to block both parts. Set loading or disabled on the button to keep the menu usable.',
+                'Set disabled to block the main button and the menu. Set loading to block only the main button. The menu stays usable.',
             Component: States,
             source: statesSource,
         },
@@ -51,75 +49,75 @@ export const doc: ComponentDoc = {
         </>,
         <>
             Set <Snippet.Inline>{'appearance'}</Snippet.Inline>, <Snippet.Inline>{'variant'}</Snippet.Inline>, and{' '}
-            <Snippet.Inline>{'size'}</Snippet.Inline> on <Snippet.Inline>{'Root'}</Snippet.Inline>.
+            <Snippet.Inline>{'size'}</Snippet.Inline> on SplitButton. They apply to the main button and the menu
+            trigger.
         </>,
         <>
-            When a page has several split buttons, give each trigger a specific{' '}
-            <Snippet.Inline>{'aria-label'}</Snippet.Inline>.
+            When a page has several split buttons, give each one a specific{' '}
+            <Snippet.Inline>{'menuLabel'}</Snippet.Inline>.
         </>,
     ],
     props: [
         {
-            component: 'SplitButton.Root',
+            component: 'SplitButton',
             rows: [
+                {
+                    name: 'items',
+                    type: 'readonly MenuEntry[]',
+                    description: (
+                        <>
+                            The menu entries. For the entry fields, see the items row of{' '}
+                            <Link to="/components/ui/menu">Menu</Link>. Required.
+                        </>
+                    ),
+                },
+                {
+                    name: 'menuLabel',
+                    type: 'string',
+                    defaultValue: "'More actions'",
+                    description: 'The accessible name of the menu trigger.',
+                },
                 {
                     name: 'appearance',
                     type: "'flat' | 'raised' | 'outline'",
                     defaultValue: "'raised'",
-                    description: 'The shape: flat, raised 3D, or outlined. Sets it for every button in the group.',
+                    description:
+                        'The shape: flat, raised 3D, or outlined. Applies to the main button and the menu trigger.',
                 },
                 {
                     name: 'variant',
                     type: "'primary' | 'secondary' | 'danger'",
                     defaultValue: "'secondary'",
                     description:
-                        'The meaning and color: brand orange, neutral, or destructive red. Sets it for every button in the group.',
+                        'The meaning and color: brand orange, neutral, or destructive red. Applies to the main button and the menu trigger.',
                 },
                 {
                     name: 'size',
                     type: "'sm' | 'md' | 'lg'",
                     defaultValue: "'md'",
-                    description: 'Sets the size of both segments.',
+                    description: 'Sets the size of the main button and the menu trigger.',
                 },
                 {
                     name: 'disabled',
                     type: 'boolean',
                     defaultValue: 'false',
-                    description: 'Disables the main action and the menu trigger.',
+                    description: 'Blocks the main button and the menu.',
                 },
-                { name: 'className', type: 'string', description: 'Classes for the joined ButtonGroup.' },
-            ],
-        },
-        {
-            component: 'SplitButton.Button',
-            rows: [
                 {
-                    name: 'loading',
+                    name: 'open / defaultOpen',
                     type: 'boolean',
-                    defaultValue: 'false',
-                    description: 'Shows a spinner and blocks the main action.',
+                    description: 'The controlled or initial open state of the menu.',
                 },
-            ],
-        },
-        {
-            component: 'SplitButton.Trigger',
-            rows: [
                 {
-                    name: 'aria-label',
-                    type: 'string',
-                    defaultValue: "'More actions'",
-                    description: 'The accessible name of the menu trigger.',
+                    name: 'onOpenChange',
+                    type: '(open: boolean, eventDetails) => void',
+                    description: 'Runs when the menu opens or closes.',
                 },
-            ],
-        },
-        {
-            component: 'SplitButton.Popup',
-            rows: [
+                { name: 'className', type: 'string', description: 'Classes for the joined button group.' },
                 {
-                    name: 'align',
-                    type: "'start' | 'center' | 'end'",
-                    defaultValue: "'end'",
-                    description: 'Aligns the menu with its trigger.',
+                    name: '...props',
+                    type: 'ButtonProps',
+                    description: 'All other props, such as onClick, icon, and loading, go to the main button.',
                 },
             ],
         },

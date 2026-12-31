@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react'
+
 interface TwigIdentity {
     has_opted_out_capturing?: () => boolean
     get_distinct_id?: () => string
@@ -48,6 +50,52 @@ interface ReaderWindow {
     key: string
     zIndex: number
     minimized: boolean
+}
+
+/**
+ * Where a Learn link goes: the path for a page on this site, else the host, path, and query. Never the fragment,
+ * which can hold the Twig handoff IDs, and never a profile's ID.
+ */
+export function learnLinkDestination(href: string, origin: string): string {
+    const url = new URL(href, origin)
+    if (url.protocol === 'mailto:') return 'mailto'
+    const path = url.pathname.replace(/^\/community\/profiles\/[^/]+/, '/community/profiles/:id')
+    return url.origin === origin ? path : `${url.host}${path}${url.search}`
+}
+
+interface LinkClick {
+    target: EventTarget | null
+    currentTarget: { contains: (node: Node | null) => boolean }
+}
+
+/**
+ * Use it as the `onClickCapture` of a Learn surface. A click on a link inside the surface sends `learn_link_clicked`
+ * with the `data-learn-area` of the nearest block (else `area`) and the link's destination.
+ */
+export function captureLearnLinkClick(event: LinkClick, area: string): void {
+    const link = (event.target as Element | null)?.closest?.('a[href]')
+    if (!link || !event.currentTarget.contains(link)) return
+    window.posthog?.capture('learn_link_clicked', {
+        area: link.closest('[data-learn-area]')?.getAttribute('data-learn-area') ?? area,
+        destination: learnLinkDestination(link.getAttribute('href') ?? '', window.location.origin),
+    })
+}
+
+/**
+ * Send `learn_search_used` one second after the reader stops typing in a Learn search. It sends the query's length and
+ * the number of results, never the text: a reader can type or paste anything. The same query is sent once.
+ */
+export function useLearnSearchTracking(surface: string, query: string, results: number): void {
+    const sent = useRef('')
+    useEffect(() => {
+        const q = query.trim().toLowerCase()
+        if (!q || q === sent.current) return
+        const timer = window.setTimeout(() => {
+            sent.current = q
+            window.posthog?.capture('learn_search_used', { surface, query_length: q.length, results })
+        }, 1000)
+        return () => window.clearTimeout(timer)
+    }, [surface, query, results])
 }
 
 /** A covered or minimized reader should not accrue chapter time. */

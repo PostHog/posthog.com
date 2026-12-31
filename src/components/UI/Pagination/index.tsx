@@ -1,13 +1,13 @@
 import React from 'react'
 import { IconChevronLeft, IconChevronRight } from '@posthog/icons'
-import { Button, ButtonLink, IconButton } from '../Button'
+import { Button } from '../Button'
 import { cn } from '../../../utils'
 
 export type PaginationProps = Omit<React.ComponentPropsWithoutRef<'nav'>, 'children' | 'onChange'> & {
     page: number
     pageCount: number
     onPageChange?: (page: number) => void
-    getPageHref?: (page: number) => string
+    to?: (page: number) => string
     siblingCount?: number
     size?: 'sm' | 'md' | 'lg'
     compact?: boolean
@@ -33,7 +33,7 @@ const pageButtonClassName =
     'shrink-0 tabular-nums motion-reduce:transition-none data-[pressed]:bg-[rgb(var(--text-primary)/0.1)] dark:data-[pressed]:bg-[rgb(var(--text-primary)/0.1)]'
 
 export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(function Pagination(
-    { page, pageCount, onPageChange, getPageHref, siblingCount = 1, size = 'md', compact = false, className, ...props },
+    { page, pageCount, onPageChange, to, siblingCount = 1, size = 'md', compact = false, className, ...props },
     ref
 ) {
     const count = Number.isFinite(pageCount) ? Math.max(0, Math.floor(pageCount)) : 0
@@ -50,10 +50,10 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
         const icon = direction === 'previous' ? <IconChevronLeft /> : <IconChevronRight />
         const label = direction === 'previous' ? 'Previous page' : 'Next page'
 
-        return getPageHref && !disabled ? (
-            <ButtonLink
+        return to && !disabled ? (
+            <Button
                 appearance="flat"
-                to={getPageHref(target)}
+                to={to(target)}
                 size={size}
                 icon={icon}
                 aria-label={label}
@@ -61,7 +61,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
                 className="shrink-0 motion-reduce:transition-none"
             />
         ) : (
-            <IconButton
+            <Button
                 appearance="flat"
                 size={size}
                 icon={icon}
@@ -91,10 +91,10 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
                                     …
                                 </span>
                             )}
-                            {getPageHref ? (
-                                <ButtonLink
+                            {to ? (
+                                <Button
                                     appearance="flat"
-                                    to={getPageHref(number)}
+                                    to={to(number)}
                                     size={size}
                                     aria-label={`Page ${number}`}
                                     aria-current={isCurrent ? 'page' : undefined}
@@ -102,7 +102,7 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
                                     className={cn(pageButtonClassName, pageMinWidths[size])}
                                 >
                                     {number}
-                                </ButtonLink>
+                                </Button>
                             ) : (
                                 <Button
                                     appearance="flat"

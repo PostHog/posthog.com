@@ -23,7 +23,6 @@ import {
     IconBolt,
     IconCheckCircle,
     IconCode,
-    IconCoffee,
     IconCompass,
     IconLock,
     IconPeople,
@@ -525,26 +524,6 @@ const workSurfaces: {
     cta?: React.ReactNode
 }[] = [
     {
-        Icon: IconCoffee,
-        iconColor: 'text-brown dark:text-brown-dark',
-        label: (
-            <span className="inline-flex items-center gap-2">
-                <Link to="/desktop" state={{ newWindow: true }} className="font-bold text-primary">
-                    PostHog Desktop
-                </Link>
-                <span className="inline-flex items-center rounded-sm bg-yellow/15 px-1 py-0.5 text-xs font-bold text-yellow">
-                    Beta
-                </span>
-            </span>
-        ),
-        copy: 'A desktop app for driving parallel agents to edit your product. The same Inbox and reports live here.',
-        cta: (
-            <CallToAction to="/desktop" state={{ newWindow: true }} type="secondary" size="md">
-                Get the app
-            </CallToAction>
-        ),
-    },
-    {
         Icon: IconBolt,
         iconColor: 'text-red',
         label: <span className="font-bold text-primary">PostHog Web</span>,
@@ -743,7 +722,7 @@ const PocketGuidesSection = (): JSX.Element | null => {
                 placement="self_driving_page"
                 volume={volume}
                 count={guides.length}
-                to="/pocket-guides"
+                to="/learn/pocket-guides"
                 ctaLabel="Read the pocket guides"
                 description="A quick overview of self-driving, plus real use cases. Each one walks through the report a scout files, the pull request it becomes, and the scout itself. You can also add each use case as a custom scout to your own product."
             />
@@ -772,7 +751,7 @@ const QuestionsSection = (): JSX.Element => {
                         </p>
                     </li>
                     <li className="list-decimal">
-                        <Link to="/pocket-guides" state={{ newWindow: true }} className="font-bold underline">
+                        <Link to="/learn/pocket-guides" state={{ newWindow: true }} className="font-bold underline">
                             Read a pocket guide
                         </Link>
                         <p className="m-0 mt-1 text-base text-secondary">

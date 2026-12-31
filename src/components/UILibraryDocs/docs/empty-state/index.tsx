@@ -13,7 +13,7 @@ export const doc: ComponentDoc = {
     importPath: 'components/UI/EmptyState',
     importNames: ['EmptyState'],
     sourcePath: 'src/components/UI/EmptyState',
-    apiNote: <>EmptyState is a site component. Its parts accept standard HTML props unless listed below.</>,
+    apiNote: <>EmptyState is a site component. It also accepts the standard HTML props of a div.</>,
     examples: [
         {
             id: 'noresults',
@@ -41,15 +41,19 @@ export const doc: ComponentDoc = {
     ],
     notes: [
         <>
-            Say why the area is empty and what the user can do next. Use <Snippet.Inline>{'Actions'}</Snippet.Inline>{' '}
-            for the first step or a way to recover.
+            Say why the area is empty and what the user can do next. Put the first step or a way to recover in{' '}
+            <Snippet.Inline>{'children'}</Snippet.Inline>.
         </>,
         'The icon is decorative. Put the information in the title and description.',
     ],
     props: [
         {
-            component: 'EmptyState.Root',
+            component: 'EmptyState',
             rows: [
+                { name: 'icon', type: 'ReactNode', description: 'An icon above the title.' },
+                { name: 'title', type: 'ReactNode', description: 'The title.' },
+                { name: 'description', type: 'ReactNode', description: 'Text below the title.' },
+                { name: 'children', type: 'ReactNode', description: 'The actions, such as a button.' },
                 {
                     name: 'size',
                     type: "'sm' | 'md'",

@@ -1,5 +1,6 @@
 import React from 'react'
 import { Snippet } from 'components/UI/Snippet'
+import Link from 'components/Link'
 import type { ComponentDoc } from '../../types'
 import AppearanceStates from './AppearanceStates'
 import appearanceStatesSource from '!!../../rawSourceLoader!./AppearanceStates.tsx?raw'
@@ -22,7 +23,7 @@ export const doc: ComponentDoc = {
             id: 'basic',
             title: 'Basic',
             description:
-                'Use this for text longer than one line, such as a message. Put Textarea in Field.Root, like Field.Control. The user can drag it taller.',
+                'Use this for text longer than one line, such as a message. Pass label and description, and Textarea adds its field. The user can drag it taller.',
             Component: Basic,
             source: basicSource,
         },
@@ -45,12 +46,18 @@ export const doc: ComponentDoc = {
             id: 'states',
             title: 'States',
             description:
-                'Use inset by default and line for light or inline editing, with one appearance per form. Hover and focus the fields to see those states.',
+                'Use inset by default and line for light or inline editing, with one appearance per form. Pass error to show a message and the invalid style. Hover and focus the fields to see those states.',
             Component: AppearanceStates,
             source: appearanceStatesSource,
         },
     ],
     notes: [
+        <>
+            Textarea has no parts. With <Snippet.Inline>{'label'}</Snippet.Inline>,{' '}
+            <Snippet.Inline>{'description'}</Snippet.Inline>, or <Snippet.Inline>{'error'}</Snippet.Inline>, it adds its
+            own <Link to="/components/ui/field">Field</Link>. For a custom field layout, omit them and put Textarea in{' '}
+            <Snippet.Inline>{'Field.Root'}</Snippet.Inline>.
+        </>,
         <>
             <Snippet.Inline>{'autoExpand'}</Snippet.Inline> grows the box with its content up to a maximum height.
             Browsers without <Snippet.Inline>{'field-sizing'}</Snippet.Inline> support keep a fixed height and scroll.
@@ -60,6 +67,19 @@ export const doc: ComponentDoc = {
         {
             component: 'Textarea',
             rows: [
+                { name: 'label', type: 'ReactNode', description: 'The label above the box.' },
+                { name: 'description', type: 'ReactNode', description: 'Help text below the box.' },
+                {
+                    name: 'error',
+                    type: 'ReactNode',
+                    description: 'An error message below the box. It also sets the invalid style.',
+                },
+                {
+                    name: 'validate',
+                    type: '(value, formValues) => string | string[] | null',
+                    description:
+                        'Returns an error message, or null when the value is valid. It can be async, but an async check does not stop a submit.',
+                },
                 {
                     name: 'size',
                     type: "'sm' | 'md' | 'lg'",
@@ -84,6 +104,20 @@ export const doc: ComponentDoc = {
                     type: 'number',
                     defaultValue: '3',
                     description: 'The number of visible lines. An autoExpand box ignores it.',
+                },
+                { name: 'name', type: 'string', description: 'The key of the value in a submitted form.' },
+                { name: 'required', type: 'boolean', description: 'Makes a value necessary to submit the form.' },
+                { name: 'disabled', type: 'boolean', description: 'Blocks the box.' },
+                {
+                    name: 'value',
+                    type: 'string',
+                    description: 'The text. Use it with onValueChange to control the text.',
+                },
+                { name: 'defaultValue', type: 'string', description: 'The initial text.' },
+                {
+                    name: 'onValueChange',
+                    type: '(value: string, eventDetails) => void',
+                    description: 'Runs when the text changes. It gets the new text.',
                 },
             ],
         },

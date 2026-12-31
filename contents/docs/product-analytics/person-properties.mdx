@@ -10,6 +10,7 @@ showTitle: true
 
 import UserPropertiesHowToSet from "../getting-started/_snippets/user-properties-how-to-set.mdx";
 import UserPropertiesSetVsSetOnce from "../getting-started/_snippets/user-properties-set-vs-set-once.mdx";
+import PersonPropertiesBeforeIdentify from "./_snippets/person-properties-before-identify.mdx";
 export const viewUserPropertiesLight =
   "https://res.cloudinary.com/dmukukwp6/video/upload/v1710055416/posthog.com/contents/images/docs/data/user-properties/view-user-properties-light-mode.mp4";
 export const viewUserPropertiesDark =
@@ -26,6 +27,8 @@ Person properties are stored on [person profiles](/docs/data/persons). When sett
 ## How to set person properties
 
 <UserPropertiesHowToSet />
+
+<PersonPropertiesBeforeIdentify />
 
 ### What is the difference between `set` and `set_once`?
 
@@ -100,6 +103,12 @@ posthog.capture("distinct_id", "event_name", new HashMap<String, Object>() {
 
 </MultiLanguage>
 
+<CalloutBox icon="IconWarning" title="Removing a property doesn't change past events" type="caution">
+
+Removing a person property only updates the person profile. Events captured before the change keep the person properties they had at the time, so the old value is still on those events. To remove it from past events, see [deleting specific events](/docs/privacy/data-storage#deleting-specific-events).
+
+</CalloutBox>
+
 ## Syncing person properties from the data warehouse
 
 If the data you want already lives in Stripe, Salesforce, HubSpot, or your own database, you don't need to send it from your app. Sync the table into the [data warehouse](/docs/data-warehouse), then map its columns onto person properties.
@@ -168,7 +177,7 @@ posthog.capture(
 
 When `$update_person_last_seen_at` is `false`, the event is processed normally but the person's `last_seen_at` timestamp remains unchanged.
 
-> **Note:** This only applies when updating existing persons - `last_seen_at` is always set when a person is first created.
+> **Note:** This only applies when updating existing persons – `last_seen_at` is always set when a person is first created.
 
 ## Limitations
 

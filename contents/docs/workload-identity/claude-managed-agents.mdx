@@ -4,14 +4,6 @@ sidebar: Docs
 showTitle: true
 ---
 
-import { CalloutBox } from 'components/Docs/CalloutBox'
-
-<CalloutBox icon="IconWarning" title="Rolling out gradually" type="caution">
-
-We're rolling this out slowly to all accounts. If **Claude Managed Agents** isn't a provider under **Trusted workloads** in your project settings yet, your organization doesn't have it yet.
-
-</CalloutBox>
-
 A Claude Managed Agents session can use the PostHog MCP server without a PostHog API key in its vault. For each session, Claude sends PostHog a workload authorization grant: a short-lived token, signed by your Claude organization's issuer, that names the agent. PostHog checks it against a trusted workload in your project and returns a short-lived PostHog token for that project. You store no PostHog secret in Claude, so there is no long-lived key to leak or rotate.
 
 This works like [workload identity](/docs/workload-identity) for CI jobs and servers: a trust policy names the issuer, the conditions a token must meet, and the scopes it gets. The difference is that Claude does the exchange for you, so the agent needs no PostHog code or config.

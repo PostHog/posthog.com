@@ -7,7 +7,7 @@ import scoutSkillsData from '../../data/scout-skills.json'
 import { InboxTemplate, ScoutSpec, UNCATEGORIZED } from './types'
 
 interface ScoutSkillsData {
-    skills: Record<string, { name: string; description: string; raw: string }> | null
+    skills: Record<string, { name: string; description: string; raw: string; tags: string[] }> | null
 }
 
 /**
@@ -23,7 +23,14 @@ function scoutFromAppTemplate(appTemplate: string, schedule?: string): ScoutSpec
     if (!skill) {
         return undefined
     }
-    return { name: skill.name, description: skill.description, raw: skill.raw, schedule, appTemplate }
+    return {
+        name: skill.name,
+        description: skill.description,
+        raw: skill.raw,
+        schedule,
+        appTemplate,
+        tags: skill.tags,
+    }
 }
 
 export function useSelfDrivingTemplates(): InboxTemplate[] {

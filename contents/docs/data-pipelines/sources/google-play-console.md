@@ -31,6 +31,8 @@ To create the key, open the service account in Google Cloud under **IAM & Admin 
 
 Leave the package names blank to sync every app the service account can see.
 
+To also sync installs, ratings, crashes, store performance, and reviews from your monthly bulk reports, give the service account permission to view app information and download bulk reports for all apps. Then, in Play Console under **Download reports**, select **Copy Cloud Storage URI** and paste it into the **Bulk reports Cloud Storage URI** field.
+
 You'll be asked for:
 
 - **Google service account JSON key**
@@ -39,7 +41,9 @@ You'll be asked for:
 
 <SyncModes />
 
-All Google Play Console tables are full refresh. Each sync replaces the contents of the table.
+The vitals metric tables support incremental sync on `date`, and `error_reports` supports incremental sync on `eventTime`. The other API tables are full refresh. Each sync replaces the contents of the table.
+
+The bulk report tables are off by default. They support incremental sync on `_file_modified_at`, the time Cloud Storage last updated the report file. Play rewrites a month's file until the month closes. Each incremental sync reads only the files updated since the last sync and replaces the rows of those files. An app that you add to the package names gets its whole history on the next sync.
 
 ## Configuration
 
@@ -53,5 +57,6 @@ All Google Play Console tables are full refresh. Each sync replaces the contents
 
 - If the connection fails with an authorization error, the google service account JSON key is wrong, expired, or has been revoked. Create a new one, then reconnect the source.
 - If a table syncs no rows, the credential may not have access to that data. Check its permissions, then reconnect the source.
+- If a bulk report table fails because access is denied, the service account can't read your Play Console bulk reports. In Play Console, open **Users and permissions** and give the service account permission to view app information and download bulk reports for all apps.
 
 <TroubleshootingLink />

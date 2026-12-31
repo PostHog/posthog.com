@@ -31,17 +31,20 @@ export type CodeSnippet = {
     removedLines?: readonly number[]
 }
 
-export type CodeBlockProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'onChange' | 'onCopy'> & {
-    snippets: readonly CodeSnippet[]
-    value?: string
-    defaultValue?: string
-    onValueChange?: (value: string) => void
-    lineNumbers?: boolean
-    lineNumberStart?: number
-    maxHeight?: number
-    showCopy?: boolean
-    onCopy?: () => void
-}
+type OneSnippet = Omit<CodeSnippet, 'id'> & { snippets?: undefined }
+type ManySnippets = { snippets: readonly CodeSnippet[] } & { [Key in keyof Omit<CodeSnippet, 'id'>]?: undefined }
+
+export type CodeBlockProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'onChange' | 'onCopy'> &
+    (OneSnippet | ManySnippets) & {
+        value?: string
+        defaultValue?: string
+        onValueChange?: (value: string) => void
+        lineNumbers?: boolean
+        lineNumberStart?: number
+        maxHeight?: number
+        showCopy?: boolean
+        onCopy?: () => void
+    }
 
 const tokenTheme: PrismTheme = { plain: {}, styles: [] }
 function syntaxColor(types: string[], language: string, theme: PrismTheme): string {
@@ -234,7 +237,14 @@ function SnippetContent({
 
 export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(function CodeBlock(
     {
-        snippets,
+        snippets: manySnippets,
+        code,
+        language,
+        fileName,
+        label,
+        highlightedLines,
+        addedLines,
+        removedLines,
         value,
         defaultValue,
         onValueChange,
@@ -248,6 +258,11 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
     },
     ref
 ) {
+    const snippets: readonly CodeSnippet[] =
+        manySnippets ??
+        (code === undefined
+            ? []
+            : [{ id: 'code', code, language, fileName, label, highlightedLines, addedLines, removedLines }])
     const [internalValue, setInternalValue] = React.useState(defaultValue || snippets[0]?.id)
     const selectedId = value === undefined ? internalValue : value
     const activeSnippet = snippets.find((snippet) => snippet.id === selectedId) || snippets[0]
@@ -325,7 +340,7 @@ export const CodeBlock = React.forwardRef<HTMLDivElement, CodeBlockProps>(functi
                             key={activeSnippet.id}
                             text={activeSnippet.code}
                             onCopy={onCopy}
-                            label={`Copy ${
+                            aria-label={`Copy ${
                                 activeSnippet.fileName || activeSnippet.label || activeSnippet.language || 'code'
                             }`}
                             className="ml-auto shrink-0"

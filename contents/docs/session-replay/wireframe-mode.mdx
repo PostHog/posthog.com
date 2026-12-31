@@ -1,0 +1,25 @@
+---
+title: Wireframe mode (deprecated)
+---
+
+> **Wireframe mode is deprecated.** Version 4.0 of the Android and iOS SDKs removed it. [Mobile session replay](/docs/session-replay/mobile) now always records masked screenshots.
+
+This page only applies if your app uses version 3 of the native Android or iOS SDK. React Native and Flutter have always recorded screenshots.
+
+## How it works
+
+Version 3 records in wireframe mode by default. The SDK reads the view hierarchy when the screen is drawn and sends it as JSON, which is rendered as an HTML wireframe. The UI won't have the original look and feel, but it's close enough to see how people use your app.
+
+Wireframe mode doesn't record SwiftUI screens on iOS, and shows Jetpack Compose screens as empty boxes on Android.
+
+Below is an example of a screen captured in wireframe mode on Android:
+
+![Wireframe mode in mobile replay](https://res.cloudinary.com/dmukukwp6/image/upload/v1722436140/posthog.com/contents/Screenshot_2024-07-31_at_3.27.44_PM.png)
+
+## Switch to screenshots
+
+Upgrade to version 4.0 or later using the [Android](/docs/libraries/android/migration) or [iOS](/docs/libraries/ios/migration) migration guide.
+
+If you need to stay on version 3, set `sessionReplayConfig.screenshot` (Android) or `sessionReplayConfig.screenshotMode` (iOS) to `true`. Version 4.0 removed both options.
+
+Screenshots show everything on screen that isn't masked, so check your [masking](/docs/session-replay/privacy) before you switch.

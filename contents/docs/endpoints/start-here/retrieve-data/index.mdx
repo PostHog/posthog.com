@@ -11,9 +11,10 @@ import { CalloutBox } from 'components/Docs/CalloutBox'
 
 <Step title="Create an API key" badge="required">
 
-Endpoints support two kinds of keys, both with the `endpoint:read` scope.
+Endpoints support three kinds of keys, all with the `endpoint:read` scope.
 
-- **[Project secret API key](/docs/api/project-secret-api-keys)** (beta, recommended for backend services): a project-scoped, server-to-server credential that isn't tied to a user. Create one in [Project secret API keys](https://app.posthog.com/settings/project-secret-api-keys). This is in beta and rolling out gradually – if the settings page isn't available in your organization yet, use a personal API key.
+- **[Service account](/docs/api/service-accounts/overview) API key** (recommended for backend services): an organization-owned credential that isn't tied to a person. An organization admin or owner creates the service account in [Service accounts](https://app.posthog.com/settings/organization-service-accounts), then creates a key on it with **Create API key**.
+- **[Project secret API key](/docs/api/project-secret-api-keys)** (beta): a project-scoped, server-to-server credential that isn't tied to a user. Create one in [Project secret API keys](https://app.posthog.com/settings/project-secret-api-keys). This is in beta and rolling out gradually, and it supports fewer scopes than a service account key.
 - **[Personal API key](/docs/api/personal-api-keys)**: scoped to your user account, useful for interactive or one-off scripts. Create one in [Personal API keys](https://app.posthog.com/settings/user-api-keys).
 
 To create a key:

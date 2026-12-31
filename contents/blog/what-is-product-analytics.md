@@ -69,7 +69,7 @@ Individuals will often employ product analytics on a particular area, depending 
 
 ## What product metrics should I track?
 
-It’s important when using product analytics tools to look at metrics relevant to specific decisions. Metrics such as the number of customers, can give you a good sense of your overall [product health](/blog/product-health-metrics) but won't help you plan a roadmap.
+It’s important when using product analytics tools to look at metrics relevant to specific decisions. Metrics such as the number of customers, can give you a good sense of your overall [product health](/product-engineers/product-health-metrics) but won't help you plan a roadmap.
 
 One simple set of metrics which can help all teams to focus their efforts is the so-called pirate funnel, which was created by Dave McClure and tracks AARRR. That stands for:
 
@@ -79,7 +79,7 @@ One simple set of metrics which can help all teams to focus their efforts is the
 - *Revenue:* The money bought in by users (e.g. Subscriptions, LTV)
 - *Referral:* The users who share your product (e.g. reviews, shares)
 
-> Find out [how to build a AARRR funnel](/blog/aarrr-pirate-funnel) in PostHog
+> Find out [how to build a AARRR funnel](/product-engineers/aarrr-pirate-funnel) in PostHog
 
 ## Do I need to share my data when using product analytics tools?
 

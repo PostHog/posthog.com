@@ -32,7 +32,7 @@ import WizardSection from './_snippets/wizard-section.mdx'
   export default defineConfig({
     plugins: [
       posthog({
-        personalApiKey: process.env.POSTHOG_API_KEY!, // Personal API Key
+        personalApiKey: process.env.POSTHOG_API_KEY!, // Service account API key
         projectId: process.env.POSTHOG_PROJECT_ID, // Project ID
         host: process.env.POSTHOG_HOST, // (optional) defaults to https://us.i.posthog.com
         sourcemaps: { // (optional)
@@ -40,11 +40,14 @@ import WizardSection from './_snippets/wizard-section.mdx'
           releaseName: 'my-application', // (optional) Release name
           releaseVersion: '1.0.0', // (optional) Release version
           deleteAfterUpload: true, // (optional) Delete sourcemaps after upload, defaults to true
+          failOnError: true, // (optional) Fail the build when sourcemap upload fails, defaults to true
         },
       }),
     ],
   })
   ```
+
+  If the source map upload fails, the plugin fails the build. When `deleteAfterUpload` is enabled, the plugin first deletes the source maps so they don't ship. To log the error and continue the build instead, set `sourcemaps.failOnError` to `false`. Watch builds always log the error and keep running.
 
   Set the following environment variables:
 
@@ -52,7 +55,7 @@ import WizardSection from './_snippets/wizard-section.mdx'
 
   | Environment variable | Description |
   | --- | --- |
-  | `POSTHOG_API_KEY` | [Personal API key](https://app.posthog.com/settings/user-api-keys#variables) with at least `write` access on `error tracking` |
+  | `POSTHOG_API_KEY` | API key of a [service account](/docs/api/service-accounts) with at least `write` access on `error tracking` |
   | `POSTHOG_PROJECT_ID` | Project ID you can find in your [project settings](https://app.posthog.com/settings/project#variables) |
   | `POSTHOG_HOST` | (optional) Your PostHog instance URL. Defaults to `https://us.i.posthog.com` |
 

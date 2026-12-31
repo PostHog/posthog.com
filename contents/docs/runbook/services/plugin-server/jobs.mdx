@@ -30,7 +30,7 @@ The jobs pipeline works as follows:
 There are a few potential services that can cause our jobs processing pipeline to have issues:
 
 1. **Kafka:** We may be failing to add jobs to the `jobs` Kafka topic. Potential reasons: Kafka is down, jobs messages have gotten larger than the default Kafka limit of 1mb, we've shipped a bug causing jobs messages to be malformed.
-2. **Jobs database:** The jobs database may be oversaturated or unreacheable. 
+2. **Jobs database:** The jobs database may be oversaturated or unreachable. 
 3. **Plugin server:** The plugin server could have stopped enqueueing / processing jobs because it is oversaturated or we've shipped a bug.
 
 ## Actions

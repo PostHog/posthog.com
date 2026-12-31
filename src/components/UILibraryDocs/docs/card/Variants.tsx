@@ -12,16 +12,9 @@ export default function CardAppearances(): JSX.Element {
     return (
         <div className="grid gap-4 @xl:grid-cols-3">
             {appearances.map(({ appearance, title, description }) => (
-                <Card.Root key={appearance} appearance={appearance}>
-                    <Card.Header>
-                        <Card.Title>{title}</Card.Title>
-                        <Card.Description>{description}</Card.Description>
-                    </Card.Header>
-                    <Card.Root padding="sm">
-                        <Card.Title>Hogflix</Card.Title>
-                        <Card.Description>A nested card.</Card.Description>
-                    </Card.Root>
-                </Card.Root>
+                <Card key={appearance} appearance={appearance} title={title} description={description}>
+                    <Card padding="sm" description="A nested card." />
+                </Card>
             ))}
         </div>
     )

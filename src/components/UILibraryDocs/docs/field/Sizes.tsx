@@ -13,9 +13,9 @@ export default function Sizes(): JSX.Element {
         <DemoRows>
             {sizes.map(({ size, label }) => (
                 <DemoRow key={size} label={label}>
-                    <Field.Root className="w-full max-w-xs">
+                    <Field className="w-full max-w-xs">
                         <Field.Control size={size} aria-label={`${size} field`} placeholder="Project name" />
-                    </Field.Root>
+                    </Field>
                 </DemoRow>
             ))}
         </DemoRows>

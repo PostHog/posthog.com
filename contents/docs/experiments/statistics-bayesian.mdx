@@ -185,7 +185,7 @@ This uses the cumulative distribution function (CDF) of the normal distribution 
 
 #### Credible interval
 
-The 95% credible interval gives a range where the true effect size likely lies:
+The credible interval gives a range where the true effect size likely lies. PostHog labels each credible interval with the level it was computed at. For a 95% credible interval:
 
 ```python
 lower_bound = posterior_mean - 1.96 × posterior_std
@@ -202,7 +202,7 @@ A result is marked as "significant" (or decisive) when we have strong evidence:
 is_significant = chance_to_win > confidence_level or chance_to_win < (1 - confidence_level)
 ```
 
-For example, with a 95% confidence level (the default), a result is significant when the chance to win is above 95% or below 5%.
+For example, if a result was computed at a 95% confidence level (the default), it is significant when the chance to win is above 95% or below 5%.
 
 ##### Configuring the confidence level
 

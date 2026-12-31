@@ -28,7 +28,7 @@ Here's what's new on PostHog.com:
  
 - Ian Vanagas on [Using PostHog apps to gather feedback and book user interviews](https://posthog.com/tutorials/feedback-interviews-site-apps)
  
-- Charles Cook on [What we've learned about developer marketing](https://posthog.com/blog/dev-marketing-for-startups)
+- Charles Cook on [What we've learned about developer marketing](https://posthog.com/founders/dev-marketing-for-startups)
  
 - Ian Vanagas on [How to evaluate and update feature flags with the PostHog API](https://posthog.com/tutorials/api-feature-flags)
 

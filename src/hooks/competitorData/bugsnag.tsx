@@ -50,11 +50,12 @@ export const bugsnag = {
         developer: {
             api: false,
             collaboration: false,
-            mobile_sdks: false,
+            // https://docs.bugsnag.com/platforms/
+            mobile_sdks: true,
             native_data_sources: false,
             proxies: false,
-            sdks: false,
-            server_side_sdks: false,
+            sdks: true,
+            server_side_sdks: true,
             sql: false,
         },
         tools: {

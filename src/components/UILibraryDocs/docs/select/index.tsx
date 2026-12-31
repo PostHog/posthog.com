@@ -1,16 +1,12 @@
 import React from 'react'
-import { Snippet } from 'components/UI/Snippet'
 import type { ComponentDoc } from '../../types'
 import { InputChoiceGuide } from '../../ChoiceGuide'
 import AppearanceStates from './AppearanceStates'
 import appearanceStatesSource from '!!../../rawSourceLoader!./AppearanceStates.tsx?raw'
 import Basic from './Basic'
 import basicSource from '!!../../rawSourceLoader!./Basic.tsx?raw'
-import Groups from './Groups'
-import groupsSource from '!!../../rawSourceLoader!./Groups.tsx?raw'
-
-const containerType = 'HTMLElement | ShadowRoot | RefObject | null'
-
+import OptionGroups from './OptionGroups'
+import optionGroupsSource from '!!../../rawSourceLoader!./OptionGroups.tsx?raw'
 import Sizes from './Sizes'
 import sizesSource from '!!../../rawSourceLoader!./Sizes.tsx?raw'
 
@@ -24,17 +20,18 @@ export const doc: ComponentDoc = {
         {
             id: 'basic',
             title: 'Basic',
-            description: 'Pass items to Select.Root. Select.Value uses the items to show the label of the value.',
+            description:
+                'Use this to select one value from a list. Select takes options, each with a value and a label. The trigger shows the label of the value.',
             Component: Basic,
             source: basicSource,
         },
         {
             id: 'groups',
-            title: 'Groups and separators',
+            title: 'Groups, separators, and disabled options',
             description:
-                'Put related items in a Group with a GroupLabel. A Separator divides sections. A disabled item stays in the list, but the user cannot select it.',
-            Component: Groups,
-            source: groupsSource,
+                "Use groups when the list has sets of related options. Give an entry a label and its own options to make a group. Put 'separator' between entries to draw a line. A disabled option stays in the list, but the user cannot select it.",
+            Component: OptionGroups,
+            source: optionGroupsSource,
         },
         {
             id: 'sizes',
@@ -48,22 +45,36 @@ export const doc: ComponentDoc = {
             id: 'states',
             title: 'States',
             description:
-                'Use inset by default and line for light or inline editing, with one appearance per form. Hover and focus the fields to see those states.',
+                'Use inset by default and line for light or inline editing, with one appearance per form. Set error to show a message and the invalid state. Hover and focus the fields to see those states.',
             Component: AppearanceStates,
             source: appearanceStatesSource,
         },
     ],
-    notes: [
-        <InputChoiceGuide key="guide" />,
-        <>
-            Pass <Snippet.Inline>{'items'}</Snippet.Inline> to <Snippet.Inline>{'Select.Root'}</Snippet.Inline>. Without
-            it, the trigger shows the raw value, such as <Snippet.Inline>{'us'}</Snippet.Inline>, not the label.
-        </>,
-    ],
+    notes: [<InputChoiceGuide key="guide" />],
     props: [
         {
-            component: 'Select.Root',
+            component: 'Select',
             rows: [
+                {
+                    name: 'options',
+                    type: "readonly (Value | { value: Value; label: ReactNode; disabled?: boolean } | { label: ReactNode; options: [...] } | 'separator')[]",
+                    description:
+                        "The options. A plain value is the value and the label. An entry with a label and options is a group. 'separator' draws a line between entries. Required.",
+                },
+                { name: 'placeholder', type: 'ReactNode', description: 'The trigger text when no value is selected.' },
+                { name: 'label', type: 'ReactNode', description: 'A visible label above the trigger.' },
+                { name: 'description', type: 'ReactNode', description: 'Help text below the trigger.' },
+                {
+                    name: 'error',
+                    type: 'ReactNode',
+                    description: 'An error message. Also marks the field as invalid.',
+                },
+                {
+                    name: 'validate',
+                    type: '(value, formValues) => string | string[] | null',
+                    description:
+                        'Returns an error message, or null when the value is valid. It can be async, but an async check does not stop a submit.',
+                },
                 {
                     name: 'size',
                     type: "'sm' | 'md' | 'lg'",
@@ -74,46 +85,32 @@ export const doc: ComponentDoc = {
                     name: 'appearance',
                     type: "'inset' | 'line'",
                     defaultValue: "'inset'",
-                    description:
-                        'Sets the trigger shape. Keep inset for forms. Use line for light or inline editing, such as renaming in place, filters, and quick settings.',
-                },
-            ],
-        },
-        {
-            component: 'Select.Trigger',
-            rows: [
-                {
-                    name: 'size',
-                    type: "'sm' | 'md' | 'lg'",
-                    defaultValue: 'Root size',
-                    description: 'Overrides the size from Root for the trigger only.',
-                },
-            ],
-        },
-        {
-            component: 'Select.Icon',
-            rows: [
-                {
-                    name: 'children',
-                    type: 'ReactNode',
-                    defaultValue: '<IconChevronDown />',
-                    description: 'The icon in the trigger. Pass children to replace the chevron.',
-                },
-            ],
-        },
-        {
-            component: 'Select.Popup',
-            rows: [
-                {
-                    name: 'sideOffset',
-                    type: 'number',
-                    defaultValue: '4',
-                    description: 'The gap between the trigger and the popup, in pixels.',
+                    description: 'Sets the trigger shape. Keep inset for forms. Use line for light or inline editing.',
                 },
                 {
-                    name: 'container',
-                    type: containerType,
-                    description: 'The element that the popup renders into. The default is the document body.',
+                    name: 'aria-label',
+                    type: 'string',
+                    description: 'The accessible name of the trigger. Set it when there is no label.',
+                },
+                { name: 'className', type: 'string', description: 'Classes for the trigger, such as a width.' },
+                { name: 'name', type: 'string', description: 'The key of the value in a submitted form.' },
+                { name: 'required', type: 'boolean', description: 'Makes a value necessary to submit the form.' },
+                { name: 'disabled', type: 'boolean', description: 'Blocks the trigger.' },
+                {
+                    name: 'value',
+                    type: 'Value | null',
+                    description: 'The selected value. Use it with onValueChange to control the selection.',
+                },
+                { name: 'defaultValue', type: 'Value | null', description: 'The initial selected value.' },
+                {
+                    name: 'onValueChange',
+                    type: '(value: Value | null, eventDetails) => void',
+                    description: 'Runs when the selection changes. It gets the new value.',
+                },
+                {
+                    name: '...props',
+                    type: 'Base UI Select.Root props',
+                    description: 'All other props, such as open, onOpenChange, and readOnly.',
                 },
             ],
         },

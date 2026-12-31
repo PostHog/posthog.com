@@ -17,7 +17,7 @@ export default function Values(): JSX.Element {
                     <MiddleTruncate className="flex-1 font-code text-sm" endChars={18}>
                         {value}
                     </MiddleTruncate>
-                    <CopyButton text={value} label="Copy full value" />
+                    <CopyButton text={value} aria-label="Copy full value" />
                 </div>
             ))}
         </div>

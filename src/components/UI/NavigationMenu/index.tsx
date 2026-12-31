@@ -11,8 +11,15 @@ import {
     surfaceAppearances,
 } from '../styles'
 import type { SurfaceAppearance } from '../styles'
-import { mergeClassName, positionerPropNames, splitProps, withClassName } from '../utils'
-import type { PositionerPropName } from '../utils'
+import {
+    flattenFragments,
+    linkTargetProps,
+    mergeClassName,
+    positionerPropNames,
+    splitProps,
+    withClassName,
+} from '../utils'
+import type { LinkTarget, PositionerPropName } from '../utils'
 import { wrapText } from '../truncation'
 
 type NavigationMenuOrientation = NonNullable<BaseNavigationMenu.Root.Props['orientation']>
@@ -23,9 +30,14 @@ const Root = React.forwardRef(function NavigationMenuRoot(
     { orientation = 'horizontal', ...props }: BaseNavigationMenu.Root.Props,
     ref: React.ForwardedRef<HTMLElement>
 ) {
+    const { children } = props
+    const hasPopup = flattenFragments(children).some((child) => React.isValidElement(child) && child.type === Popup)
     return (
         <OrientationContext.Provider value={orientation}>
-            <BaseNavigationMenu.Root ref={ref} orientation={orientation} {...props} />
+            <BaseNavigationMenu.Root ref={ref} orientation={orientation} {...props}>
+                {children}
+                {!hasPopup && <Popup />}
+            </BaseNavigationMenu.Root>
         </OrientationContext.Provider>
     )
 }) as typeof BaseNavigationMenu.Root
@@ -55,13 +67,25 @@ const List = React.forwardRef<HTMLUListElement, NavigationMenuListProps>(functio
     )
 })
 
-const Trigger = withClassName(BaseNavigationMenu.Trigger, menubarTrigger)
-
 const Icon = withClassName(
     BaseNavigationMenu.Icon,
     'flex shrink-0 text-secondary transition-transform duration-150 ease-out data-[popup-open]:rotate-180 motion-reduce:transition-none',
     { children: <IconChevronDown className="size-3.5" /> }
 )
+
+export type NavigationMenuTriggerProps = BaseNavigationMenu.Trigger.Props & { chevron?: boolean }
+
+const Trigger = React.forwardRef<HTMLButtonElement, NavigationMenuTriggerProps>(function NavigationMenuTrigger(
+    { chevron = true, className, children, ...props },
+    ref
+) {
+    return (
+        <BaseNavigationMenu.Trigger ref={ref} className={mergeClassName(menubarTrigger, className)} {...props}>
+            {children}
+            {chevron && <Icon />}
+        </BaseNavigationMenu.Trigger>
+    )
+})
 
 const morphTiming = 'duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none'
 
@@ -84,21 +108,21 @@ const contentLink = `${menuItem} ${wrapText} h-auto min-h-[25px] flex-col items-
 
 const listLink = `${menubarTrigger} no-underline`
 
-const Link = React.forwardRef<HTMLAnchorElement, BaseNavigationMenu.Link.Props>(function NavigationMenuLink(
-    { className, closeOnClick = true, ...props },
-    ref
-) {
-    const insideContent = React.useContext(InsideContentContext)
+const Link = React.forwardRef<HTMLAnchorElement, BaseNavigationMenu.Link.Props & LinkTarget>(
+    function NavigationMenuLink({ className, closeOnClick = true, to, newWindow, ...props }, ref) {
+        const insideContent = React.useContext(InsideContentContext)
 
-    return (
-        <BaseNavigationMenu.Link
-            ref={ref}
-            closeOnClick={closeOnClick}
-            className={mergeClassName(insideContent ? contentLink : listLink, className)}
-            {...props}
-        />
-    )
-})
+        return (
+            <BaseNavigationMenu.Link
+                ref={ref}
+                closeOnClick={closeOnClick}
+                className={mergeClassName(insideContent ? contentLink : listLink, className)}
+                {...linkTargetProps(to, newWindow)}
+                {...props}
+            />
+        )
+    }
+)
 
 const navigationPositioner = `${positionerLayer} h-[var(--positioner-height)] max-h-[var(--available-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] transition-[top,left,right,bottom] ${morphTiming} data-[instant]:transition-none`
 
@@ -147,7 +171,57 @@ const Popup = React.forwardRef<HTMLElement, NavigationMenuPopupProps>(function N
 
 const Arrow = withClassName(BaseNavigationMenu.Arrow, `${popupArrow} transition-[left,right] ${morphTiming}`)
 
-export const NavigationMenu = {
+export type NavigationMenuLinkEntry = LinkTarget & { to: string; label: React.ReactNode; description?: React.ReactNode }
+
+export type NavigationMenuEntry =
+    | NavigationMenuLinkEntry
+    | { label: React.ReactNode; items: readonly NavigationMenuLinkEntry[] }
+
+export type NavigationMenuProps = Omit<BaseNavigationMenu.Root.Props, 'children'> & {
+    items: readonly NavigationMenuEntry[]
+    appearance?: NavigationMenuAppearance
+}
+
+const ItemsNavigationMenu = React.forwardRef<HTMLElement, NavigationMenuProps>(function NavigationMenu(
+    { items, appearance, ...props },
+    ref
+) {
+    return (
+        <Root ref={ref} {...props}>
+            <List appearance={appearance}>
+                {items.map((entry, index) => (
+                    <BaseNavigationMenu.Item key={index}>
+                        {'items' in entry ? (
+                            <>
+                                <Trigger>{entry.label}</Trigger>
+                                <Content>
+                                    <ul className="m-0 min-w-44 list-none p-0">
+                                        {entry.items.map(({ label, description, to, newWindow }) => (
+                                            <li key={to}>
+                                                <Link to={to} newWindow={newWindow}>
+                                                    {label}
+                                                    {description && (
+                                                        <span className="text-13 text-secondary">{description}</span>
+                                                    )}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </Content>
+                            </>
+                        ) : (
+                            <Link to={entry.to} newWindow={entry.newWindow}>
+                                {entry.label}
+                            </Link>
+                        )}
+                    </BaseNavigationMenu.Item>
+                ))}
+            </List>
+        </Root>
+    )
+})
+
+export const NavigationMenu = Object.assign(ItemsNavigationMenu, {
     Root,
     List,
     Item: BaseNavigationMenu.Item,
@@ -157,4 +231,4 @@ export const NavigationMenu = {
     Link,
     Popup,
     Arrow,
-}
+})

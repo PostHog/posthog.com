@@ -16,6 +16,8 @@ In the [email editor](/docs/workflows/email-editor), add the **Unsubscribe link*
 
 `{{ unsubscribe_url }}` opens the person's preferences page.
 
+PostHog hosts the preferences page on your PostHog app's address, at `/messaging-preferences/` followed by a token for that person. It does not use your sending domain, and you can't move it to your own domain.
+
 ## The preferences page
 
 The page lists your marketing [categories](/docs/workflows/email/opt-outs), each with its public description and a toggle, and an **All marketing communications** toggle. Changes save as soon as the person makes them. Turning off every category also turns off all marketing email.

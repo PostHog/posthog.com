@@ -42,10 +42,10 @@ The API is read-only. `push` is not exposed. Send logs with the [OpenTelemetry e
 
 ## Authentication
 
-Authenticate with a [personal API key](/docs/api#authentication) that has the `logs:read` scope. Send it as a bearer token:
+Authenticate with a [service account](/docs/api/service-accounts) API key that has the `logs:read` scope. Send it as a bearer token:
 
 ```bash
-curl --header "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY" \
+curl --header "Authorization: Bearer $POSTHOG_SERVICE_ACCOUNT_KEY" \
   --get "https://us.posthog.com/api/projects/$PROJECT_ID/logs/loki/api/v1/query_range" \
   --data-urlencode 'query={service_name="api"} |= "error"' \
   --data-urlencode 'start=2026-09-01T00:00:00Z' \
@@ -59,7 +59,7 @@ The query only sees logs of the project in the URL. A `team_id` parameter in the
 
 1. Add a **Loki** data source.
 2. Set the URL to `https://us.posthog.com/api/projects/<project_id>/logs`.
-3. Under **HTTP headers**, add `Authorization` with the value `Bearer <personal API key>`.
+3. Under **HTTP headers**, add `Authorization` with the value `Bearer <service account API key>`.
 4. Save and test.
 
 Query errors keep the Loki error format, so Grafana shows them inline.

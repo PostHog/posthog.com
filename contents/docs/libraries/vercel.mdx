@@ -106,9 +106,37 @@ export async function POST(request) {
 
 ### Error tracking
 
-You can capture errors in Vercel Functions like you would in other Node applications using `posthog.captureException()`.
+On Next.js 15 or later, follow the [`onRequestError` setup](/docs/error-tracking/installation/nextjs#capturing-server-side-exceptions) for errors that reach Next.js. The `@posthog/next` hook waits for the request to PostHog to finish. If your custom `onRequestError` hook calls `captureException()` with `posthog-node`, await `posthog.flush()` inside the hook.
 
-For more details and a method for automatically capturing errors from Vercel Functions, see our [error tracking installation docs](/docs/error-tracking/installation/nextjs#capturing-server-side-exceptions).
+On Vercel, [`createPostHog()` from `@posthog/next`](/docs/libraries/next-js/posthog-next#use-posthog-on-the-server) uses `waitUntil()` to flush events when `@vercel/functions` is installed.
+
+When your route uses `posthog-node` directly, call `captureException()` for errors it handles and flush the queued exception before the invocation ends.
+
+If you reuse the `getPostHogServer()` client from the Next.js guide, call `flush()` to keep that client available for later invocations. Use `shutdown()` when you finish using a client, as in the examples above that create a new client for each request.
+
+On Next.js 15.1 or later, use `after()` to flush after sending the response. This App Router handler captures a test exception.
+
+```js
+// app/api/test-error/route.js
+import { after } from "next/server"
+import { getPostHogServer } from "../../../lib/posthog-server"
+
+export async function GET() {
+  const posthog = getPostHogServer()
+
+  try {
+    throw new Error("Test serverless exception")
+  } catch (error) {
+    posthog.captureException(error)
+    after(() => posthog.flush())
+    return new Response("Test server error", { status: 500 })
+  }
+}
+```
+
+On older Next.js versions, pass `posthog.flush()` to Vercel's `waitUntil()`. To wait in the handler, call `await posthog.flush()` before returning the response.
+
+To check the setup, request `/api/test-error` and look for the exception in the [PostHog activity feed](https://app.posthog.com/activity/events).
 
 ## AI SDK and AI Observability
 

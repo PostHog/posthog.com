@@ -12,7 +12,7 @@ export default function BadgeInline(): JSX.Element {
             </h3>
             <p className="m-0 text-15 leading-relaxed">
                 Mobile replay is{' '}
-                <Badge size="inline" color="green" appearance="soft" href="/docs/session-replay/mobile">
+                <Badge size="inline" color="green" appearance="soft" to="/docs/session-replay/mobile">
                     New
                 </Badge>{' '}
                 and works with React Native, iOS, and Android. Web replay is{' '}

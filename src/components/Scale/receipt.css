@@ -1,7 +1,7 @@
 @font-face {
     font-family: 'Reenie Beanie';
     font-display: swap;
-    src: url('/fonts/ReenieBeanie/ReenieBeanie-receipt.woff2') format('woff2');
+    src: url('/fonts/ReenieBeanie/ReenieBeanie-latin.woff2') format('woff2');
 }
 
 .scale-receipt {

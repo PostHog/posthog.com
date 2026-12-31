@@ -2,7 +2,7 @@ import React from 'react'
 import { Select } from 'components/UI/Select'
 import { DemoRow, DemoRows } from 'components/UILibraryDocs/DemoLayout'
 
-const items = ['Product analytics', 'Session replay', 'Feature flags'].map((value) => ({ value, label: value }))
+const products = ['Product analytics', 'Session replay', 'Feature flags']
 
 const sizes = [
     { size: 'sm', label: 'sm · dense UI' },
@@ -15,19 +15,12 @@ export default function Sizes(): JSX.Element {
         <DemoRows>
             {sizes.map(({ size, label }) => (
                 <DemoRow key={size} label={label}>
-                    <Select.Root size={size} items={items} defaultValue="Product analytics">
-                        <Select.Trigger aria-label={`${size} product`}>
-                            <Select.Value />
-                            <Select.Icon />
-                        </Select.Trigger>
-                        <Select.Popup>
-                            {items.map((item) => (
-                                <Select.Item key={item.value} value={item.value}>
-                                    {item.label}
-                                </Select.Item>
-                            ))}
-                        </Select.Popup>
-                    </Select.Root>
+                    <Select
+                        size={size}
+                        options={products}
+                        defaultValue="Product analytics"
+                        aria-label={`${size} product`}
+                    />
                 </DemoRow>
             ))}
         </DemoRows>

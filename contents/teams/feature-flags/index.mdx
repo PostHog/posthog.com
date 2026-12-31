@@ -14,7 +14,7 @@ Here are some of the things we own:
 
 - **Feature flag SDKs** - SDKs in JS/TS, Python, Java, Rust, PHP, Go, Ruby, Dotnet, Unity, iOS, Flutter, and Android.
 - **Feature flags UI and CRUD API** - a way to manage your feature flags in PostHog
-- **Feature flag evaluation API** - both the soon-to-be-legacy `/decide` endpoint and the new `/flags` endpoint
+- **Feature flag evaluation API** - the `/flags` endpoint, plus the legacy `/decide` endpoint that older SDK versions still call
 - **Local evaluation** - ensuring fast, reliable flag evaluation at the edge
 
 We write Rust, Python, and a bunch of client SDK languages. We're programming polyglots who care deeply about developer experience, latency, and uptime. Flags should be trivial to add, obvious to manage, and impossible to forget about. That means:
@@ -47,9 +47,7 @@ They're the primary users of feature flags and get the most value. They can impl
 ### Product Managers
 **⏳ Partially supported**
 
-They use flags to control feature rollouts, manage beta programs, and make release decisions independently. However, they typically need an engineer for initial implementation and adding flags to the codebase. Once implemented, they can independently manage flag targeting, rollout percentages, and enable/disable features.
-
-**Coming soon:** AI-assisted flag creation will reduce the engineering dependency by enabling flag generation with natural language prompts.
+They use flags to control feature rollouts, manage beta programs, and make release decisions independently. They can also create flags in plain language with [PostHog AI](/docs/feature-flags/manage-flags-ai) or the [PostHog MCP server](/docs/feature-flags/surfaces/mcp). However, they typically need an engineer to add the flag to the codebase. Once implemented, they can independently manage flag targeting, rollout percentages, and enable/disable features.
 
 **Best fit:** PMs who want control over feature releases without deploying code, and have access to engineering resources for initial setup.
 

@@ -5,7 +5,7 @@ import { useTextAnimation } from '../textEffects'
 import { focusRing } from '../styles'
 import { cn } from '../../../utils'
 import { colorInk } from '../colors'
-import type { ColorName } from '../colors'
+import type { ColorOrStatus } from '../colors'
 import './styles.css'
 
 export type RollingTextProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
@@ -13,7 +13,7 @@ export type RollingTextProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children'>
     staticText?: string
     interval?: number
     animate?: boolean
-    color?: ColorName
+    color?: ColorOrStatus
 }
 
 export function RollingText({

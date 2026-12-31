@@ -30,7 +30,6 @@ import { FormulaScreenshot } from './components/FormulaScreenshot'
 import { GDPRForm } from './components/GDPRForm'
 import { AdvisoryAnchor } from './components/Heading'
 import { HiddenSection } from './components/HiddenSection'
-import { HubSpotForm } from './components/HubSpotForm'
 import ImageSlider from './components/ImageSlider'
 import { KeyboardShortcut } from './components/KeyboardShortcut'
 import { Label } from './components/Label'
@@ -106,7 +105,6 @@ export const shortcodes = {
     GDPRForm,
     AdvisoryAnchor,
     HiddenSection,
-    HubSpotForm,
     KeyboardShortcut,
     LPCTA,
     Label,

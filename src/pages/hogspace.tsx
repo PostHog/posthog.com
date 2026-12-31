@@ -239,7 +239,7 @@ export default function Hogspace(): JSX.Element {
                                             />
                                             Add to friends
                                         </Link>
-                                        <Link to="/community" className="flex items-center gap-1.5">
+                                        <Link to="/learn" className="flex items-center gap-1.5">
                                             <IconGroups className="size-4 shrink-0 text-ai-blue" aria-hidden="true" />
                                             Join community
                                         </Link>

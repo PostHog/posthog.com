@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-The API is both how trace data gets into PostHog and how you drive AI Observability from your own code. Your app sends LLM events through the [capture API](/docs/api/capture), and the [PostHog API](/docs/api) exposes the rest of the product – evaluations, datasets, review queues, clustering, summarization, and provider keys – so you can wire scoring and review into CI or your own tooling instead of clicking through the app.
+The API is both how trace data gets into PostHog and how you drive AI Observability from your own code. Your app sends LLM events through the [capture API](/docs/api/capture), and the [PostHog API](/docs/api) exposes the rest of the product – evaluations, datasets, review queues, patterns, summarization, and provider keys – so you can wire scoring and review into CI or your own tooling instead of clicking through the app.
 
 ## Before you start
 
@@ -27,7 +27,7 @@ The [query API](/docs/api/query) runs HogQL against your LLM events, so cost by 
 
 **Manage enrichment**
 
-[Clustering](/docs/ai-observability/clusters) runs and configuration, [trace summarization](/docs/ai-observability/summarization), and [custom parser](/docs/ai-observability/custom-parser) recipes are all callable, so the enrichment that normally happens in the app can be triggered from a pipeline.
+[Patterns](/docs/ai-observability/patterns) runs and configurations, [trace summarization](/docs/ai-observability/summarization), and [custom parser](/docs/ai-observability/custom-parser) recipes are all callable, so the enrichment that normally happens in the app can be triggered from a pipeline.
 
 **Configure model access**
 

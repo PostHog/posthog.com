@@ -12,7 +12,7 @@ const sizeType = "'sm' | 'md' | 'lg'"
 export const doc: ComponentDoc = {
     slug: 'floating-button',
     importPath: 'components/UI/FloatingButton',
-    importNames: ['FloatingButton', 'FloatingIconButton', 'FloatingButtonGroup'],
+    importNames: ['FloatingButton', 'FloatingButtonGroup'],
     sourcePath: 'src/components/UI/FloatingButton',
     baseUi: [{ label: 'Base UI Button', url: 'https://base-ui.com/react/components/button' }],
     examples: [
@@ -28,7 +28,7 @@ export const doc: ComponentDoc = {
             id: 'sizes',
             title: 'Sizes and states',
             description:
-                'Use md by default and sm in dense UI, such as a zoom group. The demo also shows an icon button and the disabled and loading states.',
+                'Use md by default and sm in dense UI, such as a zoom group. The demo also shows an icon button with a tooltip, and the disabled and loading states.',
             Component: Sizes,
             source: sizesSource,
         },
@@ -38,7 +38,7 @@ export const doc: ComponentDoc = {
             On a normal surface, use <Link to="/components/ui/button">Button</Link>.
         </>,
         <>
-            <Snippet.Inline>{'FloatingIconButton'}</Snippet.Inline> needs an{' '}
+            A <Snippet.Inline>{'FloatingButton'}</Snippet.Inline> with an icon and no text is a circle. Give it an{' '}
             <Snippet.Inline>{'aria-label'}</Snippet.Inline>.
         </>,
     ],
@@ -52,27 +52,44 @@ export const doc: ComponentDoc = {
                     defaultValue: "'md'",
                     description: 'Height and text size: 32, 40, or 48 pixels.',
                 },
-                { name: 'icon', type: 'ReactNode', description: 'An icon next to the text.' },
+                {
+                    name: 'icon',
+                    type: 'ReactNode',
+                    description: 'An icon next to the text. With no text, the button is a circle.',
+                },
+                {
+                    name: 'aria-label',
+                    type: 'string',
+                    description: 'The accessible name. A button with no text must have one.',
+                },
                 {
                     name: 'iconPosition',
                     type: "'start' | 'end'",
                     defaultValue: "'start'",
                     description: 'Puts the icon before or after the text.',
                 },
+                { name: 'iconEnd', type: 'ReactNode', description: 'A second icon after the text.' },
                 {
                     name: 'loading',
                     type: 'boolean',
                     defaultValue: 'false',
                     description: 'Shows a spinner and disables the button. It stays focusable.',
                 },
-            ],
-        },
-        {
-            component: 'FloatingIconButton',
-            rows: [
-                { name: 'icon', type: 'ReactNode', description: 'The icon. Required.' },
-                { name: 'aria-label', type: 'string', description: 'The accessible name. Required.' },
-                { name: 'size', type: sizeType, defaultValue: "'md'", description: 'A 32, 40, or 48 pixel circle.' },
+                {
+                    name: 'to',
+                    type: 'string',
+                    description: 'A site path or a full URL. The button renders a link.',
+                },
+                {
+                    name: 'newWindow',
+                    type: 'boolean',
+                    description: 'Opens an external link in a new tab, and a site path in a new window.',
+                },
+                {
+                    name: 'tooltip',
+                    type: 'ReactNode',
+                    description: 'Text for a tooltip. Pass true to show the aria-label.',
+                },
             ],
         },
         {

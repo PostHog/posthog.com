@@ -7,7 +7,7 @@ const productOptions = [
     { value: 'flags', label: 'Feature flags' },
 ]
 
-export default function ProductCheckboxGroup(): JSX.Element {
+export default function SelectAllCheckboxGroup(): JSX.Element {
     const [selected, setSelected] = useState(['replay'])
 
     return (
@@ -17,20 +17,12 @@ export default function ProductCheckboxGroup(): JSX.Element {
             onValueChange={setSelected}
             allValues={productOptions.map(({ value }) => value)}
         >
-            <label className="flex items-center gap-2 text-sm font-semibold">
-                <Checkbox.Root parent>
-                    <Checkbox.Indicator />
-                </Checkbox.Root>
-                All products
-            </label>
-            {productOptions.map(({ value, label }) => (
-                <label key={value} className="flex items-center gap-2 pl-7 text-sm">
-                    <Checkbox.Root value={value}>
-                        <Checkbox.Indicator />
-                    </Checkbox.Root>
-                    {label}
-                </label>
-            ))}
+            <Checkbox parent label={<span className="font-semibold">All products</span>} />
+            <div className="flex flex-col gap-2 pl-7">
+                {productOptions.map(({ value, label }) => (
+                    <Checkbox key={value} value={value} label={label} />
+                ))}
+            </div>
         </CheckboxGroup>
     )
 }

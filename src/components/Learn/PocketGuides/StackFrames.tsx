@@ -138,7 +138,13 @@ export default function StackFrames({ type, message, frames }: StackFramesProps)
                                     // Only frames carrying source have anything to open, which is
                                     // also true in the app – an unresolved frame has nothing to show.
                                     disabled={!frame.context}
-                                    onClick={() => setOpenFrame(isOpen ? null : index)}
+                                    onClick={() => {
+                                        if (!isOpen)
+                                            window.posthog?.capture('pocket_guide_interaction', {
+                                                kind: 'stack_frame_expanded',
+                                            })
+                                        setOpenFrame(isOpen ? null : index)
+                                    }}
                                     className="flex min-w-0 flex-1 items-baseline gap-2 py-1 text-left disabled:cursor-default"
                                 >
                                     <span className="font-medium text-primary">{frame.fn}</span>

@@ -1,10 +1,11 @@
 import React from 'react'
 import { IconSearch, IconX } from '@posthog/icons'
 import { Input } from '@base-ui/react/input'
+import { inField } from '../Field'
 import type { InputProps } from '../Input'
 import { Kbd } from '../Kbd'
 import { Spinner } from '../Spinner'
-import { IconButton } from '../Button'
+import { Button } from '../Button'
 import {
     bareInput,
     fieldIconButtonIconSize,
@@ -26,7 +27,7 @@ const clearButtonEdge = {
 
 export type SearchInputProps = Omit<
     InputProps,
-    'value' | 'defaultValue' | 'onValueChange' | 'className' | 'render' | 'appearance'
+    'value' | 'defaultValue' | 'onValueChange' | 'className' | 'render' | 'appearance' | 'prefix' | 'suffix'
 > & {
     appearance?: SearchAppearance
     value?: string
@@ -51,6 +52,10 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         loadingLabel = 'Searching',
         clearLabel = 'Clear search',
         shortcut,
+        label,
+        description,
+        error,
+        validate,
         className,
         inputClassName,
         disabled,
@@ -82,7 +87,10 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         inputRef.current?.focus()
     }
 
-    return (
+    const invalid = Boolean(error) || props['aria-invalid'] === true || props['aria-invalid'] === 'true'
+
+    return inField(
+        { label, description, error, validate, disabled, name: props.name },
         <div
             className={cn(
                 searchGroupFor(appearance),
@@ -93,7 +101,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
                 className
             )}
             data-disabled={disabled ? '' : undefined}
-            data-invalid={props['aria-invalid'] === true || props['aria-invalid'] === 'true' ? '' : undefined}
+            data-invalid={invalid ? '' : undefined}
             onMouseDown={(event) => {
                 if ((event.target as HTMLElement).closest('input, button')) return
                 event.preventDefault()
@@ -141,7 +149,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
                 }}
             />
             {canClear ? (
-                <IconButton
+                <Button
                     appearance="flat"
                     type="button"
                     size={fieldIconButtonIconSize[size]}

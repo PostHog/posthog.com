@@ -35,7 +35,7 @@ A good DAU/MAU ratio depends on the type of product, industry, audience, and man
 
 Although your DAU/MAU ratio is a great measurement of engagement and stickiness, it is less relevant for products that don’t care about that or are not expecting users to engage daily. These include:
 
-- **B2B SaaS:** many B2B SaaS users have no choice but to use the product. Their employer chooses a product and they come along for the ride. The DAU/MAU ratio doesn’t provide valuable insights. Instead, these companies care more about adoption, retention, feature usage, and net promoter score. Read "[The most useful B2B SaaS product metrics](/blog/b2b-saas-product-metrics)" for more.
+- **B2B SaaS:** many B2B SaaS users have no choice but to use the product. Their employer chooses a product and they come along for the ride. The DAU/MAU ratio doesn’t provide valuable insights. Instead, these companies care more about adoption, retention, feature usage, and net promoter score. Read "[The most useful B2B SaaS product metrics](/product-engineers/b2b-saas-product-metrics)" for more.
 
 - **Ecommerce:** transactions happen less frequently than daily, meaning DAU/MAU ratio will be low. Daily transactions are not expected here – few people order books from Amazon or clothes from H&M daily. These companies care more about conversion, order value, lifetime value, and customer acquisition costs.
 
@@ -96,6 +96,6 @@ Once saved, you can use this power user cohort as a filter for your DAU/MAU rati
 
 - [How to calculate and lower churn rate](/tutorials/churn-rate)
 - [Calculating average session duration, time on site, and other session-based metrics](/tutorials/session-metrics)
-- [The most useful B2B SaaS product metrics](/blog/b2b-saas-product-metrics)
+- [The most useful B2B SaaS product metrics](/product-engineers/b2b-saas-product-metrics)
 
 <NewsletterForm />

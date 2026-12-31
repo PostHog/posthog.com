@@ -2,9 +2,9 @@ import React from 'react'
 import { Toast as BaseToast } from '@base-ui/react/toast'
 import { IconX } from '@posthog/icons'
 import { cn } from '../../../utils'
-import { Button, IconButton } from '../Button'
+import { ButtonCore as Button } from '../Button/core'
 import { dialogDescription, grainSurface, raisedOverlayShadowMd } from '../styles'
-import { colorIcon, isColorOrStatus, resolveColor } from '../colors'
+import { colorIcon, isColorOrStatus } from '../colors'
 import { statusIcon } from '../toneIcons'
 import { Spinner } from '../Spinner'
 import { wrapText } from '../truncation'
@@ -27,11 +27,47 @@ const toastSurface = `${grainSurface} rounded-md border border-primary bg-primar
 
 export const globalToastManager = BaseToast.createToastManager<ToastData>()
 
+type ToastAddOptions = Parameters<typeof globalToastManager.add<ToastData>>[0]
+
+export type ToastOptions = Omit<ToastAddOptions, 'title' | 'type' | 'actionProps'> & {
+    action?: { label: React.ReactNode; onClick: () => void }
+}
+
+function showToast(title: React.ReactNode, { action, ...options }: ToastOptions = {}, type?: string): string {
+    const id = globalToastManager.add<ToastData>({
+        ...options,
+        title,
+        type,
+        actionProps: action && {
+            children: action.label,
+            onClick: () => {
+                globalToastManager.close(id)
+                action.onClick()
+            },
+        },
+    })
+    return id
+}
+
+const typedToast =
+    (type: string) =>
+    (title: React.ReactNode, options?: ToastOptions): string =>
+        showToast(title, options, type)
+
+export const toast = Object.assign((title: React.ReactNode, options?: ToastOptions) => showToast(title, options), {
+    success: typedToast('success'),
+    error: typedToast('error'),
+    warning: typedToast('warning'),
+    info: typedToast('info'),
+    promise: globalToastManager.promise,
+    close: globalToastManager.close,
+})
+
 const StatusIcon = ({ type }: { type?: string }): JSX.Element | null => {
     if (type === 'loading') return <Spinner aria-hidden size="lg" className="text-secondary" />
     if (!isColorOrStatus(type)) return null
     const Icon = statusIcon(type)
-    return <Icon aria-hidden className={cn('size-5 shrink-0', colorIcon[resolveColor(type)])} />
+    return <Icon aria-hidden className={cn('size-5 shrink-0', colorIcon[type])} />
 }
 
 const ToastList = (): JSX.Element => {
@@ -58,7 +94,7 @@ const ToastList = (): JSX.Element => {
                         <div className="-my-[3px] flex min-w-0 max-w-[50%] items-center gap-1">
                             <BaseToast.Action render={<Button appearance="flat" size="sm" />} />
                             <BaseToast.Close
-                                render={<IconButton appearance="flat" size="sm" aria-label="Close" icon={<IconX />} />}
+                                render={<Button appearance="flat" size="sm" aria-label="Close" icon={<IconX />} />}
                             />
                         </div>
                     </BaseToast.Content>

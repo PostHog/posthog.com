@@ -1,6 +1,6 @@
 import React from 'react'
-import { Field } from 'components/UI/Field'
 import { Fieldset } from 'components/UI/Fieldset'
+import { Input } from 'components/UI/Input'
 
 const addressFields = [
     { name: 'street', label: 'Street', placeholder: '2261 Market Street' },
@@ -11,16 +11,12 @@ const addressFields = [
 
 export default function FieldsetGroup(): JSX.Element {
     return (
-        <Fieldset.Root className="max-w-xl">
-            <Fieldset.Legend>Billing address</Fieldset.Legend>
+        <Fieldset legend="Billing address" className="max-w-xl">
             <div className="grid gap-3 @md:grid-cols-2">
                 {addressFields.map(({ name, label, placeholder }) => (
-                    <Field.Root key={name} name={name}>
-                        <Field.Label>{label}</Field.Label>
-                        <Field.Control placeholder={placeholder} />
-                    </Field.Root>
+                    <Input key={name} name={name} label={label} placeholder={placeholder} />
                 ))}
             </div>
-        </Fieldset.Root>
+        </Fieldset>
     )
 }

@@ -647,7 +647,7 @@ export default function EditProfilePage({ location }) {
             setProfile(editProfile)
             setReady(true)
         } else {
-            navigate('/community')
+            navigate('/learn')
         }
     }
 

@@ -91,7 +91,7 @@ client.Enqueue(posthog.Capture{
 
 </MultiLanguage>
 
-To figure out which events you should capture, think about which areas have the biggest impact on your product or [north star metrics](/blog/north-star-metrics). As a minimum, we recommend capturing events such as: 
+To figure out which events you should capture, think about which areas have the biggest impact on your product or [north star metrics](/founders/north-star-metrics). As a minimum, we recommend capturing events such as: 
 
 - signups
 - logins

@@ -17,11 +17,9 @@ export default function Tones(): JSX.Element {
         <DemoRows className="@md:items-start">
             {banners.map(({ tone, title, body }) => (
                 <DemoRow key={tone} label={tone} fill>
-                    <Banner.Root color={tone}>
-                        <Banner.Icon />
-                        <Banner.Title>{title}</Banner.Title>
-                        <Banner.Content>{body}</Banner.Content>
-                    </Banner.Root>
+                    <Banner color={tone} title={title}>
+                        {body}
+                    </Banner>
                 </DemoRow>
             ))}
         </DemoRows>

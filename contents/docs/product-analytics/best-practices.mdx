@@ -177,6 +177,8 @@ Call one of these methods in the browser that you want to exclude:
 - `posthog.setInternalOrTestUser()` – PostHog continues to capture your activity, and sets the `$internal_or_test_user` person property on you. New projects include an **Internal / Test users** [cohort](/docs/data/cohorts) for this property, and a filter that excludes it. If your project doesn't have them, create a cohort of people where `$internal_or_test_user` equals `true`, and add a filter with **user not in** that cohort.
 - `posthog.opt_out_capturing()` – PostHog stops capturing anything from this browser, including session replays. See [opting in and out](/docs/privacy/data-collection#opting-in-and-out).
 
+The **Internal / Test users** cohort is dynamic, so it includes a person only after PostHog next recalculates it. Until then, the filter doesn't exclude a browser that you just flagged. To exclude it without this wait, add a person property filter where `$internal_or_test_user` is not `true`.
+
 Both methods only affect the browser that calls them. Other visitors aren't affected. Call the method again if you clear your cookies and site data, or if you use a different browser, device, or domain.
 
 If you load PostHog with the [HTML snippet](/docs/web-analytics/installation/html-snippet), you can call the method from your browser's developer console on your site. If you install `posthog-js` with npm or another package manager, `posthog` isn't available in the console, so call the method from your app's code.

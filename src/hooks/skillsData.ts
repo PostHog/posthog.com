@@ -147,7 +147,7 @@ export const skillsData: IncomingSkill[] = [
         tags: ['Support', 'Ops'],
         description: 'Pulls open conversations and ranks them by user revenue and number of similar reports',
         tools_used: 'Support, Group Analytics, Product Analytics',
-        flow: 'conversations-tickets-list, conversations-tickets-retrieve, persons-retrieve, query-run',
+        flow: 'conversations-tickets-list, conversations-tickets-retrieve, persons-retrieve, execute-sql',
         example_prompts: [
             'Rank open tickets by account revenue and how many people reported the same thing',
             'Which support tickets should I answer first today?',
@@ -316,15 +316,15 @@ export const skillsData: IncomingSkill[] = [
         ],
     },
     {
-        name: 'Cluster LLM interactions',
+        name: 'Find patterns in LLM interactions',
         stage: 'Scale',
         tags: ['Engineering', 'Product Management', 'Data'],
-        description: 'Runs a clustering job over LLM traces to find common user intents and bad responses',
+        description: 'Groups LLM traces into patterns to find common user intents and bad responses',
         tools_used: 'LLM Observability',
         flow: 'llma-clustering-job-list, llma-clustering-job-get, llma-evaluation-create',
         example_prompts: [
-            'Cluster our LLM traces and tell me the most common user intents',
-            'Find clusters of bad responses we should add evals for',
+            'Find patterns in our LLM traces and tell me the most common user intents',
+            'Find patterns of bad responses we should add evals for',
             'What are people actually asking our assistant?',
         ],
     },
@@ -388,7 +388,7 @@ export const skillsData: IncomingSkill[] = [
         tags: ['Engineering', 'Product Management', 'Sales'],
         description: 'Looks at SDK versions in use across paying accounts to flag stragglers needing upgrade outreach',
         tools_used: 'Group Analytics, SDK Doctor',
-        flow: 'sdk-doctor-get, accounts-list, query-run',
+        flow: 'sdk-doctor-get, accounts-list, execute-sql',
         example_prompts: [
             'Which paying accounts are on old SDK versions and need an upgrade nudge?',
             'Map SDK versions in the wild across our customers',
@@ -1690,7 +1690,7 @@ export const skillsData: IncomingSkill[] = [
         tags: ['Engineering', 'Data'],
         description: 'Reviews the live event feed during early build to confirm events fire correctly',
         tools_used: 'Events, Properties',
-        flow: 'event-definitions-list, properties-list, query-run',
+        flow: 'event-definitions-list, properties-list, execute-sql',
         example_prompts: [
             'Show me the live event feed so I can confirm things are firing',
             'Are my new events arriving with the right properties?',
@@ -1703,7 +1703,7 @@ export const skillsData: IncomingSkill[] = [
         tags: ['Founder', 'Product Management'],
         description: 'Lists the first 100 users to perform a critical action so the team can interview them',
         tools_used: 'Persons, Product Analytics',
-        flow: 'persons-list, query-run',
+        flow: 'persons-list, execute-sql',
         example_prompts: [
             'List our first 100 users who completed the core action',
             'Who were our earliest activated users? I want to talk to them',
@@ -1716,7 +1716,7 @@ export const skillsData: IncomingSkill[] = [
         tags: ['Founder', 'Product Management'],
         description: 'Computes signup-to-activation rate for the last 7 days',
         tools_used: 'Product Analytics',
-        flow: 'query-funnel, query-run',
+        flow: 'query-funnel',
         example_prompts: [
             'What’s our signup-to-activation rate over the last 7 days?',
             'Quick check: how many new users actually activate?',
@@ -1742,7 +1742,7 @@ export const skillsData: IncomingSkill[] = [
         tags: ['Engineering', 'Data'],
         description: 'Confirms a brand-new event arrives end-to-end and has the right properties',
         tools_used: 'Events, Properties, SDK Doctor',
-        flow: 'sdk-doctor-get, event-definitions-list, properties-list, query-run',
+        flow: 'sdk-doctor-get, event-definitions-list, properties-list, execute-sql',
         example_prompts: [
             'Confirm the “subscription_started” event arrives with the right properties',
             'Did my new checkout event make it end to end?',
@@ -2184,7 +2184,7 @@ export const skillsData: IncomingSkill[] = [
         tags: ['Data', 'Product Management'],
         description: 'Runs the underlying query and validates HogQL before publishing an insight to leadership',
         tools_used: 'Insights, SQL',
-        flow: 'insight-get, query-validate, query-run',
+        flow: 'insight-get, insight-query, execute-sql',
         example_prompts: [
             'Double-check this insight’s query before I send it to leadership',
             'Validate the HogQL behind this number',
@@ -2196,8 +2196,8 @@ export const skillsData: IncomingSkill[] = [
         stage: 'MVP',
         tags: ['Founder', 'Product Management'],
         description: 'Converts a Slack-style question into a one-off query for a fast answer',
-        tools_used: 'Insights, SQL',
-        flow: 'query-generate-hogql-from-question, query-validate, query-run',
+        tools_used: 'Insights',
+        flow: 'read-data-schema, query-trends',
         example_prompts: [
             'How many teams created a second project last week?',
             'Answer this quickly: signups from Germany yesterday',

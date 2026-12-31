@@ -80,16 +80,16 @@ There are two versions. The source-led version needs data to accumulate first. T
 The source-led demo depends on there being real signals to work from, so set that up before the call.
 
 - Ask them to turn on error tracking and session replays for a window of time ahead of the call, so the agent has fresh, real signals to act on by the time you meet.
-- Have them get PostHog Desktop downloaded and their GitHub and PostHog connected, so they can kick off a PR live.
+- Have them connect GitHub to PostHog, so they can kick off a PR live.
 - Frame the cost honestly. Offer to credit any usage on errors and replays during the demo window, since you need them on to show it at its best, and they can turn them back off after. If it wows them, they'll want to keep them on anyway, and that's the flywheel starting.
 
 ### Demo flow
 
 Let them drive the whole way. You narrate, they click.
 
-1. Have them open the PostHog Desktop inbox.
-2. Walk them through what they're seeing in the reports and PRs tabs, using their own data.
-3. Have them pick a report to inspect and kick off a PR from it themselves.
+1. Have them open the [inbox](/docs/self-driving/inbox) in PostHog Web.
+2. Walk them through the reports and PRs they see there, using their own data.
+3. Have them pick a report to inspect and click **Implement** to kick off a PR themselves.
 4. Explain the self-driving part. They can set it up to handle bugfix and maintenance PRs automatically, while humans still drive product decisions and new features.
 
 Using their data for this makes it click and gets them to the "aha!" moment much more quickly.
@@ -98,7 +98,7 @@ Using their data for this makes it click and gets them to the "aha!" moment much
 
 No data prep or pre-ingest needed. This makes it the better opener for an account with historical data but nothing switched on yet.
 
-1. In PostHog Desktop, open the scouts page and pick the **"Make a scout"** suggestion. It scans their actual project and proposes custom scouts grounded in their real data, which is itself the moment, because the suggestions are specific to them.
+1. In PostHog Web, go to **Self-driving > Scouts** and look at the [scouts suggested for their project](/docs/self-driving/scouts#suggested-for-your-project). PostHog picks them from their real data, which is itself the moment, because the suggestions are specific to them.
 2. Let them pick the one that makes them go "huh, yeah, I'd want to know that."
 3. [Run it on demand](/docs/self-driving/scouts#running-a-scout-on-demand) right there on the call. There is no waiting for a schedule, and a scout that's still disabled can be run this way.
 4. Read what it filed together. If it's good, turn it on. If it's noisy, that's a demo too. Show them the [dry run](/docs/self-driving/scouts#dry-runs) and [scout notes](/docs/self-driving/scouts#steering-a-scout-with-a-note), because "I can tell it that's known noise, in English" is often what closes it.

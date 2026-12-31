@@ -295,7 +295,7 @@ export const DocsIndex = () => {
                                 ))}
                             </BookShelf>
                             <Link
-                                to="/pocket-guides"
+                                to="/learn/pocket-guides"
                                 state={{ newWindow: true }}
                                 className="mt-4 inline-block text-sm font-semibold text-primary hover:underline"
                                 onClick={() =>

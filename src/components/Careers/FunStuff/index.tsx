@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import { graphql, useStaticQuery } from 'gatsby'
 import { IconArrowLeft, IconArrowRight } from '@posthog/icons'
 import Link from 'components/Link'
-import { FloatingIconButton } from 'components/UI/FloatingButton'
+import { FloatingButton } from 'components/UI/FloatingButton'
 import { ScrollArea } from 'components/UI/ScrollArea'
 import { rand } from 'components/PostsIndex/utils'
 import {
@@ -135,7 +135,7 @@ const FunStuff: React.FC = () => {
                     </div>
                 </ScrollArea.Viewport>
                 {([-1, 1] as const).map((direction) => (
-                    <FloatingIconButton
+                    <FloatingButton
                         key={direction}
                         type="button"
                         aria-label={direction < 0 ? 'Previous side projects' : 'More side projects'}

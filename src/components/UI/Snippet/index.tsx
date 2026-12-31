@@ -6,10 +6,10 @@ import { globalToastManager } from '../Toast'
 import { ScrollArea } from '../ScrollArea'
 import { focusRing, plainCode, sunkenTopEdge } from '../styles'
 import { colorOpaque, colorText } from '../colors'
-import type { ColorName } from '../colors'
+import type { ColorOrStatus } from '../colors'
 import './styles.css'
 
-export type SnippetColor = ColorName | 'white'
+export type SnippetColor = ColorOrStatus | 'white'
 
 export type SnippetProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'onCopy' | 'color'> & {
     text: string | readonly string[]
@@ -108,7 +108,7 @@ const Block = React.forwardRef<HTMLDivElement, SnippetProps>(function Snippet(
                     ref={copyButtonRef}
                     actionsRef={copyActions}
                     text={content}
-                    label="Copy snippet"
+                    aria-label="Copy snippet"
                     size="sm"
                     onCopy={() => {
                         if (copyOnClick) showCopiedToast()

@@ -13,9 +13,9 @@ export const doc: ComponentDoc = {
     examples: [
         {
             id: 'examples',
-            title: 'Sizes and color',
+            title: 'Sizes, label, and color',
             description:
-                'Use md (the default) in most places and sm in dense UI, such as next to small text. The spinner takes the current text color.',
+                'Use md (the default) in most places and sm in dense UI, such as next to small text. Set showLabel to show the label beside the spinner. The spinner takes the current text color.',
             Component: Examples,
             source: examplesSource,
         },
@@ -44,6 +44,12 @@ export const doc: ComponentDoc = {
                     type: 'string',
                     defaultValue: "'Loading'",
                     description: 'The accessible status label.',
+                },
+                {
+                    name: 'showLabel',
+                    type: 'boolean',
+                    defaultValue: 'false',
+                    description: 'Shows the status label beside the spinner.',
                 },
                 { name: 'className', type: 'string', description: 'Classes for the spinner.' },
             ],

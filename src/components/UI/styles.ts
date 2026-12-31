@@ -267,57 +267,11 @@ export const barTrack = `col-span-2 h-2 overflow-hidden rounded-full ${trackSurf
 
 export const barIndicator = `block h-full rounded-full bg-orange ${barForcedIndicator} transition-[width] duration-500 ease-out motion-reduce:transition-none`
 
-export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'brand'
+export const dangerText =
+    'text-[color:color-mix(in_srgb,theme(colors.salmon)_65%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.salmon)_75%,white)]'
 
 export const dangerFill =
     'bg-[color:color-mix(in_srgb,color-mix(in_srgb,theme(colors.salmon)_85%,theme(colors.red))_92%,black)]'
-
-export const toneFill: Record<Tone, string> = {
-    neutral: 'bg-[rgb(var(--text-primary)/0.06)]',
-    info: 'bg-blue/10',
-    success: 'bg-green/10',
-    warning: 'bg-yellow/10',
-    error: 'bg-salmon/10',
-    brand: 'bg-orange/10',
-}
-
-export const toneBorder: Record<Tone, string> = {
-    neutral: 'border-[rgb(var(--text-primary)/0.14)]',
-    info: 'border-blue/30',
-    success: 'border-green/30',
-    warning: 'border-yellow/35',
-    error: 'border-salmon/35',
-    brand: 'border-orange/35',
-}
-
-export const toneText: Record<Tone, string> = {
-    neutral: 'text-secondary',
-    info: 'text-[color:color-mix(in_srgb,theme(colors.blue)_70%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.blue)_65%,white)]',
-    success:
-        'text-[color:color-mix(in_srgb,theme(colors.green)_65%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.green)_70%,white)]',
-    warning:
-        'text-[color:color-mix(in_srgb,theme(colors.yellow)_55%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.yellow)_75%,white)]',
-    error: 'text-[color:color-mix(in_srgb,theme(colors.salmon)_65%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.salmon)_75%,white)]',
-    brand: 'text-[color:color-mix(in_srgb,theme(colors.orange)_55%,black)] dark:text-[color:color-mix(in_srgb,theme(colors.orange)_75%,white)]',
-}
-
-export const toneSolid: Record<Tone, string> = {
-    neutral: 'bg-[rgb(var(--text-primary))] text-[rgb(var(--bg))]',
-    info: 'bg-blue text-white',
-    success: 'bg-green text-white',
-    warning: 'bg-yellow text-black',
-    error: `${dangerFill} text-white`,
-    brand: 'bg-orange text-black',
-}
-
-export const toneIcon: Record<Tone, string> = {
-    neutral: 'text-secondary',
-    info: 'text-blue',
-    success: 'text-green',
-    warning: 'text-yellow',
-    error: 'text-salmon',
-    brand: 'text-orange',
-}
 
 export type FieldSize = 'sm' | 'md' | 'lg'
 export const fieldSizes = {

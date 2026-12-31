@@ -57,7 +57,7 @@ Perks are nice. [Transparent compensation](/founders/write-great-job-ads#salary)
 
 But the ultimate thing that's going to convince another [cracked engineer](/founders/cracked-manifesto) to come work with you is work they're excited by. Some examples:
 
-- **Impact from day one:** You're building agents on top of real customer data — not toy demos, not "when we get users" ([AI Product Engineer, PostHog](/careers/ai-product-engineer)).
+- **Impact from day one:** You're building agents on top of real customer data — not toy demos, not "when we get users" ([AI Product Engineer, PostHog](/careers/ai-research-engineer)).
 - You will engage with the open-source community and participate in discussions, aligning with our commitment to **giving back to the developer community** ([Software Engineer, Vercel](https://vercel.com/careers/software-engineer-ai-sdk-5474915004?utm_source=posthog-newsletter)).
 - We also own **a $5M H200 GPU cluster** that regularly lights up tens of thousands of machines ([Software Engineer, Exa](https://jobs.ashbyhq.com/exa/913d2b71-39d5-4d3a-ab8d-ffffa34cd069?utm_source=posthog-newsletter)).
 - **Massive reach:** Our docs platform serves 100 million+ developers every year and powers documentation for 18,000+ companies, including Anthropic, Cursor, PayPal, Coinbase, X, and over 20% of the last YC batch ([Product Engineer, Mintlify](https://jobs.ashbyhq.com/mintlify/e132acd4-ec23-41bb-b33a-9e694fc63f99?utm_source=posthog-newsletter)).
@@ -125,9 +125,9 @@ The creators of [Bolt.new](https://bolt.new) do this well in their intro for thi
 
 At PostHog, we keep that [energy](/founders/write-great-job-ads#be-genuine-or-even-weird) going throughout the entire post:
 
-- You love getting things done. Engineers at PostHog have an incredible amount of autonomy to decide what to work on, so you'll need to be proactive and just **git** it done ([Platform Engineer, PostHog](/careers/platform-engineer-(us))).
-- Have created short-form videos (TikTok, Reels, Shorts) for companies. We don't think most dance trends are relevant to B2B SaaS, but it would be helpful if you could confirm that for us ([Social Poster (in chief), PostHog](/careers/social-poster-(in-chief))).
-- Implementing AI features. LLMs, eh? They're getting prettaaay, prettaay good. All our products integrate with PostHog AI, so you'll likely be working with the PostHog AI team to implement AI features in your products ([AI Product Engineer, PostHog](/careers/ai-product-engineer)).
+- You love getting things done. Engineers at PostHog have an incredible amount of autonomy to decide what to work on, so you'll need to be proactive and just **git** it done ([Platform Engineer, PostHog](/careers)).
+- Have created short-form videos (TikTok, Reels, Shorts) for companies. We don't think most dance trends are relevant to B2B SaaS, but it would be helpful if you could confirm that for us ([Social Poster (in chief), PostHog](/careers)).
+- Implementing AI features. LLMs, eh? They're getting prettaaay, prettaay good. All our products integrate with PostHog AI, so you'll likely be working with the PostHog AI team to implement AI features in your products ([AI Product Engineer, PostHog](/careers/ai-research-engineer)).
 
 Write these like how you would talk to a friend. Add what makes you unique. Lean into being super technical (or super weird). Brag a little, but not too much. Mention your traction, the money you've raised, and a bit of background, not your CEO's high school pedigree. Make a joke; we say our founder interview is the "final boss".
 

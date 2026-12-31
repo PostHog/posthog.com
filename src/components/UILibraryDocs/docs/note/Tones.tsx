@@ -22,13 +22,9 @@ export default function Tones(): JSX.Element {
             {notes.map(({ tone, title, body }) => (
                 <div key={tone} className="flex flex-col gap-1.5">
                     <DemoLabel>{tone}</DemoLabel>
-                    <Note.Root color={tone}>
-                        <Note.Icon />
-                        <Note.Title>{title}</Note.Title>
-                        <Note.Content>
-                            <p>{body}</p>
-                        </Note.Content>
-                    </Note.Root>
+                    <Note color={tone} title={title}>
+                        <p>{body}</p>
+                    </Note>
                 </div>
             ))}
         </div>

@@ -18,7 +18,7 @@ Snowflake stores data. The context warehouse stores data *and* acts on it.
 
 PostHog is building the platform for self-driving product development, and the context warehouse is the layer everything else is built on. The [product autonomy loop](/blog/self-driving-product) – signals in, work out, evaluation, repeat – only closes when agents can see the full picture. That means product events *and* business context: revenue, plan tier, support history, CRM data.
 
-**The context warehouse is where that picture lives.** Every event PostHog captures, every Stripe charge, every HubSpot deal, every Zendesk ticket – it all lands in one place, queryable together. That unified store is what makes PostHog Desktop meaningful. Agents running the autonomy loop need context, and the context warehouse is the context layer.
+**The context warehouse is where that picture lives.** Every event PostHog captures, every Stripe charge, every HubSpot deal, every Zendesk ticket – it all lands in one place, queryable together. That unified store is what makes self-driving meaningful. Agents running the autonomy loop need context, and the context warehouse is the context layer.
 
 Snowflake, BigQuery, and Databricks are powerful. They're also expensive, complex to operate, and don't connect to your product tools without significant glue, which usually has to be owned by a dedicated data team. The context warehouse is different: it's integrated, not bolted on. Your data never needs to leave the platform that acts on it.
 
@@ -65,7 +65,7 @@ Snowflake, BigQuery, and Databricks are powerful. They're also expensive, comple
 
 **Problem:** Traditional data stacks were designed for batch processing and BI dashboards. AI-native product development needs something different – real-time signals, unified context, and data that agents can query directly.
 
-**Solution:** PostHog's warehouse is the foundation for the [product autonomy loop](/blog/self-driving-product). Product signals and business data converge in one place, accessible to PostHog AI, MCP, and (soon) PostHog Desktop. That's infrastructure for how software gets built now – not a legacy stack with an AI label on it.
+**Solution:** PostHog's warehouse is the foundation for the [product autonomy loop](/blog/self-driving-product). Product signals and business data converge in one place, accessible to PostHog AI, MCP, and self-driving. That's infrastructure for how software gets built now – not a legacy stack with an AI label on it.
 
 **Supporting features:**
 - Warehouse-backed MCP for agent context

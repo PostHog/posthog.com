@@ -12,11 +12,9 @@ You can query these views anywhere you work with data in PostHog, including the 
 
 > **Note:** These views cannot currently be used in the visual Insights builder (Trends, Funnels, etc.). For currency conversion in Trends, use the `convertCurrency()` HogQL function instead - see [our FAQ](/docs/revenue-analytics/common-questions#why-isnt-currency-being-converted-in-my-trends-insight) for details.
 
-There are 5 sets of views. 
-- For event sources they're named in the format `revenue_analytics.events.<event_name>.revenue_analytics_<view_type>` 
-- For data warehouse sources they're created in the `<data_warehouse_source_name>.revenue_analytics_<view_type>`.
-
-There's also a global `revenue_analytics.all.<view_type>` view that contains aggregated data from all sources.
+There are 6 types of views: product, charge, customer, subscription, revenue item, and MRR. Each revenue source gets its own set:
+- For data warehouse sources, they're named `<source_type>.<view_type>_revenue_view`, like `stripe.charge_revenue_view`. If the source has a table prefix, it's included, like `stripe.prod.charge_revenue_view`.
+- For event sources, they're named `revenue_analytics.events.<event_name>.<view_type>_events_revenue_view`, like `revenue_analytics.events.product_purchased.charge_events_revenue_view`. Characters other than letters and numbers in the event name become underscores.
 
 ## View types
 
@@ -25,10 +23,9 @@ There's also a global `revenue_analytics.all.<view_type>` view that contains agg
 The `product` view is a simple table containing the list of all products you have in your sources. For events this comes from the property you configure as the product ID, for data warehouse sources it's automatically inferred from the source.
 
 
-Example view names assuming one data warehouse source and one event:
-- `stripe.prod.revenue_analytics_product`
-- `revenue_analytics.events.product_purchased.revenue_analytics_product`
-- `revenue_analytics.all.revenue_analytics_product`
+Example view names assuming one Stripe source with the `prod` prefix and one event:
+- `stripe.prod.product_revenue_view`
+- `revenue_analytics.events.product_purchased.product_events_revenue_view`
 
 ### Charge
 
@@ -37,9 +34,8 @@ The `charge` view is a low-level table displaying all of the charges you've made
 You should prefer the `revenue_item` view over the `charge` view since it implements [deferred revenue](/docs/revenue-analytics/deferred-revenue).
 
 Example view names:
-- `stripe.prod.revenue_analytics_charge`
-- `revenue_analytics.events.product_purchased.revenue_analytics_charge`
-- `revenue_analytics.all.revenue_analytics_charge`
+- `stripe.prod.charge_revenue_view`
+- `revenue_analytics.events.product_purchased.charge_events_revenue_view`
 
 You can look at the table schema in the [SQL editor](/docs/data-warehouse/query).
 
@@ -48,9 +44,8 @@ You can look at the table schema in the [SQL editor](/docs/data-warehouse/query)
 The `customer` view is a table containing the list of all customers you have in your sources. For events this is automatically inferred from the `distinct_id`/`$group_key` person/group connected to the event. For data warehouse sources it's automatically inferred from the source's own source of truth for customers.
 
 Example view names:
-- `stripe.prod.revenue_analytics_customer`
-- `revenue_analytics.events.product_purchased.revenue_analytics_customer`
-- `revenue_analytics.all.revenue_analytics_customer`
+- `stripe.prod.customer_revenue_view`
+- `revenue_analytics.events.product_purchased.customer_events_revenue_view`
 
 You can look at the table schema in the [SQL editor](/docs/data-warehouse/query).
 
@@ -61,21 +56,29 @@ For data warehouse sources, you might wanna connect these customers to your `per
 The `subscription` view is a table containing the list of all subscriptions you have in your sources. For events, this is only  tracked once you [configure a subscription property](/docs/revenue-analytics/payment-platforms). For data warehouse sources, it's inferred if you connect a subscription to your invoices.
 
 Example view names:
-- `stripe.prod.revenue_analytics_subscription`
-- `revenue_analytics.events.product_purchased.revenue_analytics_subscription`
-- `revenue_analytics.all.revenue_analytics_subscription`
+- `stripe.prod.subscription_revenue_view`
+- `revenue_analytics.events.product_purchased.subscription_events_revenue_view`
 
 You can look at the table schema in the [SQL editor](/docs/data-warehouse/query).
 
-### Revenue Item
+### Revenue item
 
 The `revenue_item` view is a table containing the list of all revenue items you have in your sources. It applies [deferred revenue](/docs/revenue-analytics/deferred-revenue) and [currency conversion](/docs/revenue-analytics/common-questions#how-do-you-convert-revenue-in-different-currencies) to the data automatically.
 
 This data is inferred both from your events and data warehouse sources. For data warehouse sources, we consider all of your invoices plus all of your invoiceless charges. You can omit invoiceless charges in the [settings](/docs/revenue-analytics/payment-platforms).
 
 Example view names:
-- `stripe.prod.revenue_analytics_revenue_item`
-- `revenue_analytics.events.product_purchased.revenue_analytics_revenue_item`
-- `revenue_analytics.all.revenue_analytics_revenue_item`
+- `stripe.prod.revenue_item_revenue_view`
+- `revenue_analytics.events.product_purchased.revenue_item_events_revenue_view`
+
+You can look at the table schema in the [SQL editor](/docs/data-warehouse/query).
+
+### MRR
+
+The `mrr` view has the current monthly recurring revenue for each subscription, with its `customer_id` and `subscription_id`. It shows MRR as of now (or as of the last time the view was materialized), not MRR over time.
+
+Example view names:
+- `stripe.prod.mrr_revenue_view`
+- `revenue_analytics.events.product_purchased.mrr_events_revenue_view`
 
 You can look at the table schema in the [SQL editor](/docs/data-warehouse/query).

@@ -34,7 +34,7 @@ We talk to a lot of founders these days about hiring, and find ourselves saying 
 
 8. Tell people who the role is _[not](/founders/write-great-job-ads#who-this-role-is-not-for)_[for](/founders/write-great-job-ads#who-this-role-is-not-for) – it increases enthusiasm with the right people.
 
-9. Get people to do actual work with you for a day. A [SuperDay](/handbook/people/hiring-process#4-posthog-superday) gives us the strongest signal, and helps to build excitement with a candidate you like.
+9. Get people to do actual work with you for a day. A [SuperDay](/handbook/people/hiring-process/interview-stages#4-posthog-superday) gives us the strongest signal, and helps to build excitement with a candidate you like.
 
 ![hiring process](https://res.cloudinary.com/dmukukwp6/image/upload/hiring_process_a932decec1.png)
 

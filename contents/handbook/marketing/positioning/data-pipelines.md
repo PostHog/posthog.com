@@ -16,7 +16,7 @@ That bundling is the pitch. Segment and Rudderstack only move data. PostHog move
 
 ## The unique belief (in terms of data pipelines)
 
-PostHog is [a doing company](/blog/posthogs-next-chapter). Agents already create the majority of dashboards through PostHog AI and MCP. PostHog Desktop runs the [product autonomy loop](/blog/self-driving-product): signals in, work out, evaluation, repeat.
+PostHog is [a doing company](/blog/posthogs-next-chapter). Agents already create the majority of dashboards through PostHog AI and MCP. Self-driving runs the [product autonomy loop](/blog/self-driving-product): signals in, work out, evaluation, repeat.
 
 That loop only closes if the agent can see the whole picture. Errors and replays don't tell you which customer to prioritize – revenue from Stripe, plan from HubSpot, tickets from Zendesk, spend from Google do. That data lives outside PostHog. So do some of the systems PostHog may need to push signals into.
 
@@ -96,7 +96,7 @@ That loop only closes if the agent can see the whole picture. Errors and replays
 **Where PostHog wins:**
 - Customer wants analytics, replay, flags, experiments in the same tool
 - Customer doesn't have a mature warehouse to anchor warehouse-first
-- Customer cares about agent-readiness – MCP, PostHog AI, PostHog Desktop
+- Customer cares about agent-readiness – MCP, PostHog AI, self-driving
 
 ### vs Fivetran
 

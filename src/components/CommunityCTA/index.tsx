@@ -53,7 +53,7 @@ export default function CommunityCTA() {
                     Get help or answer questions from the PostHog community, vote on the roadmap, and get early access
                     to new features.
                 </p>
-                <CallToAction size="sm" to="/community" state={{ newWindow: true }}>
+                <CallToAction size="sm" to="/learn" state={{ newWindow: true }}>
                     Check it out
                 </CallToAction>
             </div>

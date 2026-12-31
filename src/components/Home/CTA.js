@@ -44,7 +44,7 @@ const SignupEmbed = () => {
     )
 }
 
-export default function CTA({ headline = true, card = false }) {
+export default function CTA({ headline = true, card = false, cardClassName = 'bg-accent rounded-md' }) {
     const { addWindow } = useApp()
     const posthog = usePostHog()
     const [version, setVersion] = useState('us')
@@ -223,7 +223,7 @@ export default function CTA({ headline = true, card = false }) {
 
                 {card ? (
                     <div
-                        className={`p-6 @xl:p-8 border border-primary bg-accent rounded-md max-w-5xl mx-auto overflow-visible ${
+                        className={`p-6 @xl:p-8 border border-primary ${cardClassName} max-w-5xl mx-auto overflow-visible ${
                             headline ? 'mt-8' : ''
                         }`}
                     >

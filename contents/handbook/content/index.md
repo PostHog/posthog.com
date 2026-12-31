@@ -68,7 +68,7 @@ Once you've gone through the pull request checklist and got an approval from the
 
 ## Content distribution
 
-So you've written a great piece of content. Now what? Here are various ways to spread the word:
+So you've written a great piece of content. Now what? It's your job to help distribute it. Here are various ways to spread the word:
 
 ### 1. SEO
 

@@ -27,3 +27,5 @@ export default function FeatureComponent() {
   return showNewFeature ? <NewFeature /> : <OldFeature />;
 }
 ```
+
+> **Note:** Next.js renders client components on the server too, where the hooks have no flag values. On a later visit, the browser already has flag values stored, so its first render can differ from the server HTML and cause a hydration error. To avoid this, [evaluate the flag on the server](/docs/libraries/next-js#server-side-analytics) and pass it in as a prop, or render the component only on the client with [`next/dynamic` and `ssr: false`](https://nextjs.org/docs/app/guides/lazy-loading#skipping-ssr). Call `dynamic()` in a client component, because Next.js throws an error if you use `ssr: false` in a Server Component, and App Router pages are Server Components by default.

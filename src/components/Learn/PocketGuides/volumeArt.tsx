@@ -6,6 +6,7 @@ import {
     HedgehogDirector,
     HedgehogDollHouse,
     HedgehogImTheDriver,
+    HedgehogMailbox,
     HedgehogPanic,
     HedgehogTrafficController,
     HedgehogXRay,
@@ -30,6 +31,7 @@ export const VOLUME_ART: Record<string, React.ComponentType<{ size?: number; cla
     'error-tracking': HedgehogPanic,
     'feature-flags': HedgehogTrafficController,
     'data-pipelines': HedgehogCarryingPipe,
+    workflows: HedgehogMailbox,
 }
 
 export function volumeArt(id?: string): React.ComponentType<{ size?: number; className?: string }> | undefined {

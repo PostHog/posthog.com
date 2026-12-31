@@ -5,13 +5,14 @@ showStepsToc: true
 tableOfContents:
   [
     { url: "connect-slack-to-your-project", value: "Connect Slack to your project", depth: 1 },
+    { url: "link-your-slack-account", value: "Link your Slack account", depth: 1 },
     { url: "connect-your-personal-github", value: "Connect your personal GitHub", depth: 1 },
     { url: "pick-a-project", value: "Pick a project", depth: 1 },
     { url: "next-steps", value: "Next steps", depth: 1 },
   ]
 ---
 
-To use `@PostHog` in Slack, a project admin connects your Slack workspace to each PostHog project. To ship code, connect GitHub too. Each teammate connects a personal GitHub account so pull requests are opened as them. A project-level GitHub App installation covers teammates who haven't connected one yet.
+To use `@PostHog` in Slack, a project admin connects your Slack workspace to each PostHog project, and each teammate links their Slack account to PostHog. To ship code, connect GitHub too. Each teammate connects a personal GitHub account so pull requests are opened as them. A project-level GitHub App installation covers teammates who haven't connected one yet.
 
 <Steps>
 
@@ -27,14 +28,6 @@ Head to the [**Slack integration page**](https://app.posthog.com/integrations/sl
 
 To talk to the bot in a channel, @-mention it – Slack will prompt you to invite it – or invite it explicitly with `/invite @PostHog`. When it joins a channel, the bot posts a short greeting with example prompts by default. Slack workspace admins can use the App Home tab or `/posthog welcome channel|private|off` to post it publicly, show it only to the person who added the app, or turn it off. When new teammates join your Slack workspace, they get a welcome DM from the bot introducing itself and what it can do. You can also skip channels entirely and [DM the bot directly](/docs/slack#dm-the-bot).
 
-The first time the bot sees a mention, it matches your Slack email to your PostHog account, so make sure you're signed in to the same org on both sides.
-
-<CalloutBox icon="IconInfo" title="Slack email doesn't match your PostHog email?" type="fyi">
-
-Link the accounts instead. When email matching fails, the bot replies in the thread, and sends you a **Link my PostHog account** button that only you can see – click it and sign in with Slack to connect the two. You can also link (or unlink) anytime from the App Home tab under **Linked accounts**, or from [Settings → Personal integrations](https://app.posthog.com/settings/user-personal-integrations) in PostHog. A linked account always wins over email matching.
-
-</CalloutBox>
-
 <CalloutBox icon="IconInfo" title="Slack Connect channels require one-time approval" type="fyi">
 
 In externally-shared (Slack Connect) channels, the bot asks for one-time approval before answering. The first time someone mentions `@PostHog` in a shared channel, the bot replies with a message that only the person who mentioned it can see, with **Allow PostHog in this channel** and **Not here** buttons. Only a member of your PostHog organization can approve, so a member needs to send that first mention. The bot then posts the outcome in the thread. After approval, mentions in the channel work normally without further prompts.
@@ -48,6 +41,30 @@ This prevents the bot from accidentally surfacing data to external members of th
 The bot picked up new OAuth scopes on 2026-05-04 (`app_mentions:read`, `users:read`, `users:read.email`, `chat:write`, `channels:history`, `groups:history`, `reactions:write`). If your workspace was connected before that date, head back to **Add to Slack** and re-approve – otherwise the bot will fail with a missing-scope error on the next mention.
 
 Some features need extra scopes that older installs may not have: DMs (`assistant:write`, `im:history`), attachments (`files:read`), canvases and file uploads (`canvases:write`, `files:write`), and the channel welcome (`channels:read`, `groups:read`). Reconnect the same way to pick them up.
+
+</CalloutBox>
+
+</Step>
+
+<Step title="Link your Slack account" badge="required">
+
+Each teammate links their Slack account to their PostHog account once. The bot doesn't answer your mentions until you link. It doesn't match accounts by email, so you need to link even when your Slack and PostHog emails are the same. One link covers every project connected to that Slack workspace that you can access.
+
+You can link from any of these places:
+
+- **The prompt in Slack** - If you mention `@PostHog` before you link, the bot sends you a **Link my PostHog account** button that only you can see. It also sends you a DM with the same button.
+- **The App Home tab** - Open the PostHog app in Slack, go to the **Home** tab, and click **Connect to PostHog** under **Linked accounts**.
+- **PostHog settings** - Go to [Settings → Personal integrations](https://app.posthog.com/settings/user-personal-integrations) and click **Link my Slack account**.
+
+The buttons in Slack open PostHog in your browser. Sign in with the account you use in the connected organization. PostHog may ask you to confirm your login, and then Slack asks you to allow access. After you link, mention `@PostHog` again.
+
+To unlink, click **Disconnect** under **Linked accounts** on the Home tab, or unlink the workspace in [Settings → Personal integrations](https://app.posthog.com/settings/user-personal-integrations).
+
+<CalloutBox icon="IconInfo" title="Can't finish linking?" type="fyi">
+
+- If a button in Slack doesn't open PostHog, link from [Settings → Personal integrations](https://app.posthog.com/settings/user-personal-integrations) instead.
+- If Slack says it sent your request to an admin, your Slack workspace requires admin approval for apps. Ask a Slack workspace admin to approve the PostHog request, and then link again.
+- If the bot asks you to reconnect Slack before you can link, the install doesn't have the permissions that linking needs. A project admin [reconnects Slack](#connect-slack-to-your-project) to approve them.
 
 </CalloutBox>
 

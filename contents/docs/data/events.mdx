@@ -96,24 +96,24 @@ Below is a list of some of the properties that PostHog captures by default in cl
 | Referring Domain            | `$referring_domain`     | `www.google.com`           |
 | Active Feature Flags        | `$active_feature_flags` | `['beta_feature']`         |
 | Event Type                  | `$event_type`           | `click`                    |
-| UTM Source                  | `$utm_source`           | `newsletter`               |
-| UTM Medium                  | `$utm_medium`           | `email`                    |
-| UTM Campaign                | `$utm_campaign`         | `product_launch`           |
-| UTM Term                    | `$utm_term`             | `new+product`              |
-| UTM Content                 | `$utm_content`          | `logolink`                 |
-| Google Click ID             | `$gclid`                | `TeSter-123`               |
-| Google Ads Source           | `$gad_source`           | `google_ads`               |
-| Google Search Ads 360 Click | `$gclsrc`               | `dsa`                      |
-| Google DoubleClick Click ID | `$dclid`                | `testDclid123`             |
-| Google Web-to-app Measure   | `$wbraid`               | `testWbraid123`            |
-| Google App-to-web Measure   | `$gbraid`               | `testGbraid123`            |
-| Facebook Click ID           | `$fbclid`               | `testFbclid123`            |
-| Microsoft Click ID          | `$msclkid`              | `testMsclkid123`           |
-| Twitter Click ID            | `$twclid`               | `testTwclid123`            |
-| LinkedIn Ad Tracking ID     | `$li_fat_id`            | `testLiFatId123`           |
-| Mailchimp Campaign ID       | `$mc_cid`               | `testMcCid123`             |
-| Instagram Share Id          | `$igshid`               | `testIgshid123`            |
-| TikTok Click ID             | `$ttclid`               | `testTtclid123`            |
+| UTM Source                  | `utm_source`            | `newsletter`               |
+| UTM Medium                  | `utm_medium`            | `email`                    |
+| UTM Campaign                | `utm_campaign`          | `product_launch`           |
+| UTM Term                    | `utm_term`              | `new+product`              |
+| UTM Content                 | `utm_content`           | `logolink`                 |
+| Google Click ID             | `gclid`                 | `TeSter-123`               |
+| Google Ads Source           | `gad_source`            | `google_ads`               |
+| Google Search Ads 360 Click | `gclsrc`                | `dsa`                      |
+| Google DoubleClick Click ID | `dclid`                 | `testDclid123`             |
+| Google Web-to-app Measure   | `wbraid`                | `testWbraid123`            |
+| Google App-to-web Measure   | `gbraid`                | `testGbraid123`            |
+| Facebook Click ID           | `fbclid`                | `testFbclid123`            |
+| Microsoft Click ID          | `msclkid`               | `testMsclkid123`           |
+| Twitter Click ID            | `twclid`                | `testTwclid123`            |
+| LinkedIn Ad Tracking ID     | `li_fat_id`             | `testLiFatId123`           |
+| Mailchimp Campaign ID       | `mc_cid`                | `testMcCid123`             |
+| Instagram Share Id          | `igshid`                | `testIgshid123`            |
+| TikTok Click ID             | `ttclid`                | `testTtclid123`            |
 | Plugins Succeeded           | `$plugins_succeeded`    | `['GeoIP (56578)']`        |
 | Plugins Failed              | `$plugins_failed`       | `['plugin3']`              |
 | Plugins Deferred            | `$plugins_deferred`     | `['plugin4']`              |
@@ -140,6 +140,28 @@ You can also change the event status to:
 1. **Visible (default).** The standard visibility for events, nothing special.
 2. **Verified.** Adds a checkmark next to the event definition wherever it is in PostHog.
 3. **Hidden.** Hides an event from being searched for throughout PostHog. Useful as an alternative to deleting events and preventing people from using old events in their analysis.
+
+### Setting a primary property
+
+An event's primary property is the one property that best summarizes each occurrence of the event, such as the path of a pageview or the plan on a `subscription started` event. PostHog shows its value next to the event name, so you can tell similar events apart without opening them.
+
+You can see primary properties in:
+
+- Event tables, like the [activity tab](/docs/activity) and the **Events** tab of a person's profile
+- The activity panel and timeline of a [session replay](/docs/session-replay)
+
+Some PostHog default events have a built-in primary property, which you can't change. For example, `$pageview` uses `$pathname` and `$screen` uses `$screen_name`.
+
+To set one for any other event:
+
+1. Go to the [events management page](https://app.posthog.com/data-management/events) and click the event.
+2. Click **Edit**.
+3. Under **Primary property**, select a property.
+4. Click **Save**.
+
+You can also set it while watching a recording. Open the event in the activity panel, hover over a property, and click the pin icon.
+
+The primary property applies to everyone in your project. If you use the [PostHog MCP server](/docs/model-context-protocol), you can also ask your agent to set it.
 
 ### Deleting event definitions
 

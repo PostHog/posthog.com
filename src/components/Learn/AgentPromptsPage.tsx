@@ -24,6 +24,7 @@ export default function AgentPromptsPage({
     chapterPrompts,
     examplePrompts,
     askFirst,
+    wizard,
     children,
 }: AgentPromptsPageProps): JSX.Element {
     const posthog = usePostHog()
@@ -93,14 +94,23 @@ export default function AgentPromptsPage({
                                 showLineNumbers={false}
                                 showAskAI={false}
                                 // Records the copy, not the prompt text.
-                                onCopy={() => posthog?.capture('learn_prompt_copied', { volume, resource })}
+                                onCopy={() =>
+                                    posthog?.capture('learn_prompt_copied', { volume, resource, prompt_title: title })
+                                }
                             >
                                 {prompt}
                             </SingleCodeBlock>
                         </div>
-                        <AgentTeachingActions prompt={prompt} volume={volume} resource={resource} />
+                        <AgentTeachingActions prompt={prompt} volume={volume} resource={resource} promptTitle={title} />
                     </section>
                 ))}
+                {wizard && (
+                    <section className="min-w-0 border-t border-primary pt-6">
+                        <h2 className="mt-0 mb-2 text-xl font-semibold">{wizard.title}</h2>
+                        <p className="mt-0 mb-4 leading-relaxed">{wizard.text}</p>
+                        <WizardCommand command={wizard.command} />
+                    </section>
+                )}
                 {children}
             </div>
         </LearnPage>

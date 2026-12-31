@@ -35,14 +35,15 @@ export const doc: ComponentDoc = {
             id: 'group',
             title: 'Toggle group',
             description:
-                'Use a group for a view control, such as List or Grid. Only one toggle in a group is pressed at a time.',
+                'Use a group for a view control, such as List or Grid. ToggleGroup takes options and adds one toggle for each. Only one toggle in a group is pressed at a time.',
             Component: Group,
             source: groupSource,
         },
         {
             id: 'multiple',
             title: 'Multiple pressed toggles',
-            description: 'Set multiple on the group to let more than one toggle stay pressed.',
+            description:
+                'Set multiple on the group to let more than one toggle stay pressed. Use Toggle children when a toggle needs its own props, such as an aria-label.',
             Component: Multiple,
             source: multipleSource,
         },
@@ -89,11 +90,23 @@ export const doc: ComponentDoc = {
                     defaultValue: "'md'",
                     description: 'Height and text size. In a ToggleGroup, the group sets it.',
                 },
+                { name: 'icon', type: 'ReactNode', description: 'An icon before the label.' },
             ],
         },
         {
             component: 'ToggleGroup',
             rows: [
+                {
+                    name: 'value',
+                    type: 'string | null, or string[] with multiple',
+                    description: 'The pressed toggle. With required, the value is always a string.',
+                },
+                {
+                    name: 'options',
+                    type: '(string | { value: string; label: ReactNode; disabled?: boolean })[]',
+                    description:
+                        'Adds one toggle for each option. A string is the value and the label. Use Toggle children when a toggle needs its own props, such as icon or aria-label.',
+                },
                 {
                     name: 'appearance',
                     type: "'flat' | 'raised' | 'outline'",
@@ -106,6 +119,12 @@ export const doc: ComponentDoc = {
                     defaultValue: "'secondary'",
                     description:
                         'The meaning and color: brand orange, neutral, or destructive red. Sets it for every button in the group.',
+                },
+                {
+                    name: 'multiple',
+                    type: 'boolean',
+                    defaultValue: 'false',
+                    description: 'Lets more than one toggle stay pressed. The value is then a string[].',
                 },
                 {
                     name: 'required',

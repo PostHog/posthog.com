@@ -46,10 +46,7 @@ function ProfilePreview({ id }: { id: number }): JSX.Element {
     const team = profile.teams?.data[0]?.attributes.name
     return (
         <div className="flex items-center gap-3">
-            <Avatar.Root size="lg">
-                <Avatar.Image src={sized(profile.avatar?.data?.attributes.url, 96)} alt="" />
-                <Avatar.Fallback>{profile.firstName[0]}</Avatar.Fallback>
-            </Avatar.Root>
+            <Avatar size="lg" src={sized(profile.avatar?.data?.attributes.url, 96)} name={profile.firstName} />
             <div className="min-w-0">
                 <div className="text-15 font-semibold leading-snug text-primary">
                     {profile.firstName} {profile.lastName}
@@ -89,7 +86,7 @@ function ProfileChip({ id, name, size }: { id: number; name: string; size?: Chip
     return (
         <Chip
             size={size}
-            href={`/community/profiles/${id}`}
+            to={`/community/profiles/${id}`}
             image={sized(profile?.avatar?.data?.attributes.url, 48)}
             preview={<ProfilePreview id={id} />}
         >
@@ -113,7 +110,7 @@ function TeamChip({
     return (
         <Chip
             size={size}
-            href={link ? `/teams/${slug}` : undefined}
+            to={link ? `/teams/${slug}` : undefined}
             image={sized(team?.miniCrest?.data?.attributes.url, 48)}
             preview={<TeamPreview slug={slug} />}
         >

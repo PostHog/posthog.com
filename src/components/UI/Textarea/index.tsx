@@ -3,6 +3,8 @@ import { Input as BaseInput } from '@base-ui/react/input'
 import { fieldAppearanceShape, textareaSizes, textInputFor } from '../styles'
 import type { FieldAppearance, FieldSize } from '../styles'
 import { assignRef, mergeClassName, useSmoothHeight } from '../utils'
+import { inField } from '../Field'
+import type { FieldText } from '../Field'
 
 type TextareaEvents = Pick<
     React.TextareaHTMLAttributes<HTMLTextAreaElement>,
@@ -11,7 +13,8 @@ type TextareaEvents = Pick<
 
 export type TextareaProps = Omit<BaseInput.Props, 'ref' | 'render' | 'type' | 'size' | keyof TextareaEvents> &
     TextareaEvents &
-    Pick<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'rows' | 'cols' | 'wrap'> & {
+    Pick<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'rows' | 'cols' | 'wrap'> &
+    FieldText & {
         size?: FieldSize
         appearance?: FieldAppearance
         autoExpand?: boolean
@@ -22,7 +25,20 @@ const fixedHeight = 'resize-y data-[disabled]:resize-none'
 const contentHeight = 'max-h-80 resize-none overflow-y-auto [field-sizing:content]'
 
 export const Textarea = React.forwardRef<HTMLElement, TextareaProps>(function Textarea(
-    { className, size = 'md', appearance = 'inset', rows = 3, cols, wrap, autoExpand = false, ...props },
+    {
+        className,
+        size = 'md',
+        appearance = 'inset',
+        rows = 3,
+        cols,
+        wrap,
+        autoExpand = false,
+        label,
+        description,
+        error,
+        validate,
+        ...props
+    },
     ref
 ) {
     const smoothHeight = useSmoothHeight()
@@ -33,7 +49,8 @@ export const Textarea = React.forwardRef<HTMLElement, TextareaProps>(function Te
         },
         [autoExpand, ref, smoothHeight]
     )
-    return (
+    return inField(
+        { label, description, error, validate },
         <BaseInput
             ref={setRef}
             render={<textarea rows={rows} cols={cols} wrap={wrap} />}

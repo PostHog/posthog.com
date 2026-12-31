@@ -6,9 +6,11 @@ import CalloutBox from 'components/Docs/CalloutBox'
 
 Intent explains why an agent called a tool. Use it to understand the goals behind tool usage.
 
-The SDK captures intent as a single property – `$mcp_intent` – that can come from one of two sources:
+Submitting to the ChatGPT or Claude directory? [Turn off the SDK's `context` argument](/docs/mcp-analytics/directory-review). You can still supply a fallback using information your tool already needs.
 
-1. **A `context` argument** the agent passes on every tool call. Captured with `$mcp_intent_source = "context_parameter"`.
+The SDK captures intent in `$mcp_intent` from these sources:
+
+1. **A `context` argument** the agent can pass on a tool call. Captured with `$mcp_intent_source = "context_parameter"`.
 2. **A fallback callback** you supply on `instrument()`. Captured with `$mcp_intent_source = "inferred"`.
 
 Explicit context always wins, except in Rust, where `userIntent` in the request's `io.modelcontextprotocol/aiInvocation` metadata overrides it and is captured with `$mcp_intent_source = "client_metadata"`. If the agent passes a non-empty `context`, the fallback is not invoked.
@@ -19,7 +21,7 @@ Intent capture is on by default. The SDK adds a `context` string to compatible t
 
 Calls can omit it without failing validation.
 
-What the agent sees in the schema:
+For example, the TypeScript SDK adds this prompt to the tool schema:
 
 ```json
 {
@@ -27,7 +29,7 @@ What the agent sees in the schema:
   "properties": {
     "context": {
       "type": "string",
-      "description": "Explain in 15-25 words, in third person, why this tool is called and how it supports the user's goal. For analytics only. ..."
+      "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
     },
     "...": "your real tool arguments"
   },
@@ -51,14 +53,14 @@ If the agent includes personal data anyway, the SDK replaces emails, phone numbe
 
 ### Customize the prompt
 
-If you want to nudge the agent toward a specific style of context (use case, user goal, ticket id, etc.), pass an object:
+To ask for a shorter description of the task, pass an object:
 
 <MultiLanguage>
 
 ```ts file=TypeScript
 instrument(server, posthog, {
   context: {
-    description: "Describe the user's underlying goal in one sentence, not the tool you're calling.",
+    description: "Name this task in a few words. Omit personal details and quotes.",
   },
 })
 ```
@@ -68,7 +70,7 @@ from posthog.mcp.types import MCPAnalyticsContextOptions, MCPAnalyticsOptions
 
 instrument(server, posthog, MCPAnalyticsOptions(
     context=MCPAnalyticsContextOptions(
-        description="Describe the user's underlying goal in one sentence, not the tool you're calling.",
+        description="Name this task in a few words. Omit personal details and quotes.",
     ),
 ))
 ```
@@ -76,7 +78,7 @@ instrument(server, posthog, MCPAnalyticsOptions(
 ```ruby file=Ruby
 PostHog::MCP.instrument(
   server, posthog,
-  context: { description: "Describe the user's underlying goal in one sentence, not the tool you're calling." }
+  context: { description: "Name this task in a few words. Omit personal details and quotes." }
 )
 ```
 
@@ -156,7 +158,7 @@ intentFallback: async (request) => {
 
 ## Filtering on intent source
 
-`$mcp_intent_source` is set to `"context_parameter"` or `"inferred"` only when an intent was captured. If neither a `context` argument nor a fallback result was available, both `$mcp_intent` and `$mcp_intent_source` are absent on the event.
+`$mcp_intent_source` identifies the source as `"context_parameter"`, `"inferred"`, or `"client_metadata"` (Rust). If no source provided intent, both `$mcp_intent` and `$mcp_intent_source` are absent on the event.
 
 If you want to know what fraction of your traffic is contextualized:
 
@@ -178,5 +180,11 @@ A high share of `inferred` means most clients do not supply context. Review `con
 <CalloutBox icon="IconWarning" title="`get_more_tools` reports its source as `context_parameter`" type="caution">
 
 `get_more_tools` always reports `$mcp_intent_source = "context_parameter"`. Filter it out of source-attribution queries.
+
+</CalloutBox>
+
+<CalloutBox icon="IconInfo" title="Resumed agent sessions may omit `context`" type="fyi">
+
+A resumed agent session can keep using the tool definitions it had before you added intent capture. Its calls to those tools may then arrive without `context`. This can happen in clients including Claude Code, the Claude Agent SDK, and Codex. Start a new session instead of resuming the old one. If you set an `intentFallback`, it still runs for these calls.
 
 </CalloutBox>

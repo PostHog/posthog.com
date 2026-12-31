@@ -82,7 +82,7 @@ export const doc: ComponentDoc = {
                 },
                 {
                     name: 'color',
-                    type: "'gray' | 'white' | 'blue' | 'cobalt' | 'coral' | 'corn-blue' | 'green' | 'lemon' | 'lime' | 'purple' | 'tangerine' | 'teal' | 'violet' | 'yellow'",
+                    type: "'gray' | 'white' | 'brand' | 'blue' | 'cobalt' | 'coral' | 'corn-blue' | 'green' | 'lemon' | 'lime' | 'purple' | 'tangerine' | 'teal' | 'violet' | 'yellow' | 'neutral' | 'info' | 'success' | 'warning' | 'error'",
                     defaultValue: "'gray'",
                     description: 'Sets the fill, border, and text color.',
                 },
@@ -96,7 +96,7 @@ export const doc: ComponentDoc = {
                 {
                     name: 'onCopy',
                     type: '() => void',
-                    description: 'Runs after the copy button writes to the clipboard.',
+                    description: 'Runs after the copy button or a click with copyOnClick writes to the clipboard.',
                 },
             ],
         },
@@ -105,7 +105,7 @@ export const doc: ComponentDoc = {
             rows: [
                 {
                     name: 'color',
-                    type: "'gray' | 'white' | 'blue' | 'cobalt' | 'coral' | 'corn-blue' | 'green' | 'lemon' | 'lime' | 'purple' | 'tangerine' | 'teal' | 'violet' | 'yellow'",
+                    type: "'gray' | 'white' | 'brand' | 'blue' | 'cobalt' | 'coral' | 'corn-blue' | 'green' | 'lemon' | 'lime' | 'purple' | 'tangerine' | 'teal' | 'violet' | 'yellow' | 'neutral' | 'info' | 'success' | 'warning' | 'error'",
                     defaultValue: "'gray'",
                     description: 'Sets the fill, border, and text color.',
                 },

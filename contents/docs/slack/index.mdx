@@ -10,14 +10,14 @@ The PostHog Slack app is in beta. Commands, scopes, and behavior are still movin
 
 `@PostHog` brings PostHog into any Slack channel, thread, or DM. Mention the bot with a question about your product data and it answers in-thread using the PostHog [MCP](/docs/model-context-protocol). You can also send the bot a direct message – no mention needed – for a private one-on-one conversation.
 
-Mention `@PostHog` with a fix, an edit, or a feature idea and it plans the work in a sandboxed environment, edits files, runs your checks, and opens a draft PR. The PR links back to the Slack thread it came from, so reviewers can find the original context. It's the same agent that powers [PostHog AI](/docs/posthog-ai) and [PostHog Desktop](/desktop), summoned to where your team already chats.
+Mention `@PostHog` with a fix, an edit, or a feature idea and it plans the work in a sandboxed environment, edits files, runs your checks, and opens a draft PR. The PR links back to the Slack thread it came from, so reviewers can find the original context. It's the same agent that powers [PostHog AI](/docs/posthog-ai), summoned to where your team already chats.
 
 See [task environment detection](/docs/tasks/agent-environment) if your scripts or agent instructions need to detect a PostHog task in a cloud sandbox.
 
 <ProductScreenshot
 imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/Screenshot_2026_05_04_at_4_47_08_PM_b8ba794fdc.png"
 classes="rounded"
-alt="A PostHog Desktop task running in a Slack thread"
+alt="A PostHog task running in a Slack thread"
 />
 
 Before you can mention the bot you'll need to [connect the integrations](/docs/slack/setup):
@@ -57,7 +57,7 @@ Mention the bot with what you want done:
 @PostHog rename the auth middleware to AuthGuard and update all imports
 ```
 
-You can ask for things that mix code and product data because PostHog Desktop has your PostHog project wired up, so feature flags, experiments, events, and live metrics are all in the agent's context:
+You can ask for things that mix code and product data because the agent has your PostHog project wired up, so feature flags, experiments, events, and live metrics are all in the agent's context:
 
 ```
 @PostHog add a feature flag to the new checkout page and roll it out
@@ -123,7 +123,7 @@ Reacting with a 👍 or 👎 emoji on the agent response also counts as rating, 
 
 A rating is feedback for us, not an instruction for the agent. It changes nothing about the run in flight. The reply is left as it is, so the rest of the thread can't see how you voted. Anyone who can read the reply can rate it. The click itself is what records the rating, so closing the box without typing still counts.
 
-Ratings from Slack sit beside the ones from PostHog AI in the app and from PostHog Desktop. A thumbs down reads the same wherever you leave it.
+Ratings from Slack sit beside the ones from PostHog AI in the app. A thumbs down reads the same wherever you leave it.
 
 ## DM the bot
 
@@ -145,11 +145,11 @@ Tasks run on **Claude Opus 5.5** by default. To use a different model, just ask 
 @PostHog investigate the checkout drop-off and use fable for it
 ```
 
-Any model available in [PostHog Desktop](/desktop) works, and you can request a reasoning effort the same way ("do this with max effort"). The bot reads the request out of your sentence, so shorthand is fine. "Sol", "codex sol", and "opus" all resolve to a model.
+Any model available to PostHog task agents works, and you can request a reasoning effort the same way ("do this with max effort"). The bot reads the request out of your sentence, so shorthand is fine. "Sol", "codex sol", and "opus" all resolve to a model.
 
 A model named as the subject of the work doesn't switch anything. "Add Fable to the model picker" is a task about Fable, not a request to run on it.
 
-To change the model for everything you run, set your default in the [App Home tab](#the-app-home-tab) under **AI model**. You can also set it in PostHog Web under **Settings → Environment → Task agents**. They are the same setting: the Home tab edits your PostHog task agent default, which applies to Slack, the task composer, and PostHog Desktop alike. Project admins set a project-wide default in the same place.
+To change the model for everything you run, set your default in the [App Home tab](#the-app-home-tab) under **AI model**. You can also set it in PostHog Web under **Settings → Environment → Task agents**. They are the same setting: the Home tab edits your PostHog task agent default, which applies to Slack and the task composer alike. Project admins set a project-wide default in the same place.
 
 The precedence is: model named in the message → [auto model choice](#auto-model-choice) (if you turned it on) → your PostHog default → the project default → **Claude Opus 5.5**.
 
@@ -233,13 +233,13 @@ Open the PostHog app's **Home** tab in Slack (or click **Configure** in the foot
 
 - **Workspace activity** – tasks, PRs opened and merged, merge rate, median run time, models used, and most active teammates, over the last 7, 30, or 90 days. Visible to Slack workspace admins and owners only.
 - **Project routing** – your personal default project, plus the workspace-wide default (editable by Slack admins).
-- **AI model** – which model and reasoning effort your mentions run on, and where that comes from, plus the **Use auto model choice** option. Editing it here edits your PostHog task agent default, so the change also applies in the task composer and PostHog Desktop.
+- **AI model** – which model and reasoning effort your mentions run on, and where that comes from, plus the **Use auto model choice** option. Editing it here edits your PostHog task agent default, so the change also applies in the task composer.
 - **Thread follow-ups** – how the bot treats [untagged replies](#reply-without-tagging-the-bot) in threads you started.
 - **Questions in channels** – whether the bot offers to answer [your untagged channel questions](#questions-in-channels).
 - **Who can join your threads** – who can [join threads you started](#follow-ups-in-a-thread).
 - **Channel welcome** – where the greeting goes when someone adds the bot to a channel. Visible to Slack workspace admins and owners only.
 - **Linked accounts** – your PostHog account link and personal GitHub connections.
-- **Tasks** – the tasks you've started from Slack with thread activity in the last 14 days, filterable by repo and status, with links to the web, desktop, and PR.
+- **Tasks** – the tasks you've started from Slack with thread activity in the last 14 days, filterable by repo and status, with links to the web and PR.
 
 ## Emoji cues
 
@@ -264,6 +264,5 @@ The bot checks that the person who pasted the link can access the item. If they 
 - [Commands](/docs/slack/commands) – full command reference and limitations
 - [Pricing](/docs/slack/pricing) – how Slack app usage bills
 - [PostHog Slack app overview](/slack) – the product page
-- [PostHog Desktop](/desktop) – the desktop app for longer-running, multi-repo agent work
 - [Slack integration in PostHog](/docs/libraries/slack) – subscriptions, link unfurl, generic Slack setup
 - [Slack as a Data Pipeline destination](/docs/data-pipelines/destinations/slack) – send event-driven messages

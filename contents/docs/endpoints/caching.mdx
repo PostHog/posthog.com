@@ -20,6 +20,8 @@ For non-materialized endpoints, the data freshness value determines how long que
 
 For materialized endpoints, data freshness controls the materialization schedule (how often PostHog re-runs the query and updates stored results). See [materialization](/docs/endpoints/materialization) for details.
 
+To see whether a response came from the cache, check `is_cached` and `last_refresh` in the response. Don't use `cache_target_age` for this: it shows the default cache time for the query type, not your data freshness setting.
+
 ### Configuring data freshness
 
 Set your data freshness in the **Configuration** tab under **Data freshness**. The available options are:

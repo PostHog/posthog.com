@@ -130,7 +130,7 @@ The combination of a philosophy shift and the implementation of the right tools 
 ## Further reading
 
 - [Feature flag best practices and tips (with examples)](/blog/feature-flag-best-practices)
-- [Why use feature flags? Benefits, types and use cases, explained](/blog/feature-flag-benefits-use-cases)
+- [Why use feature flags? Benefits, types and use cases, explained](/product-engineers/feature-flag-benefits-use-cases)
 - [Why we test in production (and you should too)](/product-engineers/testing-in-production)
 
 <NewsletterForm />

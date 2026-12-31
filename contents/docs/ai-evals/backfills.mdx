@@ -44,6 +44,8 @@ The most recent few minutes are also held back, because an evaluation waits for 
 
 A **Whole session** evaluation also reads zero when your generations don't carry `$ai_session_id`, because there are no sessions to grade. Including results that already exist doesn't change that count. See [Choosing what to evaluate](/docs/ai-evals#choosing-what-to-evaluate).
 
+When generations in the range match the conditions but none of them has a session ID, the **Backfills** tab shows a **No sessions to evaluate** warning, and you can't start the backfill. Send `$ai_session_id` with each generation, or use **Evaluate whole traces** or **Evaluate each generation** in the warning to change what one run covers.
+
 ## Backfill pricing
 
 Every generation, trace, or session a backfill evaluates counts as one AI Observability event, the same as a live evaluation, and LLM judge backfills use your provider API key. The confirmation dialog shows how much will be evaluated before you start, so check that number on a wide range.

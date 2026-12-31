@@ -155,7 +155,7 @@ The reload is async, so a flag check on the line straight after `setPersonProper
 
 Identical calls are ignored. If you set the same properties for the same distinct ID twice in a row, the second call does nothing: no `$set` event and no flag reload.
 
-> **Note:** `setPersonProperties()` creates a [person profile](/docs/data/persons) if one doesn't exist yet, so subsequent events for that user are captured as [identified events](/docs/data/anonymous-vs-identified-events). If you only need the property for flag evaluation, use [`setPersonPropertiesForFlags()`](#manual-overrides-with-setpersonpropertiesforflags) instead.
+> **Note:** `setPersonProperties()` creates a [person profile](/docs/data/persons) if one doesn't exist yet, so subsequent events for that user are captured and billed as [identified events](/docs/data/anonymous-vs-identified-events) until you call `reset()`. This is also true for anonymous users who never log in. If you only need the property for flag evaluation, use [`setPersonPropertiesForFlags()`](#manual-overrides-with-setpersonpropertiesforflags) instead.
 
 #### From group calls
 

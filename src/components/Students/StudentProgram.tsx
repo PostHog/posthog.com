@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react'
 import ReaderView from 'components/ReaderView'
+import { useLearnSidebar } from 'components/Learn/Home/LearnSidebar'
 import Link from 'components/Link'
 import SEO, { buildProductStructuredData } from 'components/seo'
 import { CallToAction, container, child } from 'components/CallToAction'
@@ -281,6 +282,8 @@ export default function StudentProgram(): JSX.Element {
     const campus = selectedSchool || 'campus'
     // Possessive-style target ("Bring PostHog to Stanford"); falls back to "your campus".
     const campusTarget = selectedSchool || 'your campus'
+    // Shows the Learn sidebar on /students?sidenav=learn
+    const learnSidebar = useLearnSidebar()
 
     const heroBullets = [
         'In-person mixers each semester with a PostHog team member',
@@ -310,7 +313,14 @@ export default function StudentProgram(): JSX.Element {
                     faq: faqStructuredData,
                 })}
             />
-            <ReaderView hideLeftSidebar showQuestions={false} title="students.md" hideTitle>
+            <ReaderView
+                leftSidebar={learnSidebar}
+                hideLeftSidebar={!learnSidebar}
+                hideSidebarSearch
+                showQuestions={false}
+                title="students.md"
+                hideTitle
+            >
                 {/* Centered column, same as /startups – the reader renders this page full-width otherwise */}
                 <div className="max-w-4xl mx-auto">
                     <section className="not-prose w-full tracking-[-0.0125em]">

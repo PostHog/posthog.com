@@ -8,7 +8,7 @@ availability:
   enterprise: full
 ---
 
-Every materialized view has a refresh cadence: how often PostHog runs its query and replaces the stored table. You set it with **Refresh every** on the view's **Materialization** tab.
+Every materialized view has a refresh cadence: how often PostHog runs its query and replaces the stored table. You set it with **Refresh every** on the view's **Refreshes** tab.
 
 The cadence is the freshness you're asking for. Each run picks up whatever its inputs hold at that moment, so the data in a view can be as old as its cadence plus the age of the data it reads. A view that refreshes every hour over an hourly source can hold data close to 2 hours old, even when every run succeeds.
 
@@ -28,6 +28,8 @@ The cadence is the freshness you're asking for. Each run picks up whatever its i
 | 30d    | 30 days         |
 
 A view you materialize without picking a cadence refreshes once a day.
+
+After you change the cadence of a materialized view, click **Save** below the settings on its **Refreshes** tab to apply it, or **Discard** to undo the change. Until you save or discard, you can't start a refresh by hand.
 
 Pick the slowest cadence that still answers your question. Each run reads the data again, so a faster cadence costs more and puts more load on your sources. A dashboard people check each morning rarely needs a view that refreshes every 15 minutes.
 

@@ -3,11 +3,6 @@ import React from 'react'
 import { cn } from '../../utils'
 import { ProductVariantOption } from './types'
 
-const colorClasses: Record<string, string> = {
-    white: 'bg-[#FFF]',
-    navy: 'bg-[#363646]',
-}
-
 type ProductOptionSelectProps = {
     onChange: (val: string) => void
     className?: string
@@ -19,11 +14,6 @@ export function ProductOptionSelect(props: ProductOptionSelectProps): React.Reac
     const { className, option, onChange, value } = props
 
     if (!option) return null
-
-    let isColor = false
-    if (option.name.toLowerCase() === 'color') {
-        isColor = true
-    }
 
     const classes = cn('', className)
 
@@ -40,7 +30,6 @@ export function ProductOptionSelect(props: ProductOptionSelectProps): React.Reac
                             disabled={isDisabled}
                             className={({ active }) =>
                                 cn(
-                                    isColor && colorClasses[optionValue.toLowerCase() as string],
                                     isDisabled ? 'cursor-not-allowed' : 'cursor-pointer',
                                     'flex-0 group relative border border-b-3 border-primary hover:top-[-1px] hover:scale-[1.005] active:top-[.5px] active:scale-[.99] rounded-md py-2 px-3 flex items-center justify-center text-xs uppercase hover:bg-primary-100 focus:outline-none'
                                 )

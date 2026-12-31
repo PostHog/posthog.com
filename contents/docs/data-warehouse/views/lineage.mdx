@@ -1,0 +1,32 @@
+---
+title: Lineage graph
+sidebar: Docs
+showTitle: true
+---
+
+The **Lineage** tab on the [Models page](/docs/data-warehouse/views/materialize#the-models-page) shows how your models connect. You can search the graph, show the lineage of one model, and hide branches you don't need.
+
+## Searching the graph
+
+Type a model's name in **Search** to find it. Then use these keys:
+
+- **↑** and **↓** select a result.
+- **Tab** completes the search with the name of the selected result.
+- **Enter** centers the graph on the selected result.
+- **Esc** clears the search.
+
+To follow lineage downstream from a model, add `+` after its name. For example, type `revenue_sum+`, press **Tab** to complete it to `revenue_summary+`, then press **Enter**. The graph shows `revenue_summary` and its downstream models.
+
+## Showing a model's lineage
+
+Right-click a model and choose one of these:
+
+- **Show upstream**
+- **Show downstream**
+- **Show both**
+
+## Hiding a branch
+
+Right-click an edge between two models and choose **Hide this branch**.
+
+When branches are hidden, a **Restore branches** button shows next to the filters. Click it to show the hidden branches again.

@@ -13,7 +13,7 @@ If you're reading this, you're an agent (or a curious human)! Welcome! To make t
 
 ## Changes that need website team approval
 
-Some changes must be approved by a member of the website team before they are merged. You can open a PR for these changes, but tell your user that the PR cannot merge until a member of the website team approves it. These changes are:
+Some changes must be approved by a member of the website team before they are merged. The approval gates the **merge**, not the work. **Always** build the change, open the PR, and push commits to it, including fixes to a shared component. Do not skip a change, or give a smaller fix, because it needs approval. Tell your user that the PR cannot merge until a member of the website team approves it. These changes are:
 
 - A significant change to site behavior, such as buttons, menus, dropdowns, windows, forms, search, or navigation
 - A change to a shared component that more than one page uses
@@ -93,7 +93,7 @@ Reference these when working on specific areas:
 
 - Commits must have signatures that GitHub can verify. See [signing setup](README.md#sign-your-commits). If you cannot sign a commit, tell the user that the signature check will fail and the PR cannot merge.
 - For any non-trivial change, present a plan and get confirmation from your user before you build.
-- Before you build, find out if your change needs website team approval. See [Changes that need website team approval](#changes-that-need-website-team-approval).
+- Before you build, find out if your change needs website team approval, so you can tell your user that the PR cannot merge without it. Approval never stops you from building the change, opening the PR, or pushing commits. See [Changes that need website team approval](#changes-that-need-website-team-approval).
 - When using a component, check for a `README.md` inside the component's folder for detailed documentation.
 - When building a new component, add a `README.md` with comprehensive documentation.
 - Use `pnpm`, never `npm`

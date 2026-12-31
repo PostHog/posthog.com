@@ -1,0 +1,70 @@
+---
+title: Find out if the reminder works
+shortTitle: Does it work?
+subtitle: Compare guests who got the email with guests who didn't.
+pocketGuideOrder: 5
+pocketGuideCta:
+  kind: prompt
+  label: Plan it with PostHog AI
+  prompt: Help me plan a holdout test for one of my marketing emails. Look at the events in this project and suggest one that should start the email and one that should count as success. Describe the automation step by step, including the trigger, how often one person can enter, the wait, the random split, and the event to capture on both paths before the email. Then ask me what the smallest improvement is that would make the email worth sending. To estimate how long the test has to run, use that, the number of people who would reach the split each week, and how many of them convert today within the test's time window. If you can't measure the last one, ask me for a guess. Leave time for the last people in the test to finish their window, and tell me what you assumed. Don't create, turn on, or send anything.
+---
+
+<RightPage>
+
+# Find out if the reminder works
+
+Twig's reminder has gone out to 150 guests, and 12 of them booked a stay within a week. Would they have booked anyway?
+
+The engineers can't tell. Everyone who got the reminder had already saved a stay, so some of them were going to book with or without it. To see what the email adds, they need to know what guests like these do when they don't get one.
+
+## Leave some guests out
+
+So they stop sending it to everyone. Half of the guests get the reminder, and the other half get nothing. PostHog assigns guests at random, so someone who was already likely to book has the same chance of ending up in either group. The group that gets nothing is called a **holdout**.
+
+In the automation, that's one more step after the wait, a [**Cohort branch**](/docs/workflows/automations/steps#branch):
+
+```text
+Guest saves a stay
+└─ Wait until they book, for up to two days
+   ├─ Booked: done
+   └─ Not booked: split at random
+      ├─ 50%: gets the reminder
+      └─ 50%: gets nothing
+```
+
+At the start of both paths, the engineers add a [**Capture event**](/docs/workflows/automations/steps#act-in-posthog) step. It records `reminder_test_assigned` with the name of the group. Then a <Term name="funnel" /> can show how many guests in each group booked within seven days of being assigned. Guests count in the group that PostHog picked for them, even if their reminder bounced.
+
+You'd only do this with an email that people can live without. Twig would never hold back a booking confirmation.
+
+## Read the first results
+
+Here are the first 200 guests in the test:
+
+| Group | Guests | Booked within seven days |
+| --- | ---: | ---: |
+| Reminder | 100 | 8 |
+| Holdout | 100 | 8 |
+
+Eight guests booked after getting the reminder. Eight booked without getting it, too. So far, both groups are booking at the same rate.
+
+Is the reminder useless, then? It's too early to say. With 100 guests in a group, a few bookings more or less can be chance. Before the test, the engineers agreed that the reminder should bring in at least four more bookings for every 100 guests. That would be 12 instead of 8, and a sample size calculator says that they need about 900 guests in each group to see a difference that small.
+
+So they let the test run. Once the last guests have had their seven days, too, the engineers will look at how many extra bookings the reminder brought in and how uncertain that estimate is. They'll use both to decide whether it clears the bar they set before the test.
+
+## Send your own
+
+Twig started with no email at all. Now every guest who books gets a confirmation, the engineers can find each one, and they'll soon know if their reminder is worth sending. Where you start depends on what your product sends today:
+
+- If you send receipts, invites, or password resets, [send one to yourself with PostHog](/docs/workflows/tutorials/first-transactional-email).
+- If people start something and don't finish it, [build a reminder](/docs/workflows/automations/first-automation) that stops when they do.
+- If you already send a marketing email, find out if it works. This prompt plans the test with your own events, and it doesn't create or send anything:
+
+<Action />
+
+<LessonFooter>
+
+<a href="/tutorials/workflows-ab-testing">Compare two versions of an email</a> · <a href="/docs/workflows/metrics">Email results</a> · <a href="/learn/workflows/live-playground/follow-an-email">Email playground</a> · <a href="/learn/workflows/agent-prompts-and-mcp">Prompts for your agent</a>
+
+</LessonFooter>
+
+</RightPage>

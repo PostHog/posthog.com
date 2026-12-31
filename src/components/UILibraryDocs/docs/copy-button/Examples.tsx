@@ -10,15 +10,15 @@ export default function Examples(): JSX.Element {
         <DemoRows>
             <DemoRow label="text">
                 <Snippet.Inline>npx @posthog/wizard</Snippet.Inline>
-                <CopyButton text="npx @posthog/wizard" label="Copy command" />
+                <CopyButton text="npx @posthog/wizard" aria-label="Copy command" />
             </DemoRow>
             <DemoRow label="getText">
                 <Snippet.Inline>{projectToken}</Snippet.Inline>
-                <CopyButton getText={() => projectToken} label="Copy project token" />
+                <CopyButton getText={() => projectToken} aria-label="Copy project token" />
             </DemoRow>
             <DemoRow label="disabled">
                 <Snippet.Inline>pnpm dev</Snippet.Inline>
-                <CopyButton text="pnpm dev" label="Copy start command" disabled />
+                <CopyButton text="pnpm dev" aria-label="Copy start command" disabled />
             </DemoRow>
         </DemoRows>
     )

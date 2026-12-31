@@ -54,7 +54,7 @@ tasks.withType<PostHogCliExecTask> {
 }
 ```
 
-In a CI provider that `hog ci setup` doesn't support, set `postHogApiKey` on the task to a personal API key with the `error_tracking:write` scope, or set `HOG_PERSONAL_API_KEY` in the job.
+In a CI provider that `hog ci setup` doesn't support, set `postHogApiKey` on the task to a [service account](/docs/api/service-accounts) key with the `error_tracking:write` scope, or set `HOG_PERSONAL_API_KEY` in the job.
 
 To run a hog that isn't on your `PATH`, set `postHogExecutable` to its path. The file must be named `hog`.
 

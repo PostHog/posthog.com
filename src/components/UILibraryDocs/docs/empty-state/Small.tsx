@@ -4,12 +4,13 @@ import { EmptyState } from 'components/UI/EmptyState'
 
 export default function Small(): JSX.Element {
     return (
-        <EmptyState.Root size="sm" outlined className="max-w-xs">
-            <EmptyState.Icon>
-                <IconSearch />
-            </EmptyState.Icon>
-            <EmptyState.Title>No team members</EmptyState.Title>
-            <EmptyState.Description>Team members appear here after they join.</EmptyState.Description>
-        </EmptyState.Root>
+        <EmptyState
+            size="sm"
+            outlined
+            className="max-w-xs"
+            icon={<IconSearch />}
+            title="No team members"
+            description="Team members appear here after they join."
+        />
     )
 }

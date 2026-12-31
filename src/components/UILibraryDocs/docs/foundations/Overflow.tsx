@@ -9,15 +9,9 @@ export default function Overflow(): JSX.Element {
         <DemoRows>
             <DemoRow label="Truncate">
                 <div className="flex w-56 flex-col gap-2">
-                    <Breadcrumbs.Root>
-                        <Breadcrumbs.Item>
-                            <Breadcrumbs.Link to="/docs">Documentation</Breadcrumbs.Link>
-                        </Breadcrumbs.Item>
-                        <Breadcrumbs.Separator />
-                        <Breadcrumbs.Item>
-                            <Breadcrumbs.Page>Product analytics and session replay</Breadcrumbs.Page>
-                        </Breadcrumbs.Item>
-                    </Breadcrumbs.Root>
+                    <Breadcrumbs
+                        items={[{ label: 'Documentation', to: '/docs' }, 'Product analytics and session replay']}
+                    />
                     <Chip className="max-w-full">feature-flag-new-onboarding-experiment</Chip>
                 </div>
             </DemoRow>

@@ -56,7 +56,7 @@ Here are three ways to do that:
 
 3. **Include a salary range:** If you can't afford to pay a good salary, then let expensive people self-select out. We built a [compensation calculator](/handbook/people/compensation/) just for this.
 
-Follow these three principles and your ads will stand out from 90% of the competing adverts out there. Here’s [one of ours](/careers/technical-ex-founder) as an example.
+Follow these three principles and your ads will stand out from 90% of the competing adverts out there. Here’s [one of ours](/careers/product-manager-observability-(ex-founder-or-ex-product-engineer)) as an example.
 
 **Why is this important?** Being transparent demonstrates credibility. It shows you’ve thought about the process, why you’re recruiting that role, and you won’t waste people’s time with lowball offers.
 

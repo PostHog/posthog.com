@@ -67,7 +67,7 @@ For example, Linear, the wildly popular modern project management tool, is built
 
 At larger companies, product engineers are less common, but they do exist. They're often seen as a way to drive innovation and inject urgency through smaller teams that have more freedom to ideate and execute independently. For example, at the time of writing, [Microsoft](https://microsoft.ai/careers/) is hiring for a team of "Product Engineers to help build the Copilot web experiences" – a high velocity project in a huge enterprise organization.
 
-Finally, as more dev tool companies emerge, demand for product engineers will continue to grow (after all, developers understand developers best). Startups like [Vercel](https://vercel.com/careers) and [PostHog](/careers/product-engineer) are always seeking product engineers with "a strong passion for developer experience" who can "think like a product builder".
+Finally, as more dev tool companies emerge, demand for product engineers will continue to grow (after all, developers understand developers best). Startups like [Vercel](https://vercel.com/careers) and [PostHog](/careers) are always seeking product engineers with "a strong passion for developer experience" who can "think like a product builder".
 
 ## Is product engineering right for you?
 

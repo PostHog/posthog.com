@@ -39,6 +39,13 @@ const defaultBaseSettings: InkeepBaseSettings = {
 display: none;
 }
 
+/* Fill the chat frame. Without a height, the chat grows to fit its messages, the frame clips it, and a long answer cannot scroll. */
+.inkeep-widget-vars,
+.ikp-ai-chat-wrapper {
+height: 100%;
+max-height: 100%;
+}
+
 b, 
 strong, 
 .ikp-message-header__name {

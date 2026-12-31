@@ -8,8 +8,9 @@ import Basic from './Basic'
 import basicSource from '!!../../rawSourceLoader!./Basic.tsx?raw'
 import StandaloneInput from './StandaloneInput'
 import standaloneInputSource from '!!../../rawSourceLoader!./StandaloneInput.tsx?raw'
-import Validation from './Validation'
-import validationSource from '!!../../rawSourceLoader!./Validation.tsx?raw'
+
+import Validate from './Validate'
+import validateSource from '!!../../rawSourceLoader!./Validate.tsx?raw'
 
 import Sizes from './Sizes'
 import sizesSource from '!!../../rawSourceLoader!./Sizes.tsx?raw'
@@ -29,7 +30,7 @@ export const doc: ComponentDoc = {
             id: 'basic',
             title: 'Basic',
             description:
-                'Use this for a single line of text, such as a name or an email. Field.Root connects a label, a control, and a description.',
+                'Field takes a label, a description, and an error, and connects them to the control in it. Use Field.Control for a single line of text, such as a name or an email.',
             Component: Basic,
             source: basicSource,
         },
@@ -42,12 +43,12 @@ export const doc: ComponentDoc = {
             source: standaloneInputSource,
         },
         {
-            id: 'validation',
-            title: 'Validation',
+            id: 'validate',
+            title: 'Validate a value',
             description:
-                'Type an invalid email, then press Tab. validationMode="onBlur" checks the field when it loses focus.',
-            Component: Validation,
-            source: validationSource,
+                'Set validate to check the value with your own rule. Return an error message, or null when the value is valid. The input shows the message as its error. Here, the check runs when you leave the input.',
+            Component: Validate,
+            source: validateSource,
         },
         {
             id: 'sizes',
@@ -61,12 +62,38 @@ export const doc: ComponentDoc = {
             id: 'states',
             title: 'States',
             description:
-                'Use inset by default. Use line for light or inline editing, such as renaming in place, filters, and quick settings. Use one appearance per form. Set invalid or disabled on Field.Root for the other states.',
+                'Use inset by default. Use line for light or inline editing, such as renaming in place, filters, and quick settings. Use one appearance per form. Set error or disabled on Field for the other states.',
             Component: AppearanceStates,
             source: appearanceStatesSource,
         },
     ],
     props: [
+        {
+            component: 'Field',
+            rows: [
+                { name: 'label', type: 'ReactNode', description: 'The label above the control.' },
+                { name: 'description', type: 'ReactNode', description: 'Help text below the control.' },
+                {
+                    name: 'error',
+                    type: 'ReactNode',
+                    description:
+                        'An error message. Also marks the field as invalid. Without it, the field shows the browser message when validation fails.',
+                },
+                {
+                    name: 'validate',
+                    type: '(value, formValues) => string | string[] | null',
+                    description:
+                        'Returns an error message, or null when the value is valid. It can be async, but an async check does not stop a submit.',
+                },
+                { name: 'children', type: 'ReactNode', description: 'The control, such as Field.Control.' },
+                {
+                    name: '...props',
+                    type: 'Base UI Field.Root props',
+                    description:
+                        'All other props, such as name, disabled, and validationMode. These are Base UI props.',
+                },
+            ],
+        },
         {
             component: 'Field.Control',
             rows: [
@@ -89,6 +116,27 @@ export const doc: ComponentDoc = {
             component: 'Input',
             rows: [
                 {
+                    name: 'label, description, error',
+                    type: 'ReactNode',
+                    description: 'Put the input in a Field with this text.',
+                },
+                {
+                    name: 'validate',
+                    type: '(value, formValues) => string | string[] | null',
+                    description:
+                        'Returns an error message, or null when the value is valid. It can be async, but an async check does not stop a submit.',
+                },
+                {
+                    name: 'prefix',
+                    type: 'ReactNode',
+                    description: 'Text or an icon before the value, inside the input.',
+                },
+                {
+                    name: 'suffix',
+                    type: 'ReactNode',
+                    description: 'Text, an icon, or a button after the value, inside the input.',
+                },
+                {
                     name: 'size',
                     type: "'sm' | 'md' | 'lg'",
                     defaultValue: "'md'",
@@ -101,19 +149,30 @@ export const doc: ComponentDoc = {
                     description:
                         'Sets the field shape. Keep inset for forms. Use line for light or inline editing, such as renaming in place, filters, and quick settings.',
                 },
+                { name: 'name', type: 'string', description: 'The key of the value in a submitted form.' },
+                { name: 'required', type: 'boolean', description: 'Makes a value necessary to submit the form.' },
+                { name: 'disabled', type: 'boolean', description: 'Blocks the input.' },
+                {
+                    name: 'value',
+                    type: 'string',
+                    description: 'The text. Use it with onValueChange to control the text.',
+                },
+                { name: 'defaultValue', type: 'string', description: 'The initial text.' },
+                {
+                    name: 'onValueChange',
+                    type: '(value: string, eventDetails) => void',
+                    description: 'Runs when the text changes. It gets the new text.',
+                },
             ],
         },
     ],
     notes: [
         <>
-            A field outside a <Link to="/components/ui/form">Form</Link> validates only on submit, so it never shows
-            errors. Put it in a form, or set <Snippet.Inline>{'validationMode'}</Snippet.Inline> to{' '}
-            <Snippet.Inline>{'"onBlur"'}</Snippet.Inline> or <Snippet.Inline>{'"onChange"'}</Snippet.Inline>.
+            A field outside a <Link to="/components/ui/form">Form</Link> validates when the user leaves it. A field in a
+            form validates on submit. Set <Snippet.Inline>{'validationMode'}</Snippet.Inline> to change this.
         </>,
         <>
-            <Snippet.Inline>{'Field.Error'}</Snippet.Inline> without <Snippet.Inline>{'match'}</Snippet.Inline> shows
-            the browser message. Set <Snippet.Inline>{'match'}</Snippet.Inline> to a validity key, such as{' '}
-            <Snippet.Inline>{'valueMissing'}</Snippet.Inline>, to write your own message.
+            Without <Snippet.Inline>{'error'}</Snippet.Inline>, Field shows the browser message when validation fails.
         </>,
         <>
             For a search box, use <Link to="/components/ui/search-input">SearchInput</Link>.

@@ -84,7 +84,6 @@ All content should include a "last updated" date so team members know they're wo
 | Data warehouse | Ryan       | - |
 | AI Observability | Leo        | - |
 | Workflows | Phil        | - |
-| PostHog Desktop | Landon     | - |
 | Logs | Sean | - |
 
 

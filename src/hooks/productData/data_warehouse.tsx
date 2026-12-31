@@ -225,7 +225,7 @@ export const dataWarehouse = {
             {
                 label: 'Postgres CDC',
                 description: 'Row-level changes in near real time',
-                values: ['Alpha', YES, YES, YES],
+                values: [YES, YES, YES, YES],
             },
             { label: 'Querying', description: 'Asking questions of your data' },
             { label: 'SQL editor', values: [YES, YES, YES, YES] },

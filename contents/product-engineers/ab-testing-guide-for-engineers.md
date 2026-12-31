@@ -115,7 +115,7 @@ A good rule of thumb is that your test duration should be between one week and o
 
 Once you're satisfied your test meets the criteria of a good A/B test, it's time to implement it in your code. 
 
-This is typically done using [feature flags](/blog/feature-flag-benefits-use-cases) to randomly assign users to the control or test group, and then logging when users are exposed to their variant – i.e. trigger the code path that checks the feature flag. This enables you to compare metrics in aggregate between the users in your variants.
+This is typically done using [feature flags](/product-engineers/feature-flag-benefits-use-cases) to randomly assign users to the control or test group, and then logging when users are exposed to their variant – i.e. trigger the code path that checks the feature flag. This enables you to compare metrics in aggregate between the users in your variants.
 
 It's absolutely **essential** to only log the users in your test who would actually be impacted by your changes. Users who aren't affected by your test should be excluded. If you include unaffected users, their unchanged behavior will mix in with your results, thereby watering down the impact and the clarity of your findings.
 
@@ -261,7 +261,7 @@ Launching an A/B test requires careful planning to ensure accurate results and m
 ## Further reading
 
 - [8 annoying A/B testing mistakes every engineer should know](/blog/ab-testing-mistakes)
-- [When and how to run group-targeted A/B tests](/blog/running-group-targeted-ab-tests)
+- [When and how to run group-targeted A/B tests](/product-engineers/running-group-targeted-ab-tests)
 - [How to do holdout testing](/tutorials/holdout-testing)
 
 <NewsletterForm />

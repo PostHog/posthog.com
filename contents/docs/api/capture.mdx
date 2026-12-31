@@ -160,11 +160,11 @@ async function sendAnonymousPosthogEvent() {
 }
 
 sendAnonymousPosthogEvent()
-```event.
-
-> **Note:** If the provided `distinct_id` has ever been used with an identified event, the event will still be treated as identified.
+```
 
 </MultiLanguage>
+
+> **Note:** If the provided `distinct_id` has ever been used with an identified event, the event will still be treated as identified.
 
 ## Batch events
 
@@ -542,7 +542,7 @@ headers = {
     "Content-Type": "application/json"
 }
 payload = {
-    "token": "<ph_project_token>",
+    "api_key": "<ph_project_token>",
     "event": "survey sent",
     "distinct_id": "user distinct id",
     "properties": {
@@ -572,4 +572,7 @@ PostHog rejects the **whole request** with `400` when any event in it:
 - Has no `distinct_id`, at the top level or in `properties`
 - Has a `distinct_id` that's empty or only spaces
 
-Nothing in a rejected request is stored, including its valid events. Fix the event and send the request again. [Capture v1](/docs/api/capture-v1#per-event-results) drops only the invalid event and stores the rest.
+Nothing in a rejected request is stored, including its valid events. Fix the event and send the request again. [Capture v1](/docs/api/capture-v1#per-event-results) handles these cases differently:
+
+- An event with an empty name or an empty `distinct_id` is dropped on its own. PostHog stores the other events and returns a result for every event in the batch.
+- An event with no `event` or `distinct_id` field rejects the whole request with a `400` `request_parsing_error`, and PostHog stores none of the events. See [field types](/docs/api/capture-v1#field-types).

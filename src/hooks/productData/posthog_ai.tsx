@@ -243,7 +243,7 @@ export const posthog_ai = {
                 },
                 {
                     name: 'Discover patterns in LLM usage',
-                    description: 'Get AI-generated summaries for clusters of similar LLM traces',
+                    description: 'Get AI-generated summaries for patterns of similar LLM traces',
                     sticker: <StickerPath className="size-6" />,
                     percent: 50,
                 },

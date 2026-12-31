@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { graphql, useStaticQuery } from 'gatsby'
 import { IconChevronLeft, IconChevronRight } from '@posthog/icons'
-import { FloatingIconButton } from 'components/UI/FloatingButton'
+import { FloatingButton } from 'components/UI/FloatingButton'
 import { cn } from '../../../utils'
 import { Avatar } from 'components/UI/Avatar'
 import { Carousel } from 'components/UI/Carousel'
@@ -210,10 +210,7 @@ const QuoteSlide = ({
             <div className="flex items-center gap-3">
                 {profileUrl && (
                     <PreviewLink to={profileUrl} preview={personPreview} tabIndex={-1} className="shrink-0">
-                        <Avatar.Root size="lg" className="m-0.5">
-                            <Avatar.Image src={avatar} alt="" />
-                            <Avatar.Fallback>{initials}</Avatar.Fallback>
-                        </Avatar.Root>
+                        <Avatar size="lg" className="m-0.5" src={avatar} alt="" fallback={initials} />
                     </PreviewLink>
                 )}
                 <div className="min-w-0">
@@ -302,7 +299,7 @@ const TeamQuotes: React.FC = () => {
                 >
                     {(fly) =>
                         ([1, -1] as const).map((direction) => (
-                            <FloatingIconButton
+                            <FloatingButton
                                 key={direction}
                                 type="button"
                                 aria-label={direction > 0 ? 'Previous quote' : 'Next quote'}

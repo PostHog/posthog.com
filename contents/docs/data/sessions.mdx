@@ -34,6 +34,17 @@ Within one session, PostHog adds a `$window_id` property to each event. This pro
 
 Activity is defined as any event sent from the client including autocapture events and replay activity like mouse movement. The inactivity period can be configured using the `session_idle_timeout_seconds` [configuration option](/docs/libraries/js/config).
 
+If people use your app without a mouse or keyboard, such as when they talk to a voice agent, call `posthog.markUserActivity()` to tell PostHog they are still active. It requires `posthog-js` 1.465.0 or later. While the page is visible, each call keeps the session from timing out, and while a session replay records, it counts toward the recording's active time.
+
+Activity ends about 5 seconds after the last call, so call it repeatedly while the person is engaged, for example from events that fire while they speak. Calls less than a second apart, and calls from a page that is not visible, are ignored.
+
+```js-web
+speechToText.on('partial_transcript', () => posthog.markUserActivity('user_speech'))
+voiceAgent.on('audio_chunk', () => posthog.markUserActivity('agent_speech'))
+```
+
+The optional label shows on the recording timeline. Replay masking does not apply to it, so pass a fixed label such as `user_speech`, never what the person said.
+
 > **Note:** If you are [migrating data](/docs/migrate) or [using a CDP](/docs/advanced/cdp), you may need to manually set the `$session_id` property if you want to query sessions or connect them to session replays.
 > If you are using the JavaScript Web SDK alongside your CDP, you can get this value by calling `posthog.get_session_id()`.
 

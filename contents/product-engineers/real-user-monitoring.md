@@ -137,7 +137,7 @@ Real user monitoring is only useful if you act on what you find. So, start by ca
 
 ## Further reading
 
-- [The most useful product health metrics](/blog/product-health-metrics)
+- [The most useful product health metrics](/product-engineers/product-health-metrics)
 - [Retention rate vs churn rate: An intro to churn analysis](/blog/churn-rate-vs-retention-rate)
 - [How to improve web app performance using PostHog session replays](/tutorials/performance-metrics)
 

@@ -7,7 +7,7 @@
  * it directly); pocketGuides.test.ts fails if they differ. Limited to safelisted tokens, since the spine
  * is built as `bg-<token>`.
  */
-export type PocketGuideToken = 'blue' | 'purple' | 'yellow' | 'seagreen' | 'orange' | 'red'
+export type PocketGuideToken = 'blue' | 'purple' | 'yellow' | 'seagreen' | 'orange' | 'red' | 'teal'
 
 /** Optional pages under a Learn hub, at /learn/<product>/<page>. */
 export type LearnHubPage = 'videos' | 'agent-prompts-and-mcp' | 'live-playground'
@@ -151,6 +151,26 @@ export const POCKET_GUIDE_VOLUMES: PocketGuideVolume[] = [
         learnPath: '/learn/data-pipelines/pocket-guide',
         learnHub: { pages: ['agent-prompts-and-mcp'] },
         comingSoon: true,
+    },
+    {
+        id: 'workflows',
+        title: 'Workflows',
+        description:
+            'Send email with PostHog: a booking confirmation from your own code, a reminder that stops when the guest books, and a broadcast to everyone at once.',
+        token: 'teal',
+        volume: 9,
+        docsProduct: 'workflows',
+        productHandle: 'workflows_emails',
+        learnPath: '/learn/workflows/pocket-guide',
+        learnHub: {
+            pages: ['agent-prompts-and-mcp', 'live-playground'],
+            subpages: {
+                'live-playground': [
+                    { slug: 'twig', name: 'Twig.com' },
+                    { slug: 'follow-an-email', name: 'Follow an email' },
+                ],
+            },
+        },
     },
 ]
 

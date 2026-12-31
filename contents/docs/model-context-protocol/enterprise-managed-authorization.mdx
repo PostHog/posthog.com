@@ -23,6 +23,7 @@ Enterprise-managed authorization is available to organizations on the Scale or E
 
 - [Claude](/docs/model-context-protocol/claude-managed-authorization): Claude-issued identity, or IdP-issued identity through Okta.
 - [ChatGPT](/docs/model-context-protocol/chatgpt-managed-authorization): OpenAI-issued identity, or IdP-issued identity through Okta.
+- [Cloudflare MCP server portals](#cloudflare-mcp-server-portals): IdP-issued identity through Okta.
 
 For another client, follow its enterprise-managed authorization docs, together with [Set up PostHog](#set-up-posthog) and [Set up your MCP client](#set-up-your-mcp-client) on this page.
 
@@ -52,7 +53,7 @@ To create the XAA configuration yourself:
 2. Under **Authentication domains**, add and verify your email domain if it isn't verified yet. See the [SSO docs](/docs/settings/authentication/sso) for the steps.
 3. Find **XAA authentication** and click **Configure**.
 4. Under **Identity source**, choose **Claude** or **ChatGPT** for client-issued identity, or **Other identity provider** for an identity provider such as Okta.
-5. Set **Identity provider issuer URL** to the issuer of your identity source.
+5. Set **Identity provider issuer URL** to the issuer of your identity source. For Okta, use your org URL, such as `https://acme.okta.com`, and not a custom authorization server, such as `/oauth2/default`.
 6. Under **Domains**, choose the domains your members use.
 7. Click **Save configuration**.
 
@@ -62,7 +63,7 @@ You can leave **JWKS URL** and **Allowed client IDs** empty. PostHog finds the s
 
 A client that issues its own ID-JAGs can register its issuer URL for you, so you don't paste it. The client sends you to a PostHog consent screen, where an organization admin approves it. PostHog then creates a read-only XAA configuration for all of the organization's verified domains, tagged with the client's name. To stop trusting the client, delete that configuration.
 
-Only clients that PostHog approves can request this, with the `ema_issuer:manage` scope. Claude is the first: click **Connect PostHog** in Claude's setup guide for the PostHog connector. See [Claude automatic setup](/docs/model-context-protocol/claude-managed-authorization#automatic-setup).
+Only clients that PostHog approves can request this, with the `ema_issuer:manage` scope. Claude is the first: click **Connect PostHog** in Claude's setup guide for the PostHog connector. See [Claude automatic setup](/docs/model-context-protocol/claude-managed-authorization#automatic-setup). ChatGPT doesn't offer automatic setup yet, so you [set it up manually](/docs/model-context-protocol/chatgpt-managed-authorization#manual-setup).
 
 If you build an MCP client and want to offer automatic setup, see [automatic setup for clients](/docs/model-context-protocol/enterprise-managed-authorization-for-clients).
 
@@ -79,6 +80,24 @@ Your MCP client or identity provider asks for some of these values:
 | **Tenant ID** | Leave it empty. PostHog finds your organization from the issuer URL and the member's email domain. |
 
 The client must also authenticate to PostHog with its own client ID. Most MCP clients that support enterprise-managed authorization do this for you. If you build your own client, see [how to exchange an ID-JAG yourself](/docs/settings/authentication/id-jag#how-do-i-exchange-an-id-jag-myself).
+
+## Cloudflare MCP server portals
+
+A Cloudflare [MCP server portal](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/) can connect your members to PostHog when they sign in to the portal with Okta. Okta issues the ID-JAG, not Cloudflare, so PostHog must trust your Okta org.
+
+You need the Okta integration in Cloudflare Access. Cloudflare doesn't support this flow with its SAML or generic OIDC integrations.
+
+1. **In PostHog:** follow [Set up PostHog](#set-up-posthog). Choose **Other identity provider**, and use your Okta org URL as the issuer URL.
+2. **In Cloudflare:** add `https://mcp.posthog.com/mcp` as an MCP server and connect it with an admin account. Turn on **Connect users through their identity provider** and keep **Only when advertised**, because PostHog advertises support.
+3. **In Cloudflare:** attach the server to your portal and keep **Require user auth** on. On the server's **Authentication** tab, copy the **Authenticated OAuth Client ID**.
+4. **In Okta:** [turn on Cross App Access for your PostHog app](/docs/model-context-protocol/claude-managed-authorization#1-turn-on-cross-app-access-for-your-posthog-app-in-okta).
+5. **In Okta:** link the portal's OIDC app to an AI agent, and add a resource connection from that agent to your PostHog app. Use the client ID from step 3, and `https://mcp.posthog.com/mcp` as the **Resource identifier**. Allow the same scopes as in step 4, and assign the users or groups who should get access.
+
+To pin the EU region, use `https://mcp-eu.posthog.com/mcp` in both places.
+
+To test it, connect as a member who has never connected PostHog through the portal. Hover over the shield badge next to **Connected** to see how the portal signed them in. **Connected** alone doesn't prove that it worked, because Cloudflare can fall back to standard OAuth.
+
+See Cloudflare's [enterprise-managed authorization docs](https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/) for the full Cloudflare and Okta steps.
 
 ## How it works
 

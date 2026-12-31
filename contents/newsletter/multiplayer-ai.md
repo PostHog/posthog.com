@@ -18,6 +18,12 @@ seo:
     context, where collaboration actually happens, and how teams scope work.
 ---
 
+<CalloutBox icon="IconWarning" title="PostHog Desktop is being sunset" type="caution">
+
+PostHog Desktop will be sunset on December 31, 2026. Its best features are now in [PostHog AI](/docs/posthog-ai).
+
+</CalloutBox>
+
 [![Ethan Mollick on X: "Multiplayer AI, where many people in an organization can use AI together to accomplish goals, remains one of the biggest (non-technical) problems in using AI right now. Approaches tend to be pretty primitive and based around AI-as-a-person-in-your-group-chat. That is limiting."](https://res.cloudinary.com/dmukukwp6/image/upload/ethan_mollick_ee051b668e.png)](https://x.com/emollick/status/2095585825949946273)
 
 When people imagine multiplayer AI, they usually think of products like [Claude Tag](https://www.anthropic.com/news/introducing-claude-tag) or [PostHog in Slack](/slack).

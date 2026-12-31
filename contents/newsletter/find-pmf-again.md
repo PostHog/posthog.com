@@ -20,6 +20,12 @@ seo:
     Desktop, our pre-product-market fit bet against our own flagship product.
 ---
 
+<CalloutBox icon="IconWarning" title="PostHog Desktop is being sunset" type="caution">
+
+PostHog Desktop will be sunset on December 31, 2026. Its best features are now in [PostHog AI](/docs/posthog-ai).
+
+</CalloutBox>
+
 If a team powered by AI rebuilt your flagship product today, what would they build and what would they skip? PostHog Desktop is our work-in-progress answer to that open question.
 
 It came from a simple reality no company can escape: the [product-market fit game](/founders/product-market-fit-game) never really ends. Whether it’s frontier labs attacking your territory, or the hundreds of scrappy two-person teams determined to build “[Your App] for 2026”, now is the time to disrupt yourself.

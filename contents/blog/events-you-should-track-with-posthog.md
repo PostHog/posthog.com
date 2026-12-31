@@ -29,7 +29,7 @@ Pageviews are the most basic, essential event you should be tracking — essenti
 
 Pageviews are foundational for a number of important queries and discoveries. You can filter by UTM, for example, to measure the performance of a marketing campaign. Or, you can look at pageviews across your documentation to see where users may need more help. You can even use the `initial referring domain` property to get a sense for where your overall traffic comes from. Either way, pageviews are an essential event to track and play nicely with other events on this list. 
 
-> 💡 **PostHog Tip:** Pageviews are part of the Acquisition step in a traditional AARRR funnel. We recommend [creating an AARRR funnel in PostHog](/blog/aarrr-pirate-funnel), so you can track the whole user experience. 
+> 💡 **PostHog Tip:** Pageviews are part of the Acquisition step in a traditional AARRR funnel. We recommend [creating an AARRR funnel in PostHog](/product-engineers/aarrr-pirate-funnel), so you can track the whole user experience. 
 
 ## 2. Sign-ups
 If your product includes an account creation or sign-up flow then it’s an essential event to track. If not, it’s still worth tracking whatever you’d count as an acquisition event, whether that’s an anonymous comment on your site, a new email subscription or something else entirely. 

@@ -29,6 +29,7 @@ export const workflows = {
     Icon: IconDecisionTree,
     type: 'workflows_emails',
     teamSlug: 'workflows',
+    pocketGuideVolume: 'workflows',
     forumTag: 'workflows',
     color: PRODUCT_COLORS.workflows_emails,
     colorSecondary: 'green-2',

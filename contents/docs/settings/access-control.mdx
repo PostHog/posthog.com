@@ -104,6 +104,7 @@ Currently, resource access controls are available for:
 - Activity logs
 - AI observability
 - AI trace clusters
+- Batch exports
 - Dashboards
 - Data catalog
 - Data warehouse sources
@@ -184,6 +185,20 @@ You cannot set resource-level access controls for organization admins, as they a
   alt="Resource access control"
   classes="rounded"
 />
+
+## Batch export access control
+
+[Batch exports](/docs/data-pipelines/batch-exports) send your project's data to another system. On plans with access control, members have **Viewer** access to batch exports by default. To let someone create or change batch exports, give them **Editor** access.
+
+| Access level  | What members can do                                                              |
+| ------------- | -------------------------------------------------------------------------------- |
+| **No access** | Cannot see batch exports or get emails when one fails                            |
+| **Viewer**    | See batch exports, their runs, and their backfills                               |
+| **Editor**    | Create, edit, pause, and delete batch exports, run backfills, and download files |
+
+Access applies to all batch exports in a project. You cannot set it for a single batch export, and creating a batch export does not give a member extra access to it.
+
+On plans without access control, all members have **Editor** access.
 
 ## Warehouse access control
 

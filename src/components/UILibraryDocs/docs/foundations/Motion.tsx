@@ -7,18 +7,8 @@ export default function Motion(): JSX.Element {
     return (
         <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-6 text-sm">
-                <label className="flex items-center gap-2">
-                    <Checkbox.Root defaultChecked>
-                        <Checkbox.Indicator />
-                    </Checkbox.Root>
-                    The check draws itself
-                </label>
-                <label className="flex items-center gap-2">
-                    <Switch.Root defaultChecked>
-                        <Switch.Thumb />
-                    </Switch.Root>
-                    The thumb slides and presses down
-                </label>
+                <Checkbox defaultChecked label="The check draws itself" />
+                <Switch defaultChecked label="The thumb slides and presses down" />
             </div>
             <Slider.Root defaultValue={42} className="max-w-sm">
                 <div className="flex items-center justify-between">

@@ -10,10 +10,11 @@ export default function CardPadding(): JSX.Element {
             {(['sm', 'md', 'lg'] as const).map((padding) => (
                 <div key={padding} className="flex flex-col gap-2">
                     <DemoLabel>{labels[padding]}</DemoLabel>
-                    <Card.Root padding={padding}>
-                        <Card.Title>Session replay</Card.Title>
-                        <Card.Description>Watch how users move through your product.</Card.Description>
-                    </Card.Root>
+                    <Card
+                        padding={padding}
+                        title="Session replay"
+                        description="Watch how users move through your product."
+                    />
                 </div>
             ))}
         </div>

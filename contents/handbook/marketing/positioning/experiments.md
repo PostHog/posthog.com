@@ -10,7 +10,7 @@ showTitle: true
 
 PostHog Experiments run on top of Feature Flags, so every experiment is a controlled rollout by default. Multiple metric types – funnels, trends, retention, ratio metrics – let you measure what actually matters, not just what's easy to track. Watch session replays of each variant's users. Measure side effects across your entire product. 
 
-For self-driving development, this means enabling PostHog Desktop to create experiments and re-query the results automatically - making experiments the evaluation layer for agents.
+For self-driving development, this means enabling agents to create experiments and re-query the results automatically - making experiments the evaluation layer for agents.
 
 Most experiment platforms run tests. PostHog runs tests *and* closes the loop from signal to fix to evaluation.
 
@@ -42,10 +42,9 @@ That’s the PostHog-shaped belief: autonomous coding only becomes trustworthy w
 
 **Problem:** An agent that ships code without measuring impact isn't self-driving – it's just automated code generation. The autonomy loop requires a closed feedback cycle: change made → outcome measured → agent learns. Experiments are part of that.
 
-**Solution:** PostHog Desktop can scaffold experiments end-to-end. The same metric that triggered the fix signal is used as the experiment goal. Post-merge, PostHog Desktop re-queries the result and evaluates whether the change worked – without human intervention.
+**Solution:** Self-driving closes the loop after a merge. PostHog checks whether the metric the change targeted actually moved, and the result feeds back in as new signals – without human intervention.
 
 **Supporting features:**
-- PostHog Desktop skills for full experiment lifecycle management
 - MCP exposes experiment results to agent runtimes for automated evaluation
 - Experiment results queryable alongside all PostHog data via HogQL
 - Automatic re-evaluation after defined exposure periods
@@ -54,7 +53,7 @@ That’s the PostHog-shaped belief: autonomous coding only becomes trustworthy w
 
 **Problem:** Running an experiment can require a flag in LaunchDarkly, analytics in Amplitude, and a session tool in Fullstory. Alternatively, you rely on a dedicated tool like Optimizely or VWO with a more limited feature set.
 
-**Solution:** PostHog Experiments are built on Feature Flags. Every experiment starts as a flag variant. Every result is visible in PostHog Analytics. Every variant's sessions are watchable in PostHog Replay. Everything is in one place, with one data model - and all available to the PostHog MCP and PostHog Desktop to facilitate agentic workflows.
+**Solution:** PostHog Experiments are built on Feature Flags. Every experiment starts as a flag variant. Every result is visible in PostHog Analytics. Every variant's sessions are watchable in PostHog Replay. Everything is in one place, with one data model - and all available to the PostHog MCP and self-driving to facilitate agentic workflows.
 
 **Supporting features:**
 - Experiments and flags share the same 1M/month free tier
@@ -83,7 +82,7 @@ That’s the PostHog-shaped belief: autonomous coding only becomes trustworthy w
 **Where PostHog wins:**
 - Usage-based pricing vs Optimizely's enterprise contracts
 - Native session replay per variant – Optimizely has no equivalent
-- PostHog Desktop evaluation loop – Optimizely has no agent integration
+- Self-driving evaluation loop – Optimizely has no agent integration
 - Better fit for product engineering experiments vs marketing CRO
 
 ## Objections

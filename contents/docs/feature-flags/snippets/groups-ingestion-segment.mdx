@@ -13,7 +13,7 @@ analytics.track('$groupidentify', {
     "$group_type": "company",
     "$group_key": "id:5",
     "$group_set": {
-        "company_name": "Awesome Inc",
+        "name": "Awesome Inc",
         "employees": 11
     }
 })
@@ -36,7 +36,7 @@ analytics.track('distinct_id', '$groupidentify', {
     "$group_type": "company",
     "$group_key": "id:5",
     "$group_set": {
-        "company_name": "Awesome Inc",
+        "name": "Awesome Inc",
         "employees": 11
     }
 })

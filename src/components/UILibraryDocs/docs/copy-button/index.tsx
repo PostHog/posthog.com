@@ -10,7 +10,7 @@ export const doc: ComponentDoc = {
     importNames: ['CopyButton'],
     sourcePath: 'src/components/UI/CopyButton',
     apiNote:
-        'This site component takes IconButton props for a button element. It supplies the icon, accessible name, and copy behavior.',
+        'This site component takes Button props for a button element. It supplies the icon, accessible name, and copy behavior.',
     examples: [
         {
             id: 'examples',
@@ -25,7 +25,7 @@ export const doc: ComponentDoc = {
         <>
             For appearance and variant, follow the rules on the <Link to="/components/ui/button">Button</Link> page.
         </>,
-        'Use a label that names what is copied, such as "Copy API key".',
+        'Use an aria-label that names what is copied, such as "Copy API key".',
         'Copying needs a secure context (HTTPS). When the browser blocks it, the button shows an error icon.',
     ],
     props: [
@@ -38,8 +38,13 @@ export const doc: ComponentDoc = {
                     type: '() => string',
                     description: 'Returns the text when the user activates the button.',
                 },
-                { name: 'label', type: 'string', defaultValue: "'Copy'", description: 'The accessible button name.' },
-                { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'sm'", description: 'The IconButton size.' },
+                {
+                    name: 'aria-label',
+                    type: 'string',
+                    defaultValue: "'Copy'",
+                    description: 'The accessible button name.',
+                },
+                { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'sm'", description: 'The button size.' },
                 {
                     name: 'appearance',
                     type: "'flat' | 'raised' | 'outline'",

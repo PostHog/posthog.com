@@ -43,6 +43,13 @@ export function renderOverview(): JSX.Element {
                         <Snippet.Inline>import {'{ Select }'} from 'components/UI/Select'</Snippet.Inline>. The
                         conventions are in <Snippet.Inline>src/components/UI/README.md</Snippet.Inline>.
                     </p>
+                    <p>
+                        The pages show each component used directly with props, for example{' '}
+                        <Snippet.Inline>{'<Select options={regions} />'}</Snippet.Inline>. Most components also export
+                        their parts, such as <Snippet.Inline>Select.Root</Snippet.Inline> and{' '}
+                        <Snippet.Inline>Select.Item</Snippet.Inline>. You are free to use the parts when the props
+                        cannot do what you need. The README tells you how.
+                    </p>
                     <p>Each page gives defaults for when to use the component and each variant. {ruleOfThumb}</p>
                     {docSections.map((section) => (
                         <section key={section.name} id={categoryId(section.name)}>

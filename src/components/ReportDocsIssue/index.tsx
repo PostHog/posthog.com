@@ -42,8 +42,8 @@ export default function ReportDocsIssue({ path }: ReportDocsIssueProps): JSX.Ele
         setRating(null)
     }
 
-    const rate = (values: string[]) => {
-        const chosenRating = values[0] as Rating
+    const rate = (value: string) => {
+        const chosenRating = value as Rating
         setRating(chosenRating)
         setReportState('writing')
         posthog?.capture('docs_page_review', { wasHelpful: chosenRating === 'helpful', source: 'top_button' })
@@ -60,9 +60,9 @@ export default function ReportDocsIssue({ path }: ReportDocsIssueProps): JSX.Ele
                             appearance="flat"
                             icon={<IconMessage className="text-secondary" />}
                             className="px-1.5 py-1 text-sm leading-5"
+                            aria-label="Feedback"
                         />
                     }
-                    aria-label="Feedback"
                 >
                     <span className="hidden text-secondary @sm/reader-content:inline">Feedback</span>
                 </Popover.Trigger>
@@ -70,7 +70,7 @@ export default function ReportDocsIssue({ path }: ReportDocsIssueProps): JSX.Ele
                     <form onSubmit={sendReport} className="flex flex-col gap-3">
                         <div className="flex flex-col gap-2">
                             <span className="text-sm font-semibold">Was this page useful?</span>
-                            <ToggleGroup value={rating ? [rating] : []} onValueChange={rate} required size="sm">
+                            <ToggleGroup value={rating} onValueChange={rate} required size="sm">
                                 <Toggle value="helpful">
                                     <IconThumbsUp className="size-4" />
                                     Helpful

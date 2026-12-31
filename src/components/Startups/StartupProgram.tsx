@@ -1,5 +1,6 @@
 import React from 'react'
 import ReaderView from 'components/ReaderView'
+import { useLearnSidebar } from 'components/Learn/Home/LearnSidebar'
 import Link from 'components/Link'
 import CloudinaryImage from 'components/CloudinaryImage'
 import SEO, { buildProductStructuredData } from 'components/seo'
@@ -470,6 +471,8 @@ export default function StartupProgram({ partnerSlug = null }: StartupProgramPro
     const partnerConfig = partnerSlug ? partnerConfigs.find((config) => config.slug === partnerSlug) : null
     const creditValue = partnerConfig ? partnerConfig.value : '$50,000'
     const applyUrl = `https://app.posthog.com/startups${partnerSlug ? `/${partnerSlug}` : ''}`
+    // Shows the Learn sidebar on /startups?sidenav=learn
+    const learnSidebar = useLearnSidebar()
 
     const heroBullets = [
         `${creditValue} in PostHog credits for 12 months`,
@@ -491,7 +494,14 @@ export default function StartupProgram({ partnerSlug = null }: StartupProgramPro
                     faq: faqStructuredData,
                 })}
             />
-            <ReaderView hideLeftSidebar showQuestions={false} title="startups.md" hideTitle>
+            <ReaderView
+                leftSidebar={learnSidebar}
+                hideLeftSidebar={!learnSidebar}
+                hideSidebarSearch
+                showQuestions={false}
+                title="startups.md"
+                hideTitle
+            >
                 {/* Centered column, same as /slack – the reader renders this page full-width otherwise */}
                 <div className="max-w-4xl mx-auto">
                     <section className="not-prose w-full tracking-[-0.0125em]">

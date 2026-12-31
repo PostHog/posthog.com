@@ -171,7 +171,7 @@ const linklist: IProps[] = [
             },
             {
                 title: 'Pocket guides',
-                url: '/pocket-guides',
+                url: '/learn/pocket-guides',
             },
             {
                 title: 'Integrations',

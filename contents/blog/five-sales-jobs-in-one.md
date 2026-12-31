@@ -103,4 +103,4 @@ It took me a while to figure out a good balance here. I have automated a lot of 
 
 So in the Sales Venn Diagram, the PostHog Sales role is in the middle. It is a superjob, or in [Josh Bersin's words](https://joshbersin.com/2025/01/the-rise-of-the-superworker-delivering-on-the-promise-of-ai/) a superworker, "an individual who uses AI to dramatically enhance their productivity, performance, and creativity". But it's not stressful. It is actually less stressful due to the set up and support than any other sales job I had so far. You are empowered to succeed and you are working with people who want to ACTUALLY get stuff done, which is rewarding.
 
-If this sounds like your kind of sales job, [we are hiring technical customer success managers in EMEA](/careers/technical-customer-success-manager-emea) and [in the Americas](/careers/technical-customer-success-manager-americas).
+If this sounds like your kind of sales job, [we are hiring technical customer success managers in EMEA](/careers) and [in the Americas](/careers).

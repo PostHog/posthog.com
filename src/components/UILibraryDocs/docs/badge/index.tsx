@@ -7,7 +7,7 @@ import {
     tagAppearancesDescription,
     tagColorRow,
     tagColorsDescription,
-    tagHrefRow,
+    tagLinkRows,
     tagPreviewDescription,
     tagPreviewNote,
     tagPreviewRow,
@@ -33,7 +33,7 @@ export const doc: ComponentDoc = {
     importNames: ['Badge'],
     sourcePath: 'src/components/UI/Badge',
     apiNote:
-        'Badge is a site component, not a Base UI component. Without href, it accepts span element props. With href, it takes the props of the site Link.',
+        'Badge is a site component, not a Base UI component. Without to, it accepts span element props. With to, it takes the props of the site Link.',
     examples: [
         {
             id: 'colors',
@@ -68,7 +68,7 @@ export const doc: ComponentDoc = {
             id: 'links',
             title: 'Links',
             description:
-                'Pass href to make the badge a link. Internal links open in the app window, like the site Link.',
+                'Pass to to make the badge a link. Internal links open in the app window, like the site Link. Pass external to open the link in a new browser tab. Pass newWindow to open an internal page in a new site window.',
             Component: Links,
             source: linksSource,
         },
@@ -91,9 +91,9 @@ export const doc: ComponentDoc = {
     notes: [
         <StatusChoiceGuide key="guide" />,
         <>
-            A badge with href is a link. For an action, use a <Link to="/components/ui/button">Button</Link>.
+            A badge with to is a link. For an action, use a <Link to="/components/ui/button">Button</Link>.
         </>,
-        'Put the meaning in the text. Colors are decoration and do not mean a status.',
+        'Put the meaning in the text. A palette color is decoration. To show a status, use a status name as the color, and keep the status in the text too.',
         tagPreviewNote('badge'),
     ],
     props: [
@@ -108,7 +108,7 @@ export const doc: ComponentDoc = {
                     defaultValue: "'sm'",
                     description: 'Sets the height and text size. inline scales the badge with the text around it.',
                 },
-                tagHrefRow('badge'),
+                ...tagLinkRows,
                 tagPreviewRow('badge'),
                 { name: 'icon', type: 'ReactNode', description: 'Adds a decorative icon before the label.' },
                 { name: 'children', type: 'ReactNode', description: 'The badge label.' },

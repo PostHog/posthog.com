@@ -1,8 +1,8 @@
 import React from 'react'
 import { PreviewCard as BasePreviewCard } from '@base-ui/react/preview-card'
 import { contentPopup, focusRing, popupArrow, positionerLayer } from '../styles'
-import { mergeClassName, positionerPropNames, splitProps, withClassName } from '../utils'
-import type { PositionerPropName } from '../utils'
+import { linkTargetProps, mergeClassName, positionerPropNames, splitProps, withClassName } from '../utils'
+import type { LinkTarget, PositionerPropName } from '../utils'
 
 const previewCardTrigger = `font-semibold text-red hover:underline data-[popup-open]:underline dark:text-yellow ${focusRing}`
 
@@ -33,18 +33,20 @@ const Popup = React.forwardRef<HTMLDivElement, PreviewCardPopupProps>(function P
     )
 })
 
-export type PreviewCardTriggerProps = BasePreviewCard.Trigger.Props & {
-    appearance?: 'link' | 'none'
-}
+export type PreviewCardTriggerProps = BasePreviewCard.Trigger.Props &
+    LinkTarget & {
+        appearance?: 'link' | 'none'
+    }
 
 const Trigger = React.forwardRef<HTMLAnchorElement, PreviewCardTriggerProps>(function PreviewCardTrigger(
-    { appearance = 'link', className, ...props },
+    { appearance = 'link', className, to, newWindow, ...props },
     ref
 ) {
     return (
         <BasePreviewCard.Trigger
             ref={ref}
             className={appearance === 'link' ? mergeClassName(previewCardTrigger, className) : className}
+            {...linkTargetProps(to, newWindow)}
             {...props}
         />
     )
@@ -52,7 +54,25 @@ const Trigger = React.forwardRef<HTMLAnchorElement, PreviewCardTriggerProps>(fun
 
 const Arrow = withClassName(BasePreviewCard.Arrow, popupArrow)
 
-export const PreviewCard = {
+export type PreviewCardProps = Omit<PreviewCardTriggerProps, 'content'> &
+    Pick<PreviewCardPopupProps, 'side' | 'align'> & {
+        content: React.ReactNode
+        popupClassName?: string
+    }
+
+function ContentPreviewCard({ content, popupClassName, side, align, ...triggerProps }: PreviewCardProps): JSX.Element {
+    return (
+        <BasePreviewCard.Root>
+            <Trigger {...triggerProps} />
+            <Popup className={popupClassName} side={side} align={align}>
+                <Arrow />
+                {content}
+            </Popup>
+        </BasePreviewCard.Root>
+    )
+}
+
+export const PreviewCard = Object.assign(ContentPreviewCard, {
     Root: BasePreviewCard.Root,
     Trigger,
     Popup,
@@ -61,4 +81,4 @@ export const PreviewCard = {
     Viewport: BasePreviewCard.Viewport,
     createHandle: BasePreviewCard.createHandle,
     Handle: BasePreviewCard.Handle,
-}
+})

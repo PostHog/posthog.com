@@ -129,6 +129,16 @@ Implementing [Server-side local evaluation](/docs/feature-flags/local-evaluation
 
 As a note, server side local evaluation is [billed differently](/docs/feature-flags/local-evaluation#step-2-initialize-posthog-with-your-secret-api-key) than other flag requests.
 
+## Are experiments cleaned up?
+
+### Ended experiments still splitting traffic
+
+When a customer ends an [experiment](/docs/experiments), PostHog asks which variant to keep. If they leave that blank, the experiment ends but its feature flag stays on and keeps splitting users between variants. Some of their users keep seeing the losing version long after anyone has looked at the results.
+
+You can [ask @PostHog in Slack](/docs/posthog-ai/surfaces/slack) or use the [PostHog MCP](/docs/model-context-protocol) to check for experiments that have ended but whose linked flag is still enabled with more than one variant above 0%.
+
+Check with the customer before suggesting a change, as they may be keeping the split on purpose. If not, reach out with guidance. With a winner, they can roll it out to 100% on the flag and remove the flag from their code. If the result was inconclusive, they can turn the flag off, so everyone gets the default experience in their code. [Ending an experiment](/docs/experiments/managing-lifecycle#ending-an-experiment) covers both.
+
 ## Do they have a custom implementation that's causing issues?
 
 Some customers build layers in between their app and PostHog, oftentimes as a precautionary measure or to accommodate a highly specific use case. While these custom configurations are mostly innocuous, sometimes they outlive the problem they were solving or create net new reliability issues. From the customer's POV, it can be difficult to discern the root cause of those issues, and it's on us to create clarity for them (even if those issues are self-inflicted). The last thing we want is for them to doubt PostHog's reliability when their custom implementation is the culprit. 

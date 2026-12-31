@@ -96,6 +96,97 @@ To confirm PostHog is configured correctly, visit your website and then check if
 > - Using the Theme Editor is very convenient, but you have to consider the potential drawbacks of having template files writable, which many prefer to disable for security purposes. Also, wrongfully editing a file may cause problems so be sure to perform appropriate backups before attempting this.
 > - If your theme auto-updates, manually editing the `header.php` file may lose your settings. Making a [Child Theme](https://developer.wordpress.org/themes/advanced-topics/child-themes/) is the recommended approach.
 
+## Capturing server-side events
+
+The snippet covers everything that happens in the visitor's browser: pageviews, clicks, and form submissions. Some events only exist on the server, and for those you need the [PostHog PHP SDK](/docs/libraries/php).
+
+WordPress fires an action for most of them:
+
+| Event | Action hook |
+|-------|-------------|
+| A comment is posted | `comment_post` |
+| A user registers | `user_register` |
+| A WooCommerce order is paid online | `woocommerce_payment_complete` |
+| A WooCommerce order is marked as completed | `woocommerce_order_status_completed` |
+| A WooCommerce order is refunded | `woocommerce_order_refunded` |
+
+WooCommerce is where this matters most. Autocapture sees the click on **Place order** and the pageview of the confirmation page, but it [deliberately doesn't capture form values](/docs/product-analytics/autocapture#sending-custom-properties-with-autocaptured-form-submissions), so those events carry no revenue and no line items. Subscription renewals, refunds, and the moment a bank transfer order is actually paid happen with no browser open at all. Server-side capture is the only way to record any of it.
+
+### Set up the PHP SDK in a plugin
+
+Ship server-side capture as a small standalone plugin rather than adding it to your theme's `functions.php` – code in a theme is lost on theme switch, while a plugin survives both.
+
+First, add your project token to `wp-config.php` – the same file that holds `DB_PASSWORD` – so it never lives in plugin source:
+
+```php
+define('POSTHOG_PROJECT_TOKEN', '<ph_project_token>');
+define('POSTHOG_HOST', '<ph_client_api_host>');
+```
+
+Then create `wp-content/plugins/posthog-events/posthog-events.php`:
+
+```php
+<?php
+/**
+ * Plugin Name: PostHog Events
+ * Description: Sends server-side events to PostHog.
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+require __DIR__ . '/vendor/autoload.php';
+
+use PostHog\PostHog;
+
+function posthog_events_init(): void
+{
+    if (!defined('POSTHOG_PROJECT_TOKEN')) {
+        return;
+    }
+
+    PostHog::init(POSTHOG_PROJECT_TOKEN, [
+        'host' => defined('POSTHOG_HOST') ? POSTHOG_HOST : 'https://us.i.posthog.com',
+    ]);
+}
+add_action('plugins_loaded', 'posthog_events_init');
+
+function posthog_events_track_comment(int $comment_id, $comment_approved, array $comment_data): void
+{
+    if (!defined('POSTHOG_PROJECT_TOKEN')) {
+        return;
+    }
+
+    PostHog::capture([
+        // Without an email, PostHog captures the event with no person attached
+        'distinctId' => $comment_data['comment_author_email'] ?? null,
+        'event' => 'comment_posted',
+        'properties' => [
+            'comment_id' => $comment_id,
+            'post_id' => $comment_data['comment_post_ID'] ?? null,
+        ],
+    ]);
+
+    PostHog::flush();
+}
+add_action('comment_post', 'posthog_events_track_comment', 10, 3);
+```
+
+Install the SDK inside the plugin folder with `composer require posthog/posthog-php`, then activate the plugin from your WordPress admin.
+
+For WooCommerce, use the same pattern on `woocommerce_payment_complete`. Call `wc_get_order($order_id)` in the hook and send the total, currency, and item count as properties.
+
+Bank transfer, check, and cash on delivery orders usually skip that hook, because you confirm their payment by changing the order status. To capture them, also hook `woocommerce_order_status_completed`. Online orders reach that status too, so check `$order->get_payment_method()` for `bacs`, `cheque`, or `cod` to avoid counting them twice.
+
+Don't use `woocommerce_thankyou` to track revenue. It runs each time the confirmation page loads, so it counts refreshes and failed orders, and misses payments that happen without a browser.
+
+Three details matter here:
+
+- **`PostHog::flush()` sends events right away.** The PHP SDK queues events and sends them when the request ends, so calling it is optional in a normal web request. It's more useful in long-running processes, like WP-CLI commands, where the request doesn't end soon after you capture.
+- **Guard the entry file.** `if (!defined('ABSPATH')) { exit; }` before any other code stops the file from running outside WordPress.
+- **Keep pageviews on the client.** The snippet already captures them, along with everything else that happens in the browser. Reserve `PostHog::capture()` for events the browser never sees.
+
 ## Troubleshooting
 
 If the snippet is in place but events aren't appearing in PostHog, two things cause most of it on WordPress.

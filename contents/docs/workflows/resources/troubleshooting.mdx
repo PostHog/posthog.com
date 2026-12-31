@@ -77,7 +77,8 @@ The error `code` says why, and whether to retry. See [retries and errors](/docs/
 
 Open the run's logs:
 
-- **No active FCM device token found** or **No active APNS device token found:** the device never registered. Check your [SDK setup](/docs/workflows/push#register-devices).
+- **No active FCM device token found** or **No active APNS device token found:** the recipient has no device registered under the channel's app ID. The app ID is the Firebase project ID for FCM, or the bundle ID for APNs. Check your [SDK setup](/docs/workflows/push#register-devices). A device is registered under an app ID, not under one channel, so two APNs channels with the same bundle ID send to the same devices.
+- **The same message in a test run:** when the step's **Distinct ID** is the test event's distinct ID, PostHog reads the devices from the person in the test data, not from the stored person. Test data that you write yourself usually has no devices. Give the test event a different distinct ID, so PostHog looks up the stored person.
 - **Rejected the device token as invalid:** the device registered with a different Firebase project or bundle ID. For APNs, check that the channel's **Environment** matches your app build.
 - **Rejected the integration credentials:** check the Firebase service account key, or the APNs signing key, key ID, and team ID.
 - **The device is no longer reachable:** the app was uninstalled or the token expired. PostHog removes the token.

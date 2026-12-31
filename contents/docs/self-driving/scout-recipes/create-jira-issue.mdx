@@ -1,0 +1,167 @@
+---
+title: Create a Jira issue from a scout
+sidebarTitle: Create a Jira issue
+sidebar: Docs
+showTitle: true
+---
+
+[Scout recipes](/docs/self-driving/scout-recipes) / Jira Cloud
+
+Say your [scout](/docs/self-driving/scouts) finds that customers get stuck at checkout. You want a Jira task for the team, but only if nobody has filed one yet.
+
+A scout can search Jira through an external Model Context Protocol (MCP) server. External MCP access for scouts is read-only, even if you set a write tool to **Always allow**. Use [PostHog Workflows](/docs/workflows) to create the issue instead.
+
+This recipe uses a fixed test finding so you can check each step before using real data. We tested both routes with a manual scout run. Each created one Task in Jira Cloud.
+
+| Route | What you need | Who creates the issue |
+| --- | --- | --- |
+| [Jira REST API](#call-the-jira-rest-api) | A scoped API token and permission to create issues | The account that owns the token |
+| [Jira Automation](#use-jira-automation) | Permission to set up an incoming webhook and a rule in Jira | The actor configured on the Jira rule |
+
+## Set up the scout and workflow
+
+Use a test project that supports the **Task** work type. Replace `DEMO` with its Jira project key throughout.
+
+Choose **one** route per test. To try both, disable the first workflow and replace `CheckoutTest42` everywhere with a fresh marker for the second test.
+
+<Steps>
+
+<Step titleSize="h3" title="Give the scout search access">
+
+In PostHog, open [**Settings > MCP servers**](https://app.posthog.com/settings/mcp-servers). Connect [Atlassian's MCP server](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/) with OAuth and grant Jira read and search access.
+
+On the **Scout agent** row, share the connection with **Everyone in this project**. This lets other scout runs use the connected account. Use an account with access only to the Jira projects you intend to share. Set the Jira search tool to **Always allow** so it can run unattended.
+
+</Step>
+
+<Step titleSize="h3" title="Define one structured record">
+
+Open [**Scouts**](https://app.posthog.com/inbox/scouts), select **New scout**, then **Chat with an agent**. Give the agent this prompt and the JSON schema below.
+
+```text
+Create a custom scout called jira-checkout-test. Keep its schedule off.
+Enable structured output with the schema below. Attach the shared
+Atlassian server. Don't run the scout yet.
+
+For each run, search Jira using this JQL:
+project = DEMO AND summary ~ "CheckoutTest42"
+
+If the search fails or finds a match, stop without recording anything.
+If the search succeeds with zero matches, use scout-record-output once
+with subject CheckoutTest42 and the values from the schema below.
+Don't write to Jira or file an inbox report. In the run summary, tell me
+the match count and whether PostHog accepted the record.
+```
+
+```json
+{
+  "type": "object",
+  "properties": {
+    "marker": { "type": "string", "enum": ["CheckoutTest42"] },
+    "operation": { "type": "string", "enum": ["create"] },
+    "summary": { "type": "string", "enum": ["CheckoutTest42 - Review checkout failures"] },
+    "description": { "type": "string", "enum": ["Test finding from a PostHog scout."] }
+  },
+  "required": ["marker", "operation", "summary", "description"],
+  "additionalProperties": false
+}
+```
+
+Check **MCP servers** in the [scout settings](/docs/self-driving/scouts#configuring-a-scout). Confirm that the scout uses your Atlassian connection. Copy the scout's skill name for the next step.
+
+</Step>
+
+<Step titleSize="h3" title="Filter the event in Workflows">
+
+In [**Workflows**](https://app.posthog.com/workflows), create an automation with an [**Event** trigger](/docs/workflows/automations/triggers) for `$scout_structured_output`. PostHog captures this event when a scout records [structured output](/docs/self-driving/scouts#turn-a-scouts-judgment-into-a-metric). Filing an inbox report alone won't trigger it.
+
+Match **all** of these event properties exactly. PostHog adds `output_` to each field in the record.
+
+| Property | Value |
+| --- | --- |
+| `skill_name` | Your scout's skill name, for example `jira-checkout-test` |
+| `output_marker` | `CheckoutTest42` |
+| `output_operation` | `create` |
+| `output_summary` | `CheckoutTest42 - Review checkout failures` |
+| `output_description` | `Test finding from a PostHog scout.` |
+
+Add one [**HTTP Webhook** step](/docs/workflows/automations/slack-sms-webhooks#webhooks-and-destinations). Select **POST** and set the `Content-Type` header to `application/json`. Replace the default body with the fields for your route below.
+
+</Step>
+
+</Steps>
+
+<CalloutBox icon="IconInfo" title="Keep credentials out of events" type="fyi">
+
+Use **Secret headers** for credentials. Keep the destination URL and Jira project fixed. Anyone who can submit a matching event could trigger a write. Event filters alone can't prove that a scout sent it.
+
+</CalloutBox>
+
+## Call the Jira REST API
+
+1. Create a [scoped Jira API token](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/) with the permissions listed under [Create issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post). Use a short expiry for the test. The token can access other projects according to the account's permissions.
+2. Set **Webhook URL** to `https://api.atlassian.com/ex/jira/<cloudId>/rest/api/3/issue`. Replace `<cloudId>` with your [Atlassian cloud ID](https://support.atlassian.com/jira/kb/retrieve-my-atlassian-sites-cloud-id/).
+3. In **Secret headers**, set `Authorization` to `Basic <encoded-value>`. Follow [Atlassian's Basic auth instructions](https://developer.atlassian.com/cloud/jira/platform/basic-auth-for-rest-apis/) to Base64-encode `email:api_token` locally. Treat the encoded value like the token itself.
+4. Set **JSON Body** to the following. Jira's v3 API expects the description in Atlassian Document Format.
+
+```json
+{
+  "fields": {
+    "project": { "key": "DEMO" },
+    "issuetype": { "name": "Task" },
+    "summary": "{event.properties.output_summary}",
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [{ "type": "text", "text": "{event.properties.output_description}" }]
+        }
+      ]
+    }
+  }
+}
+```
+
+Continue to [test the workflow](#test-the-workflow).
+
+## Use Jira Automation
+
+1. In your Jira project, create an automation with an [**Incoming webhook** trigger](https://support.atlassian.com/cloud-automation/docs/configure-the-incoming-webhook-trigger-in-atlassian-automation/). Choose **No work items from the webhook** because the task doesn't exist yet.
+2. Copy the URL into **Webhook URL** in PostHog. Generate a secret in Jira and copy it into **Secret headers** in PostHog under `X-Automation-Webhook-Token` before you save the Jira rule.
+3. In Jira, add a **smart values condition** that checks whether `{{webhookData.marker}}` equals `CheckoutTest42`.
+4. Add **Create work item**. Choose the project and **Task** explicitly. Set **Summary** to `{{webhookData.summary}}` and **Description** to `{{webhookData.description}}`. Enable the Jira rule.
+5. In PostHog, set **JSON Body** to the following.
+
+```json
+{
+  "marker": "{event.properties.output_marker}",
+  "summary": "{event.properties.output_summary}",
+  "description": "{event.properties.output_description}"
+}
+```
+
+## Test the workflow
+
+If the event isn't available in the editor yet, run the scout once with the workflow disabled to capture a sample. Leave **Write signals to the inbox** on. A [dry run](/docs/self-driving/scouts#dry-runs) won't record the event.
+
+1. [Test the automation](/docs/workflows/automations/debug) with **Make real HTTP requests** off. Check that the matching event renders the expected JSON. Change the marker in the sample event and confirm that the trigger skips it.
+2. Enable the workflow. On the scout, leave the schedule off, keep **Write signals to the inbox** on, and click **Run now**. This can create a real Jira issue.
+3. Check the scout's summary for zero matches and one accepted record. Open **Invocations** in Workflows and match the event's `run_id` to the scout run.
+4. Search Jira for `CheckoutTest42`. Verify that one task exists with the expected summary and description. If you used Jira Automation, check its audit log too.
+
+The scout only knows whether PostHog accepted the record. It doesn't get the Jira issue key back. A completed run doesn't tell you whether Jira created the issue.
+
+| If you see… | Check |
+| --- | --- |
+| Atlassian blocks the OAuth redirect | Ask an Atlassian admin to [allow the exact callback URL](https://support.atlassian.com/rovo/kb/fix-oauth-consent-block-for-atlassian-rovo-mcp-server-in-atlassian-cloud/) shown on the consent screen. |
+| A spending limit stops the run | Check the **Self-driving inbox (usage-based)** limit in **Billing**, even if you already raised the legacy pull request limit. |
+| No workflow invocation | Check for a Jira match, a failed search, or a dry run. Compare the event's `skill_name` and `output_` properties with the filters. |
+| The workflow ran but no task appeared | Check the HTTP step's logs, token expiry, required Jira fields, and the rule's audit log if applicable. Search Jira before retrying. |
+
+## Adapt this to real findings
+
+Replace the fixed marker with a stable identifier for each finding. Update the schema, scout instructions, and workflow filters together. Keep the destination and work type under your control, and send only the fields Jira needs.
+
+A search can catch an existing issue, but two simultaneous runs or a replayed event can still create duplicates. Before scheduling the scout, enforce deduplication at the destination using the finding identifier. If you only wanted a test, disable the workflow and revoke the test credential or disable the Jira rule.

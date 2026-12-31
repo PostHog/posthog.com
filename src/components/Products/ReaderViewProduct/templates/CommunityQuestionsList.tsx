@@ -2,13 +2,12 @@ import React from 'react'
 import { IconCheckCircle } from '@posthog/icons'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime'
+import { AI_PROFILE_ID } from 'components/Forum/hooks'
 import Link from 'components/Link'
 import getAvatarURL from 'components/Squeak/util/getAvatar'
 import { QuestionData, StrapiResult } from 'lib/strapi'
 
 dayjs.extend(relativeTime)
-
-const AI_BOT_PROFILE_ID = 28378
 
 const AVATAR_COLORS = ['blue', 'green', 'salmon', 'purple', 'yellow', 'teal', 'orange', 'seagreen', 'lilac'] as const
 
@@ -81,14 +80,14 @@ const Row = ({ question }: { question: QuestionData }) => {
     const numReplies =
         replyData.filter(
             (reply: any) =>
-                reply?.attributes?.profile?.data?.id !== AI_BOT_PROFILE_ID || reply?.attributes?.helpful !== false
+                reply?.attributes?.profile?.data?.id !== AI_PROFILE_ID || reply?.attributes?.helpful !== false
         ).length || 0
 
     const replyProfiles = replyData.map((r: any) => r?.attributes?.profile?.data).filter(Boolean)
 
     const seen = new Set<string | number>()
     const participants = [askerProfile, ...replyProfiles].filter((p: any) => {
-        if (!p?.id || seen.has(p.id) || p.id === AI_BOT_PROFILE_ID) return false
+        if (!p?.id || seen.has(p.id) || p.id === AI_PROFILE_ID) return false
         seen.add(p.id)
         return true
     })

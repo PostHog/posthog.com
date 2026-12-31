@@ -52,6 +52,10 @@ An alert without a destination has nowhere to send notifications. Add at least o
 
 Destinations are delivered through hog functions under the hood, so they reuse the same infrastructure as other PostHog destinations. The **Notifications** column in the alert list shows a struck-through bell when no destinations are configured.
 
+### Slack messages
+
+A firing Slack message shows the alert name, the number of matching logs in the window compared to the threshold, and the severity and service filters the alert watches. It doesn't include sample log lines, and you can't add them to the message. To see the logs that triggered the alert, click **View logs** in the message. It opens the [log search](/docs/logs/search) with the alert's filters and the time window of the check.
+
 ### Webhook payloads
 
 PostHog sends an HTTP `POST` with a JSON body in the [Alertmanager webhook format](https://prometheus.io/docs/alerting/latest/configuration/#webhook_config), so incident and on-call tools that accept Alertmanager webhooks can read it without a custom parser. The webhook URL must use `https`.

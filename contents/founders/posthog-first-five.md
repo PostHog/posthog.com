@@ -40,7 +40,7 @@ It didn’t take long to realize they should hire Marius full time. “Just from
 
 Today, Marius leads our product analytics team. He’s been instrumental in refactoring all our insights to use [SQL](/docs/sql), which fixes whole classes of bugs, and enables engineers to do [cool things in PostHog using SQL](/tutorials/hogql-sum-aggregation).
 
-> **What we learned:** Great people will find ways to shine if you give them the chance. Contract work is a great way to do this, especially for early-stage companies. This initial trial with Marius was the genesis of our [SuperWeek / SuperDay process](/handbook/people/hiring-process#4-posthog-superday), which we use to make final decision on potential hires.
+> **What we learned:** Great people will find ways to shine if you give them the chance. Contract work is a great way to do this, especially for early-stage companies. This initial trial with Marius was the genesis of our [SuperWeek / SuperDay process](/handbook/people/hiring-process/interview-stages#4-posthog-superday), which we use to make final decision on potential hires.
 
 ## 2. Eric Duong
 

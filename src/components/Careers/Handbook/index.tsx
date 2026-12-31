@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import { IconArrowRight } from '@posthog/icons'
 import Link from 'components/Link'
-import { ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Emphasis } from 'components/UI/Emphasis'
 import { prefersReducedMotion } from 'components/UI/utils'
 import { handbookSidebar } from '../../../navs'
@@ -9,8 +9,8 @@ import './styles.css'
 
 const CLOUDINARY = 'https://res.cloudinary.com/dmukukwp6/image/upload'
 const handbookCover = `${CLOUDINARY}/posthog_handbook_3d07e9b246.svg`
-const shockedHog = `${CLOUDINARY}/c_limit,w_300,q_auto,f_auto/hog_shocked_f9e218dec8.png`
-const franticHog = `${CLOUDINARY}/c_limit,w_300,q_auto,f_auto/hog_pepe_silvia_bf5dd25b37.png`
+const sweaterHog = `${CLOUDINARY}/c_limit,w_400,q_auto,f_auto/hog_severance_helly_e877faf65b.png`
+const balloonHog = `${CLOUDINARY}/c_limit,w_400,q_auto,f_auto/hog_severance_balloons_b30868f587.png`
 const cloudSmall = `${CLOUDINARY}/cloud_1_6ec7ea72d6.svg`
 const cloudLarge = `${CLOUDINARY}/cloud_2_553c4f548d.svg`
 
@@ -128,8 +128,8 @@ const HandbookStage = () => {
         <div ref={stageRef} className="relative aspect-[4/3] w-full @3xl:col-start-1 @3xl:row-start-1">
             <HandbookSky />
             <HandbookBook />
-            <img src={shockedHog} alt="" className="absolute bottom-0 left-0 z-10 w-[17%] -rotate-6" />
-            <img src={franticHog} alt="" className="absolute bottom-0 right-0 z-10 w-[19%] -rotate-3 -scale-x-100" />
+            <img src={sweaterHog} alt="" className="absolute bottom-0 left-0 z-10 w-[23%]" />
+            <img src={balloonHog} alt="" className="pointer-events-none absolute bottom-0 right-0 z-10 w-[29%]" />
         </div>
     )
 }
@@ -166,9 +166,9 @@ const CompanyHandbook: React.FC = () => (
                         </li>
                     ))}
                 </ol>
-                <ButtonLink to="/handbook" state={{ newWindow: true }}>
+                <Button to="/handbook" state={{ newWindow: true }}>
                     See the full handbook
-                </ButtonLink>
+                </Button>
             </div>
             <HandbookStage />
         </div>

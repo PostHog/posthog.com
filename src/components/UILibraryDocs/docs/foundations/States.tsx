@@ -11,7 +11,7 @@ export default function States(): JSX.Element {
                 <Button appearance="outline">Press me</Button>
             </DemoRow>
             <DemoRow label="Latched">
-                <ToggleGroup appearance="flat" defaultValue={['week']} aria-label="Range">
+                <ToggleGroup appearance="flat" defaultValue="week" aria-label="Range">
                     <Toggle value="day">Day</Toggle>
                     <Toggle value="week">Week</Toggle>
                     <Toggle value="month">Month</Toggle>

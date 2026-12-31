@@ -8,7 +8,7 @@ import { Select } from 'components/UI/Select'
 import { StickerPineapple, StickerPineappleNo, StickerPineappleYes } from 'components/Stickers/Stickers'
 import CloudinaryImage from 'components/CloudinaryImage'
 import { ScrollArea } from 'components/UI/ScrollArea'
-import { Button, ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { PreviewLink, startedMembers, TeamMemberAvatars, TeamPreview } from '../ProfilePreviews'
 import type { TeamMemberProfile } from '../ProfilePreviews'
 import { prefersReducedMotion } from 'components/UI/utils'
@@ -393,88 +393,70 @@ export const JobListings = ({ embedded = false }: { embedded?: boolean }) => {
                 <div className="flex flex-col w-full @2xl:w-2/5 @6xl:w-1/3">
                     <h2 className="mt-0 mb-6">Still at large</h2>
                     <div className="mb-14 @xl:mb-16 @2xl:hidden">
-                        <Select.Root
-                            items={allJobs.map((job: any) => ({ value: job.fields.title, label: job.fields.title }))}
+                        <Select
+                            label="Select a role"
+                            className="w-full"
+                            options={jobGroups.map((group) => ({
+                                label: group.name,
+                                options: group.jobs.map((job: any) => job.fields.title as string),
+                            }))}
                             value={selectedJob.fields.title}
                             onValueChange={(title: string | null) => {
                                 const job = allJobs.find((job: any) => job.fields.title === title)
                                 if (job) setSelectedJob(job)
                             }}
-                        >
-                            <Select.Label>Select a role</Select.Label>
-                            <Select.Trigger className="w-full">
-                                <Select.Value />
-                                <Select.Icon />
-                            </Select.Trigger>
-                            <Select.Popup>
-                                {jobGroups.map((group) => (
-                                    <Select.Group key={group.name}>
-                                        <Select.GroupLabel>{group.name}</Select.GroupLabel>
-                                        {group.jobs.map((job: any) => (
-                                            <Select.Item key={job.fields.title} value={job.fields.title}>
-                                                {job.fields.title}
-                                            </Select.Item>
-                                        ))}
-                                    </Select.Group>
-                                ))}
-                            </Select.Popup>
-                        </Select.Root>
+                        />
                     </div>
 
                     <div data-scheme="primary" className="hidden @2xl:block relative flex-1">
                         <div className="absolute inset-0">
-                            <ScrollArea.Root className="h-full">
-                                <ScrollArea.Viewport edgeFades>
-                                    {jobGroups.map((group) => (
-                                        <div key={group.name} className="mb-2 last:mb-0">
-                                            <h3 className="text-sm font-normal px-1.5 text-secondary pb-1 mt-0 mb-1 border-b border-primary tracking-normal">
-                                                {group.name}
-                                            </h3>
-                                            <ul className="m-0 list-none p-0 flex flex-col gap-1">
-                                                {group.jobs.map((job: any) => (
-                                                    <li key={job.fields.title} className="m-0 p-0">
-                                                        <Button
-                                                            appearance="flat"
-                                                            size="lg"
-                                                            className="w-full [&>span]:w-full [&>span]:justify-start"
-                                                            aria-current={isSelected(job) || undefined}
-                                                            data-pressed={isSelected(job) ? '' : undefined}
-                                                            onClick={() => setSelectedJob(job)}
-                                                        >
-                                                            <div className="flex flex-col w-full items-start text-left leading-snug">
-                                                                <span className="font-semibold text-[15px]">
-                                                                    {job.fields.title}
+                            <ScrollArea className="h-full" edgeFades>
+                                {jobGroups.map((group) => (
+                                    <div key={group.name} className="mb-2 last:mb-0">
+                                        <h3 className="text-sm font-normal px-1.5 text-secondary pb-1 mt-0 mb-1 border-b border-primary tracking-normal">
+                                            {group.name}
+                                        </h3>
+                                        <ul className="m-0 list-none p-0 flex flex-col gap-1">
+                                            {group.jobs.map((job: any) => (
+                                                <li key={job.fields.title} className="m-0 p-0">
+                                                    <Button
+                                                        appearance="flat"
+                                                        size="lg"
+                                                        fullWidth
+                                                        align="start"
+                                                        aria-current={isSelected(job) || undefined}
+                                                        data-pressed={isSelected(job) ? '' : undefined}
+                                                        onClick={() => setSelectedJob(job)}
+                                                    >
+                                                        <div className="flex flex-col w-full items-start text-left leading-snug">
+                                                            <span className="font-semibold text-[15px]">
+                                                                {job.fields.title}
+                                                            </span>
+                                                            {!hideTeamsByJob.includes(job.fields?.title) && (
+                                                                <span className="text-[13px] text-secondary !font-normal">
+                                                                    {(() => {
+                                                                        const teamsField = job.parent.customFields.find(
+                                                                            (field: { title: string }) =>
+                                                                                field.title === 'Teams'
+                                                                        )
+                                                                        const teams = teamsField
+                                                                            ? JSON.parse(teamsField.value)
+                                                                            : []
+                                                                        return teams.length > 1
+                                                                            ? 'Multiple teams'
+                                                                            : teams.length === 1 &&
+                                                                                  formatTeamName(teams[0])
+                                                                    })()}
                                                                 </span>
-                                                                {!hideTeamsByJob.includes(job.fields?.title) && (
-                                                                    <span className="text-[13px] text-secondary !font-normal">
-                                                                        {(() => {
-                                                                            const teamsField =
-                                                                                job.parent.customFields.find(
-                                                                                    (field: { title: string }) =>
-                                                                                        field.title === 'Teams'
-                                                                                )
-                                                                            const teams = teamsField
-                                                                                ? JSON.parse(teamsField.value)
-                                                                                : []
-                                                                            return teams.length > 1
-                                                                                ? 'Multiple teams'
-                                                                                : teams.length === 1 &&
-                                                                                      formatTeamName(teams[0])
-                                                                        })()}
-                                                                    </span>
-                                                                )}
-                                                            </div>
-                                                        </Button>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    ))}
-                                </ScrollArea.Viewport>
-                                <ScrollArea.Scrollbar>
-                                    <ScrollArea.Thumb />
-                                </ScrollArea.Scrollbar>
-                            </ScrollArea.Root>
+                                                            )}
+                                                        </div>
+                                                    </Button>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </ScrollArea>
                         </div>
                     </div>
                 </div>
@@ -570,13 +552,13 @@ export const JobListings = ({ embedded = false }: { embedded?: boolean }) => {
                             )}
                         </div>
                         <div className="not-prose shrink-0 mt-4">
-                            <ButtonLink
+                            <Button
                                 variant="primary"
                                 to={`${selectedJob.fields.slug}${queryString}`}
                                 state={{ newWindow: true }}
                             >
                                 Read more
-                            </ButtonLink>
+                            </Button>
                         </div>
                     </Card.Root>
                     <div

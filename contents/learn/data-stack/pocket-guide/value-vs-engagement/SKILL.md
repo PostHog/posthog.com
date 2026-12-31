@@ -42,7 +42,7 @@ question is account/group-centric, so pay special attention to PostHog group typ
 
 ### 2. Build and validate the query
 
-Adapt names and validate with `query-run`. Produce one row per account with ARR and engagement so it can be
+Adapt names and validate with `execute-sql`. Produce one row per account with ARR and engagement so it can be
 plotted or flagged.
 
 ```sql

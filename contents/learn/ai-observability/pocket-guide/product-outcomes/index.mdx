@@ -75,14 +75,14 @@ They start with the undersized recommendation: how many other groups received Le
 
 For broader investigations, PostHog offers:
 
-- <Term name="clusters">Clusters</Term>, which group similar traces or generations. Twig's engineers inspect a cluster of city requests that found no matching stay to see how often the planner leaves visitors without a useful alternative.
+- <Term name="patterns">Patterns</Term>, which group similar traces or generations. Twig's engineers inspect a pattern of city requests that found no matching stay to see how often the planner leaves visitors without a useful alternative.
 - <Term name="scout">Scouts</Term>, which run scheduled AI investigations. The engineers ask a scout to find those no-match answers with negative feedback and return example traces for review.
 
-A large cluster isn't necessarily a problem: successful beach recommendations can be common too. Twig's engineers prioritize by **frequency, impact on visitors, and effort to fix**. An incorrect refund refusal is more serious than an awkward follow-up.
+A large pattern isn't necessarily a problem: successful beach recommendations can be common too. Twig's engineers prioritize by **frequency, impact on visitors, and effort to fix**. An incorrect refund refusal is more serious than an awkward follow-up.
 
 ## Find the next investigation in your project
 
-Copy this prompt into [PostHog AI](https://app.posthog.com/#panel=max:Help%20me%20choose%20an%20AI%20problem%20to%20investigate.%20Ask%20which%20product%20outcome%20matters%2C%20then%20inspect%20my%20project's%20available%20traces%2C%20evaluation%20results%2C%20feedback%2C%20and%20product%20events.%0A%0AIdentify%20whether%20existing%20events%20and%20identifiers%20can%20connect%20an%20AI%20answer%20to%20that%20outcome.%20Define%20the%20matching%20rule%20and%20time%20window%20before%20proposing%20a%20funnel.%20If%20those%20links%20are%20missing%2C%20propose%20instrumentation%20using%20my%20existing%20events.%0A%0AKeep%20call%20errors%2C%20evaluation%20failures%2C%20visitor%20sentiment%2C%20and%20product%20outcomes%20separate.%20Find%20recurring%20problems%20using%20available%20filters%20or%20clusters%2C%20and%20show%20representative%20traces%2C%20affected%20volume%2C%20and%20gaps%20in%20the%20evidence.%0A%0ARecommend%20one%20investigation%20and%20identify%20any%20requests%20that%20need%20human%20review.%20Don't%20invent%20conversion%20results%2C%20create%20a%20review%20queue%2C%20or%20schedule%20a%20scout.):
+Copy this prompt into [PostHog AI](https://app.posthog.com/#panel=max:Help%20me%20choose%20an%20AI%20problem%20to%20investigate.%20Ask%20which%20product%20outcome%20matters%2C%20then%20inspect%20my%20project's%20available%20traces%2C%20evaluation%20results%2C%20feedback%2C%20and%20product%20events.%0A%0AIdentify%20whether%20existing%20events%20and%20identifiers%20can%20connect%20an%20AI%20answer%20to%20that%20outcome.%20Define%20the%20matching%20rule%20and%20time%20window%20before%20proposing%20a%20funnel.%20If%20those%20links%20are%20missing%2C%20propose%20instrumentation%20using%20my%20existing%20events.%0A%0AKeep%20call%20errors%2C%20evaluation%20failures%2C%20visitor%20sentiment%2C%20and%20product%20outcomes%20separate.%20Find%20recurring%20problems%20using%20available%20filters%20or%20patterns%2C%20and%20show%20representative%20traces%2C%20affected%20volume%2C%20and%20gaps%20in%20the%20evidence.%0A%0ARecommend%20one%20investigation%20and%20identify%20any%20requests%20that%20need%20human%20review.%20Don't%20invent%20conversion%20results%2C%20create%20a%20review%20queue%2C%20or%20schedule%20a%20scout.):
 
 <div className="[&_.min-w-fit]:min-w-0 [&_.whitespace-pre]:whitespace-pre-wrap [&_.whitespace-pre]:break-words">
 
@@ -91,7 +91,7 @@ Help me choose an AI problem to investigate. Ask which product outcome matters, 
 
 Identify whether existing events and identifiers can connect an AI answer to that outcome. Define the matching rule and time window before proposing a funnel. If those links are missing, propose instrumentation using my existing events.
 
-Keep call errors, evaluation failures, visitor sentiment, and product outcomes separate. Find recurring problems using available filters or clusters, and show representative traces, affected volume, and gaps in the evidence.
+Keep call errors, evaluation failures, visitor sentiment, and product outcomes separate. Find recurring problems using available filters or patterns, and show representative traces, affected volume, and gaps in the evidence.
 
 Recommend one investigation and identify any requests that need human review. Don't invent conversion results, create a review queue, or schedule a scout.
 ```
@@ -100,7 +100,7 @@ Recommend one investigation and identify any requests that need human review. Do
 
 <AioChapterFooter>
 
-[Funnels](/docs/product-analytics/funnels) · [Collecting feedback](/docs/ai-observability/collect-user-feedback) · [Trace reviews](/docs/ai-observability/trace-reviews) · [Clusters](/docs/ai-observability/clusters) · [Scouts](/docs/self-driving/scouts)
+[Funnels](/docs/product-analytics/funnels) · [Collecting feedback](/docs/ai-observability/collect-user-feedback) · [Trace reviews](/docs/ai-observability/trace-reviews) · [Patterns](/docs/ai-observability/patterns) · [Scouts](/docs/self-driving/scouts)
 
 </AioChapterFooter>
 

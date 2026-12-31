@@ -20,7 +20,7 @@ The name comes from the phrase “canary in a coal mine” which alludes to mine
 
 To set up a canary release in PostHog, we use feature flags. To get those working, we need to set up user identification.
 
-Feature flags check the distinct ID of the user to decide if they should return `true` or `false`. This means users need a distinct ID unless the feature flag rolls out to everyone. Our snippet and JavaScript Web SDK automatically create anonymous ones, but [identifying users](/docs/integrate/identifying-users) with a value you set (like email) is a better option.
+Feature flags check the distinct ID of the user to decide if they should return `true` or `false`. This means users need a distinct ID unless the feature flag rolls out to everyone. Our snippet and JavaScript Web SDK automatically create anonymous ones, but [identifying users](/docs/product-analytics/identify) with a value you set (like email) is a better option.
 
 Beyond a distinct ID, users also need properties or groups if you want to use them to target a release. For example, to canary release to a specific organization, you need to call [`group()` or set a group property on an event](/docs/product-analytics/group-analytics).
 

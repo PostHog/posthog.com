@@ -101,7 +101,7 @@ Depending on your app and experiment, here's a list of aggregate metrics you wan
 
 Starting an experiment without deciding how long it should last can cause issues. You may fall victim to the "[peeking problem](https://gopractice.io/data/peeking-problem/)": when you check the intermediate results for statistical significance, make decisions based on them, and end your experiment too early. Without determining how long your experiment should run, you cannot differentiate between intermediate and final results.
 
-Alternatively, if you don't have enough statistical power (i.e., not enough users to obtain a significant result), you'll potentially waste weeks waiting for results. This is especially common in [group-targeted experiments](/blog/running-group-targeted-ab-tests).
+Alternatively, if you don't have enough statistical power (i.e., not enough users to obtain a significant result), you'll potentially waste weeks waiting for results. This is especially common in [group-targeted experiments](/product-engineers/running-group-targeted-ab-tests).
 
 The solution is to use an A/B test running time calculator to determine if you have the required statistical power to run your experiment and for how long you should run your experiment. This is built into PostHog.
 
@@ -114,7 +114,7 @@ Sometimes we're so eager to get results from our experiments, we jump straight t
 
 Imagine you're running an experiment with a 50/50 split between control and test. You roll out the experiment to all your users, but a day after launch, you notice that your change is causing the app to crash for all test users. You immediately stop the experiment and fix the root cause of the crash. However, restarting the experiment now will produce unreliable results since many users have already seen your change.
 
-To avoid this problem, you should first test your experiment with a [small rollout](/tutorials/phased-rollout) (e.g., 5% of users) for a few days. Once you're confident everything works correctly, you can start the experiment with the remaining users.
+To avoid this problem, you should first test your experiment with a [small rollout](/docs/feature-flags/phased-rollout) (e.g., 5% of users) for a few days. Once you're confident everything works correctly, you can start the experiment with the remaining users.
 
 Here is a list of what to check during your test rollout:
 * Logging is working correctly
@@ -174,8 +174,8 @@ You should now have a better understanding on common experimentation pitfalls to
 
 To read up more on experimentation, check out our guides on:
 
-- [When and how to run group-targeted A/B tests](/blog/running-group-targeted-ab-tests)
+- [When and how to run group-targeted A/B tests](/product-engineers/running-group-targeted-ab-tests)
 - [The 9 best mobile app A/B testing tools](/compare/best-mobile-app-ab-testing-tools)
-- [The most useful product health metrics](/blog/product-health-metrics)
+- [The most useful product health metrics](/product-engineers/product-health-metrics)
 
 <NewsletterForm />

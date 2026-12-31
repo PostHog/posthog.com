@@ -12,14 +12,14 @@ PostHog removes these and other large `$ai_` properties after 30 days. See [data
 
 ## SDK config
 
-This can be done by setting the `privacy_mode` config option in the SDK like this:
+Enable privacy mode for all AI integrations that use the same PostHog client.
 
 <MultiLanguage>
 
 ```python
 from posthog import Posthog
 
-posthog = Posthog(
+ph_client = Posthog(
     "<ph_project_token>",
     host="<ph_client_api_host>",
     privacy_mode=True
@@ -38,51 +38,59 @@ const phClient = new PostHog(
 
 </MultiLanguage>
 
-The client setting applies to every AI integration that uses the client. A request-level setting can turn privacy mode on for a single request, but it can't turn it off when the client has it on.
+In Python, `posthog.privacy_mode` applies only to the global client, even when you pass that client explicitly.
+
+```python
+import posthog
+
+posthog.privacy_mode = True
+```
+
+With `posthog` 8.20.1 or earlier, enable privacy mode before your first SDK call. Later versions also apply it to existing OpenAI, Anthropic, Gemini, LangChain, OpenAI Agents, and Claude Agent SDK integrations.
 
 ## Request parameter
 
-It can also be set at the request level by setting the `privacy_mode` parameter to `True` in the request. The exact setup depends on the LLM platform you're using:
+You can enable privacy mode for one request or a LangChain callback handler. Neither can disable privacy mode set on the client.
 
 <MultiLanguage>
 
 ```python file=OpenAI.py
 client.responses.create(
-    model="gpt-4o-mini",
-    input=[...],
+    model="gpt-5-mini",
+    input="Why do hedgehogs hibernate?",
     posthog_privacy_mode=True
 )
 ```
 
 ```typescript file=OpenAI.ts
 const completion = await openai.responses.create({
-    model: "gpt-4o-mini",
-    input: [...],
+    model: "gpt-5-mini",
+    input: "Why do hedgehogs hibernate?",
     posthogPrivacyMode: true
 });
 ```
 
 ```python file=Anthropic
 response = client.messages.create(
-    model="claude-3-opus-20240229",
-    messages=[...],
+    model="claude-sonnet-4-6",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Why do hedgehogs hibernate?"}],
     posthog_privacy_mode=True
 )
 ```
 
 ```python file=Google
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
-    contents=[...],
+    model="gemini-3.1-flash-lite",
+    contents="Why do hedgehogs hibernate?",
     posthog_privacy_mode=True
 )
 ```
 
 ```python file=LangChain
-callback_handler = PosthogCallbackHandler(
-    client,
-    privacy_mode=True
-)
+from posthog.ai.langchain import CallbackHandler
+
+callback_handler = CallbackHandler(client=ph_client, privacy_mode=True)
 ```
 
 </MultiLanguage>

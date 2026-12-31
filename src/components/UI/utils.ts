@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link as GatsbyLink } from 'gatsby'
 import { cn } from '../../utils'
 
 export const useId: () => string = (React as typeof React & { useId: () => string }).useId
@@ -43,6 +44,57 @@ export function withClassName<Component extends React.ElementType>(
     const { displayName, name } = BaseComponent as NamedComponent
     StyledComponent.displayName = displayName ?? name
     return StyledComponent as unknown as Component
+}
+
+export type Option<Value = string> = {
+    value: Value
+    label: React.ReactNode
+    description?: React.ReactNode
+    disabled?: boolean
+}
+
+export type TextOption<Value extends string = string> = { value: Value; label: string; disabled?: boolean }
+
+export function toOption<Value>(option: Value | Option<Value>): Option<Value> {
+    return typeof option === 'object' && option !== null && 'value' in option
+        ? option
+        : { value: option, label: String(option) }
+}
+
+export function iconSlot(icon: React.ReactNode, className?: string): React.ReactNode {
+    return icon
+        ? React.createElement(
+              'span',
+              {
+                  'aria-hidden': true,
+                  className: cn('flex size-4 shrink-0 items-center justify-center [&>svg]:size-full', className),
+              },
+              icon
+          )
+        : null
+}
+
+export const InsideFormContext = React.createContext(false)
+
+export type LinkTarget = { to?: string; newWindow?: boolean }
+
+const isInternalPath = (to: string): boolean => /^\/(?!\/)/.test(to)
+
+export function linkTargetProps(
+    to: string | undefined,
+    newWindow?: boolean
+): { render?: React.ReactElement; href?: string } {
+    if (to === undefined) return {}
+    return isInternalPath(to)
+        ? { render: React.createElement(GatsbyLink, { to, state: newWindowState(undefined, newWindow) }) }
+        : { href: to }
+}
+
+export function newWindowState<State extends Record<string, unknown>>(
+    state: State | undefined,
+    newWindow: boolean | undefined
+): State | (State & { newWindow: true }) | { newWindow: true } | undefined {
+    return newWindow ? { ...state, newWindow: true } : state
 }
 
 export const positionerPropNames = [

@@ -19,14 +19,15 @@ export const doc: ComponentDoc = {
             id: 'basic',
             title: 'Basic',
             description:
-                'Use this on a deep page, such as a docs or handbook page, to show where it sits. Use links for parent pages and Page for the current page.',
+                'Use this on a deep page, such as a docs or handbook page, to show where it sits. Give each parent page a label and a to. The last item is the current page.',
             Component: Basic,
             source: basicSource,
         },
         {
             id: 'collapsed',
             title: 'Collapsed middle',
-            description: 'Open the ellipsis menu to reach the hidden parent pages.',
+            description:
+                'Set maxItems to put the middle items in a menu. Open the ellipsis menu to reach the hidden parent pages.',
             Component: Collapsed,
             source: collapsedSource,
         },
@@ -39,19 +40,21 @@ export const doc: ComponentDoc = {
         },
     ],
     notes: [
+        'Breadcrumbs shows the last item as the current page, not a link.',
         <>
-            End the trail with <Snippet.Inline>{'Breadcrumbs.Page'}</Snippet.Inline> for the current page, not a link.
-        </>,
-        <>
-            <Snippet.Inline>{'maxItems'}</Snippet.Inline> folds the middle items into a menu. Keep each folded item a{' '}
-            <Snippet.Inline>{'Breadcrumbs.Link'}</Snippet.Inline> directly inside its{' '}
-            <Snippet.Inline>{'Item'}</Snippet.Inline>, so it still works from the menu.
+            <Snippet.Inline>{'maxItems'}</Snippet.Inline> puts the middle items in a menu.
         </>,
     ],
     props: [
         {
-            component: 'Breadcrumbs.Root',
+            component: 'Breadcrumbs',
             rows: [
+                {
+                    name: 'items',
+                    type: 'readonly (string | { label: ReactNode; to?: string })[]',
+                    description:
+                        'The trail, in order. Required. An item is a string, or a label with a to. The last item is the current page and is not a link.',
+                },
                 {
                     name: 'maxItems',
                     type: 'number',
@@ -64,46 +67,6 @@ export const doc: ComponentDoc = {
                     description: 'Names the navigation region.',
                 },
                 { name: 'className', type: 'string', description: 'Adds classes to the navigation element.' },
-            ],
-        },
-        {
-            component: 'Breadcrumbs.Item',
-            rows: [
-                { name: 'children', type: 'ReactNode', description: 'A Link, Page, or native action button.' },
-                { name: 'className', type: 'string', description: 'Adds classes to the list item.' },
-            ],
-        },
-        {
-            component: 'Breadcrumbs.Link',
-            rows: [
-                { name: 'to', type: 'string', description: 'The parent page path or URL. Required.' },
-                { name: 'state', type: 'object', description: 'Passes state to site navigation.' },
-                { name: 'onClick', type: 'function', description: 'Runs when the link activates.' },
-                {
-                    name: 'contextMenu',
-                    type: 'boolean',
-                    defaultValue: 'false',
-                    description: 'Enables the site link context menu on visible links.',
-                },
-                { name: 'className', type: 'string', description: 'Adds classes to the link.' },
-            ],
-        },
-        {
-            component: 'Breadcrumbs.Separator',
-            rows: [
-                {
-                    name: 'children',
-                    type: 'ReactNode',
-                    defaultValue: 'IconChevronRight',
-                    description: 'Replaces the separator icon.',
-                },
-            ],
-        },
-        {
-            component: 'Breadcrumbs.Page',
-            rows: [
-                { name: 'children', type: 'ReactNode', description: 'The current page label.' },
-                { name: 'className', type: 'string', description: 'Adds classes to the current page label.' },
             ],
         },
     ],

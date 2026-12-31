@@ -101,4 +101,27 @@ const Group = React.forwardRef<HTMLDivElement, AvatarGroupProps>(function Avatar
     )
 })
 
-export const Avatar = { Root, Image, Fallback, Group }
+export type AvatarProps = Omit<AvatarRootProps, 'children'> & {
+    src?: string
+    fallback?: React.ReactNode
+} & ({ name: string; alt?: string } | { name?: undefined; alt: string })
+
+function initialsOf(name: string): string {
+    const words = name.trim().split(/\s+/)
+    const last = words.length > 1 ? words[words.length - 1] : ''
+    return `${words[0].charAt(0)}${last.charAt(0)}`
+}
+
+const PersonAvatar = React.forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
+    { src, name = '', alt = name, fallback = initialsOf(name), ...props },
+    ref
+) {
+    return (
+        <Root ref={ref} {...props}>
+            {src && <Image src={src} alt={alt} />}
+            <Fallback>{fallback}</Fallback>
+        </Root>
+    )
+})
+
+export const Avatar = Object.assign(PersonAvatar, { Root, Image, Fallback, Group })

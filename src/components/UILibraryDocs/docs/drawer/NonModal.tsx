@@ -1,6 +1,6 @@
 import React from 'react'
-import { Drawer } from 'components/UI/Drawer'
 import { Button } from 'components/UI/Button'
+import { Drawer } from 'components/UI/Drawer'
 
 const insightTypes = [
     { name: 'Trends', body: 'Count events and users over time.' },
@@ -10,24 +10,23 @@ const insightTypes = [
 
 export default function NonModal(): JSX.Element {
     return (
-        <Drawer.Root modal={false} swipeDirection="right" disablePointerDismissal>
-            <Drawer.Trigger render={<Button appearance="raised" />}>Insight reference</Drawer.Trigger>
-            <Drawer.Popup className="w-80">
-                <Drawer.Header>Insight reference</Drawer.Header>
-                <Drawer.Content className="flex flex-col gap-3">
-                    <Drawer.Description>
-                        The page stays active. Keep this panel open while you build your dashboard.
-                    </Drawer.Description>
-                    <dl className="m-0 flex flex-col gap-2 text-sm">
-                        {insightTypes.map((type) => (
-                            <div key={type.name}>
-                                <dt className="font-semibold">{type.name}</dt>
-                                <dd className="m-0 text-secondary">{type.body}</dd>
-                            </div>
-                        ))}
-                    </dl>
-                </Drawer.Content>
-            </Drawer.Popup>
-        </Drawer.Root>
+        <Drawer
+            modal={false}
+            swipeDirection="right"
+            disablePointerDismissal
+            className="w-80"
+            trigger={<Button appearance="raised">Insight reference</Button>}
+            title="Insight reference"
+            description="The page stays active. Keep this panel open while you build your dashboard."
+        >
+            <dl className="m-0 flex flex-col gap-2 text-sm">
+                {insightTypes.map((type) => (
+                    <div key={type.name}>
+                        <dt className="font-semibold">{type.name}</dt>
+                        <dd className="m-0 text-secondary">{type.body}</dd>
+                    </div>
+                ))}
+            </dl>
+        </Drawer>
     )
 }

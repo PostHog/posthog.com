@@ -1,9 +1,8 @@
 import React from 'react'
-import { IconArrowUpRight } from '@posthog/icons'
 import SEO from 'components/seo'
 import ReaderView from 'components/ReaderView'
 import { TreeMenu } from 'components/TreeMenu'
-import { ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Snippet } from 'components/UI/Snippet'
 import { catalogEntry, libraryNav } from './catalog'
 import { ruleOfThumb } from './ChoiceGuide'
@@ -58,30 +57,14 @@ export function renderDocsPage(doc: ComponentDoc): JSX.Element {
                             <Snippet key={statement} text={statement} prompt={false} className="max-w-full" />
                         ))}
                         {doc.baseUi?.map(({ label, url }) => (
-                            <ButtonLink
-                                appearance="flat"
-                                key={url}
-                                to={url}
-                                external
-                                size="sm"
-                                icon={<IconArrowUpRight />}
-                                iconPosition="end"
-                            >
+                            <Button appearance="flat" key={url} to={url} external size="sm">
                                 {label}
-                            </ButtonLink>
+                            </Button>
                         ))}
                         {sources.map(({ label, path }) => (
-                            <ButtonLink
-                                appearance="flat"
-                                key={path}
-                                to={`${repoTreeUrl}${path}`}
-                                external
-                                size="sm"
-                                icon={<IconArrowUpRight />}
-                                iconPosition="end"
-                            >
+                            <Button appearance="flat" key={path} to={`${repoTreeUrl}${path}`} external size="sm">
                                 {label}
-                            </ButtonLink>
+                            </Button>
                         ))}
                     </div>
                     {doc.examples.map((example) => (

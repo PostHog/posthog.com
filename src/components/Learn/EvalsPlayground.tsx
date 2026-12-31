@@ -467,6 +467,10 @@ export default function EvalsPlayground(): JSX.Element {
     const { step } = state
 
     const advance = () => {
+        window.posthog?.capture('learn_playground_interaction', {
+            action: 'evals_advance',
+            step: Math.min(step + 1, 3),
+        })
         setState((s) => ({ ...s, step: Math.min(s.step + 1, 3) }))
         // After the click, lead to the next thing to click: the button under the next row, or under the results.
         requestAnimationFrame(() => {
@@ -481,6 +485,7 @@ export default function EvalsPlayground(): JSX.Element {
     const setScorer = (lane: Lane, scorer: Scorer) =>
         setState((s) => ({ ...s, scorers: { ...s.scorers, [lane]: scorer } }))
     const startOver = () => {
+        window.posthog?.capture('learn_playground_interaction', { action: 'evals_start_over' })
         setState((s) => ({ ...s, step: 0, origin: 'real', store: 'code', fixed: false }))
         setReveal(0)
         root.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -488,6 +493,7 @@ export default function EvalsPlayground(): JSX.Element {
     // The live request becomes a test case in a PostHog dataset and the fix ships. Both lanes go back to Input
     // for a second pass, the page scrolls up to them, and the new requests fade in.
     const closeLoop = () => {
+        window.posthog?.capture('learn_playground_interaction', { action: 'evals_close_loop' })
         setState((s) => ({ ...s, step: 0, origin: 'real', store: 'posthog', fixed: true }))
         setReveal(0)
         requestAnimationFrame(() => {

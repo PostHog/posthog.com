@@ -9,6 +9,7 @@ import {
     PUBLISHED_POCKET_GUIDE_VOLUMES,
 } from '../../../constants/pocketGuides.ts'
 import { PRODUCT_COLORS } from '../../../constants/productColors.ts'
+import { buildScoutDeepLink } from '../../SelfDrivingInbox/scoutDeepLink.ts'
 
 const repoRoot = path.resolve(import.meta.dirname, '../../../..')
 // Each volume's guide lives at contents/learn/<id>/pocket-guide/.
@@ -169,5 +170,42 @@ describe('agent prompt actions', () => {
             ids.filter((id) => !volumeIds.has(id)),
             []
         )
+    })
+})
+
+describe('scout deep links', () => {
+    const createScoutPrefix = 'https://app.posthog.com/inbox/config#createScout='
+    const costlyUsers = {
+        name: 'signals-scout-ai-observability-costly-users',
+        description: 'Finds costly users.',
+        raw: '---\nname: signals-scout-ai-observability-costly-users\n---\n\n# Costly users – daily\n',
+    }
+
+    function decodePayload(link: string): Record<string, unknown> {
+        assert.ok(link.startsWith(createScoutPrefix), `expected a create-scout link, got ${link}`)
+        return JSON.parse(Buffer.from(link.slice(createScoutPrefix.length), 'base64url').toString('utf-8'))
+    }
+
+    test("an app template link prefills the template's schedule, inbox output and tags", () => {
+        const payload = decodePayload(
+            buildScoutDeepLink({ ...costlyUsers, appTemplate: 'costly-users', tags: ['ai-observability'] })
+        )
+
+        assert.deepEqual(payload, {
+            name: 'signals-scout-ai-observability-costly-users',
+            description: 'Finds costly users.',
+            body: '# Costly users – daily',
+            config: {
+                run_interval_minutes: 1440,
+                run_cron_schedule: '0 9 * * *',
+                emit: true,
+                tags: ['ai-observability'],
+            },
+            source: 'pocket_guide',
+        })
+    })
+
+    test("a guide's own scout link carries no config", () => {
+        assert.equal('config' in decodePayload(buildScoutDeepLink(costlyUsers)), false)
     })
 })

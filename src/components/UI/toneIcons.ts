@@ -1,9 +1,8 @@
 import { IconCheckCircle, IconInfo, IconSparkles, IconWarning } from '@posthog/icons'
-import type { Tone } from './styles'
 import { isStatusAlias } from './colors'
-import type { ColorOrStatus } from './colors'
+import type { ColorOrStatus, StatusAlias } from './colors'
 
-export const toneIcons: Record<Tone, typeof IconInfo> = {
+export const toneIcons: Record<StatusAlias, typeof IconInfo> = {
     neutral: IconInfo,
     info: IconInfo,
     success: IconCheckCircle,

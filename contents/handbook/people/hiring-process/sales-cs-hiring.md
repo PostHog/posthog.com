@@ -63,7 +63,7 @@ In this 30-minute interview, you'll meet with <TeamMember name="Ben White" showO
 
 #### Sales and Onboarding SuperDay
 
-The final stage of our interview process is what we call a PostHog [SuperDay](/handbook/people/hiring-process#4-posthog-superday). This is a paid full day of work, which we can flexibly arrange around your schedule. 
+The final stage of our interview process is what we call a PostHog [SuperDay](/handbook/people/hiring-process/interview-stages#4-posthog-superday). This is a paid full day of work, which we can flexibly arrange around your schedule. 
 
 We will share the task with you at the start of the day. The task is representative of the work someone in this role at PostHog is doing, and it is always the same for each candidate, so we can make clear comparisons. It will typically involve doing actual PostHog work, e.g. prioritizing customers, doing a demo, etc. 
 
@@ -84,7 +84,7 @@ Overall, you should spend at least 80% of your time and energy on the task and l
 
 #### Culture interview
 
-This is our usual first-round interview with a member of the <SmallTeam slug="people">People & Ops team</SmallTeam>.
+This is our usual first-round interview with a member of the <SmallTeam slug="talent">Talent team</SmallTeam>.
 
 #### Small Team interview
 
@@ -96,7 +96,7 @@ In this 30-minute interview, you'll meet with <TeamMember name="Simon Fisher" sh
 
 #### Customer Success SuperDay
 
-If you've been invited to a PostHog [SuperDay](/handbook/people/hiring-process#4-posthog-superday), here's what to expect and how to set yourself up for success.
+If you've been invited to a PostHog [SuperDay](/handbook/people/hiring-process/interview-stages#4-posthog-superday), here's what to expect and how to set yourself up for success.
 
 ##### What the SuperDay looks like
 

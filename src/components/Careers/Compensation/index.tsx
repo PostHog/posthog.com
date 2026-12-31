@@ -5,7 +5,7 @@ import { regionsFor, useCompensation } from 'components/CompensationCalculator'
 import { sfBenchmark } from 'components/CompensationCalculator/compensation_data/sf_benchmark'
 import { levelModifier } from 'components/CompensationCalculator/compensation_data/level_modifier'
 import { stepModifier } from 'components/CompensationCalculator/compensation_data/step_modifier'
-import { ButtonLink } from 'components/UI/Button'
+import { Button } from 'components/UI/Button'
 import { Card } from 'components/UI/Card'
 import { Select } from 'components/UI/Select'
 import { Combobox } from 'components/UI/Combobox'
@@ -263,9 +263,9 @@ const Compensation: React.FC = () => (
                         </li>
                     ))}
                 </ul>
-                <ButtonLink to="/handbook/people/share-options" state={{ newWindow: true }} size="md">
+                <Button to="/handbook/people/share-options" state={{ newWindow: true }} size="md">
                     Learn more about share options
-                </ButtonLink>
+                </Button>
             </div>
             <div className="@4xl:order-first">
                 <PaySlip />

@@ -89,7 +89,7 @@ function App() {
   const posthog = usePostHog();
 
   useEffect(() => {
-    // Will be called only once on first load, respecting conditions defined in dashboard
+    // Will be called only once on first load, respecting the survey's flags, wait period, and seen state
     posthog.displaySurvey(coolSurveyID, {
       displayType: DisplaySurveyType.Popover,
       ignoreConditions: false,
@@ -121,7 +121,9 @@ function App() {
 export default App;
 ```
 
-> **Note:** With `ignoreConditions: false`, this checks the survey's display conditions, which can depend on feature flags. See [waiting for feature flags](#wait-for-feature-flags-before-checking-which-surveys-match) if your survey is targeted with a flag.
+> **Note:** With `ignoreConditions: false`, `displaySurvey` checks that the survey is running, its linked and targeting feature flags, its wait period, and whether the person has already seen or answered it. It does not check URL, device type, or CSS selector conditions, or event and action triggers. If you need those, check them yourself before you call `displaySurvey`. See [waiting for feature flags](#wait-for-feature-flags-before-checking-which-surveys-match) if your survey is targeted with a flag.
+>
+> If the survey has a popup delay and you don't set `ignoreDelay: true`, the SDK checks all display conditions again when the delay ends, including URL conditions and event triggers. It does this even with `ignoreConditions: true`, and it does not show the survey if a condition fails.
 
 #### Pre-filling survey responses
 
@@ -334,7 +336,7 @@ posthog.onFeatureFlags(() => {
 });
 ```
 
-This applies to `displaySurvey` with `ignoreConditions: false` too, since it checks the same display conditions. If none of your surveys use flag targeting or a linked flag, you can call `getActiveMatchingSurveys` directly.
+This applies to `displaySurvey` with `ignoreConditions: false` too, since it checks the same feature flags. If none of your surveys use flag targeting or a linked flag, you can call `getActiveMatchingSurveys` directly.
 
 ### Example: a dynamic feedback form
 

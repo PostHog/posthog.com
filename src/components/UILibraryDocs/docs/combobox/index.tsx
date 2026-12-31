@@ -1,16 +1,14 @@
 import React from 'react'
-import { Snippet } from 'components/UI/Snippet'
 import type { ComponentDoc } from '../../types'
 import { InputChoiceGuide } from '../../ChoiceGuide'
 import AppearanceStates from './AppearanceStates'
 import appearanceStatesSource from '!!../../rawSourceLoader!./AppearanceStates.tsx?raw'
+import Groups from './Groups'
+import groupsSource from '!!../../rawSourceLoader!./Groups.tsx?raw'
 import Multiple from './Multiple'
 import multipleSource from '!!../../rawSourceLoader!./Multiple.tsx?raw'
 import Single from './Single'
 import singleSource from '!!../../rawSourceLoader!./Single.tsx?raw'
-
-const containerType = 'HTMLElement | ShadowRoot | RefObject | null'
-
 import Sizes from './Sizes'
 import sizesSource from '!!../../rawSourceLoader!./Sizes.tsx?raw'
 
@@ -25,7 +23,7 @@ export const doc: ComponentDoc = {
             id: 'single',
             title: 'Single value',
             description:
-                'The user types to filter the list. A click on the input opens the list. Clear removes the value. Empty shows when no item matches.',
+                'Combobox takes options. The user types to filter the list. A click on the input opens the list. The clear button removes the value. emptyText shows when no option matches.',
             Component: Single,
             source: singleSource,
         },
@@ -33,9 +31,17 @@ export const doc: ComponentDoc = {
             id: 'multiple',
             title: 'Multiple values with chips',
             description:
-                'Use multiple when the user picks several values. Set multiple on Root. Selected items show as chips that wrap with the input.',
+                'Set multiple when the user picks several values. The selected options show as chips that wrap with the input.',
             Component: Multiple,
             source: multipleSource,
+        },
+        {
+            id: 'groups',
+            title: 'Groups',
+            description:
+                'Use groups when a long list has sets of related options. Give each entry a label and its own options. The label shows above its options.',
+            Component: Groups,
+            source: groupsSource,
         },
         {
             id: 'sizes',
@@ -49,26 +55,54 @@ export const doc: ComponentDoc = {
             id: 'states',
             title: 'States',
             description:
-                'Use inset by default and line for light or inline editing, with one appearance per form. Hover and focus the fields to see those states.',
+                'Use inset by default and line for light or inline editing, with one appearance per form. Set error to show a message and mark the input as invalid. Set disabled to disable the label and the input together. Hover and focus the fields to see those states.',
             Component: AppearanceStates,
             source: appearanceStatesSource,
         },
     ],
-    notes: [
-        <InputChoiceGuide key="guide" />,
-        <>
-            Put <Snippet.Inline>{'Empty'}</Snippet.Inline> next to <Snippet.Inline>{'List'}</Snippet.Inline> inside{' '}
-            <Snippet.Inline>{'Popup'}</Snippet.Inline>, not in the list.
-        </>,
-        <>
-            Name each <Snippet.Inline>{'ChipRemove'}</Snippet.Inline> after its chip, for example &quot;Remove Session
-            replay&quot;.
-        </>,
-    ],
+    notes: [<InputChoiceGuide key="guide" />],
     props: [
         {
-            component: 'Combobox.InputGroup',
+            component: 'Combobox',
             rows: [
+                {
+                    name: 'options',
+                    type: 'readonly (string | { value: string; label: string; disabled?: boolean })[] | readonly { label: string; options: [...] }[]',
+                    description:
+                        'The items in the list. Required. An entry with a label and options is a group. Make all entries groups, or none. The value type comes from the option values, so onValueChange gets that type.',
+                },
+                { name: 'label', type: 'ReactNode', description: 'The label above the input.' },
+                { name: 'description', type: 'ReactNode', description: 'Help text below the input.' },
+                { name: 'error', type: 'ReactNode', description: 'An error message. Also marks the input as invalid.' },
+                {
+                    name: 'validate',
+                    type: '(value, formValues) => string | string[] | null',
+                    description:
+                        'Returns an error message, or null when the selection is valid. It can be async, but an async check does not stop a submit.',
+                },
+                { name: 'placeholder', type: 'string', description: 'Text in the empty input.' },
+                {
+                    name: 'emptyText',
+                    type: 'ReactNode',
+                    defaultValue: "'No results'",
+                    description: 'Text in the list when no item matches.',
+                },
+                {
+                    name: 'multiple',
+                    type: 'boolean',
+                    defaultValue: 'false',
+                    description: 'Lets the user select more than one item. The selected items show as chips.',
+                },
+                {
+                    name: 'value, defaultValue',
+                    type: 'string | null, or string[] with multiple',
+                    description: 'The selected value. Use value with onValueChange to control it.',
+                },
+                {
+                    name: 'onValueChange',
+                    type: '(value) => void',
+                    description: 'Runs when the selection changes. It gets a value or null, or an array with multiple.',
+                },
                 {
                     name: 'size',
                     type: "'sm' | 'md' | 'lg'",
@@ -79,62 +113,16 @@ export const doc: ComponentDoc = {
                     name: 'appearance',
                     type: "'inset' | 'line'",
                     defaultValue: "'inset'",
-                    description:
-                        'Sets the field shape. Keep inset for forms. Use line for light or inline editing, such as renaming in place, filters, and quick settings.',
+                    description: 'Sets the field shape. Keep inset for forms. Use line for light or inline editing.',
                 },
-            ],
-        },
-        {
-            component: 'Combobox.Clear',
-            rows: [
+                { name: 'disabled', type: 'boolean', description: 'Blocks the input and the list.' },
+                { name: 'required', type: 'boolean', description: 'Makes a value necessary to submit the form.' },
+                { name: 'name', type: 'string', description: 'The key of the value in a submitted form.' },
+                { name: 'className', type: 'string', description: 'Classes for the input group, such as a width.' },
                 {
                     name: 'aria-label',
                     type: 'string',
-                    defaultValue: "'Clear'",
-                    description: 'The accessible name of the clear button.',
-                },
-            ],
-        },
-        {
-            component: 'Combobox.ChipRemove',
-            rows: [
-                {
-                    name: 'aria-label',
-                    type: 'string',
-                    defaultValue: "'Remove'",
-                    description: (
-                        <>
-                            The accessible name of the remove button. Name the chip in it, for example{' '}
-                            <Snippet.Inline>{'`Remove ${product}`'}</Snippet.Inline>.
-                        </>
-                    ),
-                },
-            ],
-        },
-        {
-            component: 'Combobox.Empty',
-            rows: [
-                {
-                    name: 'children',
-                    type: 'ReactNode',
-                    defaultValue: "'No results'",
-                    description: 'The message when no item matches the input.',
-                },
-            ],
-        },
-        {
-            component: 'Combobox.Popup',
-            rows: [
-                {
-                    name: 'sideOffset',
-                    type: 'number',
-                    defaultValue: '4',
-                    description: 'The gap between the input and the popup, in pixels.',
-                },
-                {
-                    name: 'container',
-                    type: containerType,
-                    description: 'The element that the popup renders into. The default is the document body.',
+                    description: 'The accessible name of the input when there is no label.',
                 },
             ],
         },

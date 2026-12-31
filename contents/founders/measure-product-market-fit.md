@@ -201,7 +201,7 @@ If you find your chosen engagement metric doesn't correlate to retention, you ei
 
 ### Who should track user engagement?
 
-Everyone. It's basically impossible to measure product-market fit without it. The real challenge is tracking the right things – i.e. avoiding vanity metrics. See our guide to the [most useful B2B product metrics](/blog/b2b-saas-product-metrics) for help here. 
+Everyone. It's basically impossible to measure product-market fit without it. The real challenge is tracking the right things – i.e. avoiding vanity metrics. See our guide to the [most useful B2B product metrics](/product-engineers/b2b-saas-product-metrics) for help here. 
 
 | **Pros**                                                                                                                 | **Cons**                                                                                                                 |
 |--------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------| 

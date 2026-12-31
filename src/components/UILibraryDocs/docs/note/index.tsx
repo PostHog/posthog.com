@@ -19,14 +19,13 @@ export const doc: ComponentDoc = {
     importPath: 'components/UI/Note',
     importNames: ['Note'],
     sourcePath: 'src/components/UI/Note',
-    apiNote:
-        'Note is a site component, not a Base UI component. Root, Title, Content, and Action accept div element props. Icon accepts span element props.',
+    apiNote: 'Note is a site component, not a Base UI component. It accepts div element props.',
     examples: [
         {
             id: 'tones',
             title: 'Status colors',
             description:
-                'Use a status alias (info, success, warning, error, or neutral) when the message has a status. It sets the color and the icon. Use a brand color for a message with no status, such as a tip.',
+                'Note takes a color, a title, and the message as children. Use a status alias (info, success, warning, error, or neutral) when the message has a status. It sets the color and the icon. Use a brand color for a message with no status, such as a tip.',
             Component: Tones,
             source: tonesSource,
         },
@@ -48,7 +47,7 @@ export const doc: ComponentDoc = {
         {
             id: 'withouticon',
             title: 'Without an icon',
-            description: 'Omit Note.Icon to show only the title and content.',
+            description: 'Set icon to false to show only the title and content.',
             Component: WithoutIcon,
             source: withouticonSource,
         },
@@ -63,7 +62,7 @@ export const doc: ComponentDoc = {
         {
             id: 'custom-icons',
             title: 'Custom icons',
-            description: 'Pass an icon as the children of Note.Icon to replace the default icon.',
+            description: 'Set icon to replace the default icon.',
             Component: Legacy,
             source: legacySource,
         },
@@ -74,8 +73,17 @@ export const doc: ComponentDoc = {
     ],
     props: [
         {
-            component: 'Note.Root',
+            component: 'Note',
             rows: [
+                { name: 'title', type: 'ReactNode', description: 'The title, in a tinted header.' },
+                {
+                    name: 'icon',
+                    type: 'ReactNode | false',
+                    defaultValue: 'status icon',
+                    description: 'Replaces the status icon. Set false to show no icon.',
+                },
+                { name: 'action', type: 'ReactNode', description: 'Buttons or links for the next step.' },
+                { name: 'children', type: 'ReactNode', description: 'The message.' },
                 {
                     name: 'color',
                     type: "ColorName | 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'brand'",
@@ -88,40 +96,6 @@ export const doc: ComponentDoc = {
                     type: "'sm' | 'md'",
                     defaultValue: "'md'",
                     description: 'Sets the padding and text size.',
-                },
-                { name: 'children', type: 'ReactNode', description: 'The note parts.' },
-            ],
-        },
-        {
-            component: 'Note.Icon',
-            rows: [
-                {
-                    name: 'children',
-                    type: 'ReactNode',
-                    defaultValue: 'Tone icon',
-                    description: 'Replaces the default icon. Omit this part to remove the icon.',
-                },
-            ],
-        },
-        { component: 'Note.Title', rows: [{ name: 'children', type: 'ReactNode', description: 'The visible title.' }] },
-        {
-            component: 'Note.Content',
-            rows: [
-                {
-                    name: 'children',
-                    type: 'ReactNode',
-                    description:
-                        'The prose content. The first and last child have no outer margin, so a list or a code block also fits.',
-                },
-            ],
-        },
-        {
-            component: 'Note.Action',
-            rows: [
-                {
-                    name: 'children',
-                    type: 'ReactNode',
-                    description: 'A Button or ButtonLink beside the body in wide containers.',
                 },
             ],
         },

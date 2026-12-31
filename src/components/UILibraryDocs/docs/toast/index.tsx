@@ -13,15 +13,14 @@ import typesSource from '!!../../rawSourceLoader!./Types.tsx?raw'
 export const doc: ComponentDoc = {
     slug: 'toast',
     importPath: 'components/UI/Toast',
-    importNames: ['Toast'],
+    importNames: ['toast'],
     sourcePath: 'src/components/UI/Toast',
     baseUi: [{ label: 'Base UI Toast', url: 'https://base-ui.com/react/components/toast' }],
     examples: [
         {
             id: 'basic',
             title: 'Basic',
-            description:
-                'Call add() from Toast.useToastManager() with a title and a description. Click more than once to stack toasts.',
+            description: 'Call toast() with a title and a description. Click more than once to stack toasts.',
             Component: Basic,
             source: basicSource,
         },
@@ -29,7 +28,7 @@ export const doc: ComponentDoc = {
             id: 'with-action',
             title: 'With an action',
             description:
-                'Pass actionProps to add a button. The action does not close the toast, so close it in onClick.',
+                'Pass action to toast() to add a button. A click on the button closes the toast, then calls onClick.',
             Component: WithAction,
             source: withActionSource,
         },
@@ -37,7 +36,7 @@ export const doc: ComponentDoc = {
             id: 'types',
             title: 'Types',
             description:
-                'Use a status type when the toast reports a result, such as a save that failed. The type sets the icon and its color.',
+                'Use toast.success(), toast.error(), toast.warning(), or toast.info() when the toast reports a result, such as a save that failed. The function sets the icon and its color. toast() shows no icon.',
             Component: Types,
             source: typesSource,
         },
@@ -46,9 +45,8 @@ export const doc: ComponentDoc = {
         <StatusChoiceGuide key="guide" />,
         'Do not put information in a toast that the user must keep, because the toast closes.',
         <>
-            The site root already renders the toast stack. Add a toast with{' '}
-            <Snippet.Inline>{'Toast.useToastManager().add()'}</Snippet.Inline> in a component, or with{' '}
-            <Snippet.Inline>{'globalToastManager.add()'}</Snippet.Inline> outside React. Do not render another provider.
+            The site root already renders the toast stack. Add a toast with <Snippet.Inline>{'toast()'}</Snippet.Inline>
+            , in a component or outside React. Do not render another provider.
         </>,
         <>
             Toasts stack in one column at the bottom right, newest at the bottom, and close after 3 seconds. Set{' '}
@@ -56,24 +54,32 @@ export const doc: ComponentDoc = {
             <Snippet.Inline>{'onClose'}</Snippet.Inline> to react to the close.
         </>,
         <>
-            An action does not close its toast. Call <Snippet.Inline>{'close(id)'}</Snippet.Inline> with the id that{' '}
-            <Snippet.Inline>{'add()'}</Snippet.Inline> returns.
+            <Snippet.Inline>{'toast()'}</Snippet.Inline> returns an id. Call{' '}
+            <Snippet.Inline>{'toast.close(id)'}</Snippet.Inline> to close that toast from code. Use{' '}
+            <Snippet.Inline>{'toast.promise()'}</Snippet.Inline> to show loading, success, and error states for one
+            promise.
         </>,
     ],
     props: [
         {
-            component: 'Toast.useToastManager().add',
+            component: 'toast(title, options)',
             rows: [
+                { name: 'description', type: 'ReactNode', description: 'Text below the title.' },
                 {
-                    name: 'type',
-                    type: "ColorName | 'neutral' | 'info' | 'success' | 'warning' | 'error' | 'brand' | 'loading'",
-                    description:
-                        'A status alias shows its icon in its brand color. A brand color name shows the info icon in that color. loading shows a spinner. Omit type to show no icon.',
+                    name: 'action',
+                    type: '{ label: ReactNode; onClick: () => void }',
+                    description: 'A button in the toast. A click closes the toast, then calls onClick.',
+                },
+                {
+                    name: 'timeout',
+                    type: 'number',
+                    defaultValue: '3000',
+                    description: 'The time before the toast closes, in milliseconds. 0 keeps it open.',
                 },
             ],
         },
         {
-            component: 'Toast.useToastManager().add data',
+            component: 'toast(title, { data })',
             rows: [
                 {
                     name: 'image',

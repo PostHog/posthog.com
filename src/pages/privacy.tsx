@@ -1225,13 +1225,6 @@ function Privacy() {
                             This Addendum shall become effective as of the commencement of processing of Customer
                             Personal Information under the Agreement (“<b>Addendum Effective Date</b>”).
                         </p>
-                        <p>
-                            If you need a signed copy of this Addendum, please send a request to{' '}
-                            <a rel="noopener noreferrer" href="mailto:privacy@posthog.com">
-                                privacy@posthog.com
-                            </a>
-                            .
-                        </p>
                         <h3>Definitions</h3>
                         <p>
                             “<b>CCPA</b>” means the California Consumer Privacy Act of 2018, Cal. Civ. Code §1798.100
@@ -1545,10 +1538,63 @@ function Privacy() {
                         </p>
 
                         <p>
-                            If you have any questions about this Privacy Policy or our privacy and security practices or
-                            you wish to make a complaint about our compliance with applicable privacy laws, please feel
-                            free to contact us at <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>.
+                            If you have questions about this Privacy Policy, want to exercise your privacy rights, or
+                            wish to make a complaint about our compliance with applicable privacy laws, contact us at{' '}
+                            <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>.
                         </p>
+
+                        <p>
+                            <strong>Deleting your data:</strong> You can delete your account, organizations, projects,
+                            persons, and events yourself. See our{' '}
+                            <Link href="/docs/privacy/data-storage#data-deletion">data deletion guide</Link>. If you
+                            email us a request that you can complete yourself, we will reply with these instructions.
+                        </p>
+
+                        <p>
+                            If PostHog received your data from a website or app that uses PostHog, that company controls
+                            your data. Contact them directly to access or delete it.
+                        </p>
+
+                        <p>
+                            <a href="mailto:privacy@posthog.com">privacy@posthog.com</a> is only for questions about
+                            this Privacy Policy, privacy rights requests, and privacy complaints.{' '}
+                            <strong>It is not a support inbox.</strong> Please do not email this address about anything
+                            else. We do not monitor it for unrelated matters, and you will not receive a reply.
+                            Unrelated matters include:
+                        </p>
+                        <ul className="mt-4 list-disc pl-4 space-y-1 text-[15px]">
+                            <li>
+                                <strong>Product, technical, or billing support:</strong> if your plan includes support,
+                                the fastest way to get a response is to open a ticket through our{' '}
+                                <Link href="https://app.posthog.com/home#supportModal">in-app support modal</Link>. If
+                                it does not, use our <Link href="/docs">docs</Link> or{' '}
+                                <Link href="/questions">community questions</Link>. Emails to this inbox are not routed
+                                to our support engineers and will not get you access to them. See our{' '}
+                                <Link href="/docs/support-options">support options</Link> for details.
+                            </li>
+                            <li>
+                                <strong>
+                                    Security questionnaires, penetration test reports, or compliance reports (such as
+                                    SOC 2):
+                                </strong>{' '}
+                                visit <Link href="https://trust.posthog.com">trust.posthog.com</Link>.
+                            </li>
+                            <li>
+                                <strong>Data processing agreements (DPAs):</strong> generate one at{' '}
+                                <Link href="/dpa">posthog.com/dpa</Link>. Our standard template is available to all
+                                PostHog Cloud customers and already includes the EU and UK Standard Contractual Clauses
+                                (SCCs). We do not change the template outside of a long-term contract negotiated with
+                                our sales team, including by adding custom terms, using customer-provided or modified
+                                SCCs, or expanding the applicable law beyond what the document states. Requests for
+                                these changes sent to this inbox will not be considered. You are responsible for
+                                deciding, with your own legal counsel, whether the template works for your use case.
+                            </li>
+                            <li>
+                                <strong>Vendor onboarding and procurement forms:</strong> we only complete these as part
+                                of an active sales process. For detailed technical information about how our products
+                                work, see our <Link href="/docs">public documentation</Link>.
+                            </li>
+                        </ul>
 
                         <p>
                             If your query is in connection with a job application, please email us at{' '}
@@ -1563,7 +1609,9 @@ function Privacy() {
                         <p>
                             If you have questions or concerns about the way we are handling your personal information,
                             or would like to exercise your privacy rights, please email us with the subject line
-                            "Privacy Concern" at <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>.
+                            "Privacy Concern" at <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>. For
+                            deletion, see the{' '}
+                            <Link href="/docs/privacy/data-storage#data-deletion">data deletion guide</Link>.
                         </p>
 
                         <p>
@@ -1573,14 +1621,20 @@ function Privacy() {
                         </p>
 
                         <p>
-                            In most cases, we will respond within 30 days of receiving your message but please note for
-                            promptest response, we recommend emailing us.
+                            In most cases, we will respond to privacy rights requests, privacy questions, and privacy
+                            complaints within 30 days of receiving them. This does not apply to unrelated matters.
                         </p>
                     </div>
                     <div>
                         <p>
                             If you have questions or concerns about your privacy or want to file a complaint, email us
                             at <a href="mailto:privacy@posthog.com">privacy@posthog.com</a>.
+                        </p>
+                        <p>
+                            You can delete your account or data yourself with our{' '}
+                            <Link href="/docs/privacy/data-storage#data-deletion">data deletion guide</Link>. Our
+                            privacy inbox is not a support inbox. We don't reply to product, support, billing, security
+                            questionnaire, or procurement emails sent to it.
                         </p>
                         <p>
                             For job applications, email <a href="mailto:careers@posthog.com">careers@posthog.com</a>.

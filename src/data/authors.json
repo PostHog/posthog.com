@@ -882,6 +882,14 @@
         "profile_id": 33065
     },
     {
+        "handle": "adlet-smykov",
+        "name": "Adlet Smykov",
+        "role": "Influence Wrangler",
+        "link_type": "linkedin",
+        "link_url": "https://www.linkedin.com/in/adletsmykov/",
+        "profile_id": 42800
+    },
+  {
         "handle": "jon-su",
         "name": "Jon Su",
         "role": "Forward Deployed Engineer",

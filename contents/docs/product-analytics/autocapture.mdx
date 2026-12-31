@@ -75,6 +75,8 @@ The [JavaScript web SDK](/docs/libraries/js) captures the following events by de
 
 Autocaptures are [displayed](https://app.posthog.com/activity/explore) with names like `clicked span with text "Delete"`. You can filter for **Autocapture** events to see all interactions.
 
+To prevent accidental sensitive data capture, autocapture removes credit card numbers and US Social Security numbers from element text and values. This includes Mastercard 2-series prefixes (2221-2720) and 19-digit Visa numbers. A value is only treated as a card number when it passes a Luhn check, so card-shaped IDs that fail the check are kept.
+
 #### Configuring interaction autocapture
 
 You can configure `posthog-js` to autocapture information that users copy or cut on your page with the `capture_copied_text` config option.
@@ -415,6 +417,10 @@ If you use our JavaScript libraries and enable heatmap autocapture in your [proj
 
 Whereas autocapture creates events whenever it can uniquely identify an interacted element, heatmaps are generated based on overall mouse or touch positions and are useful for understanding more general user behavior across your site.
 
+Heatmaps record the position of each click, and the position of the mouse when it stops moving for 500 milliseconds. These points contain only coordinates, not element text or attributes. Heatmaps don't check the element under the mouse, so they record clicks and mouse positions on elements with the `ph-no-capture` class or that match your autocapture `css_selector_ignorelist`. Rage click and dead click points on heatmaps still follow the rage click and dead click ignore lists.
+
+You can't exclude a single element from heatmaps. To stop heatmap capture, turn off heatmaps in your project settings or set `capture_heatmaps: false` in your config.
+
 ## Dead clicks autocapture
 
 A dead click (or slow click) is a click which isn't followed by a change to the page.
@@ -452,6 +458,8 @@ posthog.init('<ph_project_token>', {
 ```
 
 Providing a custom ignore list replaces the defaults, so include `.ph-no-capture` if you still want it to suppress dead click capture.
+
+`$dead_click` events collect element properties the same way as autocapture events, so they respect the same masking options. If you set `mask_all_text: true`, they don't include element text. If you set `mask_all_element_attributes: true`, they don't include element attributes, classes, or `href` values.
 
 > **Note:** The PostHog heatmap captures dead clicks for free, collecting only the coordinates of dead clicks to display in heatmaps. Enabling the autocapture of dead clicks here allows for deeper analysis and is priced as a standard product analytics event.
 
@@ -533,24 +541,24 @@ Autocaptured events (and client-side custom events) have many default properties
 | Referring Domain            | `$referring_domain`     | `www.google.com`           |
 | Active Feature Flags        | `$active_feature_flags` | `['beta_feature']`         |
 | Event Type                  | `$event_type`           | `click`                    |
-| UTM Source                  | `$utm_source`           | `newsletter`               |
-| UTM Medium                  | `$utm_medium`           | `email`                    |
-| UTM Campaign                | `$utm_campaign`         | `product_launch`           |
-| UTM Term                    | `$utm_term`             | `new+product`              |
-| UTM Content                 | `$utm_content`          | `logolink`                 |
-| Google Click ID             | `$gclid`                | `TeSter-123`               |
-| Google Ads Source           | `$gad_source`           | `google_ads`               |
-| Google Search Ads 360 Click | `$gclsrc`               | `dsa`                      |
-| Google DoubleClick Click ID | `$dclid`                | `testDclid123`             |
-| Google Web-to-app Measure   | `$wbraid`               | `testWbraid123`            |
-| Google App-to-web Measure   | `$gbraid`               | `testGbraid123`            |
-| Facebook Click ID           | `$fbclid`               | `testFbclid123`            |
-| Microsoft Click ID          | `$msclkid`              | `testMsclkid123`           |
-| Twitter Click ID            | `$twclid`               | `testTwclid123`            |
-| LinkedIn Ad Tracking ID     | `$la_fat_id`            | `testLaFatId123`           |
-| Mailchimp Campaign ID       | `$mc_cid`               | `testMcCid123`             |
-| Instagram Share Id          | `$igshid`               | `testIgshid123`            |
-| TikTok Click ID             | `$ttclid`               | `testTtclid123`            |
+| UTM Source                  | `utm_source`            | `newsletter`               |
+| UTM Medium                  | `utm_medium`            | `email`                    |
+| UTM Campaign                | `utm_campaign`          | `product_launch`           |
+| UTM Term                    | `utm_term`              | `new+product`              |
+| UTM Content                 | `utm_content`           | `logolink`                 |
+| Google Click ID             | `gclid`                 | `TeSter-123`               |
+| Google Ads Source           | `gad_source`            | `google_ads`               |
+| Google Search Ads 360 Click | `gclsrc`                | `dsa`                      |
+| Google DoubleClick Click ID | `dclid`                 | `testDclid123`             |
+| Google Web-to-app Measure   | `wbraid`                | `testWbraid123`            |
+| Google App-to-web Measure   | `gbraid`                | `testGbraid123`            |
+| Facebook Click ID           | `fbclid`                | `testFbclid123`            |
+| Microsoft Click ID          | `msclkid`               | `testMsclkid123`           |
+| Twitter Click ID            | `twclid`                | `testTwclid123`            |
+| LinkedIn Ad Tracking ID     | `li_fat_id`             | `testLiFatId123`           |
+| Mailchimp Campaign ID       | `mc_cid`                | `testMcCid123`             |
+| Instagram Share Id          | `igshid`                | `testIgshid123`            |
+| TikTok Click ID             | `ttclid`                | `testTtclid123`            |
 | IP Address                  | `$ip`                   | `192.168.1.1`              |
 
 #### Notes:

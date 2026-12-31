@@ -19,7 +19,7 @@ import (
 )
 
 func main() {
-	url := "<ph_app_host>/api/environments/{project_id}/endpoints/{endpoint_name}/run"
+	url := "<ph_app_host>/api/projects/{project_id}/endpoints/{endpoint_name}/run"
 
 	req, _ := http.NewRequest("GET", url, nil)
 	req.Header.Set("Authorization", "Bearer "+os.Getenv("POSTHOG_PERSONAL_API_KEY"))
@@ -45,7 +45,7 @@ import (
 	"encoding/json"
 )
 
-url := "<ph_app_host>/api/environments/{project_id}/endpoints/{endpoint_name}/run"
+url := "<ph_app_host>/api/projects/{project_id}/endpoints/{endpoint_name}/run"
 body, _ := json.Marshal(map[string]interface{}{
 	"variables": map[string]string{"customer_id": "cust_123"},
 })

@@ -6,16 +6,17 @@ showTitle: true
 
 PostHog's REST API exposes session recordings and playlists, so you can pull replay metadata into your own systems, automate cleanup, or wire recordings into an internal tool. It's the same API the PostHog web app uses, and the same one the [MCP server](/docs/session-replay/surfaces/mcp) wraps.
 
-Authenticate with a [personal API key](/docs/api#authentication) scoped to `session_recording` and `session_recording_playlist`. Reads need the `:read` scopes; writes and deletes need `:write`.
+Authenticate with a [service account](/docs/api/service-accounts) API key scoped to `session_recording` and `session_recording_playlist`. Reads need the `:read` scopes; writes and deletes need `:write`.
 
 ## Before you start
 
 1. **Set up Session Replay** – [install and enable recording](/docs/session-replay/installation) so there are sessions to watch.
-2. **Get API access** – [create a personal API key](/docs/api/personal-api-keys) with the scopes you need.
+2. **Get API access** – create a [service account](/docs/api/service-accounts) and give its API key the scopes you need.
 
 ## What you can do here
 
 - **List and filter recordings** – page through recordings for a project and filter them the same way the replay list does.
+- **Count matching recordings** – send up to 8 recordings queries in one request and get back how many recordings match each one, without loading them. Counting stops at 50 per query. Use it to compare variations of one search, such as the same filters over a wider date range or with one filter removed, to explain an empty list.
 - **Fetch a single recording** – get metadata for one session by ID, including duration, interaction and console log counts, viewing status, and the person it belongs to.
 - **Update recordings** – mark a recording as viewed, or update its metadata.
 - **Delete recordings** – remove a recording, or delete a batch of them for privacy and compliance requests. Deletion is permanent.

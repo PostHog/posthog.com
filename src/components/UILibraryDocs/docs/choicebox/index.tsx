@@ -14,7 +14,7 @@ export const doc: ComponentDoc = {
     importPath: 'components/UI/Choicebox',
     importNames: ['Choicebox'],
     sourcePath: 'src/components/UI/Choicebox',
-    apiNote: <>Choicebox is a site component. Its parts accept standard HTML props unless listed below.</>,
+    apiNote: 'Choicebox is a site component.',
     baseUi: [
         { label: 'Base UI Radio', url: 'https://base-ui.com/react/components/radio' },
         { label: 'Base UI Checkbox group', url: 'https://base-ui.com/react/components/checkbox-group' },
@@ -23,7 +23,8 @@ export const doc: ComponentDoc = {
         {
             id: 'plans',
             title: 'Single choice',
-            description: 'Use this for one choice, such as a plan. The user selects one item.',
+            description:
+                'Use this for one choice, such as a plan. Choicebox takes options, and each option has a label and a description. The user selects one item.',
             Component: Plans,
             source: plansSource,
         },
@@ -31,14 +32,14 @@ export const doc: ComponentDoc = {
             id: 'products',
             title: 'Multiple choice',
             description:
-                'Use multiple when the user can select more than one item, such as products. Set multiple on Choicebox.Group.',
+                'Use multiple when the user can select more than one item, such as products. Set multiple on Choicebox.',
             Component: Products,
             source: productsSource,
         },
         {
             id: 'disabled',
             title: 'Disabled item',
-            description: 'An unavailable item has a dashed border and a hatched fill.',
+            description: 'Set disabled on an option. An unavailable item has a dashed border and a hatched fill.',
             Component: Disabled,
             source: disabledSource,
         },
@@ -53,8 +54,13 @@ export const doc: ComponentDoc = {
     ],
     props: [
         {
-            component: 'Choicebox.Group',
+            component: 'Choicebox',
             rows: [
+                {
+                    name: 'options',
+                    type: 'readonly (string | { value: string; label: ReactNode; description?: ReactNode; disabled?: boolean })[]',
+                    description: 'One item for each option. A string is the value and the label.',
+                },
                 {
                     name: 'multiple',
                     type: 'boolean',
@@ -71,18 +77,6 @@ export const doc: ComponentDoc = {
                     name: 'onValueChange',
                     type: '(value, eventDetails) => void',
                     description: 'Receives the value and Base UI event details.',
-                },
-            ],
-        },
-        {
-            component: 'Choicebox.Item',
-            rows: [
-                { name: 'value', type: 'string', description: 'Identifies the item in its group.' },
-                {
-                    name: 'disabled',
-                    type: 'boolean',
-                    defaultValue: 'false',
-                    description: 'Prevents selection of the item.',
                 },
             ],
         },

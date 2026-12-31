@@ -17,22 +17,22 @@ export const doc: ComponentDoc = {
     importPath: 'components/UI/Avatar',
     importNames: ['Avatar'],
     sourcePath: 'src/components/UI/Avatar',
-    apiNote:
-        'Props that the library adds. Avatar.Root, Avatar.Image, and Avatar.Fallback also take all the Base UI props. Avatar.Group is a site part and takes all the props of a <div>.',
+    apiNote: 'Props that the library adds. Avatar.Group is a site component and takes all the props of a <div>.',
     baseUi: [{ label: 'Base UI Avatar', url: 'https://base-ui.com/react/components/avatar' }],
     examples: [
         {
             id: 'sizes',
             title: 'Sizes',
             description:
-                'Use md (the default) in most places, sm in lists and dense UI, and lg in profile headers. Set size on Avatar.Root.',
+                'Use md (the default) in most places, sm in lists and dense UI, and lg in profile headers. Give the avatar a name to get the alt text and the initials.',
             Component: Sizes,
             source: sizesSource,
         },
         {
             id: 'fallback',
             title: 'Fallback',
-            description: 'Avatar.Fallback shows when the image fails or when there is none.',
+            description:
+                'The fallback shows while the image loads, when the image fails, and when there is none. By default, it is the initials of name. Set fallback to show something else.',
             Component: Fallback,
             source: fallbackSource,
         },
@@ -54,8 +54,8 @@ export const doc: ComponentDoc = {
     ],
     notes: [
         <>
-            Always add <Snippet.Inline>{'Avatar.Fallback'}</Snippet.Inline> with initials. Images can fail or load
-            slowly.
+            Always give <Snippet.Inline>{'name'}</Snippet.Inline> or <Snippet.Inline>{'fallback'}</Snippet.Inline>.
+            Images can fail or load slowly, and the initials show in that time.
         </>,
         <>
             Give <Snippet.Inline>{'Avatar.Group'}</Snippet.Inline> an <Snippet.Inline>{'aria-label'}</Snippet.Inline>,
@@ -67,8 +67,22 @@ export const doc: ComponentDoc = {
     ],
     props: [
         {
-            component: 'Avatar.Root',
+            component: 'Avatar',
             rows: [
+                { name: 'src', type: 'string', description: 'The image URL. Without src, only the fallback shows.' },
+                {
+                    name: 'name',
+                    type: 'string',
+                    description:
+                        'The name of the person. Sets the alt text and the initials of the fallback. Required, unless you pass alt.',
+                },
+                { name: 'alt', type: 'string', defaultValue: 'name', description: 'Alt text for the image.' },
+                {
+                    name: 'fallback',
+                    type: 'ReactNode',
+                    defaultValue: 'initials of name',
+                    description: 'Shows while the image loads, when the image fails, and when there is none.',
+                },
                 {
                     name: 'size',
                     type: sizeType,

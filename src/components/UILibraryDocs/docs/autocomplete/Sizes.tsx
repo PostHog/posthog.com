@@ -14,22 +14,13 @@ export default function Sizes(): JSX.Element {
         <DemoRows>
             {sizes.map(({ size, label }) => (
                 <DemoRow key={size} label={label}>
-                    <Autocomplete.Root items={items}>
-                        <Autocomplete.InputGroup size={size} className="w-full max-w-xs">
-                            <Autocomplete.Input aria-label={`${size} options`} placeholder="Choose an option" />
-                            <Autocomplete.Clear />
-                        </Autocomplete.InputGroup>
-                        <Autocomplete.Popup>
-                            <Autocomplete.Empty />
-                            <Autocomplete.List>
-                                {(item: string) => (
-                                    <Autocomplete.Item key={item} value={item}>
-                                        {item}
-                                    </Autocomplete.Item>
-                                )}
-                            </Autocomplete.List>
-                        </Autocomplete.Popup>
-                    </Autocomplete.Root>
+                    <Autocomplete
+                        options={items}
+                        size={size}
+                        className="w-full max-w-xs"
+                        aria-label={`${size} options`}
+                        placeholder="Choose an option"
+                    />
                 </DemoRow>
             ))}
         </DemoRows>

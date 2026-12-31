@@ -17,22 +17,17 @@ export default function Density(): JSX.Element {
             {(['default', 'compact'] as const).map((density) => (
                 <div key={density} className="flex min-w-0 flex-col gap-2">
                     <DemoLabel>{labels[density]}</DemoLabel>
-                    <Table.Root density={density} striped aria-label={`${density} rows`}>
-                        <Table.Header>
-                            <Table.Row>
-                                <Table.Head>Event</Table.Head>
-                                <Table.Head align="end">Last 30 days</Table.Head>
-                            </Table.Row>
-                        </Table.Header>
-                        <Table.Body>
-                            {events.map(({ name, count }) => (
-                                <Table.Row key={name}>
-                                    <Table.Cell>{name}</Table.Cell>
-                                    <Table.Cell align="end">{count}</Table.Cell>
-                                </Table.Row>
-                            ))}
-                        </Table.Body>
-                    </Table.Root>
+                    <Table
+                        density={density}
+                        striped
+                        aria-label={`${density} rows`}
+                        rows={events}
+                        rowKey="name"
+                        columns={[
+                            { key: 'name', header: 'Event' },
+                            { key: 'count', header: 'Last 30 days', align: 'end' },
+                        ]}
+                    />
                 </div>
             ))}
         </div>

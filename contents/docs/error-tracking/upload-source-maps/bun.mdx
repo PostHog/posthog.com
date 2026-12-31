@@ -1,0 +1,60 @@
+---
+title: Upload source maps for Bun
+showStepsToc: true
+---
+
+import CLIDownload from '../_snippets/cli/hog-install.mdx'
+import CLIAuthenticate from '../_snippets/cli/hog-authenticate.mdx'
+import StepVerifySymbolSetsUpload from '../_snippets/StepVerifySymbolSetsUpload'
+import WizardSection from './_snippets/wizard-section.mdx'
+
+<WizardSection />
+
+## Manual setup
+
+You need this only when you build with `bun build`. It needs [posthog-node](/docs/error-tracking/installation/bun) 6.9.0 and hog 1.3.0 or later.
+
+<Steps>
+
+<Step title="Install the PostHog CLI" badge="required">
+<CLIDownload />
+</Step>
+
+<Step title="Authenticate the PostHog CLI" badge="required">
+<CLIAuthenticate />
+</Step>
+
+<Step title="Upload source maps in your build" badge="required">
+
+Build with `--sourcemap`, then run `hog error-tracking process` on the output:
+
+<MultiLanguage>
+
+```json file=Bundle
+{
+  "scripts": {
+    "build": "bun build ./src/index.ts --target=bun --minify --sourcemap=external --outdir=dist && hog error-tracking process ./dist --delete-after --no-fail"
+  }
+}
+```
+
+```json file=Executable
+{
+  "scripts": {
+    "build": "bun build ./src/index.ts --compile --minify-whitespace --minify-syntax --sourcemap --outfile=dist/app && hog error-tracking process ./dist --delete-after --no-fail"
+  }
+}
+```
+
+</MultiLanguage>
+
+- `--delete-after` removes the maps after the upload. Bun applies a map it finds next to a bundle, and PostHog can't match those frames.
+- `--no-fail` keeps the build passing where hog can't log in, such as a pull request build.
+- With `--compile`, use `--minify-whitespace --minify-syntax` instead of `--minify`, or stack traces show minified function names.
+- Bun doesn't load `.env` for package scripts. If your key is in `.env`, add `--dotenv-file .env`.
+
+</Step>
+
+<StepVerifySymbolSetsUpload />
+
+</Steps>

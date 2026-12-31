@@ -25,7 +25,7 @@ The current goal is to make 10,000 merged PRs a month easy. What we're working o
 | **Product foundation** | The standard product shape: folder structure, isolation and facades, product boundaries, guardrails |
 | **Shared mechanisms** | Code that many products build on and no product owns: base classes, webhook ingress, egress domains, GitHub API rate limits |
 | **API contracts** | OpenAPI generation, generated TypeScript clients, MCP tool codegen, schema integrity |
-| **Migrations** | Safe migration tooling, migration checks, squashing |
+| **Migrations** | Migration safety checks and [django-nextgensquash](https://github.com/PostHog/django-nextgensquash) for shortening migration history |
 | **Upgrades and dependencies** | Django, Python, TypeScript, React, and build tool upgrades, Renovate, security sync, package and image publishing |
 | **Local dev** | hogli, phrocs, flox, worktrees, devboxes, PR previews |
 | **Agents in the repo** | `AGENTS.md`, repo skills, how agents handle reviews, queue ejections, and flaky tests |
@@ -35,7 +35,10 @@ The current goal is to make 10,000 merged PRs a month easy. What we're working o
 
 ### Shipping a PR
 
-- **Merge queue**: PRs merge through Trunk, which tests them against the latest master before they land.
+- **Find a reviewer** with `hogli owners:who <path>`. It shows which team owns a file and where that ownership is defined.
+- **Check your branch** with `hogli ci:preflight` before pushing. If CI fails, `hogli ci:insights` summarizes the failures.
+- **Merge queue**: Trunk tests PRs against the latest master before they land. [PostMono](https://github.com/PostHog/postmono) selects backend tests for your changes and helps Trunk decide which PRs can merge independently.
+- **[PostPile](https://github.com/PostHog/postpile)** groups GitHub notifications on your Mac so you can see which PRs need your attention.
 - **Stamphog**: the AI approval agent. It can approve eligible human-authored PRs. See [How we review PRs](/handbook/engineering/how-we-review#enabling-stamphog-on-a-repo).
 - **PostHog Review**: our code review bot. It reviews the whole PR, then only what each push changes.
 - **Visual review**: screenshot regression checks with an approval flow.
@@ -45,6 +48,8 @@ The current goal is to make 10,000 merged PRs a month easy. What we're working o
 
 - **hogli CLI**: start the stack, run tests, format, lint, generate types. `hogli start`
 - **phrocs TUI**: manage local services, restart them, view logs
+- **[SizeBerg](https://github.com/PostHog/sizeberg)** estimates how much disk space you'd get back by deleting worktrees, dependencies, or build caches on your Mac.
+- **[Phlower](https://github.com/PostHog/phlower)** shows how a Celery task has been running. Use it to investigate a failed run or see when a task started slowing down.
 - **Intent system**: only start the services you need. `hogli dev:setup`
 - **Devboxes**: remote dev environments on Coder, for agents or a laptop that can't run the full stack. `hogli devbox:setup`, then see [the setup guide](/handbook/engineering/developing-locally#option-2-developing-with-coder-workspaces-posthog-employees-only)
 
@@ -52,7 +57,7 @@ The current goal is to make 10,000 merged PRs a month easy. What we're working o
 
 - **Generated API types**: TypeScript clients generated from Django serializers through OpenAPI, so frontend and backend stay in sync
 - **Formatting and linting**: oxfmt, oxlint, ruff, and markdownlint in CI
-- **Product isolation**: enforced boundaries between products, so one product can't reach into another's internals
+- **[Hoglint](https://github.com/PostHog/hoglint)** checks that products use each other's public interfaces. If it blocks a push, run `hoglint compare --base origin/master` to find the new dependency. The boundaries explorer shows how products depend on each other.
 - **Guardrails**: checks for API codegen, webhooks, outbound calls, product layout, migrations, and URLs
 - **Repo skills**: agent guidance for hogli, migrations, DRF endpoints, stacking PRs, and more
 

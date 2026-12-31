@@ -57,10 +57,12 @@ export default function SourcesPlumbing(): JSX.Element {
                     const Icon = point.icon
                     return (
                         <li key={point.title}>
-                            <Card.Root className="h-full">
-                                <Card.TitleBar icon={<Icon className={point.color} />}>{point.title}</Card.TitleBar>
-                                <Card.Description>{point.description}</Card.Description>
-                            </Card.Root>
+                            <Card
+                                className="h-full"
+                                title={point.title}
+                                icon={<Icon className={point.color} />}
+                                description={point.description}
+                            />
                         </li>
                     )
                 })}

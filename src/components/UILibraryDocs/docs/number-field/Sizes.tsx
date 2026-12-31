@@ -13,12 +13,7 @@ export default function Sizes(): JSX.Element {
         <DemoRows>
             {sizes.map(({ size, label }) => (
                 <DemoRow key={size} label={label}>
-                    <NumberField.Root defaultValue={10}>
-                        <NumberField.Group size={size}>
-                            <NumberField.Input aria-label={`${size} number`} />
-                            <NumberField.Steppers />
-                        </NumberField.Group>
-                    </NumberField.Root>
+                    <NumberField size={size} defaultValue={10} aria-label={`${size} number`} />
                 </DemoRow>
             ))}
         </DemoRows>

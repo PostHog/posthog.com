@@ -39,7 +39,7 @@ Agents and integrations store metric names and call them later – in saved SQL 
 ```json
 {
   "kind": "HogQLQuery",
-  "query": "SELECT sum(amount) AS mrr FROM stripe_subscriptions WHERE status = 'active'"
+  "query": "SELECT sum(mrr) AS mrr FROM stripe.mrr_revenue_view"
 }
 ```
 

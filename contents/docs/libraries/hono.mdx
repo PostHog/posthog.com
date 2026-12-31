@@ -7,7 +7,7 @@ import { CalloutBox } from 'components/Docs/CalloutBox'
 
 PostHog makes it easy to get data about usage of your [Hono](https://hono.dev/) app. Integrating PostHog into your app enables analytics, custom events capture, feature flags, and more.
 
-This guide walks you through integrating PostHog with your Hono app running on the [Node.js](https://hono.dev/docs/getting-started/nodejs) runtime, but has also been tested with Cloudflare Workers, Vercel, and Bun. You can hook into the same middleware and `onError` for other runtimes to capture events.
+This guide walks you through integrating PostHog with your Hono app running on the [Node.js](https://hono.dev/docs/getting-started/nodejs) runtime, but has also been tested with Vercel and Bun. Cloudflare Workers needs a [different client setup](#cloudflare-workers). You can hook into the same middleware and `onError` for other runtimes to capture events.
 
 ## Prerequisites
 
@@ -86,6 +86,25 @@ app.onError(async (err, c) => {
   return c.text('Internal Server Error', 500)
 })
 ```
+
+## Cloudflare Workers
+
+On Workers, create a client per request instead of sharing one. A shared client can stop sending events. Set up `createPostHogClient` from the [Cloudflare Workers docs](/docs/libraries/cloudflare-workers), then pass it Hono's `c.env` and `c.executionCtx`:
+
+```ts file=src/index.ts
+app.get('/', (c) => {
+  const posthog = createPostHogClient(c.env, c.executionCtx)
+
+  posthog.capture({
+    distinctId: 'distinct_id_of_user',
+    event: 'user_did_something',
+  })
+
+  return c.text('Hello')
+})
+```
+
+Create the client the same way in `app.onError` to capture exceptions.
 
 ## Trace context on Node.js
 

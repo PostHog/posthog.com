@@ -7,7 +7,6 @@ import { doc as badge } from './badge'
 import { doc as banner } from './banner'
 import { doc as breadcrumbs } from './breadcrumbs'
 import { doc as button } from './button'
-import { doc as buttonLink } from './button-link'
 import { doc as card } from './card'
 import { doc as carousel } from './carousel'
 import { doc as chart } from './chart'
@@ -76,7 +75,6 @@ export const docs: Record<string, ComponentDoc> = {
     banner: banner,
     breadcrumbs: breadcrumbs,
     button: button,
-    'button-link': buttonLink,
     card: card,
     carousel: carousel,
     chart: chart,

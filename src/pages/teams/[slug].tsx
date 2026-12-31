@@ -989,7 +989,7 @@ export default function TeamPage(props: TeamPageProps) {
 
                 {body && (
                     <>
-                        {slug !== 'demand-gen' && <h2>Handbook</h2>}
+                        {slug !== 'growth-marketing' && <h2>Handbook</h2>}
                         <MDXProvider components={{ PrivateLink, SmallTeam }}>
                             <MDXRenderer>{body}</MDXRenderer>
                         </MDXProvider>

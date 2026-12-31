@@ -42,7 +42,6 @@ You can show a video in your Zoom waiting room, so customers who join early can 
 
 The fastest way to dig into an account is an AI agent wired into our tools. Not mandated, but many of us lean on it daily, and setting it up early will speed things up.
 
-- **PostHog Desktop** – PostHog's agent workspace. Runs coding agents on top of product data with PostHog skills built in.
 - **Claude Code** – a terminal agent you point at customer data, tickets, and repos. Install the PostHog plugin with `claude plugin install posthog@claude-plugins-official`.
 - **MCPs** – connect the following MCPs to your AI agent:
   - PostHog MCP
@@ -125,7 +124,7 @@ Why should engineers have all the fun? We routinely build our own internal tooli
 - <PrivateLink url='https://reinvented-won.vercel.app/'>Wheel of Names</PrivateLink> - randomly pick a person.
 - <PrivateLink url='https://quote.posthog.com'>QuoteHog</PrivateLink> - create quotes for customers. Automatically create quotes 90 days out from renewal by connecting QuoteHog to Salesforce, then switching on <strong>QuoteHog Bot Integration</strong> in the <strong>Salesforce Integration</strong> card on your profile page
 - <PrivateLink url='https://github.com/PostHog/hogspy'>PostHog staff Chrome extension</PrivateLink> - Chrome extension for extra debugging info about PostHog usage.
-- <PrivateLink url='https://github.com/PostHog/learn'>Learn</PrivateLink> - prompts for PostHog Code on how to use PostHog effectively.
+- <PrivateLink url='https://github.com/PostHog/learn'>Learn</PrivateLink> - prompts for coding agents on how to use PostHog effectively.
 - <PrivateLink url='https://github.com/PostHog/yahe'>Yet Another Hog Extension</PrivateLink> - Chrome extension to identify SDKs used on a website.
 - <PrivateLink url='https://github.com/PostHog/skills'>Claude Skills</PrivateLink> - miscellaneous skills for retrieving data.
 - <PrivateLink url='https://github.com/PostHog/forage'>Forage</PrivateLink> - outbound sales tooling.

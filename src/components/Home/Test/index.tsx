@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import ReaderView from 'components/ReaderView'
 import { useApp } from '../../../context/App'
 import { useWindow } from '../../../context/Window'
+import { WINDOW_BG } from 'constants/frostedSurfaces'
 import ShamelessCTASection from 'components/Home/Sections/ShamelessCTASection'
-import { StepsSection } from 'components/Home/DataStory'
+import { HERO_EXPERIMENT_STEPS, ScaleSection, StepsSection } from 'components/Home/DataStory'
 import HitCounter from 'components/Home/HitCounter'
 import Link from 'components/Link'
 import { IconHeadset, IconPlayFilled } from '@posthog/icons'
@@ -14,6 +15,9 @@ import IntegrationPrompt from 'components/IntegrationPrompt'
 import { LEGACY_WIZARD_COMMAND, LEGACY_WIZARD_COPY_COMMAND } from 'components/PlatformInstall/buildCommand'
 import { motion } from 'framer-motion'
 import ToolsTicker from 'components/Home/ToolsTicker'
+import { RenderInClient } from 'components/RenderInClient'
+import { getPostHogInstanceCookie } from 'hooks/usePostHogInstance'
+import { useInView } from 'react-intersection-observer'
 // NOTE: `components/PlatformInstall` (index/IconButton/schema/CopyableCommand), the new
 // `Logomark*` icons added to `components/OSIcons/Icons.tsx`, and the `canvas-confetti`
 // dependency are all VENDORED VERBATIM from the `9000` branch — kept byte-identical to that
@@ -148,10 +152,115 @@ function Hero(): JSX.Element {
                     </div>
                 </div>
             </div>
-
-            <HeroCarousel tabs={buildTabs} staticHeight className="mb-4" />
-            <ToolsTicker className="mb-8" />
         </>
+    )
+}
+
+// Homepage experiment (issue #23512): the variants remove the carousel and move an updated data story
+// up to the top of the page. The slot is everything below the hero copy and CTAs.
+const HERO_EXPERIMENT_FLAG = 'homepage-data-story-hero'
+const HERO_EXPERIMENT_EXPOSURE_EVENT = 'homepage data story hero slot viewed'
+const HERO_EXPERIMENT_VARIANTS = ['four-step', 'three-step', 'four-step-logos-first'] as const
+type HeroExperimentVariant = (typeof HERO_EXPERIMENT_VARIANTS)[number]
+
+const isHeroExperimentVariant = (value: unknown): value is HeroExperimentVariant =>
+    HERO_EXPERIMENT_VARIANTS.includes(value as HeroExperimentVariant)
+
+class HeroExperimentErrorBoundary extends React.Component<
+    { fallback: React.ReactNode; children: React.ReactNode },
+    { hasError: boolean }
+> {
+    state = { hasError: false }
+
+    static getDerivedStateFromError() {
+        return { hasError: true }
+    }
+
+    render() {
+        return this.state.hasError ? this.props.fallback : this.props.children
+    }
+}
+
+const Control = () => (
+    <>
+        <HeroCarousel tabs={buildTabs} staticHeight className="mb-4" />
+        <ToolsTicker className="mb-8" />
+        <Customers />
+        <StepsSection />
+        <ShamelessCTASection />
+    </>
+)
+
+const VariantLogos = () => (
+    <Customers title="Here are some logos (of real users)" subtitle="Join 500,000+ teams shipping with PostHog" />
+)
+
+const HeroExperimentVariant = ({ variant }: { variant: HeroExperimentVariant }) => {
+    const logosFirst = variant === 'four-step-logos-first'
+    return (
+        <>
+            <ToolsTicker />
+            {/* Section headings drop their prose top margin so `space-y-20` alone sets the gap between sections. */}
+            <div className="space-y-20 [&>*>h2]:mt-0">
+                <StepsSection
+                    steps={variant === 'three-step' ? HERO_EXPERIMENT_STEPS.slice(0, 3) : HERO_EXPERIMENT_STEPS}
+                    heading="How PostHog works"
+                    showScale={false}
+                />
+                {logosFirst && <VariantLogos />}
+                <ScaleSection title="Scaling is our problem, not yours" />
+                {!logosFirst && <VariantLogos />}
+                <ShamelessCTASection cardClassName={`rounded-lg ${WINDOW_BG}`} />
+            </div>
+        </>
+    )
+}
+
+// Both arms render inside this wrapper, so the exposure event fires under the same condition in each:
+// once per page view, when the top of the slot scrolls into view.
+const HeroExperimentExposure = ({ variant, children }: { variant?: string; children: React.ReactNode }) => {
+    const [slotTopRef, slotTopInView] = useInView()
+    const exposureSent = useRef(false)
+
+    useEffect(() => {
+        if (slotTopInView && variant && !exposureSent.current) {
+            exposureSent.current = true
+            window.posthog?.capture(HERO_EXPERIMENT_EXPOSURE_EVENT, { [`$feature/${HERO_EXPERIMENT_FLAG}`]: variant })
+        }
+    }, [slotTopInView, variant])
+
+    return (
+        <div className="relative space-y-12">
+            {children}
+            <div ref={slotTopRef} aria-hidden className="absolute inset-x-0 top-0 h-px !m-0 pointer-events-none" />
+        </div>
+    )
+}
+
+const renderHeroExperimentSlot = () => {
+    // Existing app users stay out of the experiment: show control and never read the flag.
+    if (getPostHogInstanceCookie()) {
+        return (
+            <HeroExperimentExposure>
+                <Control />
+            </HeroExperimentExposure>
+        )
+    }
+
+    const flagValue = window.posthog?.getFeatureFlag?.(HERO_EXPERIMENT_FLAG)
+    const exposedVariant =
+        flagValue === 'control' || isHeroExperimentVariant(flagValue) ? (flagValue as string) : undefined
+
+    return (
+        <HeroExperimentExposure variant={exposedVariant}>
+            {isHeroExperimentVariant(flagValue) ? (
+                <HeroExperimentErrorBoundary fallback={<Control />}>
+                    <HeroExperimentVariant variant={flagValue} />
+                </HeroExperimentErrorBoundary>
+            ) : (
+                <Control />
+            )}
+        </HeroExperimentExposure>
     )
 }
 
@@ -169,9 +278,14 @@ export default function HomeTest() {
         <ReaderView proseSize="lg" hideLeftSidebar showQuestions={false}>
             <div className="space-y-12">
                 <Hero />
-                <Customers />
-                <StepsSection />
-                <ShamelessCTASection />
+                <RenderInClient
+                    placeholder={
+                        <HeroExperimentExposure>
+                            <Control />
+                        </HeroExperimentExposure>
+                    }
+                    render={renderHeroExperimentSlot}
+                />
                 <HitCounter />
             </div>
         </ReaderView>

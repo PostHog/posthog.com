@@ -1,15 +1,14 @@
 import React from 'react'
 import { IconCheck, IconCopy, IconX } from '@posthog/icons'
-import { IconButton } from '../Button'
-import type { IconButtonProps } from '../Button'
-import { toneIcon } from '../styles'
-import { colorIcon, resolveColor } from '../colors'
+import { Button } from '../Button'
+import type { ButtonProps } from '../Button'
+import { colorIcon } from '../colors'
 import { cn } from '../../../utils'
 
 export type CopyButtonActions = { copy: () => void }
 
-export type CopyButtonProps = Omit<IconButtonProps, 'icon' | 'aria-label' | 'onCopy'> & {
-    label?: string
+export type CopyButtonProps = Omit<ButtonProps, 'children' | 'icon' | 'aria-label' | 'onCopy'> & {
+    'aria-label'?: string
     onCopy?: () => void
     actionsRef?: React.Ref<CopyButtonActions>
 } & ({ text: string; getText?: never } | { text?: never; getText: () => string })
@@ -19,7 +18,17 @@ const iconTransition =
     'col-start-1 row-start-1 size-full transition-[opacity,transform] duration-150 ease-out motion-reduce:transition-none'
 
 export const CopyButton = React.forwardRef<HTMLElement, CopyButtonProps>(function CopyButton(
-    { text, getText, label = 'Copy', onCopy, onClick, actionsRef, size = 'sm', variant = 'secondary', ...props },
+    {
+        text,
+        getText,
+        'aria-label': name = 'Copy',
+        onCopy,
+        onClick,
+        actionsRef,
+        size = 'sm',
+        variant = 'secondary',
+        ...props
+    },
     ref
 ) {
     const [status, setStatus] = React.useState<'idle' | 'copied' | 'error'>('idle')
@@ -58,12 +67,12 @@ export const CopyButton = React.forwardRef<HTMLElement, CopyButtonProps>(functio
 
     return (
         <>
-            <IconButton
+            <Button
                 {...props}
                 ref={ref}
                 size={size}
                 variant={variant}
-                aria-label={label}
+                aria-label={name}
                 onClick={(event) => {
                     onClick?.(event)
                     if (!event.defaultPrevented) void copy()
@@ -79,14 +88,14 @@ export const CopyButton = React.forwardRef<HTMLElement, CopyButtonProps>(functio
                         <IconCheck
                             className={cn(
                                 iconTransition,
-                                tintResult && toneIcon.success,
+                                tintResult && colorIcon.success,
                                 status === 'copied' ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
                             )}
                         />
                         <IconX
                             className={cn(
                                 iconTransition,
-                                tintResult && colorIcon[resolveColor('error')],
+                                tintResult && colorIcon.error,
                                 status === 'error' ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
                             )}
                         />

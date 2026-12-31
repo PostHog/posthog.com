@@ -12,7 +12,7 @@ Sentiment classification automatically labels user messages in your LLM [traces]
 
 ## How it works
 
-Sentiment classification runs as a [sentiment analysis evaluation](/docs/ai-evals#sentiment-analysis-evaluations). Once you configure one, PostHog classifies the user messages in your sampled generations and stores the results, which then power the **Sentiment** tab and the sentiment bars shown on traces and generations.
+Sentiment classification runs as a [sentiment analysis evaluation](/docs/ai-evals#sentiment-analysis-evaluations). Once you configure one, PostHog classifies the user messages in your sampled generations and stores the results, which then show on your traces and generations.
 
 1. Create a sentiment evaluation in **AI Evals** > **Evaluations** (see [Creating a sentiment evaluation](/docs/ai-evals#creating-a-sentiment-evaluation)).
 2. As generations are captured and sampled, a local ML model ([cardiffnlp/twitter-roberta-base-sentiment-latest](https://huggingface.co/cardiffnlp/twitter-roberta-base-sentiment-latest), converted to ONNX) classifies each user message as positive, neutral, or negative, with a confidence score. It only reads user messages (the `$ai_input` property), not LLM outputs.
@@ -22,43 +22,32 @@ The model runs entirely within PostHog's infrastructure, so no data is sent to t
 
 ## What you'll see
 
+### Negative sentiment traces
 
-### Sentiment tab
+In **AI Observability** > **Activity** > **Traces**, the [**Negative sentiment**](https://app.posthog.com/ai-observability/traces?view=negative_sentiment) view lists the traces where at least one user message was classified as negative. Its count covers the selected date range and filters.
 
-The **Sentiment** tab in AI Observability provides a dedicated card-based interface for browsing user messages by sentiment.
+<ProductScreenshot
+  imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/negative_sentiment_light_b86b555803.png"
+  imageDark="https://res.cloudinary.com/dmukukwp6/image/upload/negative_sentiment_dark_a529db2d8e.png"
+  alt="The Negative sentiment view of the traces list"
+  classes="rounded"
+/>
 
-Each card displays a single user message with a colored accent bar – green for positive, red for negative. Click a card to expand it and see surrounding messages for context.
-
-Use the controls at the top of the tab to:
-
-- **Filter by sentiment** – Choose **Positive**, **Negative**, or **Both** to control which messages appear.
-- **Adjust intensity threshold** – Use the slider to show only messages above a minimum confidence score.
-
-Each card includes a **View trace** link that deep-links to the specific message within the trace view, auto-expanding and highlighting it.
-
-Click **Load more** at the bottom to paginate through additional results.
+<Caption>
+  The <b>Negative sentiment</b> view lists traces with a negative user message
+</Caption>
 
 ### Traces table
 
-Each trace in the traces table shows a sentiment bar indicating the overall sentiment. The bar is color-coded:
+The **Sentiment** column shows each trace's overall sentiment and its score, for example **Negative 93%**.
 
-- **Green** – Positive
-- **Gray** – Neutral
-- **Red** – Negative
+### Trace view
 
-Hover over the bar to see the sentiment score as a percentage, along with the maximum positive and negative scores across all messages in the trace.
-
-### Trace detail view
-
-When you click into a trace, the trace header displays an overall sentiment bar. Each generation within the trace also shows its own sentiment, so you can see how sentiment changes across the conversation.
-
-### Generations tab
-
-The generations table also supports sentiment classification. Each generation row shows a sentiment bar based on the user messages in that specific generation.
+Sentiment results appear with your other evaluations. Select a generation in the trace and open its **Evals** tab to see its sentiment and how many user messages were classified. A negative result also counts as a failed evaluation in the **Evals** count in the trace header.
 
 ## Per-message breakdown
 
-Sentiment is classified at the individual message level. Each user message within a generation gets its own sentiment score. The overall trace or generation sentiment is the average of all per-message scores, giving you both a high-level view and the ability to drill into specific messages.
+Sentiment is classified at the individual message level, so each user message within a generation gets its own score. A trace is negative when any of its user messages is negative, with the score of its most negative message. Otherwise, its sentiment is the average of its user messages' scores.
 
 ## Privacy
 
@@ -67,4 +56,4 @@ Sentiment classification runs on PostHog's infrastructure using a local ONNX mod
 ## Requirements
 
 - **LLM events captured** – Set up event capture using the [installation guide](/docs/ai-observability/installation).
-- **A sentiment evaluation configured** – Without one, the **Sentiment** tab shows onboarding instead of results. See [Creating a sentiment evaluation](/docs/ai-evals#creating-a-sentiment-evaluation).
+- **A sentiment evaluation configured** – See [Creating a sentiment evaluation](/docs/ai-evals#creating-a-sentiment-evaluation).

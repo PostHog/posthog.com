@@ -91,7 +91,7 @@ A [context warehouse](/warehouse) wraps ingestion, modeling, storage, and queryi
 
 - **Your product data is already there.** PostHog captures data from experiments, logs, errors (and more) as it happens, so there's no export to get it into a separate warehouse.
 - **External sources sync in.** Connect [Stripe](https://posthog.com/docs/data-pipelines/sources/stripe), [HubSpot](https://posthog.com/docs/data-pipelines/sources/hubspot), [Salesforce](https://posthog.com/docs/data-pipelines/sources/salesforce), [Postgres](https://posthog.com/docs/data-pipelines/sources/postgres), and the other 102 sources of data you have, and it lands in the same warehouse. The pipelines are maintained automatically with scheduled, by default syncs.
-- **Everything runs on the same data.** Analytics, experiments, feature flags, the SQL editor, PostHog AI, and any agent you point at the [PostHog MCP](/mcp) all read from one place. The [Semantic Layer](/blog/semantic-layer) holds fixed definitions so you know you can trust the answers to your questions.
+- **Everything runs on the same data.** Analytics, experiments, feature flags, the SQL editor, PostHog AI, and any agent you point at the [PostHog MCP](/mcp) all read from one place. The [Semantic Layer](/blog/what-is-a-semantic-layer) holds fixed definitions so you know you can trust the answers to your questions.
 
 Once your product data and business context sit together and an agent can query both, it can do more than answer questions. It can spot the funnel drop, tie it to the revenue at risk, pull the affected cohort, and open a PR. That's [self-driving development](/products), and it only works when the agent isn't reasoning from an incomplete picture.
 

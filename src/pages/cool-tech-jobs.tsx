@@ -979,7 +979,7 @@ const CompanyForm = ({ onSuccess, companyId }: { onSuccess?: () => void; company
     const [confirmationMessage, setConfirmationMessage] = useState<{
         type: 'success' | 'error' | 'warning'
         title: string
-        description: string
+        description: React.ReactNode
     } | null>(null)
     const canUpdate = isModerator && companyId
 
@@ -1224,9 +1224,17 @@ const CompanyForm = ({ onSuccess, companyId }: { onSuccess?: () => void; company
                         setConfirmationMessage({
                             type: 'success',
                             title: canUpdate ? 'Company updated' : 'Company added',
-                            description: canUpdate
-                                ? `Updated <strong>${createdCompany.data.attributes.name}</strong> and added <strong>${jobsCreated}</strong> jobs.`
-                                : `Added <strong>${createdCompany.data.attributes.name}</strong> with <strong>${jobsCreated}</strong> jobs.`,
+                            description: canUpdate ? (
+                                <>
+                                    Updated <strong>{createdCompany.data.attributes.name}</strong> and added{' '}
+                                    <strong>{jobsCreated}</strong> jobs.
+                                </>
+                            ) : (
+                                <>
+                                    Added <strong>{createdCompany.data.attributes.name}</strong> with{' '}
+                                    <strong>{jobsCreated}</strong> jobs.
+                                </>
+                            ),
                         })
                     }
                 } else {
@@ -1332,10 +1340,7 @@ const CompanyForm = ({ onSuccess, companyId }: { onSuccess?: () => void; company
                 }`}
             >
                 <h4 className="text-base m-0">{confirmationMessage.title}</h4>
-                <p
-                    className="text-sm opacity-70 m-0"
-                    dangerouslySetInnerHTML={{ __html: confirmationMessage.description }}
-                />
+                <p className="text-sm opacity-70 m-0">{confirmationMessage.description}</p>
                 {(confirmationMessage.type === 'error' || confirmationMessage.type === 'warning') &&
                     (canUpdate || !isModerator) && (
                         <CallToAction

@@ -17,7 +17,7 @@ export const doc: ComponentDoc = {
     importNames: ['LineChart', 'BarChart', 'Sparkline', 'PieChart', 'BarList'],
     sourcePath: 'src/components/UI/Chart',
     apiNote:
-        'Charts come from @posthog/quill-charts, the PostHog app chart library. The library versions add the site colors and theme, so you do not pass a theme. Every other prop is the Quill chart prop.',
+        'Charts come from @posthog/quill-charts, the PostHog app chart library. The wrapper uses the site theme by default and provides separate classes for the frame and chart. All other props go to the Quill chart.',
     examples: [
         {
             id: 'line',
@@ -51,9 +51,11 @@ export const doc: ComponentDoc = {
     ],
     notes: [
         <>
-            Give each chart a height, such as <Snippet.Inline>{'h-64'}</Snippet.Inline>. The chart fills its box.{' '}
-            <Snippet.Inline>{'Sparkline'}</Snippet.Inline> takes a <Snippet.Inline>{'height'}</Snippet.Inline> prop
-            instead (120px by default).
+            The wrapper uses a 16rem frame by default for LineChart, BarChart, ComboChart, TimeSeriesLineChart,
+            TimeSeriesBarChart, and PieChart. Pass a height class, such as <Snippet.Inline>{'h-56'}</Snippet.Inline>, to
+            change it. Sparkline and BarList have no wrapper height class. A numeric{' '}
+            <Snippet.Inline>{'height'}</Snippet.Inline> reserves space when <Snippet.Inline>{'fill'}</Snippet.Inline> is
+            not true.
         </>,
         <>
             Series colors come from the site palette in order. Pass <Snippet.Inline>{'color'}</Snippet.Inline> on a
@@ -62,5 +64,25 @@ export const doc: ComponentDoc = {
         <>
             For other charts and props, see the <Link to="https://quill-storybook.pages.dev">Quill Storybook</Link>.
         </>,
+    ],
+    props: [
+        {
+            component: 'All charts',
+            rows: [
+                {
+                    name: 'theme',
+                    type: 'ChartTheme',
+                    defaultValue: 'The site theme',
+                    description: 'Overrides the theme that the wrapper reads from the site.',
+                },
+                { name: 'className', type: 'string', description: 'Adds classes to the outer chart frame.' },
+                { name: 'chartClassName', type: 'string', description: 'Adds classes to the chart inside the frame.' },
+                {
+                    name: '...props',
+                    type: 'Quill chart props',
+                    description: 'All other props go to the Quill chart of that type.',
+                },
+            ],
+        },
     ],
 }

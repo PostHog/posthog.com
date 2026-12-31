@@ -44,7 +44,7 @@ schema. This is the most involved question — verify each source before queryin
 
 ### 2. Build and validate the query
 
-This is genuinely multi-step — build it in pieces, validating each CTE with `query-run` before combining. Adapt
+This is genuinely multi-step — build it in pieces, validating each CTE with `execute-sql` before combining. Adapt
 names throughout.
 
 ```sql

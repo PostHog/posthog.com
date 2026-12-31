@@ -18,15 +18,14 @@ export const doc: ComponentDoc = {
             id: 'link-previews',
             title: 'Link previews',
             description:
-                'Use a preview card to preview a linked page. Hover a link to see its card. Each trigger here renders a Gatsby Link.',
+                'Use a preview card to preview a linked page. Hover a link to see its card. PreviewCard takes to for the link, content for the card, and the link text as children.',
             Component: LinkPreviews,
             source: linkPreviewsSource,
         },
         {
             id: 'delay',
             title: 'Open delay',
-            description:
-                'Pass delay to PreviewCard.Trigger to set how long the hover lasts before the card opens. This demo uses 200 ms.',
+            description: 'Set delay to change how long the hover lasts before the card opens. This demo uses 200 ms.',
             Component: Delay,
             source: delaySource,
         },
@@ -35,36 +34,49 @@ export const doc: ComponentDoc = {
         <HoverSurfaceGuide key="guide" />,
         'Touch screens cannot hover, so do not put information in the card that the linked page does not have.',
         <>
-            For an internal link, pass <Snippet.Inline>{'render={<GatsbyLink to="/path" />}'}</Snippet.Inline> to{' '}
-            <Snippet.Inline>{'PreviewCard.Trigger'}</Snippet.Inline>.
+            Set <Snippet.Inline>{'to'}</Snippet.Inline> for the link. An internal path, such as{' '}
+            <Snippet.Inline>{'/pricing'}</Snippet.Inline>, renders a Gatsby Link. Other URLs render a plain link.
         </>,
     ],
     props: [
         {
-            component: 'PreviewCard.Trigger',
+            component: 'PreviewCard',
             rows: [
+                { name: 'content', type: 'ReactNode', description: 'The content of the card. Required.' },
+                { name: 'children', type: 'ReactNode', description: 'The link text.' },
+                {
+                    name: 'to',
+                    type: 'string',
+                    description: 'The link target. An internal path renders a Gatsby Link.',
+                },
+                {
+                    name: 'newWindow',
+                    type: 'boolean',
+                    description: 'Opens an internal link in a new window of the site.',
+                },
                 {
                     name: 'appearance',
                     type: "'link' | 'none'",
                     defaultValue: "'link'",
-                    description:
-                        'link styles the trigger as a text link. none adds no styles, for a trigger that has its own look, such as a chip.',
-                },
-            ],
-        },
-        {
-            component: 'PreviewCard.Popup',
-            rows: [
-                {
-                    name: 'sideOffset',
-                    type: 'number',
-                    defaultValue: '8',
-                    description: 'The gap between the link and the card, in pixels.',
+                    description: 'link styles the trigger as a text link. none adds no styles.',
                 },
                 {
-                    name: 'container',
-                    type: 'HTMLElement | ShadowRoot | RefObject | null',
-                    description: 'The element that the card renders into. The default is the document body.',
+                    name: 'side',
+                    type: "'top' | 'bottom' | 'left' | 'right' | 'inline-start' | 'inline-end'",
+                    defaultValue: "'bottom'",
+                    description: 'The side of the link that the card opens on.',
+                },
+                {
+                    name: 'align',
+                    type: "'start' | 'center' | 'end'",
+                    defaultValue: "'center'",
+                    description: 'Aligns the card with the link.',
+                },
+                { name: 'popupClassName', type: 'string', description: 'Classes for the card, such as a width.' },
+                {
+                    name: '...props',
+                    type: 'Base UI Preview Card trigger props',
+                    description: 'All other props, such as delay, closeDelay, and className, go to the link.',
                 },
             ],
         },

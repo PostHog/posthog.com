@@ -41,7 +41,7 @@ When enabled, the toolbar appears as an overlay **on your product or website** â
 
 With it, you can interact with elements to [create actions](/tutorials/how-to-capture-events-the-easy-way), visualize heatmaps, override feature flags, and more.
 
-> **Tip:** The easiest way to use the toolbar is the [PostHog Chrome extension](/docs/toolbar/extension). It gives you the same tools in a side panel next to your website, and you don't relaunch it from PostHog for each site or tab.
+> **Note:** We're retiring the floating toolbar soon. The [PostHog browser extension](/docs/toolbar/extension) has the same tools in a side panel next to your website, and you don't relaunch it from PostHog for each site or tab.
 
 ## Access control
 
@@ -291,7 +291,7 @@ The fix is to update to a newer version of Nuxt. It is fixed as of `^3.16.2` (we
 
 Some Wordpress plugins, notably WPCodebox, rewrite the CSS of our toolbar. If you're running PostHog on a Wordpress website and run into issues with formatting in the toolbar, it's possible a plugin is to blame.
 
-### Toolbar disppearing on transition with Astro
+### Toolbar disappearing on transition with Astro
 
 [Astro](/tutorials/astro-analytics) with [view transitions enabled](https://docs.astro.build/en/guides/view-transitions/) can cause the toolbar to disappear on transition. To prevent this, you can:
 

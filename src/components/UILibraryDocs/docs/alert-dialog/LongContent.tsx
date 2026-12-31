@@ -1,6 +1,6 @@
 import React from 'react'
-import { Button } from 'components/UI/Button'
 import { AlertDialog } from 'components/UI/AlertDialog'
+import { Button } from 'components/UI/Button'
 
 const flags = [
     'new-onboarding-flow',
@@ -23,27 +23,19 @@ const flags = [
 
 export default function AlertDialogLongContent(): JSX.Element {
     return (
-        <AlertDialog.Root>
-            <AlertDialog.Trigger render={<Button />}>Delete stale flags</AlertDialog.Trigger>
-            <AlertDialog.Popup>
-                <AlertDialog.Header>Delete {flags.length} feature flags?</AlertDialog.Header>
-                <AlertDialog.Body>
-                    <AlertDialog.Description>
-                        These flags had no evaluations in the last 30 days. Code that checks them gets false.
-                    </AlertDialog.Description>
-                    <ul className="m-0 flex list-none flex-col gap-1.5 p-0 font-code text-13">
-                        {flags.map((flag) => (
-                            <li key={flag}>{flag}</li>
-                        ))}
-                    </ul>
-                </AlertDialog.Body>
-                <AlertDialog.Footer separator>
-                    <AlertDialog.Close render={<Button />}>Cancel</AlertDialog.Close>
-                    <AlertDialog.Close render={<Button appearance="raised" variant="danger" />}>
-                        Delete {flags.length} flags
-                    </AlertDialog.Close>
-                </AlertDialog.Footer>
-            </AlertDialog.Popup>
-        </AlertDialog.Root>
+        <AlertDialog
+            trigger={<Button>Delete stale flags</Button>}
+            title={`Delete ${flags.length} feature flags?`}
+            description="These flags had no evaluations in the last 30 days. Code that checks them gets false."
+            confirmLabel={`Delete ${flags.length} flags`}
+            variant="danger"
+            onConfirm={() => undefined}
+        >
+            <ul className="m-0 flex list-none flex-col gap-1.5 p-0 font-code text-13">
+                {flags.map((flag) => (
+                    <li key={flag}>{flag}</li>
+                ))}
+            </ul>
+        </AlertDialog>
     )
 }
