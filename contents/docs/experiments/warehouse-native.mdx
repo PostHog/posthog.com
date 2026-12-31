@@ -5,6 +5,7 @@ showTitle: true
 ---
 
 import { CalloutBox } from 'components/Docs/CalloutBox'
+import { ProductScreenshot } from 'components/ProductScreenshot'
 
 <CalloutBox icon="IconFlask" title="Warehouse-native experiments are in beta" type="action">
 
@@ -21,6 +22,14 @@ You can assign users with [Feature Flags](/docs/feature-flags) or with another t
 1. In Google Cloud, create a service account with the **BigQuery Job User** role on your project and the **BigQuery Data Viewer** role on the datasets you want to query.
 2. In PostHog, [add a BigQuery source](https://app.posthog.com/data-warehouse/new-source) and select **Query directly**. The sync options don't work for warehouse-native experiments.
 3. Connect the service account or upload its JSON key file. Then enter a name and your dataset ID.
+4. Select the tables your queries read, and save.
+
+<ProductScreenshot
+imageLight="/images/docs/experiments/warehouse-native/source-light-mode.webp"
+imageDark="/images/docs/experiments/warehouse-native/source-dark-mode.webp"
+alt="New BigQuery source form with Query directly selected"
+classes="rounded"
+/>
 
 > **Note:** Google bills you for the queries. If you use on-demand pricing, set a [daily query quota](https://docs.cloud.google.com/bigquery/docs/custom-quotas) to limit the cost.
 
@@ -47,6 +56,13 @@ WHERE experiment_id = 'new-checkout'
   AND timestamp >= TIMESTAMP '2027-01-04'
 ```
 
+<ProductScreenshot
+imageLight="/images/docs/experiments/warehouse-native/exposure-light-mode.webp"
+imageDark="/images/docs/experiments/warehouse-native/exposure-dark-mode.webp"
+alt="Exposure criteria with a BigQuery connection, the randomization unit, the ID type, and the exposure query"
+classes="rounded"
+/>
+
 Filter by date in every query. If the table is partitioned by that column, BigQuery reads less data.
 
 PostHog also creates a feature flag for the experiment. If another tool assigns your users, don't use this flag in your code.
@@ -70,18 +86,39 @@ WHERE created_at >= TIMESTAMP '2027-01-04'
 | Orders per user | **Count of rows** | None |
 | Conversion rate | **Count of rows** | Set the threshold to `1` |
 
+<ProductScreenshot
+imageLight="/images/docs/experiments/warehouse-native/metric-light-mode.webp"
+imageDark="/images/docs/experiments/warehouse-native/metric-dark-mode.webp"
+alt="Metric form with a SQL query, Sum of a column selected, and amount as the column"
+classes="rounded"
+/>
+
 ## Step 4: Launch the experiment
 
-Launch the experiment to see its results. If it already runs in another tool, change the start date in PostHog to the date it started there.
+Launch the experiment to see its results. If it already runs in another tool, change the start date in PostHog to the date and time it started there. The date picker keeps the current time until you change it, and PostHog leaves out exposures from before the start.
+
+<ProductScreenshot
+imageLight="/images/docs/experiments/warehouse-native/date-light-mode.webp"
+imageDark="/images/docs/experiments/warehouse-native/date-dark-mode.webp"
+alt="Start date picker with columns for the hour, the minute, and AM or PM"
+classes="rounded"
+/>
 
 PostHog leaves out exposures with an empty ID or a variant that isn't in the experiment. If the number of exposed users looks low, check these first.
+
+<ProductScreenshot
+imageLight="/images/docs/experiments/warehouse-native/results-light-mode.webp"
+imageDark="/images/docs/experiments/warehouse-native/results-dark-mode.webp"
+alt="Experiment results for revenue per user, orders per user, and conversion rate"
+classes="rounded"
+/>
 
 ## Limitations
 
 The beta doesn't support:
 
 - Warehouses other than BigQuery
-- Funnel and retention metrics
+- Funnel, retention, and percentile metrics
 - Breakdowns, outlier handling, and [CUPED](/docs/experiments/cuped)
 - PostHog events and warehouse-native metrics in the same experiment
 
