@@ -184,7 +184,7 @@ Some products run in containers of their own. Turn off the ones you don't need t
 | `image-exports` | PNG and PDF exports, and email or Slack subscriptions to insights and dashboards | 180 MB |
 | `warehouse-sources` | [Data warehouse sources](/docs/data-pipelines/sources), off by default | 500 MB |
 
-Analytics, feature flags, experiments, and surveys always run.
+Product analytics, web analytics, feature flags, experiments, and surveys are always on.
 
 The installer asks for your choice when you install. To see or change it later, run:
 
@@ -197,6 +197,24 @@ sudo ./hobby-installer enable logs
 A change restarts PostHog. When a product is off, PostHog hides it and doesn't collect its data. The data it already has stays on your server, and you can see it again when you turn the product on. Upgrades keep your choice.
 
 You still need a server with 16GB of RAM when products are off.
+
+### Adding settings for other services
+
+Some parts of PostHog need values from another service. To see which ones your install uses and which variables are not set, run:
+
+```bash
+sudo ./hobby-installer products --settings
+```
+
+| Part | Variables |
+| --- | --- |
+| Email, for invites, password resets, alerts, and subscriptions | `EMAIL_HOST`, `EMAIL_DEFAULT_FROM`, and the others in [email settings](/docs/self-host/configure/email) |
+| Slack, for alerts and subscriptions | `SLACK_APP_CLIENT_ID`, `SLACK_APP_CLIENT_SECRET`, `SLACK_APP_SIGNING_SECRET` |
+| PostHog AI | `ANTHROPIC_API_KEY` |
+| SQL and regex assistants | `OPENAI_API_KEY` |
+| Data warehouse sources that you sign in to, such as HubSpot or Salesforce | The keys of an OAuth app that you register with that service. Its redirect URL is `https://<your domain>/integrations/<source>/callback`. |
+
+Add the variables to `.env`, then run `docker compose up -d` in the same directory.
 
 ### Checking the download
 
