@@ -22,39 +22,29 @@ Because we don't manage self-hosted instances or provide paid support plans for 
 
 ## TLDR;
 
-There are warnings and useful information below, so we recommend reading the whole document... but there are two commands for interacting with the hobby deploy
-
-<CalloutBox icon="IconFlask" title="[BETA] PostHog Self Host TUI" type="action">
-
-We're exploring a new version for our self-hosting deployment via a TUI binary. This is a trial and will change or might be removed based on your feedback.
-
-If you wanna opt-in, you can download and run the binary from our GitHub.
-
-```bash
-curl -OfsSL https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer
-chmod +x hobby-installer
-./hobby-installer
-```
-
-If you wanna run this programmatically, you can turn CI mode on and run it with an extra `--domain` flag to specify where you're hosting it on.
-
-```bash
-./hobby-installer --ci --domain=posthog.yourdomain.com
-```
-
-</CalloutBox>
+There are warnings and useful information below, so we recommend reading the whole document. The short version is that one program, the hobby installer, installs and upgrades PostHog.
 
 ### Installing
 
+Run this on your server, in an empty directory:
+
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/posthog/posthog/HEAD/bin/deploy-hobby)"
+curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer
+chmod +x hobby-installer
+sudo ./hobby-installer
 ```
 
 ### Upgrading
 
+Download the installer again and run it in the same directory. It finds your install and upgrades it:
+
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/posthog/posthog/HEAD/bin/upgrade-hobby)"
+curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer
+chmod +x hobby-installer
+sudo ./hobby-installer --backup
 ```
+
+`--backup` saves your data before the upgrade changes anything. PostHog stops while the backup runs.
 
 If your instance runs version 1.49.x or older, read [async migrations](#async-migrations) before you upgrade.
 
@@ -106,7 +96,9 @@ You can follow the rest of the guide for instructions on how to set up self-host
 ## Requirements
 
 -   You have deployed a Linux Ubuntu Virtual Machine.
-    -   You will need something equivalent to a Hetzner VM with 4 vCPU, 16GB RAM, and more than 30GB storage.
+    -   We recommend something equivalent to a Hetzner VM with 4 vCPU, 16GB RAM, and more than 30GB storage. The installer needs at least 8GB RAM.
+    -   Both amd64 and arm64 servers work.
+-   Ports 80 and 443 are free on that server.
 -   You have set up an `A` record to connect a custom domain to your instance.
     -   PostHog will automatically create an SSL certificate for your domain using LetsEncrypt
 
@@ -131,7 +123,7 @@ To add or remove staff users, go to the _Instance status_ page (`/instance/statu
 If your instance has no staff users, start the Django shell in the `web` container:
 
 ```bash
-docker-compose exec web python manage.py shell_plus
+docker compose exec web python manage.py shell_plus
 ```
 
 Then make a user a staff user:
@@ -144,71 +136,85 @@ user.save()
 
 ## Setting up the stack
 
-To get started, all we need to do is run the following command, which will spin up a fresh PostHog deployment for us automatically!
+Run the installer in an empty directory on your server:
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/posthog/posthog/HEAD/bin/deploy-hobby)"
+curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer
+chmod +x hobby-installer
+sudo ./hobby-installer
 ```
 
-You'll now be asked to provide the release tag you would like to use, as well as the domain you have connected to your instance.
+The installer asks for:
 
-> **This release tag is the [DockerHub tag](https://hub.docker.com/r/posthog/posthog/tags)** and doesn't refer to the [sunsetted Helm chart releases](https://posthog.com/blog/sunsetting-helm-support-posthog)
+-   The version. `latest` is the right choice for almost everyone. You can also enter a commit from the [PostHog repository](https://github.com/PostHog/posthog/commits/master).
+-   The domain that you connected to your server.
+-   API keys for Anthropic and OpenAI. They are optional, and turn on PostHog AI.
 
-Once everything has been setup, you should see the following message:
+It then checks your server, installs Docker if it is missing, and starts PostHog. The first install downloads more than 10GB of images and runs all database migrations, so it can take a while. The installer shows its progress.
 
+When it finishes, open the domain you entered to see your PostHog instance.
+
+Keep a copy of the `.env` file from this directory in a safe place. It holds the keys that decrypt your data.
+
+If the installer stops, fix the problem it shows and run it again. Don't delete the directory: the installer continues with the files that are there.
+
+### Installing without prompts
+
+```bash
+sudo ./hobby-installer --ci --domain posthog.yourdomain.com
 ```
-We will need to wait ~5-10 minutes for things to settle down, migrations to finish, and TLS certs to be issued
 
-⏳ Waiting for PostHog web to boot (this will take a few minutes)
+To choose a version, add `--version` with a full commit hash. This sets the version of the PostHog app. Other services, such as event capture, always run their latest version.
+
+### Checking the download
+
+Each release has a `checksums.txt`. Compare it with the hash of your file:
+
+```bash
+curl -fL https://github.com/PostHog/posthog/releases/download/hobby-latest/checksums.txt
+sha256sum hobby-installer
 ```
-
-PostHog will wait here on a couple of tasks that need to be completed, which should only take a couple minutes.
-
-Once this is complete, you should be able to see your PostHog dashboard on the domain you provided!
-
-> If you notice this step taking longer than 10 minutes, it's best to cancel it with `Ctrl+C` and take a look at the [troubleshooting](#troubleshooting) section.
 
 ### Customizing your deployment (optional)
 
-By default, the `docker-compose.yml` file that gets run comes with a series of default config values that should work for most deployments.
-If you need to customize anything, you can take a look at the [full list of environment variables](/docs/self-host/configure/environment-variables).
-After making any changes, simply restart the stack with `docker-compose`.
+The default configuration works for most deployments. To change it, edit `.env` in the install directory. See the [full list of environment variables](/docs/self-host/configure/environment-variables). Then run the installer again to apply your changes. It also upgrades PostHog to the version you choose.
 
-Additionally, if you would like to run a different version of PostHog, you can change the tag for the web, worker, and plugins services.
-Check out the [PostHog Docker Hub repository](https://hub.docker.com/r/posthog/posthog) for a list of all available tags.
+Don't edit `docker-compose.yml`. The installer replaces it on every run.
 
 ## Troubleshooting
 
-If you have already run the one-step deployment command above and something went wrong, this section covers a number of steps you can take to debug issues.
+### Finding problems
+
+Run the doctor in the install directory:
+
+```bash
+sudo ./hobby-installer doctor
+```
+
+It checks memory, disk space, your configuration, every container, your DNS record, and whether PostHog answers on your domain.
+
+To write a report that you can attach to a [community question](/questions) or a GitHub issue, add `--output`:
+
+```bash
+sudo ./hobby-installer doctor --output report.txt
+```
+
+The report leaves out the values in your `.env` file, but it includes logs of failing containers. Logs can hold data about your users, so read the report before you share it.
 
 ### Checking that all containers are running
 
-We can use `docker ps` to check that all of our services are running.
-
 ```bash
-$ docker ps
-
-CONTAINER ID   IMAGE                               COMMAND     CREATED    STATUS    PORTS   NAMES
-21a2f62d6e50   posthog/posthog:release-1.39.1      ...         1m ago     Up 1m     ...     ...
-77face12d3e2   posthog/posthog:release-1.39.1      ...         1m ago     Up 1m     ...     ...
-3b4bc7394049   posthog/posthog:release-1.39.1      ...         1m ago     Up 1m     ...     ...
-03f393c7aa84   caddy:2.6.1                         ...         1m ago     Up 1m     ...     ...
-f1060c3d8d73   clickhouse/clickhouse-server:22.3   ...         1m ago     Up 1m     ...     ...
-7d2353a6bddf   bitnami/kafka:2.8.1-debian-10-r99   ...         1m ago     Up 1m     ...     ...
-72051397040e   zookeeper:3.7.0                     ...         1m ago     Up 1m     ...     ...
-ff42ccf14481   redis:6.2.7-alpine                  ...         1m ago     Up 1m     ...     ...
-402a0eef69ae   postgres:12-alpine                  ...         1m ago     Up 1m     ...     ...
-da0d115dd02e   minio/minio                         ...         1m ago     Up 1m     ...     ...
+docker compose ps -a
 ```
 
-You should see all the same containers as above. If any containers aren't showing up or show that they've restarted recently, it's worth checking their logs to see what the issue is.
+PostHog runs several dozen containers. A few of them, such as `kafka-init`, do one job and exit with code 0. Every other container should be up.
 
 ### Checking the logs of each container
 
 We can use the following command to check the logs for each of our containers.
 
 ```bash
-docker logs <container_name>
+docker compose logs <service_name>
 ```
 
 The best place to start looking is in the `web` container, which runs all the database migrations and will produce an error if any have failed.
@@ -217,15 +223,19 @@ The best place to start looking is in the `web` container, which runs all the da
 
 ## Upgrading
 
-To upgrade, you can run the `upgrade-hobby` script from the PostHog repo.
+To upgrade, download the installer again and run it in your install directory. It keeps your `.env` file.
 
 Upgrade before you move an SDK to a [capture v1](/docs/libraries#sdk-versions-and-capture-v1) version. Instances serve the capture v1 endpoints from PostHog commit `1d6f4d0` (October 21, 2026) onward. Server SDKs on capture v1 drop events that still get a `404` after their retries. Mobile SDKs keep those events queued and retry them. Events stored on the device are sent once your instance serves the endpoint, unless the queue fills up first. Events kept only in memory, such as with React Native's `persistence: 'memory'`, are lost if the app closes before then.
 
 ```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/posthog/posthog/HEAD/bin/upgrade-hobby)"
+curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer
+chmod +x hobby-installer
+sudo ./hobby-installer --backup
 ```
 
-> **Warning:** Before upgrading, make sure you have created back-ups of all your data!
+> **Warning:** An upgrade changes your databases, and older versions can't always read them. Leave out `--backup` only if you have another backup of all your data.
+
+If you installed PostHog with the `deploy-hobby` script, or upgraded it with `upgrade-hobby`, the installer replaces both. Run it in the directory that holds your `docker-compose.yml`.
 
 Our recommendation is to keep your PostHog deployment up-to-date. While we avoid breaking changes wherever possible we may sometimes deprecate or add features that require you to update to the latest version. You can track our latest updates in [the changelog](/changelog).
 
@@ -233,11 +243,35 @@ Our recommendation is to keep your PostHog deployment up-to-date. While we avoid
 
 Async migrations were removed from PostHog. If your instance runs a versioned release (1.49.x or older), complete all pending async migrations on your current version before you upgrade. To do this, go to `/instance/async_migrations` on your instance.
 
-The `upgrade-hobby` script stops if it finds a versioned release. When all async migrations are complete, run the script again with `SKIP_ASYNC_MIGRATIONS_GUARD=1`:
+The installer stops if it finds a versioned release. When all async migrations are complete, run it again with `SKIP_ASYNC_MIGRATIONS_GUARD=1`:
 
 ```bash
-SKIP_ASYNC_MIGRATIONS_GUARD=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/posthog/posthog/HEAD/bin/upgrade-hobby)"
+sudo SKIP_ASYNC_MIGRATIONS_GUARD=1 ./hobby-installer --backup
 ```
+
+### Postgres 12
+
+PostHog needs Postgres 15. If your install still runs Postgres 12, the installer stops before it changes anything and shows the commands that move your data.
+
+## Backing up and restoring
+
+```bash
+sudo ./hobby-installer backup
+```
+
+This stops PostHog, saves it to `backups/<date>-<time>`, and starts it again. A backup holds all your data, your `.env` file, and the exact versions of the code and images you run. To write it to another disk, add `--output <directory>`.
+
+Copy backups to another machine, and keep them private. They hold your data and the keys that decrypt it.
+
+To restore a backup, or to undo an upgrade, run:
+
+```bash
+sudo ./hobby-installer restore backups/<date>-<time>
+```
+
+A restore replaces everything in the install. PostHog loses the events it received after the backup.
+
+To move to another server, install nothing there first. Copy the backup and the installer into an empty directory on the new server, and run the same `restore` command. Then point your domain's `A` record to the new server.
 
 ## Migrating
 

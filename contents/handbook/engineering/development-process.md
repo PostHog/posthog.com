@@ -421,4 +421,4 @@ It's _never_ too early to give Marketing a heads-up about something by tagging t
 
 We have [sunset support for our kubernetes and helm chart managed self-hosted offering](/blog/sunsetting-helm-support-posthog). This means we no longer offer support for fixing to specific versions of PostHog. A [docker image is pushed for each commit to master](https://hub.docker.com/r/posthog/posthog). Each of those versions is immediately deployed to PostHog Cloud.
 
-The [deploy-hobby script](https://github.com/PostHog/posthog/blob/master/bin/deploy-hobby) allows you to set a `POSTHOG_APP_TAG` environment variable and fix your docker-compose deployed version of PostHog. Or you can edit your docker-compose file to replace each instance of `image: posthog/posthog:$POSTHOG_APP_TAG` with a specific tag e.g. `image: posthog/posthog:9c68581779c78489cfe737cfa965b73f7fc5503c`
+The [hobby installer](https://github.com/PostHog/posthog/tree/master/bin/hobby-installer) installs the commit you pass with `--version`. It cannot install commits that are years old. This pins the PostHog app and the compose files. The other services run their latest images.
