@@ -2817,11 +2817,11 @@ export const docsMenu = {
                                     url: '/docs/self-driving/scout-recipes/turn-findings-into-metrics',
                                 },
                                 {
-                                    name: 'Trigger a scout from a workflow',
+                                    name: 'Run from a workflow',
                                     url: '/docs/self-driving/scout-recipes/trigger-from-workflow',
                                 },
                                 {
-                                    name: 'Review a feature flag rollout',
+                                    name: 'Review a flag rollout',
                                     url: '/docs/self-driving/scout-recipes/review-a-rollout',
                                 },
                             ],
