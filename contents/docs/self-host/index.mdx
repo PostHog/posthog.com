@@ -29,9 +29,9 @@ There are warnings and useful information below, so we recommend reading the who
 Run this on your server, in an empty directory:
 
 ```bash
-curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer
-chmod +x hobby-installer
-sudo ./hobby-installer
+curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer && \
+  chmod +x hobby-installer && \
+  sudo ./hobby-installer
 ```
 
 ### Upgrading
@@ -39,9 +39,9 @@ sudo ./hobby-installer
 Download the installer again and run it in the same directory. It finds your install and upgrades it:
 
 ```bash
-curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer
-chmod +x hobby-installer
-sudo ./hobby-installer --backup
+curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer && \
+  chmod +x hobby-installer && \
+  sudo ./hobby-installer --backup
 ```
 
 `--backup` saves your data before the upgrade changes anything. PostHog stops while the backup runs.
@@ -139,16 +139,16 @@ user.save()
 Run the installer in an empty directory on your server:
 
 ```bash
-curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer
-chmod +x hobby-installer
-sudo ./hobby-installer
+curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer && \
+  chmod +x hobby-installer && \
+  sudo ./hobby-installer
 ```
 
 The installer asks for:
 
 -   The version. `latest` is the right choice for almost everyone. You can also enter a commit from the [PostHog repository](https://github.com/PostHog/posthog/commits/master).
 -   The domain that you connected to your server.
--   The [products to run](#choosing-which-products-run). All of them are on by default.
+-   The [products to run](#choosing-which-products-run). All of them except warehouse sources are on by default.
 -   API keys for Anthropic and OpenAI. They are optional, and turn on PostHog AI.
 
 It then checks your server, installs Docker if it is missing, and starts PostHog. The first install downloads more than 10GB of images and runs all database migrations, so it can take a while. The installer shows its progress.
@@ -182,6 +182,7 @@ Some products run in containers of their own. Turn off the ones you don't need t
 | `heatmaps` | Heatmaps | 210 MB |
 | `live-events` | Live events, and notifications that arrive while a page is open | 40 MB |
 | `image-exports` | PNG and PDF exports, and email or Slack subscriptions to insights and dashboards | 180 MB |
+| `warehouse-sources` | [Data warehouse sources](/docs/data-pipelines/sources), off by default | 500 MB |
 
 Analytics, feature flags, experiments, and surveys always run.
 
@@ -189,8 +190,8 @@ The installer asks for your choice when you install. To see or change it later, 
 
 ```bash
 sudo ./hobby-installer products
-sudo ./hobby-installer products --disable logs,heatmaps
-sudo ./hobby-installer products --enable logs
+sudo ./hobby-installer disable logs heatmaps
+sudo ./hobby-installer enable logs
 ```
 
 A change restarts PostHog. When a product is off, PostHog hides it and doesn't collect its data. The data it already has stays on your server, and you can see it again when you turn the product on. Upgrades keep your choice.
@@ -259,9 +260,9 @@ To upgrade, download the installer again and run it in your install directory. I
 Upgrade before you move an SDK to a [capture v1](/docs/libraries#sdk-versions-and-capture-v1) version. Instances serve the capture v1 endpoints from PostHog commit `1d6f4d0` (October 21, 2026) onward. Server SDKs on capture v1 drop events that still get a `404` after their retries. Mobile SDKs keep those events queued and retry them. Events stored on the device are sent once your instance serves the endpoint, unless the queue fills up first. Events kept only in memory, such as with React Native's `persistence: 'memory'`, are lost if the app closes before then.
 
 ```bash
-curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer
-chmod +x hobby-installer
-sudo ./hobby-installer --backup
+curl -fL "https://github.com/PostHog/posthog/releases/download/hobby-latest/hobby-installer-$(dpkg --print-architecture)" -o hobby-installer && \
+  chmod +x hobby-installer && \
+  sudo ./hobby-installer --backup
 ```
 
 > **Warning:** An upgrade changes your databases, and older versions can't always read them. Leave out `--backup` only if you have another backup of all your data.
