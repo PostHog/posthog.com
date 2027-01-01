@@ -24,6 +24,8 @@ Press `/`, or use the toolbar on the left, to add:
 - Text, headings, bullet and numbered lists, and quotes
 - Images, buttons, dividers, and spacers
 - Sections and columns, which stack on phones
+- A menu, for a row of links such as your site's navigation
+- Social icons that link to your profiles
 - Custom HTML, for anything else
 - An unsubscribe link
 
@@ -53,7 +55,7 @@ To show a block to only some people, go to **Who sees it** and click **Show only
 ## Check it before it sends
 
 - **Preview** shows the email on desktop or a phone. Pick a person to fill in the variables.
-- **HTML** shows the HTML that sends, so you can copy it.
+- **HTML** shows the HTML that sends. Copy it, or [edit it](#bring-your-own-html).
 - **Plain text** shows the plain-text version, which PostHog writes for you from the email.
 
 Send a test to yourself from the transactional email, broadcast, or automation.
@@ -66,4 +68,8 @@ To get a first draft, ask [PostHog AI](/docs/posthog-ai) or your coding agent ov
 
 ## Bring your own HTML
 
-Add a **Custom HTML** block for a piece of HTML that the blocks can't make. An email whose HTML comes from outside the editor, such as a template that you import from another tool or create over the API, sends exactly as written. To write the email in code instead, use [React Email](/docs/workflows/transactional/send-from-code#react-email) and send it from your [server](/docs/workflows/installation/quick-start).
+Add a **Custom HTML** block for a piece of HTML that the blocks can't make.
+
+To write the whole email yourself, open the **HTML** tab of an empty email and click **Write or paste HTML**. To edit the HTML of an email made of blocks, click **Edit as HTML**. The email becomes one Custom HTML block, so you can no longer edit its text, images, and buttons separately. Undo brings the blocks back.
+
+An email whose HTML comes from outside the editor, such as a template that you import from another tool or create over the API, sends exactly as written. To write the email in code instead, use [React Email](/docs/workflows/transactional/send-from-code#react-email) and send it from your [server](/docs/workflows/installation/quick-start).
