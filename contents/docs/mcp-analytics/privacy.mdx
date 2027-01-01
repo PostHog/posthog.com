@@ -216,13 +216,15 @@ let options = McpOptionsBuilder::default()
 | `captureResponses`, `capture_responses` | `$mcp_tool_call` carries no `$mcp_response`, and each request in `$mcp_input_requests` keeps only its `method` and, for an elicitation, its `mode`. In TypeScript and Ruby, no event carries `$mcp_response`: resource listings and the `initialize` result are left out too. A `tools/list` event keeps its result envelope (`nextCursor`, `_meta`), never the tools. In Ruby, the envelope keeps only `nextCursor`, `ttlMs`, and `cacheScope`. |
 | `captureErrorMessages`, `capture_error_messages` | `$mcp_error_message` and the `$exception` value are `Tool <name> returned an error`, or `tools/list returned an error` and the like for a failed listing or resource read. The failure, `$mcp_error_type`, and `$mcp_error_status` are still captured. In Ruby, each stack frame keeps its location, but not its source lines. |
 
-An option that is off skips the work, not only the property: the SDK does not serialize, sanitize, or truncate that payload. The before-send hook runs after that work, so use it to edit a payload you still want and these options to leave one out.
+An option that is off skips the work, not only the property: the SDK does not build, sanitize, or truncate that payload. The before-send hook runs after that work, so use it to edit a payload you still want and these options to leave one out.
+
+In Python, `$mcp_tool_call` carries `$mcp_response_bytes`, the size of the tool result. With `capture_responses=False` it is still sent, rounded up to the next 1,024 bytes, because an exact size can give a short answer away: `true` and `false` differ by one byte. To send no size, delete the property in `before_send`. The SDK still serializes each result once to measure it, about 1 ms for 1 MB.
 
 A tool error often repeats its arguments, and an `isError` result's content is part of `$mcp_response`. To keep argument values out of failures, turn all three off.
 
 In TypeScript, a `PostHogMCP` client sends the `parameters` and `response` you pass, so leave them out to withhold them. Its `captureErrorMessages` option works as above: the `error` you pass keeps its type and stack, and its text is replaced.
 
-In Python, these options apply to `instrument()`. `PostHogMCP` sends what you pass it: leave out `parameters=` and `response=`, and reduce `input_requests=` yourself. For a failure without its text, pass `error_type=` and no `error=`. That also drops the exception's type, stack, and `$mcp_error_status`, which come from the error object.
+In Python, these options apply to `instrument()`. `PostHogMCP` sends what you pass it: leave out `parameters=` and `response=`, and reduce `input_requests=` yourself. `PostHogMCP.capture_tool_call` measures `$mcp_response_bytes` from the `response` you pass. For a failure without its text, pass `error_type=` and no `error=`. That also drops the exception's type, stack, and `$mcp_error_status`, which come from the error object.
 
 In Ruby, a value other than `true`, `false`, or `nil` for these options raises `ArgumentError`, so a setting read from an environment variable as `"false"` cannot leave a payload on. `PostHog::MCP::Client` takes `capture_error_messages: false` too. It sends the parameters and response you pass, so it raises `ArgumentError` for `capture_parameters` and `capture_responses`: leave those out of the capture calls.
 
