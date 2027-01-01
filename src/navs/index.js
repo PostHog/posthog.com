@@ -2046,12 +2046,12 @@ export const handbookSidebar = [
                 url: '',
                 children: [
                     {
-                        name: 'Hiring',
-                        url: '/handbook/people/hiring-process/support-hiring',
-                    },
-                    {
                         name: 'Onboarding',
                         url: '/handbook/support/joining-the-support-team',
+                    },
+                    {
+                        name: 'Hiring',
+                        url: '/handbook/people/hiring-process/support-hiring',
                     },
                 ],
             },
