@@ -22,11 +22,11 @@ To get a shared Slack channel going, follow these steps:
 1. Create a new Slack channel - the expected syntax for the name is `posthog-[customername]`.
 2. When determining the `[customername]`, make sure to make it searchable (avoid acronyms, if possible).
 3. Obviously, invite the relevant customer folks! Be sure that you're inviting them to the *channel* you've created and not our Slack workspace. 
-4. Invite certain leaders who want to help monitor the channel, including: Tim, Ben, Abigail, Simon, your team lead and anyone else internal who may be connected to the customer. PostHog folks will sometimes join the channel if they're interested in the customer or the use-case
+4. Invite your team lead and anyone else at PostHog who may be connected to the customer. PostHog folks will sometimes join the channel if they're interested in the customer or the use-case.
 5. Invite SupportHog to ensure those from PostHog and the customer can create support tickets from Slack threads - use a slash command in Slack to invite it: `/invite @SupportHog`. Once it's in the channel, a ticket can be raised by reacting to any message with the :ticket: emoji or by mentioning `@SupportHog` in a thread.
 6. Set your preferences to "Get notifications for all messages" in the channel -- this will ensure you don't miss a message and allow for speedy support. 
 7. Ensure that the Slack channel name is recorded on the relevant Salesforce Account record in the `Slack Channel` field.
-8. Grab the Admin Panel link (from Vitally under PostHog Default Dashboard) and in the channel add this as a new link. Name it Org Link and add a new folder called Support. This is helpful to our <SmallTeam slug="support" /> for quickly accessing the customer's account when questions are posted in Slack.
+8. Set the account's Slack channel ID in <PrivateLink url="https://us.posthog.com/project/2/customer_analytics">Customer Analytics</PrivateLink>. This lets our <SmallTeam slug="support" /> jump from a Slack question to the customer's account and admin links. Don't bookmark internal links in the channel, because customers can see them.
 9. Add your role and title to the channel description (e.g. Technical CSM: FirstName LastName). This will help team members identify who's the main point of contact for this customer.
 
 If you have any questions as you go, ping your colleagues for support in your team channel.
