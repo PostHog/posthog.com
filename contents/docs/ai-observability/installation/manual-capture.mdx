@@ -54,3 +54,35 @@ In Python, large events sent with `capture()` are dropped: posthog-python `7.x.x
 ```python
 posthog.capture_ai("$ai_generation", distinct_id="user_123", properties={...})
 ```
+
+## Capture metrics and user feedback
+
+To attach a score or a user's comment to a trace, capture a `$ai_metric` or `$ai_feedback` event with the same `$ai_trace_id`:
+
+- **`$ai_metric`** - Set `$ai_metric_name` and `$ai_metric_value`. The value can be a number, a string, a boolean, or JSON. `0` and `false` count as values.
+- **`$ai_feedback`** - Set `$ai_feedback_text` to the user's feedback.
+
+The trace does not show a metric or feedback event when its value or text is missing, `null`, or an empty string.
+
+To attach the event to one step instead of the whole trace, set `$ai_parent_id` to that step's `$ai_generation_id`, `$ai_span_id`, or event UUID.
+
+```python
+posthog.capture_ai(
+    distinct_id="user_123",
+    event="$ai_metric",
+    properties={
+        "$ai_trace_id": "trace_id_here",
+        "$ai_parent_id": "generation_id_here",  # optional: attaches the score to one step
+        "$ai_metric_name": "helpfulness",
+        "$ai_metric_value": 4,
+    },
+)
+```
+
+## How PostHog handles a missing or unknown parent
+
+`$ai_parent_id` nests an event under another event in the trace tree. It must match the parent's `$ai_generation_id`, `$ai_span_id`, or event UUID.
+
+- If a generation, span, or embedding has no `$ai_parent_id`, or its `$ai_parent_id` is the `$ai_trace_id`, it shows at the top level of the trace.
+- If its `$ai_parent_id` does not match an event in the trace, for example because you never sent the parent, PostHog shows it at the top level of the trace. PostHog does not drop it.
+- If a `$ai_metric` or `$ai_feedback` event has no `$ai_parent_id`, or its `$ai_parent_id` does not match a step in the trace, PostHog attaches it to the whole trace.
