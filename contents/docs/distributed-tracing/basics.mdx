@@ -1,21 +1,21 @@
 ---
-title: Why you need distributed tracing
+title: Why distributed tracing
 ---
 
-Tracing follows a single request as it travels through your application – across the functions, services, databases, and APIs it touches along the way. Where [Logs](/docs/logs) record what happened at each point, a trace shows you the whole path: what called what, in what order, and how long each step took.
+Tracing follows a single request as it travels through your application, across the functions, services, databases, and APIs it touches along the way. Where [Logs](/docs/logs) record what happened at each point, a trace shows you the whole path: what called what, in what order, and how long each step took.
 
 This page covers what a trace is, what it shows you that nothing else does, and when it saves you hours of debugging.
 
 ## What is a trace?
 
-A **trace** is the complete journey of one request through your system. It's made up of **spans** – each span is a single unit of work, like an incoming HTTP request, a database query, or a call to a third-party API.
+A **trace** is the complete journey of one request through your system. It's made up of **spans**. Each span is a single unit of work, like an incoming HTTP request, a database query, or a call to a third-party API.
 
 Spans nest into a tree. The incoming request is the root span, and everything it triggers becomes a child span underneath it. Each span records:
 
-- A **name** and **service** - what ran, and where
-- A **start time** and **duration** - when it happened, and how long it took
-- A **status** - whether it succeeded or failed
-- **Attributes** - any context you attach, like a user ID or a query parameter
+- **Name and service.** What ran, and where.
+- **Start time and duration.** When it happened, and how long it took.
+- **Status.** Whether it succeeded or failed.
+- **Attributes.** Context you attach, like a user ID or query parameter.
 
 Because every span in a request shares the same `trace_id`, you can reconstruct the request as a waterfall and see exactly where the time went and where things broke.
 
@@ -30,7 +30,7 @@ Each PostHog product answers a different question about your application:
 | **[Error Tracking](/docs/error-tracking)**       | What broke                                 | "TypeError: cannot read property 'price' of undefined"                          |
 | **Distributed tracing**                          | How the request flowed and where time went | "Checkout took 3.2s, and 2.8s of it was spent waiting on the inventory service" |
 
-Errors tell you something broke. Logs tell you what happened at one point. Tracing tells you **how the pieces connected, and where the time and failures actually came from** – across every service a request touched.
+Errors tell you something broke. Logs tell you what happened at one point. Tracing tells you **how the pieces connected, and where the time and failures actually came from**, across every service a request touched.
 
 In a single process, you can often guess. Once a request fans out across services, queues, and third-party APIs, guessing stops working. Tracing replaces the guesswork with a map.
 
@@ -64,26 +64,26 @@ With tracing, context propagates across the boundary, so the job's spans attach 
 
 Useful tracing is about instrumenting the right boundaries, not every line of code.
 
-1. **Trace the boundaries** – Wrap incoming requests, outgoing calls, and database queries. These are where time is spent and where things fail.
+1. **Trace the boundaries.** Wrap incoming requests, outgoing calls, and database queries. These are where time is spent and where things fail.
 
-2. **Give spans descriptive names** – `GET /api/checkout` and `db.query load_cart` tell you what ran at a glance. `handler` and `query` don't.
+2. **Give spans descriptive names.** `GET /api/checkout` and `db.query load_cart` tell you what ran at a glance. `handler` and `query` don't.
 
-3. **Add business context as attributes** – Attach the user ID, the plan, and the [Feature Flag](/docs/feature-flags) variant. When a trace is slow, you want to know _who_ it was slow for.
+3. **Add business context as attributes.** Attach your user ID, plan, and [Feature Flag](/docs/feature-flags) variant. When a trace is slow, you want to know _who_ it was slow for.
 
-4. **Propagate context across services** – Pass trace context with every outgoing call so spans from different services join the same trace. This is what makes tracing _distributed_.
+4. **Propagate context across services.** Pass trace context with every outgoing call so spans from different services join the same trace. This is what makes tracing _distributed_.
 
 ## How PostHog makes tracing useful
 
-**No vendor lock-in** - PostHog ingests traces over [OpenTelemetry (OTLP)](/docs/distributed-tracing/start-here). Use standard OTel libraries in any language, with no proprietary SDK. If you already export traces, point them at PostHog and you're done.
+**No vendor lock-in.** PostHog ingests traces over [OpenTelemetry (OTLP)](/docs/distributed-tracing/start-here). Use standard OTel libraries in any language, with no proprietary SDK. If you already export traces, point them at PostHog and you're done.
 
-**Built on the same pipeline as Logs** - Tracing uses the same OpenTelemetry-based ingestion as [Logs](/docs/logs), so a single OTel setup covers both. When inspecting a span, the **Logs** tab shows correlated logs scoped to that span or the whole trace, and you can deep-link into the full Logs product with filters pre-applied.
+**Built on the same pipeline as Logs.** Tracing uses the same OpenTelemetry-based ingestion as [Logs](/docs/logs), so a single OTel setup covers both. When inspecting a span, the **Logs** tab shows correlated log records scoped to that span or the whole trace, and you can deep-link into the full Logs product with filters pre-applied.
 
-**One platform, not another vendor** - Your traces live in the same PostHog project as [Session Replay](/docs/session-replay), [Error Tracking](/docs/error-tracking), and [Product Analytics](/docs/product-analytics), so you have one less observability tool to run and pay for.
+**One platform, not another vendor.** Your traces live in the same PostHog project as [Session Replay](/docs/session-replay), [Error Tracking](/docs/error-tracking), and [Product Analytics](/docs/product-analytics), so you have one less observability tool to run and pay for.
 
-**One meter with Logs** - Tracing and Logs bill together on a single ingestion meter with a monthly free tier. See [Tracing pricing](/tracing/pricing).
+**One meter with Logs.** Tracing and Logs bill together on a single ingestion meter with a monthly free tier. See [Tracing pricing](/tracing/pricing).
 
 ## Next steps
 
-- **[Get started](/docs/distributed-tracing/start-here)** - Install an OpenTelemetry exporter and send your first spans
-- **[Logs](/docs/logs)** - Capture what happened at each point, using the same OpenTelemetry setup
-- **[Error Tracking](/docs/error-tracking)** - Turn failures into issues you can assign and resolve
+- **[Get started](/docs/distributed-tracing/start-here).** Install an OpenTelemetry exporter and send your first spans.
+- **[Logs](/docs/logs).** Capture what happened at each point using the same OpenTelemetry setup.
+- **[Error Tracking](/docs/error-tracking).** Turn failures into issues you can assign and resolve.

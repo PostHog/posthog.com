@@ -3,18 +3,17 @@ title: Install tracing
 ---
 
 import TracingInstallationPlatforms from './_snippets/installation-platforms'
-import SignalSdkSupport from '../../integrate/_snippets/signal-sdk-support.mdx'
 
-PostHog Tracing works with any OpenTelemetry-compatible client – point its OTLP trace exporter at PostHog and you're done, with no PostHog-specific packages.
+PostHog Tracing works with any OpenTelemetry-compatible client. Point its OTLP HTTP trace exporter at PostHog with your project token, and no PostHog-specific package is required.
 
-On Node.js and Python, the PostHog SDK can also create and export spans on its own, with no OpenTelemetry dependency. See the [Node.js](/docs/distributed-tracing/installation/nodejs) and [Python](/docs/distributed-tracing/installation/python) guides for both routes.
-
-## SDK support by signal
-
-<SignalSdkSupport />
+On Node.js (5.52.0+) and Python (7.58.0+), the PostHog SDK can also create and export spans on its own with no OpenTelemetry dependency. See the [Node.js](/docs/distributed-tracing/installation/nodejs) and [Python](/docs/distributed-tracing/installation/python) guides for both setups, or enable [tracing headers](/docs/libraries/js/config#tracing-headers) in `posthog-js` to link browser requests to backend traces.
 
 ## Platforms
 
 <TracingInstallationPlatforms />
 
-> **Note:** Tracing uses the OpenTelemetry Protocol (OTLP) standard over HTTP. If your language isn't listed, check the [OpenTelemetry documentation](https://opentelemetry.io/docs/languages/) for a compatible SDK and point its OTLP trace exporter at PostHog.
+<CalloutBox icon="IconInfo" title="Using another language?" type="fyi">
+
+Tracing ingests standard OpenTelemetry Protocol (OTLP) spans over HTTP at `/i/v1/traces`. If your language isn't listed above, pick a compatible SDK from the [OpenTelemetry documentation](https://opentelemetry.io/docs/languages/) and point its trace exporter at PostHog.
+
+</CalloutBox>
