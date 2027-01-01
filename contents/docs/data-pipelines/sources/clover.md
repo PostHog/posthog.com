@@ -44,14 +44,14 @@ The data warehouse then starts syncing your Clover data. You can see details and
 
 Your API token must have the correct permissions for the tables you want to sync. Grant these in the Clover developer dashboard:
 
-| Tables                                                                                         | Required permission |
-| ---------------------------------------------------------------------------------------------- | ------------------- |
-| `orders`, `line_items`                                                                         | Read orders         |
-| `payments`, `refunds`, `credit_refunds`, `authorizations`                                      | Read payments       |
-| `items`, `categories`, `modifier_groups`, `modifiers`, `discounts`, `tax_rates`, `item_stocks` | Read inventory      |
-| `customers`                                                                                    | Read customers      |
-| `employees`, `shifts`                                                                          | Read employees      |
-| `tenders`, `cash_events`, `order_types`                                                        | Read merchant       |
+| Tables                                                                                                                                                       | Required permission |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------- |
+| `orders`, `line_items`                                                                                                                                       | Read orders         |
+| `payments`, `refunds`, `credit_refunds`, `authorizations`                                                                                                    | Read payments       |
+| `items`, `categories`, `modifier_groups`, `modifiers`, `discounts`, `tax_rates`, `item_stocks`, `tags`, `item_groups`, `attributes`, `options`, `order_fees` | Read inventory      |
+| `customers`                                                                                                                                                  | Read customers      |
+| `employees`, `shifts`                                                                                                                                        | Read employees      |
+| `tenders`, `cash_events`, `order_types`                                                                                                                      | Read merchant       |
 
 If your token is missing a permission, PostHog shows an error when you try to sync that table. Grant the permission in the Clover dashboard and try again.
 
@@ -63,12 +63,12 @@ If your token is missing a permission, PostHog shows an error when you try to sy
 
 <SourceTables />
 
-The Clover source supports 19 tables:
+The Clover source supports 24 tables:
 
 - **Commerce:** `orders`, `line_items`, `payments`, `refunds`, `credit_refunds`, `authorizations`, `cash_events`
-- **Inventory:** `items`, `categories`, `modifier_groups`, `modifiers`, `item_stocks`
+- **Inventory:** `items`, `categories`, `modifier_groups`, `modifiers`, `item_stocks`, `tags`, `item_groups`, `attributes`, `options`
 - **People:** `customers`, `employees`, `shifts`
-- **Settings:** `tenders`, `discounts`, `tax_rates`, `order_types`
+- **Settings:** `tenders`, `discounts`, `tax_rates`, `order_types`, `order_fees`
 
 A few things to note:
 
