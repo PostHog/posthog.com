@@ -121,7 +121,7 @@ Every event has a `$session_id`. See [session resolution](/docs/mcp-analytics/ev
 | `WithServerInfo(name, version)` | – | Adds the server name and version to each event. |
 | `WithContextParameter(bool)` | `true` | Adds a required `context` argument to capture [agent intent](/docs/mcp-analytics/intent). The SDK removes it before your handler and go-sdk's input validation run. |
 | `WithCaptureModel(bool)` | `true` | Captures the [calling model](/docs/mcp-analytics/events#model-capture) from client metadata, or from a required `llm_model` argument the SDK adds. |
-| `WithConversationID(bool)` | `true` | Adds an optional `conversation_id` argument to [group calls](/docs/mcp-analytics/conversation-id) across requests. When it mints a handle, it appends a last `{"conversation_id": ...}` text block to the result. |
+| `WithConversationID(bool)` | `true` | Adds an optional `conversation_id` argument to [group calls](/docs/mcp-analytics/conversation-id) across requests. When it mints a handle and the result is one text block holding a JSON object without its own `conversation_id`, it adds the handle to that object as a `"conversation_id"` key. Any other result gets a last `{"conversation_id": ...}` text block. `$mcp_response` records the tool's own content. |
 | `WithIntentFallback(fallback)` | – | `func(ctx, req) (string, error)`. Supplies intent, with `$mcp_intent_source` `"inferred"`, when the agent sends no `context`. The agent's own `context` always wins. |
 | `WithIdentity(resolver)` | – | Maps a call to a person and groups. See [Identify the caller](#identify-the-caller). |
 | `WithProperties(resolver)` | – | Adds properties to each `$mcp_tool_call` and its `$exception`. The resolver also receives the result and the handler's error. |
@@ -209,7 +209,18 @@ if err != nil {
 
 A call with neither `SessionID` nor `ConversationID` gets a new `ses_` plus UUIDv7 session, and `distinct_id` falls back to it. Pass a stable `SessionID` or `ConversationID` to group calls. `ToolCall` also takes `ConversationID`, `LLMModel` with `LLMModelSource`, `ClientUserAgent`, `VendorClient`, `ErrorType`, and `EventOptions` for [event options](#event-options). `EventContext` takes `EventOptions` for the other events.
 
-Pass the request's `_meta` as `RequestMeta`, as the client sent it, with the `io.modelcontextprotocol/` keys. The SDK reads the [client capabilities](/docs/mcp-analytics/events#client-capabilities) from it. Pass it as decoded from JSON, with each nested object a `map[string]any`, not a typed struct. `EventContext` takes `RequestMeta` too, for the other events.
+Pass the request's `_meta` as `RequestMeta`, as the client sent it, with the `io.modelcontextprotocol/` keys. The SDK reads the [client capabilities](/docs/mcp-analytics/events#client-capabilities) from it. Pass it as decoded from JSON, with each nested object a `map[string]any`, not a typed struct. With go-sdk, pass `req.Params.Meta`. With mcp-go, pass `req.Params.Meta.AdditionalFields`, which has every `_meta` key except `progressToken`. mcp-go leaves `req.Params.Meta` nil when the request has no `_meta`, so check it first:
+
+```go
+var requestMeta map[string]any
+if req.Params.Meta != nil {
+    requestMeta = req.Params.Meta.AdditionalFields
+}
+```
+
+`EventContext` takes `RequestMeta` too, for the other events.
+
+The SDK reads only the client capabilities from `RequestMeta`. It doesn't read the model from it, so set `LLMModel` yourself.
 
 This path has no prepare steps. You strip any injected arguments and manage sessions and conversation handles yourself. If `Intent` comes from an argument, remove it from `Parameters`.
 

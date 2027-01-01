@@ -129,7 +129,7 @@ let server = McpAnalytics::new(posthog.clone(), options).instrument(NotesServer)
 | `intent_fallback(callback)` | – | `Fn(&RequestInfo) -> Option<String>`. Supplies intent when the agent sends no `context`. Captured with `$mcp_intent_source: "inferred"`. |
 | `capture_model(bool)` | `true` | Captures the [calling model](/docs/mcp-analytics/events#model-capture) from the request `_meta`, or from a required `llm_model` argument the SDK adds. |
 | `model_description(text)` | – | Replaces the `llm_model` argument's description. |
-| `conversation_id(bool)` | `true` | Adds an optional `conversation_id` argument to [group calls](/docs/mcp-analytics/conversation-id) across requests. When the SDK mints a handle, it appends a last `{"conversation_id": ...}` text block to the result. |
+| `conversation_id(bool)` | `true` | Adds an optional `conversation_id` argument to [group calls](/docs/mcp-analytics/conversation-id) across requests. When the SDK mints a handle and the result is exactly one text block holding a JSON object without its own `conversation_id`, it adds the handle to that object as a `"conversation_id"` key. Any other result gets the handle as a last `{"conversation_id": ...}` text block. `$mcp_response` records the tool's own content. |
 | `identify(callback)` | – | `Fn(&RequestInfo) -> Option<Identity>`. Maps a request to a person and groups. See [Identify the caller](#identify-the-caller). |
 | `event_options(callback)` | – | `Fn(&RequestInfo) -> Option<serde_json::Map<String, Value>>`. Sets [event options](#event-options) on each request's events. |
 | `missing_capability_tool(name)` | off | Adds the [`get_more_tools` virtual tool](/docs/mcp-analytics/missing-capability) under this name. A blank name uses `get_more_tools`. |
