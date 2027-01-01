@@ -111,15 +111,11 @@ Squads don't reset each quarter, but their goals do. Each quarter every squad se
 
 ### Support all hands
 
-Once a month, the whole support team gets together for 30 minutes to share what the squads are working on. It's on the first Friday of the month, and the agenda is always the same:
-
-- News, hiring, and numbers (5 minutes)
-- Squad demos (5 minutes each)
-- Open floor (5 minutes)
+Once a month, the whole support team gets together to hear what's going on across support and what each squad is working on. It's a chance to show everyone what you've been building, ask questions, and share ideas.
 
 Demos don't need to be finished work. Showing something early means the rest of the team can tell you what they think while there's still time to change it.
 
-We record every one and share it in #team-support, so you can catch up if you can't make it.
+We record them, so you can catch up if you can't make it.
 
 
 ## Squads and SME areas
