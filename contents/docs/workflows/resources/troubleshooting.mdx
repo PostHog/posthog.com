@@ -65,6 +65,10 @@ PostHog checks every step before it turns on, and lists what to fix, such as a m
 
 PostHog couldn't find the audience, so nobody was added. Open the run on **Invocations** to read its log. Most often, the audience query timed out. PostHog tries 5 times before it gives up. Use fewer or simpler filters, or a smaller audience, and run it again. If it keeps failing, [contact support](https://app.posthog.com/#panel=support) with the automation and the time of the run.
 
+To run the failed run again, click **Run now** in **Invocations**. You can run a missed scheduled run now this way too. The new run goes to everyone in the audience as of now, and keeps the failed run's variables. You can do this only for the latest run, and only once.
+
+If another person started the failed run, the automation has an account or task step, and the automation changed after the failure, start a new run instead.
+
 ## I need to stop it now
 
 Cancel runs from **Invocations**. Turning an automation off only stops new people from entering. People already in it stop at their next step. See [stop runs](/docs/workflows/automations/debug#stop-runs).

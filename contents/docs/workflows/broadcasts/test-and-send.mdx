@@ -29,7 +29,7 @@ On the **Review** step, click **Send now**, or **Schedule broadcast** for a late
 
 ## After you send
 
-The broadcast's **Overview** shows who was in the audience and why some people didn't get it. Then it shows sends, deliveries, opens, clicks, and conversions. **Runs** lists each send of a recurring broadcast. See [metrics](/docs/workflows/metrics#broadcasts).
+The broadcast's **Overview** shows who was in the audience and why some people didn't get it, such as people skipped because email is paused for this broadcast or because email sending is suspended for this project. Then it shows sends, deliveries, opens, clicks, and conversions. **Runs** lists each send of a recurring broadcast. See [metrics](/docs/workflows/metrics#broadcasts).
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/broadcast_performance_light_a069fa11e5.png"
@@ -38,9 +38,19 @@ The broadcast's **Overview** shows who was in the audience and why some people d
   classes="rounded"
 />
 
+If a finished send reached nobody, the **Overview** shows a banner that says why. For example, everyone in its audience opted out of these emails, had an address on the suppression list, reached the frequency cap, had no usable email address, didn't match the email step's filters, or left early because of the exit condition. If only some people had that reason, the banner names the most common one. If a step failed, the send error banner explains it instead.
+
+Click **See who wasn't sent** in the banner to open the list of people the run didn't send to. The banner doesn't offer the list when the email step's filters or the exit condition left everyone out, and the button is disabled once the run's delivery details expire.
+
+For a push broadcast, the banner shows when no one in its audience has a phone registered for push notifications. Your app registers a phone when someone allows notifications.
+
 ## Send it again
 
 A sent broadcast can't change. Click **Actions**, then **Send again as a new broadcast**. PostHog makes a copy with the same audience and email, which you can change before you send it.
+
+If the latest send failed before it reached anyone, click **Send again** to send it once more. PostHog first shows how many people are in the audience now. The new send goes to everyone in the audience as of now. For an email, people who opted out are skipped. If nobody matches the audience, or the audience is above your project's limit per send, PostHog doesn't send.
+
+You can send a failed send again only once. PostHog refuses while an earlier send is still sending, or when the next scheduled send is about to start.
 
 To change a broadcast that is scheduled and hasn't sent, use **Stop and edit**. See [change or stop a scheduled broadcast](/docs/workflows/broadcasts/scheduling#change-or-stop-a-scheduled-broadcast).
 
@@ -50,7 +60,7 @@ To add delays, branches, or a follow-up email, click **Actions**, then **Open in
 
 ## Archive it
 
-To archive a broadcast, click **Archive** in its **Actions** menu, or in its menu in the list. Any schedule stops sending. You can't archive a broadcast while it's sending.
+To archive a broadcast, click **Archive** in its **Actions** menu, or in its menu in the list. Any schedule stops sending. To archive a broadcast while it's sending, click **Stop sending** in its **Actions** menu first.
 
 An archived broadcast can go back to a draft with **Restore as draft**, or you can **Delete** it for good.
 
