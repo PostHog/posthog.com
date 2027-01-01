@@ -51,7 +51,7 @@ To scan sessions every time an event happens, have your agent build a workflow w
 
 ### Backfills
 
-- `vision-scanners-backfills-estimate` – count the sessions a backfill over a past window would scan, and the most it could cost.
+- `vision-scanners-backfills-estimate` – count the sessions a backfill over a past window would scan, and the most it could cost. It starts nothing.
 - `vision-scanners-backfills-create` – run a scanner over recordings from a past window of up to 365 days. It takes the estimate's credit total as a ceiling, and is rejected if the window now costs more.
 - `vision-scanners-backfills-list` and `vision-scanners-backfills-get` – check progress.
 - `vision-scanners-backfills-cancel` – stop a backfill. Scans already started finish and are billed, and a canceled backfill can't be resumed.
@@ -118,6 +118,10 @@ Aggregate stats, rather than the rows themselves:
 ### Permissions and consent
 
 Each tool needs the same access as the matching action in the app: read tools need read access to scanners and session recordings, and alert tools need alert access. Tools that run the model, such as creating or updating a scanner, drafting one, scanning, or searching, also need your organization to have accepted AI data processing.
+
+Some tools spend your organization's Replay Vision [credits](/docs/replay-vision/quota-and-limits), so they tell the agent to confirm with you before it calls them: `vision-scanners-inline-scan`, `vision-scanners-scan-session`, `vision-scanners-scan-sessions`, `vision-observations-retry`, `vision-requests-create`, `vision-scanners-backfills-create`, and `vision-scanners-backfills-resume`.
+
+Before the agent creates an enabled scanner, or one set to start when its experiment launches, it confirms the scanner's budget with you. It also confirms with you before it enables a scanner, widens what the scanner scans, moves it to a pricier model, or raises or removes its `credit_limit`.
 
 ## Agent skills
 
