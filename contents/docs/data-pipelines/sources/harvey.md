@@ -38,7 +38,17 @@ You'll be asked for:
 
 <SyncModes />
 
-All Harvey tables are full refresh. Each sync replaces the contents of the table.
+Three Harvey tables support syncs that fetch only new rows:
+
+| Table           | Sync modes             | Incremental field |
+| --------------- | ---------------------- | ----------------- |
+| `audit_logs`    | Append only            | `timestamp`       |
+| `usage_history` | Incremental and append | `utc_time`        |
+| `query_history` | Incremental and append | `utc_time`        |
+
+Audit logs do not change after Harvey writes them, so `audit_logs` supports append-only sync, not incremental sync. The Harvey history APIs accept only timestamps from the last year, so the first sync of `usage_history` and `query_history` gets only the last year of events.
+
+The other tables (`client_matters`, `vault_projects`, `vault_recycle_bin`, `vault_project_users`, `vault_project_files`, `vault_project_metadata`, `review_tables`, and `review_table_rows`) use full refresh. Each sync replaces the contents of these tables.
 
 ## Configuration
 
