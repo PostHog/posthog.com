@@ -21,7 +21,7 @@
     "cloudinary": "^1.35.0",
     "fast-json-stable-stringify": "2.1.0",
     "gatsby-plugin-utils": "^4.0.0",
-    "probe-image-size": "7.2.3"
+    "probe-image-size": "7.5.0"
   },
   "scripts": {
     "postversion": "cp ../README.md ./README.md && cp ../CHANGELOG.md ./CHANGELOG.md"
