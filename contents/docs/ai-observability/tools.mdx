@@ -2,18 +2,27 @@
 title: Tools
 ---
 
-The Tools tab shows which tools and functions your LLMs are calling, aggregated across all your `$ai_generation` events. This helps you understand how your AI agents use tools, which tools are most popular, and how tool usage patterns change over time.
+The Tools tab shows which tools and functions your LLMs are calling, aggregated across all your `$ai_generation` events. This helps you understand how your AI agents use tools, which tools are most popular, which tools fail, and how tool usage patterns change over time.
 
 ## How it works
 
 When your LLM application makes a generation that includes tool calls (also known as function calls), PostHog automatically extracts the tool names from the response at ingestion time. This works across all major LLM providers and formats — OpenAI, Anthropic, Vercel AI SDK, and more.
 
-Two properties are set on each generation event:
+PostHog also reads the tool results that your agent sends back to the LLM in `$ai_input`, and compares the called tools with the tool definitions in `$ai_tools`.
+
+These properties are set on each generation event:
 
 | Property | Description |
 |----------|-------------|
 | `$ai_tools_called` | The names of tools called in this generation (e.g., `get_weather,search_docs`) |
 | `$ai_tool_call_count` | The number of tool calls in this generation |
+| `$ai_tool_result_count` | The number of tool results sent to the LLM in this generation's input |
+| `$ai_tool_error_count` | The number of those tool results that were errors |
+| `$ai_tool_results` | The names of the tools whose results were sent to the LLM in this generation (e.g., `get_weather,search_docs`) |
+| `$ai_tool_errors` | The names of the tools whose results were errors (e.g., `search_docs`) |
+| `$ai_tools_unknown` | Tools the LLM called in this generation that aren't in the tools it was given (e.g., `send_email`) |
+
+A generation without tool results doesn't get the result properties, and a generation that calls only defined tools doesn't get `$ai_tools_unknown`.
 
 No additional setup is needed — if your LLM responses include tool calls, PostHog captures them automatically through the SDK wrappers.
 
@@ -23,15 +32,35 @@ The Tools tab displays the following metrics for each tool:
 
 | Metric | Description |
 |--------|-------------|
-| **tool** | The tool/function name |
-| **total_calls** | Total number of times this tool was called |
-| **traces** | Number of unique traces where this tool was used |
-| **users** | Number of unique users whose generations called this tool |
-| **sessions** | Number of unique sessions containing this tool |
-| **days_seen** | Number of distinct days the tool was called |
-| **solo_pct** | Percentage of calls where this was the only tool called in the generation |
-| **first_seen** | When the tool was first called |
-| **last_seen** | Most recent call |
+| **Tool** | The tool/function name |
+| **Total calls** | Total number of times this tool was called |
+| **Failure rate** | Failures as a percentage of results. Empty when no results were captured |
+| **Failures** | Number of this tool's results that were errors |
+| **Results** | Number of this tool's results that were sent back to the LLM |
+| **Unknown tools called** | Number of calls to this tool when its name wasn't in the tools the LLM was given |
+| **Traces** | Number of unique traces where this tool was called |
+| **Users** | Number of unique users whose generations called this tool |
+| **Sessions** | Number of unique sessions where this tool was called |
+| **Days seen** | Number of distinct days the tool was called |
+| **Single %** | Percentage of calls where this was the only tool called in the generation |
+| **First seen** | When the tool was first called |
+| **Last seen** | Most recent call |
+
+## Tool results and failures
+
+An agent sends a tool's result back to the LLM in the next request. PostHog counts the result on the generation that receives it, not on the generation that called the tool. This has some effects:
+
+- The failure rate is failures divided by results, not by calls.
+- A call and its result can fall in different date ranges, so **Total calls** and **Results** can differ.
+- Results are counted only when the next generation captures `$ai_input`. If you use [privacy mode](/docs/ai-observability/privacy-mode), PostHog doesn't capture `$ai_input`, so the result and failure columns stay empty.
+- A failure that ends the run before another generation isn't counted.
+- PostHog doesn't count results for a generation with `$ai_is_error` set to `true`, because a retry usually sends the same input again.
+
+PostHog reads only the tool results at the end of the input, so each result is counted once.
+
+A result is an error when your SDK or provider flags it as one, for example with `is_error`, `isError`, or `status: "error"`. If a result has no flag, PostHog counts it as an error when its text starts with `Error`, `Exception`, or `Traceback`.
+
+To find unknown tools, PostHog needs `$ai_tools` on the generation, and every tool in it must have a name. If a tool in `$ai_tools` has no name, such as a provider built-in tool, PostHog doesn't set `$ai_tools_unknown` for that generation.
 
 ## Visualizing tool usage
 
@@ -67,6 +96,9 @@ PostHog automatically extracts tool calls from all major LLM response formats:
 - **OpenAI** (Chat Completions and Responses API)
 - **Anthropic** (tool_use content blocks)
 - **OpenAI Agents SDK** (function tool calls)
+- **Google Gemini** (functionCall parts)
 - **Vercel AI SDK** and other normalized formats
 
 If your SDK already sets `$ai_tools_called` on the generation event, PostHog respects that value and skips automatic extraction.
+
+The same applies to tool results. If your SDK sets any of `$ai_tool_result_count`, `$ai_tool_error_count`, `$ai_tool_results`, or `$ai_tool_errors`, PostHog doesn't read results from `$ai_input`. If it sets `$ai_tools_unknown`, PostHog doesn't compare calls with `$ai_tools`. PostHog converts tool name lists that you send as arrays to comma-separated strings.
