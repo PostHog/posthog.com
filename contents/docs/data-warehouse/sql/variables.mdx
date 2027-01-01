@@ -42,6 +42,16 @@ You can set the value for the variable in the **Variables** dropdown. For exampl
   classes="rounded"
 />
 
+### Setting variables from a dashboard link
+
+You can preset variable values in a dashboard link with the `query_variables` URL parameter. Its value is a JSON object that maps each variable's code name to the value to use:
+
+```
+?query_variables={"event_names":"$autocapture"}
+```
+
+The dashboard ignores names that don't match a variable, and a `null` value sets the variable to null. When you change a variable in the **Variables** dropdown, PostHog updates this parameter in the URL, so you can copy the link to share the dashboard with the same values. If the value you pick matches the dashboard's saved value, PostHog removes it from the URL.
+
 ## Applying dashboard filters
 
 Adding the `{filters}` placeholder to your query's `where` clause applies the dashboard or insight date range, property filters, and test account filtering to your query:
