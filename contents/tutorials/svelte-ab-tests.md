@@ -18,10 +18,10 @@ A/B tests help you make your Svelte app better by enabling you to compare the im
 First, ensure [Node.js is installed](https://nodejs.dev/en/learn/how-to-install-nodejs/) (version 16.0 or newer). Then, create a new Svelte app:
 
 ```bash
-npm create svelte@latest my-svelte-ab-testing-app
+npx sv create my-svelte-ab-testing-app
 ```
 
-When prompted in the command line, choose `Skeleton project`, `No` to TypeScript, and none of the additional options. 
+When prompted in the command line, choose `SvelteKit minimal`, no type checking, none of the additional options, and `npm` as the package manager.
 
 Once created, go into your newly created `my-svelte-ab-testing-app` folder and install the packages:
 
@@ -41,7 +41,7 @@ Next, replace the code in `src/routes/+page.svelte` with a simple heading and bu
 
 <div id="app">
   <h1>Svelte A/B Test</h1>
-  <button on:click={handleClick}>Click me!</button>
+  <button onclick={handleClick}>Click me!</button>
 </div>
 ```
 
@@ -97,7 +97,7 @@ To measure this, we [capture a custom event](/docs/product-analytics/capture-eve
 
 <div id="app">
   <h1>Svelte A/B Test</h1>
-  <button on:click={handleClick}>Click me!</button>
+  <button onclick={handleClick}>Click me!</button>
 </div>
 ```
 
@@ -145,16 +145,16 @@ To implement the A/B test, we fetch the `my-cool-experiment` flag when the page 
 <script>
   import { onMount } from 'svelte';
   import posthog from 'posthog-js';
-  let ctaText = 'No variant';
+  let ctaText = $state('No variant');
 
-  onMount(async () => {
-    if (posthog) {
+  onMount(() => {
+    return posthog.onFeatureFlags(() => {
       if (posthog.getFeatureFlag('my-cool-experiment') === 'control') {
         ctaText = 'Control variant';
       } else if (posthog.getFeatureFlag('my-cool-experiment') === 'test') {
         ctaText = 'Test variant';
       }
-    }
+    });
   });
 
   function handleClick() {
@@ -164,7 +164,7 @@ To implement the A/B test, we fetch the `my-cool-experiment` flag when the page 
 
 <div id="app">
   <h1>Svelte A/B Test</h1>
-  <button id="main-cta" on:click={handleClick}>{ctaText}</button>
+  <button id="main-cta" onclick={handleClick}>{ctaText}</button>
 </div>
 ```
 
@@ -211,7 +211,9 @@ Then, update your code in `+page.svelte` to the following:
 
 ```svelte file=+page.svelte
 <script>
-  export let data;
+  import posthog from 'posthog-js';
+
+  let { data } = $props();
 
   function handleClick() {
     posthog.capture('home_button_clicked');
@@ -220,7 +222,7 @@ Then, update your code in `+page.svelte` to the following:
 
 <div id="app">
   <h1>Svelte A/B Test</h1>
-  <button id="main-cta" on:click={handleClick}>{data.ctaText}</button>
+  <button id="main-cta" onclick={handleClick}>{data.ctaText}</button>
 </div>
 ```
 
@@ -234,20 +236,19 @@ For logged-in users, you typically use their email as their `distinctId`. Howeve
 
 ```js file=src/routes/+page.server.js
 import { PostHog } from 'posthog-node';
-import { parse } from 'cookie';
 
-export async function load({ request }) {
+export async function load({ cookies }) {
   const projectAPIKey = '<ph_project_token>'
   const posthog = new PostHog(projectAPIKey, 
   { host: '<ph_client_api_host>' });
   
   let ctaText = 'No variant'
   
-  const cookies = parse(request.headers.get('cookie') || '');
   const cookieKey = `ph_${projectAPIKey}_posthog`;
-  if (cookies[cookieKey]) {
+  const posthogCookie = cookies.get(cookieKey);
+  if (posthogCookie) {
     try {
-      const distinctId = JSON.parse(cookies[cookieKey]).distinct_id;
+      const distinctId = JSON.parse(posthogCookie).distinct_id;
       const enabledVariant = await posthog.getFeatureFlag('my-cool-experiment', distinctId);
       if (enabledVariant === 'control') {
         ctaText = 'Control Variant';
@@ -257,8 +258,8 @@ export async function load({ request }) {
     } catch (error) {
       ctaText = 'Error';
     }
-    return { ctaText };
   }
+  return { ctaText };
 }
 ```
 
