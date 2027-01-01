@@ -259,9 +259,11 @@ When testing multiple variants (A/B/C/D tests):
 
 ## Multiple metrics and false positives
 
-At the default 95% confidence level, there's a 5% chance that any single metric shows a significant result when nothing actually changed. The statistical engine itself can produce a false signal from random noise. Think of it like rolling a die: each metric is an independent roll, and each one has a small chance of landing on "significant" by chance.
+At the default 95% confidence level, there's about a 10% chance that any single metric shows a significant result when nothing actually changed. This is because a result is significant in either direction: about 5% of the time the chance to win lands above 95%, and about 5% of the time it lands below 5%.
 
-With 5 metrics, the chance that _at least one_ produces a false positive is about 23%. With 10 metrics, it's 40%. PostHog tests each metric independently and doesn't adjust for this, so each result stands on its own.
+The statistical engine itself can produce a false signal from random noise. Think of it like rolling a die: each metric is an independent roll, and each one has a small chance of landing on "significant" by chance.
+
+With 5 metrics, the chance that _at least one_ produces a false positive is about 41%. With 10 metrics, it's about 65%. PostHog tests each metric independently and doesn't adjust for this, so each result stands on its own.
 
 ### More metrics can help, if they're planned
 
