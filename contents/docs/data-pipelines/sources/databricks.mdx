@@ -110,6 +110,12 @@ Incremental sync is supported for columns of these types:
 
 **Solution:** Databricks rejected the OAuth client credentials. Verify that the client ID and client secret are correct and that the service principal still exists in your Databricks account. Update the credentials and resync.
 
+### Unauthorized client
+
+**Problem:** Sync fails with "unauthorized_client".
+
+**Solution:** Databricks rejected the credentials as unauthorized for this SQL warehouse. Check that the personal access token or service principal still has access to the workspace and warehouse, then resync.
+
 ### Catalog not found
 
 **Problem:** Sync fails with `CATALOG_NOT_FOUND`.
