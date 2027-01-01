@@ -55,7 +55,9 @@ To quickly integrate with your React app, we provide a hook `useThumbSurvey` tha
 
 #### Quickstart
 
-> **Note:** This hook requires `@posthog/react` 1.7.1+, which is bundled with `posthog-js` 1.345.1+
+> **Note:** This hook requires `@posthog/react` 1.11.2+, which is bundled with `posthog-js` 1.434.14+
+
+Before you add the hook, turn on **Enable surveys** in your [survey settings](https://app.posthog.com/settings/project-surveys). If surveys are off, the first vote in each new browser is lost. Turning surveys on also starts any other running popup surveys in the project.
 
 Initialize the hook with the following options:
 
@@ -92,7 +94,7 @@ export interface UseThumbSurveyResult {
 A simple usage of this hook, including a followup question pop-up, looks like this:
 
 ```typescript
-// requires @posthog/react 1.7.1+ (bundled with posthog-js 1.345.1+)
+// requires @posthog/react 1.11.2+ (bundled with posthog-js 1.434.14+)
 import { useThumbSurvey } from '@posthog/react/surveys'
 
 function HedgehogBotResponse({ traceId }: { traceId: string }) {
