@@ -109,6 +109,14 @@ The queue comes first. Squad work is real work, though, and ticket pressure is w
 
 Squads don't reset each quarter, but their goals do. Each quarter every squad sets one overarching goal, and everyone in it has their own goals within that. If you finish yours, there's always more to pick up from the squad's direction.
 
+### Support all hands
+
+Once a month, the whole support team gets together to hear what's going on across support and what each squad is working on. It's a chance to show everyone what you've been building, ask questions, and share ideas.
+
+Demos don't need to be finished work. Showing something early means the rest of the team can tell you what they think while there's still time to change it.
+
+We record them, so you can catch up if you can't make it.
+
 
 ## Squads and SME areas
 
