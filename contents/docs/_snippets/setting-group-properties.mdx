@@ -8,7 +8,7 @@ Continuing with the previous example of using `company` as our group type, we'll
 
 ```js-web
 // Option 1 (recommended): Set properties in posthog.group()
-// This has the side-effect that all subsequent events in the session are associated to the group
+// This has the side-effect that all subsequent events are associated to the group until you change it or call reset()
 posthog.group('company', 'company_id_in_your_db', {
     name: 'PostHog',
     subscription: "subscription",
@@ -70,7 +70,7 @@ PostHog::groupIdentify([
 
 ```ios_swift
 // Option 1 (recommended): Set properties in group()
-// This has the side-effect that all subsequent events in the session are associated to the group
+// This has the side-effect that all subsequent events are associated to the group until you change it or call reset()
 PostHogSDK.shared.group(
     type: "company", 
     key: "company_id_in_your_db",
@@ -82,7 +82,7 @@ PostHogSDK.shared.group(
 )
 
 // Option 2: Set properties using capture
-// This method doesn't have the side-effect of associating the session's events to the group
+// This method doesn't have the side-effect of associating subsequent events to the group
 PostHogSDK.shared.capture(
     "$groupidentify",
     properties: [
@@ -99,7 +99,7 @@ PostHogSDK.shared.capture(
 
 ```android_kotlin
 // Option 1 (recommended): Set properties in group()
-// This has the side-effect that all subsequent events in the session are associated to the group
+// This has the side-effect that all subsequent events are associated to the group until you change it or call reset()
 PostHog.group(
     type = "company", 
     key = "company_id_in_your_db",
@@ -111,7 +111,7 @@ PostHog.group(
 )
 
 // Option 2: Set properties using capture
-// This method doesn't have the side-effect of associating the session's events to the group
+// This method doesn't have the side-effect of associating subsequent events to the group
 PostHog.capture(
     event = "\$groupidentify",
     properties = mapOf(
