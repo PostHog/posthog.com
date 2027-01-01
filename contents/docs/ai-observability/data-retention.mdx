@@ -22,7 +22,7 @@ The large properties are:
 - `$ai_output_state`
 - `$ai_tools`
 
-PostHog deletes the `ai_events` copy after 30 days. The trimmed copy in the `events` table persists like any other Product Analytics event, but it never includes the large properties.
+PostHog deletes the `ai_events` copy 30 days after the event's own `timestamp`, not 30 days after PostHog ingests it. If you import or replay events with a timestamp more than 30 days in the past, the `ai_events` copy expires on arrival. These events appear in the `events` table, but their large properties are not available. The trimmed copy in the `events` table persists like any other Product Analytics event, but it never includes the large properties.
 
 ## What this means for you
 
