@@ -5,7 +5,6 @@ import { Fieldset } from 'components/OSFieldset'
 import Link from 'components/Link'
 import Tooltip from 'components/RadixUI/Tooltip'
 import { useUser } from 'hooks/useUser'
-import CreditTile from './CreditTile'
 import RewardCard from './RewardCard'
 import TransactionTitle from './TransactionTitle'
 import type { Reward, Wallet } from './types'
@@ -98,7 +97,6 @@ export default function Points({ wallet: walletProp, readOnly = false, firstName
 
             {!readOnly && (
                 <>
-                    <CreditTile />
                     {rewards.length > 0 && (
                         <section>
                             <h3 className="text-base font-bold m-0 mb-3">Redeem for merch</h3>

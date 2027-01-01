@@ -490,17 +490,7 @@ const RoleField = ({
     )
 }
 
-const Details = ({
-    profile,
-    isEditing,
-    setFieldValue,
-    values,
-    errors,
-    isTeamMember,
-    isModerator,
-    isEditingRole,
-    canEditCredit,
-}) => {
+const Details = ({ profile, isEditing, setFieldValue, values, errors, isTeamMember, isModerator, isEditingRole }) => {
     const [showPronounsInput, setShowPronounsInput] = useState(!!values.pronouns)
     const email = profile?.user?.data?.attributes?.email
 
@@ -513,45 +503,6 @@ const Details = ({
             {isModerator && (
                 <RoleField roleId={values.userRole} isEditing={isEditingRole} setFieldValue={setFieldValue} />
             )}
-            {isModerator &&
-                (canEditCredit ? (
-                    <div>
-                        <label className="text-[15px] mb-1 inline-flex items-center gap-1 font-semibold">
-                            PostHog credit
-                            <Tooltip
-                                delay={0}
-                                className="inline-flex items-center text-secondary"
-                                trigger={<IconShieldLock className="size-4" />}
-                            >
-                                Only visible to moderators
-                            </Tooltip>
-                        </label>
-                        <ToggleGroup
-                            title="PostHog credit"
-                            hideTitle
-                            options={[
-                                { label: 'On', value: 'on' },
-                                { label: 'Off', value: 'off' },
-                            ]}
-                            value={values.creditRedemptionEnabled ? 'on' : 'off'}
-                            onValueChange={(value) => setFieldValue('creditRedemptionEnabled', value === 'on')}
-                        />
-                    </div>
-                ) : (
-                    <p className="flex justify-between m-0 gap-2 items-center">
-                        <span className="font-semibold inline-flex items-center gap-1 leading-none">
-                            PostHog credit
-                            <Tooltip
-                                delay={0}
-                                className="inline-flex items-center text-secondary"
-                                trigger={<IconShieldLock className="size-4" />}
-                            >
-                                Only visible to moderators
-                            </Tooltip>
-                        </span>
-                        <span>{values.creditRedemptionEnabled ? 'On' : 'Off'}</span>
-                    </p>
-                ))}
             {isModerator && email && (
                 <p className="flex justify-between m-0 gap-2 items-center">
                     <span className="font-semibold inline-flex items-center gap-1 leading-none">
@@ -1297,7 +1248,6 @@ export default function ProfilePage({ params }: PageProps) {
     const isModerator = user?.role?.type === 'moderator'
     const canFullyEdit = isCurrentUser || (isModerator && user?.webmaster)
     const canEditRole = isModerator && !isCurrentUser
-    const canEditCredit = isEditing && isModerator
     const isEditingProfile = isEditing && canFullyEdit
     const isEditingRole = isEditing && canEditRole
 
@@ -1513,9 +1463,8 @@ export default function ProfilePage({ params }: PageProps) {
             amaEnabled: profile?.amaEnabled,
             tShirt: profile?.tShirt || { fit: null, size: null, additionalInfo: null },
             userRole: getUserRoleId(profile),
-            creditRedemptionEnabled: Boolean(profile?.user?.data?.attributes?.creditRedemptionEnabled),
         },
-        onSubmit: async ({ avatar, images, userRole, creditRedemptionEnabled, ...values }) => {
+        onSubmit: async ({ avatar, images, userRole, ...values }) => {
             try {
                 posthog?.capture('squeak profile update start', {
                     profileId: id,
@@ -1524,10 +1473,7 @@ export default function ProfilePage({ params }: PageProps) {
 
                 const currentRole = getUserRoleId(profile)
                 const roleChanged = canEditRole && userRole && userRole !== currentRole
-                const creditChanged =
-                    canEditCredit &&
-                    creditRedemptionEnabled !== Boolean(profile?.user?.data?.attributes?.creditRedemptionEnabled)
-                if (roleChanged || creditChanged) {
+                if (roleChanged) {
                     const jwt = await getJwt()
                     const userId = profile?.user?.data?.id
                     if (!userId) {
@@ -1540,10 +1486,7 @@ export default function ProfilePage({ params }: PageProps) {
                             'Content-Type': 'application/json',
                             Authorization: `Bearer ${jwt}`,
                         },
-                        body: JSON.stringify({
-                            ...(roleChanged ? { role: userRole } : {}),
-                            ...(creditChanged ? { creditRedemptionEnabled } : {}),
-                        }),
+                        body: JSON.stringify({ role: userRole }),
                     })
                     if (!response.ok) {
                         addToast({ description: 'Failed to update user', error: true, duration: 3000 })
@@ -1554,11 +1497,7 @@ export default function ProfilePage({ params }: PageProps) {
                         description: (
                             <>
                                 <IconCheck className="text-green size-4 inline-block mr-1" />
-                                {roleChanged && creditChanged
-                                    ? 'Role and PostHog credit saved'
-                                    : roleChanged
-                                    ? 'Role saved successfully'
-                                    : 'PostHog credit saved'}
+                                Role saved successfully
                             </>
                         ),
                         duration: 3000,
@@ -1759,7 +1698,6 @@ export default function ProfilePage({ params }: PageProps) {
                                         isTeamMember={isTeamMember}
                                         isModerator={isModerator}
                                         isEditingRole={isEditingRole}
-                                        canEditCredit={canEditCredit}
                                     />
                                 </Block>
                             )}
