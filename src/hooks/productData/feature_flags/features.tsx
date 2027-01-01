@@ -192,7 +192,7 @@ export const features = {
                 <h4 className="text-xl mb-1">3. PostHog toolbar</h4>
                 <p className="text-lg">
                     Fire up the{' '}
-                    <Link to="/toolbar" state={{ newWindow: true }}>
+                    <Link to="/docs/toolbar" state={{ newWindow: true }}>
                         PostHog toolbar
                     </Link>{' '}
                     to toggle the status of any feature flag while on any page of your site.

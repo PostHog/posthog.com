@@ -514,7 +514,7 @@ export default function ProductsTest(): JSX.Element {
                                 PostHog AI
                             </Link>{' '}
                             to have it do the hard work for you. If you want to do a deep dive, try{' '}
-                            <Link to="/notebooks" state={{ newWindow: true }} className="font-semibold">
+                            <Link to="/docs/notebooks" state={{ newWindow: true }} className="font-semibold">
                                 Notebooks
                             </Link>{' '}
                             where you can compile multiple insights and write up your findings on an infinite canvas.
