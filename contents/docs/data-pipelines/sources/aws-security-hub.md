@@ -85,7 +85,13 @@ When linking AWS Security Hub, you'll need:
 
 <SyncModes />
 
-The `findings` table supports incremental sync using `updated_at` as the cursor. All other tables use full refresh, replacing the entire table contents on each sync. The `findings_trends_v2` and `resources_trends_v2` tables sync trend data from the last 90 days.
+These tables support incremental sync. They merge updated rows into the table, and they do not support append-only sync:
+
+- `findings` uses `updated_at` as the cursor.
+- `finding_history` uses `update_time` as the cursor.
+- `findings_v2` uses `modified_time` as the cursor.
+
+All other tables use full refresh, replacing the entire table contents on each sync. The `findings_trends_v2` and `resources_trends_v2` tables sync trend data from the last 90 days.
 
 ## Configuration
 
