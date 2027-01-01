@@ -1,5 +1,3 @@
-import { surveys } from 'hooks/productData/surveys'
-
 export const contentsquare = {
     name: 'Contentsquare',
     key: 'contentsquare',
@@ -40,10 +38,13 @@ export const contentsquare = {
             },
         },
         product_analytics: {
-            available: true,
+            available: 'Separate Product Analytics offering',
             features: {
                 autocapture: true,
                 cohorts: true,
+            },
+            trends: {
+                available: 'Product Analytics',
             },
             group_analytics: {
                 available: false,
@@ -52,25 +53,44 @@ export const contentsquare = {
                 available: true,
             },
             user_paths: {
-                available: true,
+                available: 'Journey Analysis from Growth',
             },
+            retention: {
+                available: 'Product Analytics',
+            },
+        },
+        web_analytics: {
+            available: 'Experience Analytics',
+        },
+        dashboards: {
+            available: true,
         },
         session_replay: {
             available: true,
+            pricing: {
+                free_tier: '5% of sessions, up to 10,000 per month',
+            },
             features: {
+                ai_summaries: 'Growth and up',
                 canvas_recording: false,
                 crash_reports: true,
-                console_logs: false,
                 conditional_recording: true,
-                network_monitor: true,
+                event_timeline: true,
             },
             platform_support: {
                 features: {
-                    mobile_app_recordings: true,
+                    web_app_recordings: true,
+                    mobile_app_recordings: 'Mobile App Analytics',
+                    ios_recordings: 'Mobile App Analytics',
+                    android_recordings: 'Mobile App Analytics',
+                    react_native_recordings: 'Mobile App Analytics',
+                    flutter_recordings: 'Mobile App Analytics',
                 },
             },
             analysis: {
                 features: {
+                    console_logs: 'Enterprise or Pro add-on',
+                    network_monitor: 'Enterprise or Pro add-on',
                     performance_monitoring: true,
                 },
             },
@@ -78,6 +98,8 @@ export const contentsquare = {
                 features: {
                     filter_by_user_or_event: true,
                     conditional_recording: true,
+                    target_by_url: 'Free and Growth',
+                    target_by_feature_flag: false,
                 },
             },
             privacy: {
@@ -87,26 +109,71 @@ export const contentsquare = {
             },
             ai: {
                 features: {
-                    ai_summaries: true,
+                    ai_summaries: 'Growth and up',
                 },
             },
         },
         heatmaps: {
             available: true,
             features: {
+                heatmaps: true,
+                clickmaps: true,
                 dead_taps: false,
-                rage_clicks: true,
+                rage_clicks: 'Growth and up',
                 rage_taps: false,
                 scrollmaps: true,
+                save_heatmaps: true,
+                toolbar: 'Growth and up',
             },
         },
         experiments: {
-            available: false,
+            available: 'Beta on Pro and Enterprise',
         },
         feature_flags: {
             available: false,
         },
         surveys: {
+            available: true,
+            pricing: {
+                free_tier: '100 responses per month',
+            },
+            platforms: {
+                features: {
+                    web: true,
+                    mobile: 'Native support not documented',
+                },
+            },
+            features: {
+                ai_response_summaries: true,
+            },
+            question_types: {
+                features: {
+                    multiple_choice: true,
+                    multi_select: true,
+                    rating: true,
+                    emoji_reaction: true,
+                    freeform_text: true,
+                },
+            },
+            presentation: {
+                features: {
+                    feedback_button: true,
+                    hosted_surveys: 'Shareable links, embeds from Growth',
+                },
+            },
+            templates: {
+                features: {
+                    survey_templates: true,
+                },
+            },
+            targeting: {
+                features: {
+                    linked_feature_flag: false,
+                    custom_targeting: 'Growth and up',
+                },
+            },
+        },
+        data_warehouse: {
             available: false,
         },
         error_tracking: {
@@ -124,14 +191,24 @@ export const contentsquare = {
             eu_hosting: true,
         },
         pricing: {
-            self_serve: false,
-            transparent_pricing: false,
+            self_serve: 'Free and Growth',
+            transparent_pricing: 'Experience Analytics and Voice of Customer Growth',
             free_tier: true,
+        },
+        integrations: {
+            segment: 'Voice of Customer Growth',
+            bigquery: 'Data Connect',
+            s3: 'Data Connect',
+            snowflake: 'Data Connect',
+            csv_exports: true,
         },
         security: {
             user_privacy_options: true,
             gdpr_ready: true,
-            hipaa_ready: false,
+            ccpa_ready: true,
+            hipaa_ready: 'Listed by Contentsquare',
+            cookieless_tracking: 'Enterprise option',
+            soc2_certified: true,
         },
     },
 }
