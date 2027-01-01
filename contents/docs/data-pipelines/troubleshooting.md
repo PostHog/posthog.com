@@ -68,7 +68,7 @@ graph TD
 
 ## Why am I seeing duplicate events?
 
-We recommend sending a `uuid` value with every captured event. Events with the same UUID, event name, timestamp, and `distinct_id` are considered duplicates and are eventually de-duplicated. 
+We recommend sending a `uuid` value with every captured event. Events with the same UUID, event name, `distinct_id`, and UTC date of `timestamp` are considered duplicates and are eventually de-duplicated. 
 
 This is important because failures and retries happen, so your application or our library might send the same event multiple times. If you don't send UUIDs for every event, we aren't able to know if it's the same event, and hence we are not able to de-duplicate it for you.
 
