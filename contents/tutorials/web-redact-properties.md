@@ -94,7 +94,7 @@ If the URL must never reach PostHog, turn off session replay, heatmaps, and web 
 
 ## Hiding customer IP address
 
-PostHog will use the client IP address found during an event capture request if an `$ip` isn't passed through `event.properties`. This means you can't simply redact the `$ip` property like other properties. Setting it to `null` in `before_send` still stores the request's IP. Instead, enable the [**Discard client IP data**](https://app.posthog.com/settings/environment-privacy#datacapture) toggle in **Settings** > **Project** > **Privacy**. When this is enabled, PostHog will drop any IP information related to an event.
+PostHog will use the client IP address found during an event capture request if an `$ip` isn't passed through `event.properties`. This means you can't simply redact the `$ip` property like other properties. Setting it to `null` in `before_send` still stores the request's IP. Instead, enable the [**Discard client IP data**](https://app.posthog.com/settings/environment-privacy#datacapture) toggle in **Settings** > **Project** > **Privacy**. When this is enabled, PostHog removes the IP address before it stores the event. Our [internal request logs](/docs/privacy/data-collection#ip-addresses-in-request-logs) still keep it for troubleshooting and security.
 
 ![PostHog privacy settings showing the IP data capture configuration section with the Discard client IP data toggle](https://res.cloudinary.com/dmukukwp6/image/upload/web_redact_properties_discard_ip_72862087ab.png)
 

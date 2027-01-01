@@ -13,7 +13,7 @@ You should consider the following tools to help you manage data collection:
 |---------|-------------|
 | [Asking for opt out](#asking-for-opt-out) | A top-level opt out of event capture |
 | [Using a consent management platform](#using-posthog-with-a-consent-management-platform-cmp) | Integrate PostHog with a CMP like OneTrust or Cookiebot |
-| [IP data capture](#ip-data-capture) | Control whether client IP addresses are captured or discarded |
+| [IP data capture](#ip-data-capture) | Control whether client IP addresses are stored with your events |
 | [Autocapture behavior](#autocapture) | Configure what elements and interactions are automatically captured |
 | [Masking sensitive information](#masking-sensitive-information) | Prevent specific sensitive data from being collected |
 | [Overriding captured events](#overriding-captured-events) | Modify or filter event data before it's sent to PostHog |
@@ -150,7 +150,7 @@ Alternatively, use [cookieless tracking](#cookieless-tracking) with `cookieless_
 
 ## IP data capture
 
-You can control whether client IP addresses are captured or discarded at both the organization and project levels. This helps ensure consistent privacy controls across all environments.
+You can control whether PostHog stores client IP addresses with your events or discards them, at both the organization and project levels. This helps ensure consistent privacy controls across all environments.
 
 ### Organization-level configuration
 
@@ -192,6 +192,14 @@ Discarding IP data does not remove location data. PostHog still receives the cli
 To stop location enrichment too, disable the GeoIP transformation in your project's [transformations](/docs/data-pipelines/transformations). To skip it for a single event, set the `$geoip_disable` property to `true` on that event.
 
 > **Note:** Events sent with [cookieless tracking](#cookieless-tracking) lose their IP address before transformations run, so they get no GeoIP or bot detection enrichment.
+
+### IP addresses in request logs
+
+The IP data capture setting controls whether PostHog stores IP addresses with your events. It doesn't apply to our internal request logs.
+
+PostHog receives the client IP address with every request, including event capture and feature flag requests. Our internal request logs keep that IP address for troubleshooting and security, such as investigating attacks and blocking abuse. The feature flag logs also include the distinct ID sent with the request.
+
+This is also true for requests sent with [cookieless tracking](#cookieless-tracking), including requests from users who decline consent when you use `cookieless_mode: "on_reject"`.
 
 ## Autocapture
 
