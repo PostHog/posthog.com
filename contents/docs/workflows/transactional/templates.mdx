@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-import { CopyPrompt } from "../_snippets/switch-prompt"
+import { CopyPrompt } from "../_snippets/switch-prompt";
 
 Write a transactional email in PostHog, and your code sends it by its template ID with the values it needs. Anyone on your team can change the copy without a deploy.
 
@@ -14,7 +14,7 @@ To keep the content in your code instead, see [send emails from code](/docs/work
 
 1. Open [**Transactional**](https://app.posthog.com/transactional) and click **New transactional email**.
 2. **Name:** name the email. Turn on [**Protect sensitive data**](/docs/workflows/transactional/sensitive-data) if it carries sign-in codes or reset links.
-3. **Sender:** pick a verified sender. See [set up your domain](/docs/workflows/domain).
+3. **Sender:** pick a verified sender. See [set up your domain](/docs/workflows/domain). No verified domain yet? Click **Use the PostHog test sender** to write the email now and finish it later.
 4. **Content:** write the subject and body in the [email editor](/docs/workflows/email-editor). Add the **Variables your code sends**, such as `reset_link`, and insert them from **Merge tags**. In the subject, type them as `{{ variables.reset_link }}`.
 5. **Send from your code:** check the summary, and click **Create transactional email**.
 
@@ -27,6 +27,8 @@ To keep the content in your code instead, see [send emails from code](/docs/work
 
 The email's **API** tab then shows its template ID and an example send.
 
+If you picked the test sender, the last button is **Save email** instead. It saves the email as a regular template without a sender and sends nothing. Once your domain is verified, open the email's **API** tab and click **Make transactional**, as in [use an existing template](#use-an-existing-template).
+
 Transactional emails skip marketing opt-outs and the frequency cap, so use them only for emails a person needs. A transactional email stays transactional.
 
 ## Use an existing template
@@ -35,7 +37,10 @@ Open the template on the **Templates** tab, go to its **API** tab, and click **M
 
 With the API, call `POST /api/projects/:project_id/messaging_templates/:template_id/make_transactional/` with a [personal API key](/docs/api/personal-api-keys) that has the `transactional_email:write` scope.
 
-<CopyPrompt prompt="Make one of our email templates transactional, and show me how to send it from our code." skill="sending-transactional-emails" />
+<CopyPrompt
+  prompt="Make one of our email templates transactional, and show me how to send it from our code."
+  skill="sending-transactional-emails"
+/>
 
 ## Variables
 
