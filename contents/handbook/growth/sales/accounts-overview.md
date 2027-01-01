@@ -4,7 +4,7 @@ sidebar: Handbook
 showTitle: true
 ---
 
-This is a high level overview of where leads and customer accounts go at different stages of their interactions with us. We use various criteria to figure out where the best place is for a customer to go. You find further details in this section of the handbook. 
+This is a high level overview of where leads and customer accounts go at different stages of their interactions with us. We use various criteria to figure out where the best place is for a customer to go. You find further details in this section of the handbook.
 
 As we grow, this will keep changing!
 
@@ -50,4 +50,11 @@ flowchart TB
     n11@{ shape: rect}
     n12@{ shape: rounded}
 
+    n13["<b>FORWARD DEPLOYED ENGINEER</b><br><i>(Optional)</i><br>Pull in when customer needs additional help"]
+    n6 -.-> n13
+    D -.-> n13
+    C -.-> n13
+    n11 -.-> n13
+    n13@{ shape: rounded}
+    style n13 fill:none,stroke-dasharray: 6 4
 ```
