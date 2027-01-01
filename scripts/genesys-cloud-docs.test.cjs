@@ -8,78 +8,87 @@ const DOC = fs.readFileSync(
     'utf8'
 )
 
-const section = (heading) => {
-    const start = DOC.indexOf(heading)
-    assert.notEqual(start, -1, `missing section ${heading}`)
-    const next = DOC.indexOf('\n#', start + heading.length)
-    return DOC.slice(start, next === -1 ? undefined : next)
-}
-
-const INTRO = DOC.split('\n## ')[0]
-const PERMISSIONS = section('### Required permissions')
-const SYNC_MODES = section('## Sync modes')
-
-// Mirrors GENESYS_CLOUD_ENDPOINTS in products/warehouse_sources/sources/genesys_cloud/settings.py in PostHog/posthog.
-// `null` means the endpoint config sets no permission.
-const FULL_REFRESH_TABLES = {
+// Mirrors GENESYS_CLOUD_ENDPOINTS in products/warehouse_sources/sources/genesys_cloud/settings.py
+// in PostHog/posthog-private. `null` means the endpoint sets no permission.
+// learning_assignments also reads the learning_modules listing, so it needs that permission too.
+const TABLE_PERMISSIONS = {
+    conversations: ['analytics:conversationDetail:view'],
+    calls: ['analytics:conversationDetail:view'],
+    participants: ['analytics:conversationDetail:view'],
     users: null,
-    queues: 'routing:queue:view',
-    queue_members: 'routing:queue:view',
-    wrapup_codes: 'routing:wrapupCode:view',
-    skills: 'routing:skill:view',
+    queues: ['routing:queue:view'],
+    wrapup_codes: ['routing:wrapupCode:view'],
+    skills: ['routing:skill:view'],
     divisions: null,
-    roles: 'authorization:role:view',
-    teams: 'groups:team:view',
-    team_members: 'groups:team:view',
+    external_organizations: ['externalContacts:externalOrganization:view'],
+    external_contacts: ['externalContacts:contact:view'],
+    teams: ['groups:team:view'],
     groups: null,
+    user_status_history: ['analytics:userDetail:view'],
+    queue_members: ['routing:queue:view'],
+    evaluations: ['quality:evaluation:view'],
+    evaluation_forms: ['quality:evaluationForm:view'],
+    flows: ['architect:flow:view'],
+    presence_definitions: ['presence:presenceDefinition:view'],
+    outbound_campaigns: ['outbound:campaign:view'],
+    roles: ['authorization:role:view'],
+    team_members: ['groups:team:view'],
     group_members: null,
-    external_organizations: 'externalContacts:externalOrganization:view',
-    external_contacts: 'externalContacts:contact:view',
-    external_contact_notes: 'externalContacts:contact:view',
-    evaluations: 'quality:evaluation:view',
-    evaluation_forms: 'quality:evaluationForm:view',
-    flows: 'architect:flow:view',
-    presence_definitions: 'presence:presenceDefinition:view',
-    outbound_campaigns: 'outbound:campaign:view',
+    external_contact_notes: ['externalContacts:contact:view'],
+    learning_modules: ['learning:module:view'],
+    learning_assignments: ['learning:assignment:view', 'learning:module:view'],
+    speech_and_text_analytics_topics: ['speechAndTextAnalytics:topic:view'],
 }
 
-const NEW_TABLES = {
-    roles: 'roles',
-    team_members: 'team members',
-    group_members: 'group members',
-    external_contact_notes: 'external contact notes',
+const INCREMENTAL_TABLES = ['conversations', 'calls', 'participants', 'user_status_history']
+
+function section(heading) {
+    const start = DOC.indexOf(`## ${heading}`)
+    assert.ok(start !== -1, `missing "## ${heading}" section`)
+    const end = DOC.indexOf('\n## ', start + 1)
+    return DOC.slice(start, end === -1 ? undefined : end)
 }
 
-const permissionRow = (table) =>
-    PERMISSIONS.split('\n').find(
-        (line) =>
-            line.startsWith('|') &&
-            line
-                .split('|')[1]
-                .split(',')
-                .some((t) => t.trim() === table)
-    )
-
-for (const label of Object.values(NEW_TABLES)) {
-    test(`Genesys Cloud intro lists ${label}`, () => {
-        assert.match(INTRO, new RegExp(`\\b${label}\\b`))
-    })
-}
-
-for (const [table, permission] of Object.entries(FULL_REFRESH_TABLES)) {
-    test(`Genesys Cloud permissions table lists \`${table}\``, () => {
-        const row = permissionRow(table)
-        assert.ok(row, `no permissions row for ${table}`)
-        if (permission) {
-            assert.ok(row.includes(`\`${permission}\``), `${table} row lacks \`${permission}\``)
-        } else {
-            assert.match(row, /No specific permission required/)
+function permissionRows() {
+    const rows = {}
+    for (const line of section('Adding a data source').split('\n')) {
+        const match = line.match(/^\|\s*([a-z_, ]+?)\s*\|\s*(.+?)\s*\|$/)
+        if (!match) {
+            continue
         }
-    })
+        const permissions = [...match[2].matchAll(/`([^`]+)`/g)].map((m) => m[1]).sort()
+        for (const table of match[1].split(',').map((t) => t.trim())) {
+            assert.ok(!(table in rows), `\`${table}\` is in the permissions table more than once`)
+            rows[table] = permissions
+        }
+    }
+    return rows
+}
 
-    test(`Genesys Cloud sync modes list \`${table}\` as full refresh`, () => {
-        const fullRefresh = SYNC_MODES.split('\n').find((line) => /full table refresh/.test(line))
-        assert.ok(fullRefresh, 'no full table refresh sentence')
-        assert.match(fullRefresh, new RegExp(`[(, ]${table}[,)]`))
+function fullRefreshTables() {
+    const match = section('Sync modes').match(/All other tables \(([^)]+)\) use full table refresh/)
+    assert.ok(match, 'missing the full-refresh table list')
+    return match[1].split(',').map((t) => t.trim())
+}
+
+test('Genesys Cloud doc lists every table in the permissions table', () => {
+    assert.deepEqual(Object.keys(permissionRows()).sort(), Object.keys(TABLE_PERMISSIONS).sort())
+})
+
+for (const [table, permissions] of Object.entries(TABLE_PERMISSIONS)) {
+    test(`Genesys Cloud doc gives the permissions for \`${table}\``, () => {
+        assert.deepEqual(permissionRows()[table], permissions ? [...permissions].sort() : [])
+    })
+}
+
+test('Genesys Cloud doc lists every non-incremental table as full refresh', () => {
+    const expected = Object.keys(TABLE_PERMISSIONS).filter((t) => !INCREMENTAL_TABLES.includes(t))
+    assert.deepEqual(fullRefreshTables().sort(), expected.sort())
+})
+
+for (const name of ['learning modules', 'learning assignments', 'speech and text analytics topics']) {
+    test(`Genesys Cloud doc overview names ${name}`, () => {
+        const overview = DOC.slice(DOC.indexOf('The Genesys Cloud connector syncs'), DOC.indexOf('## Prerequisites'))
+        assert.ok(overview.includes(name), `overview omits ${name}`)
     })
 }
