@@ -1801,21 +1801,7 @@ function ReaderViewContent({
                                     proseSize
                                 )} max-w-none relative flex-1 min-w-0`}
                             >
-                                {header && (
-                                    <header className="relative">
-                                        <CloudinaryImage
-                                            src="https://res.cloudinary.com/dmukukwp6/image/upload/texture_tan_9608fcca70.png"
-                                            className="dark:hidden absolute inset-0"
-                                            imgClassName="h-full w-full"
-                                        />
-                                        <CloudinaryImage
-                                            src="https://res.cloudinary.com/dmukukwp6/image/upload/texture_tan_dark_a92b0e022d.png"
-                                            className="hidden dark:block absolute inset-0"
-                                            imgClassName="h-full w-full"
-                                        />
-                                        <div className="relative flex flex-col items-center w-full">{header}</div>
-                                    </header>
-                                )}
+                                {header && <header className="relative">{header}</header>}
                                 <div
                                     ref={contentRef}
                                     className={`@container/reader-content relative ${

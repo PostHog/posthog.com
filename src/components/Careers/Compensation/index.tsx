@@ -153,35 +153,46 @@ const SlipCombobox = ({
     )
 }
 
-const PaySlip = () => {
-    const { job, country, region, level, step, setItem, countries, salaryRange, compactSalaryRange } =
-        useCompensation('Product Engineer')
+export const PaySlip = ({ role, className = 'shadow-2xl' }: { role?: string; className?: string }) => {
+    const { job, country, region, level, step, setItem, countries, salaryRange, compactSalaryRange } = useCompensation(
+        role || 'Product Engineer'
+    )
 
     return (
-        <Card.Root appearance="solid" padding="none" className="ph-no-capture @container p-5 shadow-2xl @xl:p-7">
+        <Card.Root appearance="solid" padding="none" className={`ph-no-capture @container p-5 @xl:p-7 ${className}`}>
             <div className="flex items-start justify-between gap-4">
                 <h3 className="m-0 text-2xl font-bold leading-tight @xl:text-3xl">
                     <span className="text-secondary">Calculate your</span> pay slip
                 </h3>
                 <Logo layout="logomark" variant="mono" className="h-8 w-auto shrink-0" />
             </div>
-            <p className="mb-4 mt-3 text-sm text-secondary">
-                Use our{' '}
-                <Link to="/handbook/people/compensation" state={{ newWindow: true }} className="text-primary underline">
-                    full salary calculator
-                </Link>{' '}
-                to see what you'll make here. Know your approximate starting salary before you even apply.
-            </p>
-            <div className={`border-2 border-b-0 ${slipLine}`}>
-                <SlipHeader>Role</SlipHeader>
-                <SlipRow>
-                    <SlipCombobox
-                        label="Role"
-                        value={job}
-                        options={Object.keys(sfBenchmark)}
-                        onChange={setItem('job')}
-                    />
-                </SlipRow>
+            {!role && (
+                <p className="mb-4 mt-3 text-sm text-secondary">
+                    Use our{' '}
+                    <Link
+                        to="/handbook/people/compensation"
+                        state={{ newWindow: true }}
+                        className="text-primary underline"
+                    >
+                        full salary calculator
+                    </Link>{' '}
+                    to see what you'll make here. Know your approximate starting salary before you even apply.
+                </p>
+            )}
+            <div className={`border-2 border-b-0 ${slipLine} ${role ? 'mt-4' : ''}`}>
+                {!role && (
+                    <>
+                        <SlipHeader>Role</SlipHeader>
+                        <SlipRow>
+                            <SlipCombobox
+                                label="Role"
+                                value={job}
+                                options={Object.keys(sfBenchmark)}
+                                onChange={setItem('job')}
+                            />
+                        </SlipRow>
+                    </>
+                )}
                 <SlipHeader note="(based on market rates)">Location</SlipHeader>
                 <SlipRow>
                     <SlipCombobox

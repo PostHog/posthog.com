@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { motionEasing, prefersReducedMotion } from 'components/UI/utils'
+import { motionEasing, prefersReducedMotion, useId } from 'components/UI/utils'
 import { Logo } from '@posthog/brand/logo'
 
 const POSTER_URL = 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto,w_480'
@@ -27,7 +27,7 @@ const MAX_HOLE_SIZE = 48
 
 type BulletHole = { id: number; x: number; y: number; rotation: number; size: number }
 
-const initialBulletHoles: BulletHole[] = [
+const careersBulletHoles: BulletHole[] = [
     { id: 0, x: 31, y: 63, rotation: 40, size: 40 },
     { id: 1, x: 66, y: 34, rotation: 25, size: 34 },
     { id: 2, x: 88, y: 76, rotation: 5, size: 28 },
@@ -94,35 +94,38 @@ const eject = (el: HTMLSpanElement | null) => {
     })
 }
 
-const BoardBackground = () => (
-    <svg className="absolute inset-0 size-full" aria-hidden="true">
-        <defs>
-            <pattern id="careers-board" x="-64" width="640" height="440" patternUnits="userSpaceOnUse">
-                <rect width="640" height="440" className="fill-[#ACB097] dark:fill-white/[0.04]" />
-                <g className="fill-[#9A9E85] dark:fill-black/25">
-                    <rect x="0" y="0" width="3" height="440" />
-                    <rect x="128" y="0" width="3" height="440" />
-                    <rect x="262" y="0" width="3" height="440" />
-                    <rect x="391" y="0" width="3" height="440" />
-                    <rect x="522" y="0" width="3" height="440" />
-                    <rect x="0" y="214" width="128" height="3" />
-                    <rect x="131" y="96" width="131" height="3" />
-                    <rect x="265" y="318" width="126" height="3" />
-                    <rect x="394" y="148" width="128" height="3" />
-                    <rect x="525" y="262" width="115" height="3" />
-                </g>
-                <g className="fill-[#B9BDA5] dark:fill-white/[0.07]">
-                    <rect x="3" y="0" width="1" height="440" />
-                    <rect x="131" y="0" width="1" height="440" />
-                    <rect x="265" y="0" width="1" height="440" />
-                    <rect x="394" y="0" width="1" height="440" />
-                    <rect x="525" y="0" width="1" height="440" />
-                </g>
-            </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#careers-board)" />
-    </svg>
-)
+const BoardBackground = () => {
+    const patternId = `careers-board-${useId().replace(/:/g, '')}`
+    return (
+        <svg className="absolute inset-0 size-full" aria-hidden="true">
+            <defs>
+                <pattern id={patternId} x="-64" width="640" height="440" patternUnits="userSpaceOnUse">
+                    <rect width="640" height="440" className="fill-[#ACB097] dark:fill-white/[0.04]" />
+                    <g className="fill-[#9A9E85] dark:fill-black/25">
+                        <rect x="0" y="0" width="3" height="440" />
+                        <rect x="128" y="0" width="3" height="440" />
+                        <rect x="262" y="0" width="3" height="440" />
+                        <rect x="391" y="0" width="3" height="440" />
+                        <rect x="522" y="0" width="3" height="440" />
+                        <rect x="0" y="214" width="128" height="3" />
+                        <rect x="131" y="96" width="131" height="3" />
+                        <rect x="265" y="318" width="126" height="3" />
+                        <rect x="394" y="148" width="128" height="3" />
+                        <rect x="525" y="262" width="115" height="3" />
+                    </g>
+                    <g className="fill-[#B9BDA5] dark:fill-white/[0.07]">
+                        <rect x="3" y="0" width="1" height="440" />
+                        <rect x="131" y="0" width="1" height="440" />
+                        <rect x="265" y="0" width="1" height="440" />
+                        <rect x="394" y="0" width="1" height="440" />
+                        <rect x="525" y="0" width="1" height="440" />
+                    </g>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill={`url(#${patternId})`} />
+        </svg>
+    )
+}
 
 const WALK_MS = 3600
 const FIRST_ARRIVAL_DELAY_MS = 1000
@@ -243,7 +246,9 @@ const Poster = ({ src, title, width, height, className = '' }: PosterProps) => (
     />
 )
 
-export const CareersHero = () => {
+type WantedBoardProps = { initialBulletHoles: BulletHole[]; children: React.ReactNode }
+
+export const WantedBoard = ({ initialBulletHoles, children }: WantedBoardProps) => {
     const boardRef = useRef<HTMLElement>(null)
     const [bulletHoles, setBulletHoles] = useState(initialBulletHoles)
     const [kicking, setKicking] = useState(false)
@@ -264,7 +269,7 @@ export const CareersHero = () => {
 
     const shoot = (event: React.MouseEvent) => {
         const board = boardRef.current
-        if (!board) return
+        if (!board || (event.target as Element).closest('a, button')) return
         kick()
         const rect = board.getBoundingClientRect()
         const hole = {
@@ -285,47 +290,7 @@ export const CareersHero = () => {
             className="@container not-prose relative overflow-hidden cursor-crosshair select-none border-b border-primary"
         >
             <BoardBackground />
-            <div className="relative max-w-7xl mx-auto px-4 @xl:px-8">
-                <div className="relative grid grid-cols-[1fr_auto_1fr] items-center gap-x-2 py-4 @3xl:py-6">
-                    <div className="flex justify-start @3xl:justify-center items-start -ml-10 @2xl:-ml-4 @3xl:ml-0">
-                        <Poster
-                            src={`${POSTER_URL}/poster_cracked_engineers_7f6143b896.png`}
-                            title="Cracked engineers"
-                            width={607}
-                            height={811}
-                            className="-rotate-3"
-                        />
-                    </div>
-                    <div className="text-center text-black dark:text-white">
-                        <h1 className="m-0 text-2xl @lg:text-3xl @5xl:text-4xl font-bold leading-tight">
-                            <Logo
-                                layout="logomark"
-                                variant="mono"
-                                title="PostHog"
-                                className="inline-block h-[0.8em] w-auto align-[-0.05em]"
-                            />{' '}
-                            Most Wanted
-                        </h1>
-                        <p className="m-0 text-base @lg:text-xl @5xl:text-2xl font-bold opacity-50">(Careers)</p>
-                    </div>
-                    <div className="flex justify-end @3xl:justify-center items-start -mr-10 @2xl:-mr-4 @3xl:mr-0">
-                        <Poster
-                            src={`${POSTER_URL}/poster_ex_founders_fa1b0c215b.png`}
-                            title="Ex-founders"
-                            width={625}
-                            height={825}
-                            className="rotate-3"
-                        />
-                        <Poster
-                            src={`${POSTER_URL}/poster_weird_and_wonderful_19838e72dc.png`}
-                            title="Weird and wonderful"
-                            width={571}
-                            height={789}
-                            className="hidden @6xl:block ml-2 mt-8 -rotate-2"
-                        />
-                    </div>
-                </div>
-            </div>
+            {children}
             <div className="absolute inset-0 pointer-events-none">
                 {bulletHoles.map((hole) => (
                     <BulletHoleMark key={hole.id} hole={hole} animate={hole.id >= initialBulletHoles.length} />
@@ -335,3 +300,49 @@ export const CareersHero = () => {
         </section>
     )
 }
+
+export const CareersHero = () => (
+    <WantedBoard initialBulletHoles={careersBulletHoles}>
+        <div className="relative max-w-7xl mx-auto px-4 @xl:px-8">
+            <div className="relative grid grid-cols-[1fr_auto_1fr] items-center gap-x-2 py-4 @3xl:py-6">
+                <div className="flex justify-start @3xl:justify-center items-start -ml-10 @2xl:-ml-4 @3xl:ml-0">
+                    <Poster
+                        src={`${POSTER_URL}/poster_cracked_engineers_7f6143b896.png`}
+                        title="Cracked engineers"
+                        width={607}
+                        height={811}
+                        className="-rotate-3"
+                    />
+                </div>
+                <div className="text-center text-black dark:text-white">
+                    <h1 className="m-0 text-2xl @lg:text-3xl @5xl:text-4xl font-bold leading-tight">
+                        <Logo
+                            layout="logomark"
+                            variant="mono"
+                            title="PostHog"
+                            className="inline-block h-[0.8em] w-auto align-[-0.05em]"
+                        />{' '}
+                        Most Wanted
+                    </h1>
+                    <p className="m-0 text-base @lg:text-xl @5xl:text-2xl font-bold opacity-50">(Careers)</p>
+                </div>
+                <div className="flex justify-end @3xl:justify-center items-start -mr-10 @2xl:-mr-4 @3xl:mr-0">
+                    <Poster
+                        src={`${POSTER_URL}/poster_ex_founders_fa1b0c215b.png`}
+                        title="Ex-founders"
+                        width={625}
+                        height={825}
+                        className="rotate-3"
+                    />
+                    <Poster
+                        src={`${POSTER_URL}/poster_weird_and_wonderful_19838e72dc.png`}
+                        title="Weird and wonderful"
+                        width={571}
+                        height={789}
+                        className="hidden @6xl:block ml-2 mt-8 -rotate-2"
+                    />
+                </div>
+            </div>
+        </div>
+    </WantedBoard>
+)
