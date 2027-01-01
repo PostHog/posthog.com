@@ -35,7 +35,15 @@ You'll be asked for:
 
 <SyncModes />
 
-The `responses` table supports incremental sync using the `createdAt` field – each sync picks up new responses since the last run. All other tables (`prompts`, `monitors`, `tags`, `topics`, `personas`) use full refresh.
+These tables support incremental sync:
+
+- `responses` on the `createdAt` field
+- `visitor_trends` on the `date` field
+- `events` on the `date` field
+
+Each incremental sync picks up new rows since the last run.
+
+All other tables use full refresh.
 
 ## Sync limits
 
