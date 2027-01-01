@@ -28,6 +28,7 @@ import CounterPressLogo from '../images/customers/counterpress-light.svg'
 import CounterPressLogoDark from '../images/customers/counterpress-dark.svg'
 import CroissantLogo from '../images/customers/croissant-light.png'
 import CroissantLogoDark from '../images/customers/croissant-dark.png'
+import DialogueLogo from '../components/CustomerLogos/DialogueLogo'
 import JuiceboxLogo from '../components/CustomerLogos/JuiceboxLogo'
 import JunoLogo from '../components/CustomerLogos/JunoLogo'
 import MentionMeLogo from '../components/CustomerLogos/MentionMeLogo'
@@ -558,6 +559,31 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
                 },
                 quotes: [
                     'Endpoints has effectively given us the power to keep up with them without spending a penny on analytics.',
+                ],
+            },
+        },
+    },
+    dialogue: {
+        name: 'Dialogue',
+        toolsUsed: ['feature_flags', 'session_replay', 'ai_observability', 'cdp', 'product_analytics', 'posthog_slack'],
+        industries: ['AI', 'Market research'],
+        users: ['Engineering', 'Research'],
+        notes: 'AI-moderated user and market research platform',
+        featured: false,
+        logo: DialogueLogo,
+        height: 10,
+        quotes: {
+            aaron_lee: {
+                // This is the author handle used in OSQuote
+                name: 'Aaron Lee',
+                role: 'Founding Engineer',
+                image: {
+                    thumb: 'https://res.cloudinary.com/dmukukwp6/image/upload/aaron_lee_dialogue_375da79be0.png',
+                },
+                quotes: [
+                    "I'll tag the PostHog Slack App and it saves me time. If there's many different issues, I'll ping PostHog everywhere. It runs through our product data, notifies me when it's done, and helps me move faster.",
+                    "Every week, we tag @PostHog in Slack to check if our biggest clients ran into any issues. It's pretty good at finding them. It even spots rage clicks, which I thought was pretty cool.",
+                    'I typically run multiple Claude terminals to parallelize my work as much as I can. The PostHog MCP makes it easy for us to do many things at once without interacting with the UI.',
                 ],
             },
         },
@@ -1309,7 +1335,8 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
                 name: 'Lezgin Zilan',
                 role: 'CTO',
                 image: {
-                    thumb: 'https://res.cloudinary.com/dmukukwp6/image/upload/w_500,c_limit,q_auto,f_auto/pasted_image_2025_11_10_T20_01_06_489_Z_deeb25027d.png',
+                    thumb:
+                        'https://res.cloudinary.com/dmukukwp6/image/upload/w_500,c_limit,q_auto,f_auto/pasted_image_2025_11_10_T20_01_06_489_Z_deeb25027d.png',
                 },
                 quotes: [
                     'One thing I have to say is that PostHog’s support is awesome. There’s no outsourced first line or call centers — you get real answers fast, straight from the actual engineers. If you find a bug, they show you the GitHub issue and you can literally watch it get fixed. I love that.',
@@ -1338,7 +1365,8 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
         featured: false,
         logo: {
             light: 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/qubs_logo_black_2x_c4ca11cba9.png',
-            dark: 'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/qubs_logo_white_outline_2x_5430c8f472.png',
+            dark:
+                'https://res.cloudinary.com/dmukukwp6/image/upload/q_auto,f_auto/qubs_logo_white_outline_2x_5430c8f472.png',
         },
         height: 10,
         quotes: {
@@ -1346,7 +1374,8 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
                 name: 'Gheorghe Avram',
                 role: 'CTO',
                 image: {
-                    thumb: 'https://res.cloudinary.com/dmukukwp6/image/upload/w_500,c_limit,q_auto,f_auto/Gheorghe_headshot_96a950e3d6.png',
+                    thumb:
+                        'https://res.cloudinary.com/dmukukwp6/image/upload/w_500,c_limit,q_auto,f_auto/Gheorghe_headshot_96a950e3d6.png',
                 },
                 quotes: [
                     'This is the true power of PostHog, they give us the freedom to use our data wherever we want to, without the complexity of managing the infrastructure.',
@@ -1482,7 +1511,8 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
                 name: 'Fionn Delahunty',
                 role: 'Head of Product',
                 image: {
-                    thumb: 'https://res.cloudinary.com/dmukukwp6/image/upload/Fionn_Delahaunty_customer_story_8e75e57847.jpeg',
+                    thumb:
+                        'https://res.cloudinary.com/dmukukwp6/image/upload/Fionn_Delahaunty_customer_story_8e75e57847.jpeg',
                 },
                 quotes: [
                     "There's some things you roll out that you have prior experience of rolling out. So you have a hypothesis about how customers will use them. I was curious from a product perspective how our users would use our MCP.",
@@ -1604,7 +1634,8 @@ const CUSTOMER_DATA: Record<string, BaseCustomer> = {
                     "PostHog was always a good analytics tool, but it needed a human to understand, analyze, and combine everything to get something valuable from it. Now it's just on autopilot.",
                 ],
                 products: {
-                    mcp: "It's really easy to miss an action, or track it wrong, when you do it manually with code. After I discovered the MCP, I can even fix what's wrong in PostHog from my editor. It's the only way I develop new features with PostHog now.",
+                    mcp:
+                        "It's really easy to miss an action, or track it wrong, when you do it manually with code. After I discovered the MCP, I can even fix what's wrong in PostHog from my editor. It's the only way I develop new features with PostHog now.",
                 },
             },
         },
