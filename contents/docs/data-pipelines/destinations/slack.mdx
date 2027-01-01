@@ -111,6 +111,14 @@ If you have thousands of slack channels, the slack API might rate limit you befo
 
 In this case, you can manually paste a slack channel id into the field to load just that one by id. If it is found, you can then select and use it.
 
+### How do I send a direct message to a person?
+
+The **Channel to post to** dropdown only finds channels. If you paste a Slack member ID (for example, `U0123ABCDEF`), the dropdown shows **No channels found**.
+
+To send messages to a person, set the `channel` input to their member ID with the [Hog functions API](/docs/api/hog-functions). PostHog sends this value to Slack's [`chat.postMessage`](https://docs.slack.dev/reference/methods/chat.postMessage) method without changes, and Slack posts the message as a direct message from the PostHog app.
+
+A `PATCH` request replaces all of the destination's inputs. First get the destination with a `GET` request, change the value of `inputs.channel` to the member ID, then send the full `inputs` object back.
+
 ### Is the source code for this destination available?
 
 PostHog is open-source and so are all the destination on the platform. The [source code](https://github.com/PostHog/posthog/blob/master/nodejs/src/cdp/templates/_destinations/slack/slack.template.ts) is available on GitHub.
