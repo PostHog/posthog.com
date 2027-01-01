@@ -40,5 +40,6 @@ That said, some users have found success working with the following external par
 - [Taleno.Digital](https://taleno.digital/) (US)
 - [Mentat Analytics](https://www.mentatanalytics.co/) (US)
 - [Marketing Engineers](https://marketingengineers.nl/) (NL)
+- [99Ways](https://99ways.io/posthog-consulting/) (NL)
 
 Sometimes teams are able to find success by posting on platforms such as [Upwork](https://www.upwork.com/).
