@@ -13,7 +13,7 @@ import SourceSetupIntro from "../_snippets/source-setup-intro.mdx"
 import SyncModes from "../_snippets/sync-modes.mdx"
 import TroubleshootingLink from "../_snippets/dw-troubleshooting-link.mdx"
 
-The Partnerize connector syncs your partnership and affiliate marketing data – campaigns, conversions, conversion items, clicks, advertisers, commissions, and reference catalogs – into PostHog, so you can join partner-driven revenue with your product analytics.
+The Partnerize connector syncs your partnership and affiliate marketing data – campaigns, conversions, conversion items, clicks, impressions, creatives, tracking links, participations, advertisers, commissions, voucher codes, self-bills, and reference catalogs – into PostHog, so you can join partner-driven revenue with your product analytics.
 
 ## Prerequisites
 
@@ -33,8 +33,13 @@ The connector needs three values:
 
 <SyncModes />
 
-The `conversions`, `conversion_items`, and `clicks` tables support incremental syncs using Partnerize's report date filters.
-For `conversions` and `conversion_items`, choosing `last_modified` as the incremental field also picks up status changes (for example pending to approved) on previously synced records, so it is the recommended cursor.
+The `conversions`, `conversion_items`, `clicks`, and `impressions` tables support incremental syncs using Partnerize's date filters:
+
+- `conversions` and `conversion_items`: `conversion_time` or `last_modified`. Choosing `last_modified` also picks up status changes (for example pending to approved) on previously synced records, so it is the recommended cursor.
+- `clicks`: `set_time`.
+- `impressions`: `date_time`. This table holds daily impression totals per campaign and creative. Each incremental sync reads the last synced day again, so that day's totals stay current.
+
+All other tables are full refresh only.
 
 ## Configuration
 
@@ -47,5 +52,7 @@ For `conversions` and `conversion_items`, choosing `last_modified` as the increm
 ## Troubleshooting
 
 If the source fails to connect, check that the user application key and user API key are copied exactly from Account settings, and that the publisher ID belongs to an account your user can access.
+
+If the `impressions` sync fails because Partnerize has more impression rows for one day than its analytics API can return, turn off the `impressions` table. The other tables continue to sync.
 
 <TroubleshootingLink />
