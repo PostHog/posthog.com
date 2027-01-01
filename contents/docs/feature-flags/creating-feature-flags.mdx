@@ -379,6 +379,17 @@ For feature flags linked to an [experiment](/docs/experiments), inline editing i
 
 After creating Feature Flags, you may need to manage or delete them to keep your project organized. PostHog provides tools to help you clean up flags at scale.
 
+### Archiving feature flags
+
+Archive a flag when it's done but you want to keep it, such as the flag of a finished experiment. To archive a flag, open its page and click **Archive feature flag**.
+
+- Archiving disables the flag, so it stops being served. You can't enable an archived flag until you unarchive it.
+- Archived flags are hidden from the flag list by default. To see them, filter the list by the **Archived** status.
+- Archiving changes nothing else. The flag's configuration is kept, along with its links to experiments and surveys.
+- PostHog keeps archived flags indefinitely and never deletes them automatically. An archived flag is only removed if you delete it.
+
+To bring a flag back, click **Unarchive**. The flag stays disabled until you enable it again.
+
 ### Deleting Feature Flags in bulk
 
 To delete multiple Feature Flags at once:
