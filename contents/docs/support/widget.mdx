@@ -192,6 +192,14 @@ posthog.init("<ph_project_token>", {
 
 This is different from hiding the widget – it completely disables the feature.
 
+## Reply to widget tickets
+
+Your replies to a widget ticket appear in the widget. PostHog doesn't email them to the customer, even when the ticket has the customer's email address.
+
+To email customers when you reply, set up the [**Support reply notification** workflow template](/docs/workflows/recipes/support#keep-tickets-moving). It only emails customers with a verified email. On a widget ticket, the email is verified when you use [identity verification](/docs/support/widget#identity-verification) and the distinct ID you sign is the customer's email address.
+
+CC is available on [email tickets](/docs/support/email) only.
+
 ## Recover tickets across browsers
 
 Support tickets are tied to the browser session by default. If a user switches browsers or clears their storage, they won't see their previous tickets. The widget includes a **Recover your tickets** link to handle this.

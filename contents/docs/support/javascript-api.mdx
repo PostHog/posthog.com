@@ -136,6 +136,14 @@ interface Message {
 }
 ```
 
+## Show replies to customers
+
+PostHog doesn't email your team's replies to the customer, even when you pass an `email` to `sendMessage()`. If you build your own support form or chat UI, your app has to show the replies. For example, poll `getMessages()` as in [Build a custom chat UI](/docs/support/javascript-api#build-a-custom-chat-ui).
+
+To also email customers when you reply, set up the [**Support reply notification** workflow template](/docs/workflows/recipes/support#keep-tickets-moving). It only emails customers with a [verified email](/docs/support/widget#reply-to-widget-tickets).
+
+CC is available on [email tickets](/docs/support/email) only.
+
 ## Mark messages as read
 
 ```javascript
