@@ -218,11 +218,13 @@ let options = McpOptionsBuilder::default()
 
 An option that is off skips the work, not only the property: the SDK does not build, sanitize, or truncate that payload. The before-send hook runs after that work, so use it to edit a payload you still want and these options to leave one out.
 
-In Python, `$mcp_tool_call` carries `$mcp_response_bytes`, the size of the tool result. With `capture_responses=False` it is still sent, rounded up to the next 1,024 bytes, because an exact size can give a short answer away: `true` and `false` differ by one byte. To send no size, delete the property in `before_send`. The SDK still serializes each result once to measure it, about 1 ms for 1 MB.
+In TypeScript and Python, `$mcp_tool_call` carries `$mcp_response_bytes`, the size of the tool result. With `captureResponses: false` or `capture_responses=False` it is still sent, rounded up to the next 1,024 bytes, because an exact size can give a short answer away: `true` and `false` differ by one byte.
+
+Rounding hides differences between short answers, but not between a short answer and one of several kilobytes. To send no size, delete the property in the before-send hook. The SDK still serializes each result once to measure it, about 1 ms for 1 MB.
 
 A tool error often repeats its arguments, and an `isError` result's content is part of `$mcp_response`. To keep argument values out of failures, turn all three off.
 
-In TypeScript, a `PostHogMCP` client sends the `parameters` and `response` you pass, so leave them out to withhold them. Its `captureErrorMessages` option works as above: the `error` you pass keeps its type and stack, and its text is replaced.
+In TypeScript, a `PostHogMCP` client sends the `parameters` and `response` you pass, so leave them out to withhold them. Its `captureErrorMessages` option works as above: the `error` you pass keeps its type and stack, and its text is replaced. `PostHogMCP.captureToolCall` measures `$mcp_response_bytes` from the `response` you pass, without rounding, so leaving out `response` also leaves out the size.
 
 In Python, these options apply to `instrument()`. `PostHogMCP` sends what you pass it: leave out `parameters=` and `response=`, and reduce `input_requests=` yourself. `PostHogMCP.capture_tool_call` measures `$mcp_response_bytes` from the `response` you pass. For a failure without its text, pass `error_type=` and no `error=`. That also drops the exception's type, stack, and `$mcp_error_status`, which come from the error object.
 
