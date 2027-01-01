@@ -166,6 +166,8 @@ import HowToCaptureAnonymousEventsFlutter from '../product-analytics/_snippets/h
     </Tab.Panels>
 </Tab.Group>
 
+Events captured without a person profile don't belong to a person, so deleting a person with `delete_events` doesn't remove them. To delete them for a distinct ID, see [deleting events without a person profile](/docs/privacy/data-storage#deleting-events-without-a-person-profile).
+
 ### How to capture identified events
 
 import HowToCaptureIdentifiedEventsFrontend from './_snippets/how-to-capture-identified-events-frontend.mdx'
