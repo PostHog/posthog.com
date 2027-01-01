@@ -24,7 +24,7 @@ Open the account in Vitally. You need three things:
 
 **Revenue composition.** Go to Metabase and look at the per-product spend breakdown (see the [Metabase playbook](/handbook/onboarding/metabase-account-analysis) for how to navigate this). You're looking at whether revenue is concentrated in one product (fragile) or spread across multiple (sticky), and whether the spend comes from intentional usage or a misconfiguration.
 
-**Credit and contract status.** Are they on startup credits? How much remains and when do they expire? Monthly plan and growing? That's an annual conversion opportunity. See [startup plan roll off](/handbook/growth/sales/product-led-sales#startup-plan-roll-off) for how to handle those accounts specifically.
+**Credit and contract status.** Are they on startup credits? How much remains and when do they expire? Monthly plan and growing? That's an annual conversion opportunity.
 
 **Quick filters to deprioritize:**
 
@@ -101,7 +101,7 @@ The TAM field is what triggers quota tracking. Adding an account too early, befo
 - Usage looks like a misconfiguration, not intentional adoption
 - Already being worked by someone else
 
-For accounts you qualify, see [getting recognized on the deal](/handbook/growth/sales/product-led-sales#getting-recognized-on-the-deal) and [getting people to talk to you](/handbook/growth/sales/expansion-and-retention#1-get-people-to-talk-to-you) for next steps. You need to demonstrate concrete sales activity to get the account added to your book. Sending a couple of emails and one call is not enough.
+For accounts you qualify, see [getting people to talk to you](/handbook/growth/sales/expansion-and-retention#1-get-people-to-talk-to-you) for next steps. You need to demonstrate concrete sales activity to get the account added to your book. Sending a couple of emails and one call is not enough.
 
 ## What makes a strong opening message
 
