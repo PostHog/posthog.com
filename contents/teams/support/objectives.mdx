@@ -1,4 +1,91 @@
-## Q4 2026
+## Q1 2027
+
+This quarter we're working in four [squads](/handbook/support/support-squads) that keep their direction from quarter to quarter. Most squads share one goal, while Support tooling has three goals with an owner each.
+
+### AI support quality
+
+<details>
+<summary>Know how good PostHog AI's support conversations are, and why the bad ones go wrong (<TeamMember name="Steven Shults" photo />, <TeamMember name="Xander Jones" photo />, and <TeamMember name="Alin-emanuel Cîciu" photo />)</summary>
+
+- **Rationale:** Around a third of PostHog AI conversations are support questions, but we don't know how many of them go well. The sandbox version, which uses the MCP server, answers very differently from the legacy one, so we need a way to judge both.
+- **What we'll ship:** A daily check of tickets that came in after a PostHog AI conversation, marked legacy or sandbox, building on Alin's Q4 setup and Luke and Christiaan's labeling work. Side-by-side checks of the same question in both versions, and the related PostHog AI conversation shown on the ticket so anyone on the team can say whether it helped.
+- **We'll know we're successful when:** We can say what share of support conversations went well or badly, why the bad ones failed, and what we changed because of it.
+
+</details>
+
+### Proactive support
+
+<!-- Draft from the 18 Dec call: Kyle and Christian to confirm or replace -->
+<details>
+<summary>Give support one place to see and act on the signals sales and CS already use (<TeamMember name="Kyle Swank" photo /> and <TeamMember name="Christian Rafferty" photo />)</summary>
+
+- **Rationale:** Sales and CS already run their own bots and skills to spot accounts that need help, but each person keeps their own, and most customers will never have a CSM. Starting from signals people already rely on means we build something people will use.
+- **What we'll ship:** A collection of the signals, skills, and account health checks sales and CS use today, and a first version behind a feature flag that raises one or two of them to whoever owns the account, or to support where nobody does.
+- **We'll know we're successful when:** Sales, CS, and support act on signals from one place, and we're reaching customers who hadn't written in.
+
+</details>
+
+### Support tooling
+
+<details>
+<summary>Make support workflows simple, tested and safe to change (<TeamMember name="Chris Shine" photo />)</summary>
+
+- **Rationale:** Support runs on about 50 live workflows with over 600 steps, built by 11 people one fix at a time. Many of them run on the same ticket events, so it's hard to know what a change will touch, and when something breaks nobody hears about it. They logged about 1,600 failures in the last 30 days.
+- **What we'll ship:**
+    - Fewer, simpler workflows: one job each, an owner and a one-line description, with shared steps like the account lookup done once and reused.
+    - A style guide for agents and people building support workflows, shipped as a skill in the PostHog Claude plugin.
+    - A dependency map, generated from the workflows themselves, showing what runs on each ticket event and what each workflow changes.
+    - A test suite of real tickets with known correct outcomes, run against a draft before it's published.
+    - Alerts in #alerts-support when a step fails, plus a daily check for tickets that slipped through.
+- **We'll know we're successful when:** Teammates outside the tooling squad change workflows themselves, using the tests, without breaking anything. Breakages are caught by an alert before a customer or teammate notices. We run fewer workflows than we started with, and SLA attainment holds steady while we do it.
+
+</details>
+
+<details>
+<summary>Give Conversations the features customers and the team expect (<TeamMember name="Phillip Ramirez" photo />)</summary>
+
+- **Rationale:** Conversations is missing features that both support and customers expect, like adding CCs to messages and sending images. Customers who need to send us a file have to email support instead, and Slack threads lose their reactions and context when they become tickets.
+- **What we'll ship:** CCs on messages, images and other attachments on tickets, and better handling of Slack messages, built with the Conversations team.
+- **We'll know we're successful when:** Customers can CC colleagues and send us files from any channel, and we stop working around missing features on tickets.
+
+</details>
+
+<!-- Placeholder from the 18 Dec call: Ben to write -->
+<details>
+<summary>Make working tickets through the MCP as good as working in HogDesk (<TeamMember name="Ben Lea" photo />)</summary>
+
+- **Rationale:** More of the team now works tickets through their own AI agents, but doing it through the MCP is clunkier than working in HogDesk.
+- **What we'll ship:** Improvements to the MCP experience inside HogDesk, shaped by how each person on the team works tickets today.
+- **We'll know we're successful when:** The team can work a ticket end to end through the MCP without dropping back into HogDesk.
+
+</details>
+
+### Accounts and billing
+
+<details>
+<summary>Stop billing and account tickets growing in step with active organizations (<TeamMember name="Eleftheria Trivyzaki" photo /> and <TeamMember name="Ben Haynes" photo />)</summary>
+
+- **Rationale:** New billing and account tickets went from about 196 a week in September and October to about 309 a week in December, mostly from login problems and promotional coupons renewing onto paid plans. These tickets grow one for one with active organizations, so the squad needs another hire every time PostHog grows.
+- **What we'll ship:** A shared list of fixes to the flows that create these tickets, picked up through the quarter rather than split up front. First up: login and sign-in problems, a plan for coupon renewals before the next batch ends in late January, and letting owners cancel a subscription so they can finish deleting their organization.
+- **We'll know we're successful when:** By March, we get fewer than 3.7 billing and account tickets per 1,000 active organizations a month, October's level and the lowest in Q4. November was 3.9 and December 4.4.
+
+</details>
+
+### Whole team
+
+<details>
+<summary>Scale the team while keeping SLA attainment and CSAT high (<TeamMember name="Abigail Richardson" photo />)</summary>
+
+- **Rationale:** We're hiring, launching squads, and reshuffling SME areas all in the same quarter. That much change at once is when tickets slip through the gaps and new starters don't get the support they need.
+- **What we'll ship:** Hiring on plan with good onboarding for every new engineer, squads and the new SME areas running with clear owners, and a way to get more customers to leave a CSAT rating so we hear from more of them.
+- **We'll know we're successful when:** New hires start on plan and get up to speed, SLA attainment stays at or above Q4's 85.5%, CSAT stays high, and more than 10% of tickets get a CSAT rating, up from about 6% in Q4.
+
+</details>
+
+## Previous goals
+
+<details>
+<summary>Q4 2026</summary>
 
 This quarter we're grouping into three squads by the overall direction of the quarterly goal: humans working around AI, removing the points where customers get stuck, and solving problems once so we don't solve them again and again.
 
@@ -125,8 +212,7 @@ This quarter we're grouping into three squads by the overall direction of the qu
 
 </details>
 
-
-## Previous goals
+</details>
 
 <details>
 <summary>Q3 2026</summary>
