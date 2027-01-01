@@ -36,7 +36,7 @@ test('keeps the agents slot of Audience and drops its humans slot', () => {
 })
 
 test('exports Steps as plain sections without the step list and numbers', () => {
-    // The markup `components/Docs/Steps.tsx` renders for two steps.
+    // The markup `components/Docs/Steps.tsx` renders for two steps, then a step from a snippet.
     const step = (number: number, title: string, body: string) => `<li class="flex w-full group relative">
         <div class="contents" data-audience="humans"><div class="hidden lg:block absolute"></div>
         <div class="hidden lg:flex items-start"><div><div class="pt-2 pb-3"><span>${number}</span></div></div></div></div>
@@ -49,6 +49,7 @@ test('exports Steps as plain sections without the step list and numbers', () => 
         `<h1>Caddy</h1><section><ol class="ml-0 pl-0" data-md-steps="">
         ${step(1, 'Create a Caddyfile', 'Create a file named Caddyfile.')}
         ${step(2, 'Start Caddy', 'Run caddy run.')}
+        <div class="mdx-block">${step(3, 'Next steps', 'Read the guide.')}</div>
         </ol></section>`,
         'Caddy',
         '/docs/advanced/proxy/caddy'
@@ -57,6 +58,7 @@ test('exports Steps as plain sections without the step list and numbers', () => 
     assert.ok(
         markdown.includes('## Create a Caddyfile\n\nCreate a file named Caddyfile.\n\n## Start Caddy\n\nRun caddy run.')
     )
+    assert.ok(markdown.includes('\n\n## Next steps\n\nRead the guide.'))
     assert.ok(!/^\s*\d+\.\s/m.test(markdown))
 })
 

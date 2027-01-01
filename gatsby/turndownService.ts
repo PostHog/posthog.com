@@ -445,7 +445,11 @@ function flattenBlockLinks(document: Document) {
 // heading lands indented inside a list item, so the export keeps the sections and drops the list around them.
 function flattenSteps(document: Document) {
     Array.from(document.querySelectorAll('ol[data-md-steps]')).forEach((steps) => {
-        steps.replaceWith(...Array.from(steps.children).flatMap((step) => Array.from(step.childNodes)))
+        // MDX puts a step that comes from a snippet in a `mdx-block`.
+        const items = Array.from(steps.children).flatMap((child) =>
+            child.classList.contains('mdx-block') ? Array.from(child.children) : [child]
+        )
+        steps.replaceWith(...items.flatMap((step) => Array.from(step.childNodes)))
     })
 }
 

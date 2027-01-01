@@ -447,11 +447,11 @@ export default function Handbook({ data: { post, postHogSource }, pageContext: {
         IsEU,
         IsUS,
         table: (props) => (
-            <p>
+            <div className="mdx-block">
                 <OverflowXSection>
                     <table {...props} />
                 </OverflowXSection>
-            </p>
+            </div>
         ),
         NewsletterForm,
         ...shortcodes,
