@@ -128,6 +128,14 @@ For example, with tables, you can add conditional formatting rules. These enable
   classes="rounded"
 />
 
+### 2D heatmaps
+
+A 2D heatmap plots one column on the X-axis, a second column on the Y-axis, and colors each cell by a numeric value column. Set these columns in the **Series** tab using **X-axis**, **Y-axis**, and **Value**. Only numeric columns can be the value.
+
+If you don't pick the columns, PostHog uses the first string column for the X-axis, the second string column for the Y-axis, and the first numeric column for the value. **Auto** picks a 2D heatmap when the results have at least two string columns and a numeric column, and aren't a time series.
+
+When you create or update a SQL insight through the API, set `display` to `TwoDimensionalHeatmap` on the `DataVisualizationNode` and map the columns in `chartSettings.heatmap` with `xAxisColumn`, `yAxisColumn`, and `valueColumn`. If `display` isn't set, the insight shows as a table.
+
 ### Show the last point as incomplete
 
 For line and area charts, turn on **Show last point as incomplete** in the **Lines** tab of the display options to dash each line into its last point. This works like trends insights, which dash a period that's still in progress.
