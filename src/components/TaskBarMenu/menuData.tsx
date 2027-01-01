@@ -334,8 +334,8 @@ export function useMenuData(): MenuType[] {
                 },
                 {
                     type: 'item',
-                    label: 'Students',
-                    link: withLearnSidebar('/students'),
+                    label: 'On Campus',
+                    link: withLearnSidebar('/on-campus'),
                     icon: <Icons.IconGraduationCap className="size-4 text-blue" />,
                 },
                 {

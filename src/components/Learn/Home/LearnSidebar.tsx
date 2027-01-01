@@ -68,7 +68,7 @@ const navItems = (profileUrl: string) => [
     { name: 'Hogpatch', url: withLearnSidebar('/hogpatch'), icon: <IconMapPin className="text-purple" /> },
     {
         name: 'PostHog on campus',
-        url: withLearnSidebar('/students'),
+        url: withLearnSidebar('/on-campus'),
         icon: <IconGraduationCap className="text-blue" />,
     },
     { name: 'For you' },
