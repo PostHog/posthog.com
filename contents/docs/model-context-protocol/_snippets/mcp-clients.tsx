@@ -42,6 +42,11 @@ const MCPClients = () => {
 
     const platforms = [
         {
+            label: 'Agent Foundation (a13n)',
+            url: '/docs/model-context-protocol#agent-foundation-a13n',
+            icon: 'IconApps',
+        },
+        {
             label: 'Lovable',
             url: '/docs/integrations/lovable',
             icon: 'IconApps',
