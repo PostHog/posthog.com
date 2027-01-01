@@ -27,6 +27,27 @@ Using something else? Pick your client to set it up manually:
 
 The server URL is `https://mcp.posthog.com/mcp`. The PostHog authentication server automatically routes you to the correct data region (US or EU) based on the account you log in with.
 
+### Agent Foundation (a13n)
+
+In the Service Console, open **Connections → New connection**, select the **PostHog** preset, and authorize access in your browser.
+
+For Harness UI, save this Streamable HTTP configuration as `mcp/posthog.yaml` beside `a13n-harness-ui.yaml`:
+
+```yaml
+schema_version: "2"
+kind: mcp_server
+id: mcp-posthog
+name: PostHog
+transport:
+  url: https://mcp.posthog.com/mcp
+  oauth:
+    registration: dcr
+```
+
+In Harness UI, open **Settings → Connections → MCP servers**, select **PostHog**, and click **Connect** to complete OAuth. Select the server under **Chat options → Connections**.
+
+See the [Agent Foundation PostHog configuration](https://a13n.dev/integrations/#posthog).
+
 ## What can you do with the PostHog MCP?
 
 <ProductVideo
