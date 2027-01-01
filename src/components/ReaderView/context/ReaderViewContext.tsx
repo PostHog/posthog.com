@@ -58,10 +58,12 @@ export function ReaderViewProvider({
         measuredNarrow !== null ? !measuredNarrow : !!appWindowWidth && appWindowWidth >= NARROW_READER_BREAKPOINT
     // Below the @2xl threshold the inline sidebar rail eats too much of the
     // reading column, so on mobile we hide it entirely and swap in a floating
-    // control cluster + off-canvas drawer. Only treat as narrow once the width
-    // is actually known so SSR/first paint defaults to the desktop layout.
-    const isNarrow =
-        measuredNarrow !== null ? measuredNarrow : !!appWindowWidth && appWindowWidth < NARROW_READER_BREAKPOINT
+    // control cluster + off-canvas drawer. Only treat as narrow once the reader
+    // is measured, which happens in a layout effect before the first paint. The
+    // window width is 0 on the server and real in the browser, so a fallback to
+    // it makes the first client render differ from the server HTML on phones,
+    // and React then discards that HTML and renders the full page again.
+    const isNarrow = measuredNarrow === true
     const isWidthMeasured = measuredNarrow !== null
     const [isNavVisible, setIsNavVisible] = useState<boolean>(defaultNavVisible ?? persistedPinnedMemory ?? true)
     const [navUserToggled, setNavUserToggled] = useState(persistedPinnedMemory !== null)

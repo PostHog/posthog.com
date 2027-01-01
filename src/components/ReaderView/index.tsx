@@ -1550,6 +1550,8 @@ function ReaderViewContent({
         ? backgroundImageOptions.find((option) => option.value === backgroundImage)
         : null
 
+    const scrolledLocation = useRef(`${appWindow?.path}${hash}`)
+
     useEffect(() => {
         const scrollElement = contentRef.current?.closest('[data-radix-scroll-area-viewport]') as HTMLElement
         if (!scrollElement) return
@@ -1674,11 +1676,14 @@ function ReaderViewContent({
 
         if (hash || hasTextFragment) {
             waitForImagesAndScroll()
-        } else {
+        } else if (scrolledLocation.current !== `${appWindow?.path}${hash}`) {
+            // Not on the first run. The server HTML is readable long before the JavaScript loads, so on a slow phone the
+            // reader can be far down the page at this point.
             scrollElement.scrollTo({
                 top: 0,
             })
         }
+        scrolledLocation.current = `${appWindow?.path}${hash}`
     }, [appWindow?.path, hash])
 
     const articleColumnClasses = [
