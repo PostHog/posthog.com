@@ -44,7 +44,9 @@ Heroku's API doesn't support filtering records by when they changed, so every ta
 A few tables only apply to certain accounts:
 
 - **invoices** covers your personal Heroku account. Team invoices aren't included.
-- **teams** only returns data for accounts that belong to Heroku Teams or Enterprise.
+- **teams**, **team_apps**, and **team_members** only return data for accounts that belong to Heroku Teams or Enterprise. PostHog reads **team_apps** and **team_members** for each team in **teams**.
+- **team_monthly_usage** and **team_daily_usage** only return data for Heroku Enterprise teams, and cover the last 12 months. They don't sync by default, so turn them on if you need them.
+- **addon_services** is Heroku's public add-on catalog, not only the add-ons you use. Join it to **addons** to get the service name behind each add-on.
 - **dynos** is a point-in-time snapshot of the processes running when the sync happened.
 
 ## Troubleshooting
