@@ -286,6 +286,13 @@ When creating or editing an alert, you can add notification destinations inline:
 
 You can add multiple notification destinations to a single alert, up to five. Each destination appears in the list with its status.
 
+### Fix a refused Slack notification
+
+If you get a notice that Slack refused a notification from your alert, check the reason in the notice.
+
+- If the PostHog app isn't in the channel (`not_in_channel`), run `/invite @PostHog` in that channel or select a different channel for the alert.
+- If the Slack connection is inactive (`account_inactive`), reconnect Slack in your project's integrations or select a different destination for the alert.
+
 ### Webhook payloads
 
 PostHog sends an HTTP `POST` with a JSON body in the [Alertmanager webhook format](https://prometheus.io/docs/alerting/latest/configuration/#webhook_config), so incident and on-call tools that accept Alertmanager webhooks can read it without a custom parser. The webhook URL must use `https`.
