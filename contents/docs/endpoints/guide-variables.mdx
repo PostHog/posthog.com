@@ -32,7 +32,7 @@ ORDER BY date
 
 ## Step 2: Define the variable
 
-In the **Variables** tab in the output pane, click **Add variable**, then **New variable** and fill in the modal.
+Click **Variables** above the query, then **New variable**, choose the variable's type, and fill in the modal.
 
 1. **Name**: A human-readable name (e.g., "Customer ID")
 3. **Type**: The variable type (String, Number, etc.)
@@ -58,11 +58,11 @@ Enter a test value for your variable and run the query to verify it works:
 
 ## Step 4: Create the endpoint
 
-Once your query works, click **Save as endpoint** in the top right:
+Once your query works, click **Save as** in the top right and choose **Endpoint**:
 
 1. Enter a descriptive name (e.g., `customer_events_by_day`)
 2. Add an optional description
-3. Click **Create endpoint**
+3. Click **Submit**
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1600,c_limit,q_auto,f_auto/save_as_endpoint_f0ab0165f0.png"
@@ -85,17 +85,11 @@ curl -X POST \
 
 The response will only include events where `properties.customer_id = 'acme-corp'`.
 
-## Pay attention: Variables are required
+## Pay attention: Always pass your variables
 
-If your endpoint has a variable defined, you **must** provide a value when executing. This is a safety feature to prevent accidentally returning unfiltered data.
+An endpoint doesn't return an error when a request leaves out a variable. Instead, it runs with the value saved with the query, which is the test value you entered in the SQL editor. If the query has no saved value, the filter matches no rows.
 
-Calling the endpoint without the required variable will return an error:
-
-```json
-{
-  "detail": "Required variable 'customer_id' not provided"
-}
-```
+This means a request without `customer_id` can return the data for the customer you tested with. Always pass every variable from your backend, on every request.
 
 ## Next steps
 
