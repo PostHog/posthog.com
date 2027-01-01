@@ -1,5 +1,5 @@
 ---
-title: Event ingestion filtering
+title: Event filtering
 sidebar: Docs
 showTitle: true
 availability:
@@ -8,7 +8,7 @@ availability:
   enterprise: full
 ---
 
-Event ingestion filtering lets you drop events at ingestion time based on event metadata. Filters are evaluated early in the [ingestion pipeline](/docs/how-posthog-works/ingestion-pipeline), before transformations run, making it the most efficient way to exclude unwanted events from your data.
+Use event filtering to drop events by event name or distinct ID before PostHog runs [event transformations](/docs/data-pipelines/transformations).
 
 Common use cases include:
 
@@ -17,15 +17,13 @@ Common use cases include:
 - Removing high-volume, low-value events to reduce costs
 - Temporarily filtering buggy data while you roll out a client-side fix
 
-You can find it at [**Data management** > **Event filtering**](https://app.posthog.com/data-management/event-filtering).
-
 ## How it works
 
-Each incoming event is evaluated against a set of conditions you define. If an event matches the filter, PostHog drops it before ingestion. If it doesn't match, it continues through the pipeline as normal.
+PostHog checks each incoming event against your conditions. In live mode, it drops matching events and sends the rest through the [ingestion pipeline](/docs/how-posthog-works/ingestion-pipeline).
 
 Filters run **before** [transformations](/docs/data-pipelines/transformations) and [destinations](/docs/data-pipelines/destinations), so dropped events don't trigger any downstream processing.
 
-If your filtering logic can be expressed here, we recommend using event ingestion filtering over a [drop events transformation](/docs/data-pipelines/transformations/drop-events). It runs earlier in the pipeline and doesn't require writing custom code.
+Use a [Drop Events transformation](/docs/data-pipelines/transformations/drop-events) if you need to match other event properties.
 
 ## Operating modes
 
@@ -37,11 +35,15 @@ The filter has three modes:
 | **Dry run** | Matching events are counted but **not** dropped. Use this to validate your filter before going live. |
 | **Live** | Matching events are dropped from ingestion. |
 
-We recommend starting with **dry run** mode and checking the metrics to confirm your filter is matching the right events before switching to **live**.
+Selecting a mode only changes the draft. Changes take effect when you save.
 
 ## Creating a filter
 
-Filters are built using a visual expression builder that supports nested boolean logic (AND, OR, NOT).
+1. Open [**Event ingestion**](https://app.posthog.com/event-ingestion?section=event-filtering) and go to **Event filtering**.
+2. Click **Create filter** or **Edit filter**.
+3. Add the conditions to match and [test them](#test-cases) with example events.
+4. Under **Mode after saving**, select **Dry run** and click **Save as dry run**.
+5. Check [Last 7 days](#metrics) to see how many events matched before you switch to **Live**.
 
 Each condition has three parts:
 
@@ -89,20 +91,19 @@ Each test case specifies:
 
 - An **event name**
 - A **distinct ID**
-- The **expected result** – either "Drop" or "Ingest"
+- The **expected result** – either **Should drop** or **Should keep**
 
-Test cases run locally in your browser and show a pass/fail result. The filter can't be enabled until all tests pass – if you try to save in **live** mode with failing tests, it automatically downgrades to **dry run**.
+Click **Add test event** for each example. PostHog runs the tests in your browser. Fix any failing tests before saving.
+
+To drop events, add at least one test event and make sure all tests pass. Select **Live**, click **Save live filter**, then confirm with **Save and drop matches**. PostHog permanently drops new matching events.
 
 ## Metrics
 
-The event filtering page shows approximate counts of:
+Click **Last 7 days** on the filter to see three charts with approximate event counts:
 
-- **Dropped** – events the filter dropped in live mode
-- **Would be dropped** – events the filter matched in dry run mode (not actually dropped)
-
-Use these metrics to validate your filter is matching the right volume and type of events before going live.
-
-> **Note:** Metrics are processed on a best-effort basis and may be off by a small percentage.
+- **Dropped live** shows events the live filter dropped.
+- **Matched in dry run** shows events that matched but continued through the pipeline.
+- **All matches** shows both counts together.
 
 ## Limits
 
@@ -116,4 +117,4 @@ Use these metrics to validate your filter is matching the right volume and type 
 
 - [How the ingestion pipeline works](/docs/how-posthog-works/ingestion-pipeline)
 - [Ingestion warnings](/docs/data/ingestion-warnings)
-- [Transformations](/docs/data-pipelines/transformations)
+- [Event transformations](/docs/data-pipelines/transformations)

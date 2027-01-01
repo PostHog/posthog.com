@@ -1,22 +1,18 @@
 ---
-title: Realtime transformations
+title: Event transformations
 showTitle: true
 ---
 
-As PostHog data arrives, you can transform it *immediately* before ingestion. You can use this for things like:
+Event transformations run after [event filtering](/docs/data-pipelines/event-ingestion/event-filtering) and before PostHog stores events. Use them to remove sensitive properties, add location data, or drop events based on their properties.
 
-- Anonymizing sensitive data
-- Enriching events with geo information
-- Dropping unnecessary properties
-<!-- - Writing custom transformations using our Hog programming language -->
-- Filtering out bot traffic
-- Much more.. 
+## Create an event transformation
 
-PostHog enables you to transform your events in realtime using a variety of pre-built transformations. Check out the [data pipelines transformations](https://app.posthog.com/data-management/transformations) tab to get started.
+1. Open [**Event ingestion**](https://app.posthog.com/event-ingestion?section=transformations) and go to **Event transformations**.
+2. Click [**New event transformation**](https://app.posthog.com/event-ingestion?section=transformations&action=new).
+3. Search for a template and select it. To write your own logic, use a [custom transformation](/docs/data-pipelines/transformations/customizing-transformations).
+4. Choose which events to match, configure the transformation, and [test it](#testing) before you enable it.
 
-![Transformations list in PostHog](https://res.cloudinary.com/dmukukwp6/image/upload/transformation_list_a15ad4e309.png)
-
-Need more flexibility? Our [custom transformations](/docs/data-pipelines/transformations/customizing-transformations) enable you to write your own Hog code to transform events exactly how you want. You can modify, enrich, or filter your events using our powerful Hog programming language.
+To edit a transformation, click its row. PostHog runs transformations in order. To change the order, clear any search, click a number in the **Prio** column, drag the transformations into place, and click **Save order**.
 
 **Note**: Transformations don't apply to exceptions we capture as part of error tracking. If you need to run transformation against your exception data, please [let us know in-app](https://us.posthog.com#panel=support%3Afeedback%3Aerror_tracking%3Alow%3Atrue).
 

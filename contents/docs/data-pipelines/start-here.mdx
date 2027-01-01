@@ -4,15 +4,17 @@ sidebar: Docs
 showTitle: true
 ---
 
-Data pipelines has three moving parts, and you rarely need all of them at once. Start with the one that matches the problem you have, then add the others as you go.
+Start with what you want to do with your data.
 
 ## 1. Decide what you're building
 
 **Getting data out of PostHog** is the most common starting point. If you want events delivered as they happen – to Slack, a webhook, a CRM, an ad platform – use a [realtime destination](/docs/data-pipelines/destinations). If you want reliable, scheduled delivery of large volumes into a warehouse, use a [batch export](/docs/data-pipelines/batch-exports) instead.
 
-**Getting data into PostHog** means linking a [source](/docs/data-pipelines/sources). PostHog syncs from hundreds of tools, and you can also push data in yourself with an [incoming webhook](/docs/data-pipelines/sources/incoming-webhooks). Once a source is linked, you can join it to your event and person data in the [data warehouse](/docs/data-warehouse).
+**Syncing data from another tool** starts with a [source](/docs/data-pipelines/sources). You can join the synced tables to events and persons in the [data warehouse](/docs/data-warehouse).
 
-**Changing events before they're stored** is a [transformation](/docs/data-pipelines/transformations). Transformations run during ingestion, so they can add properties, rewrite them, or [drop events](/docs/data-pipelines/transformations/drop-events) entirely.
+**Tracking events** starts with [event ingestion](/docs/data-pipelines/event-ingestion). [Install PostHog](/docs/getting-started/install?tab=manual) to send events from your app. If an external service only sends webhooks, set up an [incoming webhook](/docs/data-pipelines/sources/incoming-webhooks).
+
+**Changing events before storage** also happens in **Event ingestion**. Use [event filtering](/docs/data-pipelines/event-ingestion/event-filtering) to drop events by name or distinct ID. Then use [event transformations](/docs/data-pipelines/transformations) to change properties or drop events based on their properties.
 
 ## 2. Create it from a template
 

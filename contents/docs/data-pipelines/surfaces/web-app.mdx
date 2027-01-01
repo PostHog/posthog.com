@@ -4,7 +4,7 @@ sidebar: Docs
 showTitle: true
 ---
 
-The [PostHog web app](https://app.posthog.com) is where you build pipelines and watch them run. Sources, transformations, destinations, and batch exports each get their own section, and every pipeline you create – whether from a template or written by hand – ends up as a [Hog function](/docs/hog) you can open, edit, and test.
+Build and monitor pipelines in the [PostHog web app](https://app.posthog.com). Use **Sources** to sync tables, **Event ingestion** to collect and process events, and **Destinations** to send data to other tools.
 
 ## Before you start
 
@@ -15,11 +15,15 @@ The [PostHog web app](https://app.posthog.com) is where you build pipelines and 
 
 ### Link sources
 
-Connect an external tool so its data syncs into PostHog on a schedule, or set up an [incoming webhook](/docs/data-pipelines/sources/incoming-webhooks) to push events in yourself. Synced data lands in the [data warehouse](/docs/data-warehouse), where you can join it to events and persons. See [sources](/docs/data-pipelines/sources) for the full list of connectors.
+Connect a [source](/docs/data-pipelines/sources) to sync data on a schedule. Synced data lands in the [data warehouse](/docs/data-warehouse), where you can join it to events and persons.
 
-### Transform events during ingestion
+### Event ingestion
 
-[Transformations](/docs/data-pipelines/transformations) run before an event is stored, so they're the right place to enforce a schema, redact a property, label events, or [drop](/docs/data-pipelines/transformations/drop-events) traffic you don't want to pay for. Transformations run in a defined order, which you can rearrange, and a separate event ingestion filtering view lets you block events at the edge without writing code.
+Open [**Event ingestion**](https://app.posthog.com/event-ingestion) to set up each step.
+
+1. **SDK tracking** shows your project token, SDK setup instructions, and whether your project has received events. If an external service sends events in its own format, use [HTTP webhook ingestion](/docs/data-pipelines/sources/incoming-webhooks).
+2. [**Event filtering**](/docs/data-pipelines/event-ingestion/event-filtering) drops unwanted events by name or distinct ID. Start with a dry run to check how many events match.
+3. [**Event transformations**](/docs/data-pipelines/transformations) run in the order you choose on the remaining events. Use them to redact a property, add a label, or [drop events](/docs/data-pipelines/transformations/drop-events) based on other properties.
 
 ### Send data to destinations
 

@@ -8,6 +8,9 @@ availability:
   enterprise: full
 ---
 
+import { ProductScreenshot } from "components/ProductScreenshot";
+import { CalloutBox } from "components/Docs/CalloutBox";
+
 An event is the core unit of data in PostHog. It represents an interaction a user has with your app or website. Examples include button clicks, pageviews, query completions, and signups.
 
 Events consist of:
@@ -174,11 +177,11 @@ For a custom event, you choose how to delete it:
 
 When you choose **Delete and stop ingesting**, PostHog:
 
-1. Adds an `event_name` equals condition to the [event ingestion filter](/docs/data/event-filtering) of each environment in the project, and sets each filter to live.
+1. Adds an `event_name` equals condition to the [event ingestion filter](/docs/data-pipelines/event-ingestion/event-filtering) of each environment in the project, and sets each filter to live.
 2. Hides the event definition.
 3. Deletes the definition about two hours later. Before it deletes the definition, PostHog checks that each filter still drops the event and that no event with this name arrived in the last 90 minutes. If either check fails, PostHog tries again an hour later. After seven days, it stops trying and the definition stays hidden.
 
-To cancel the delete, change the definition's status to **Visible** or **Verified**. To ingest the event again, remove its condition from the [event ingestion filter](https://app.posthog.com/data-management/event-filtering).
+To cancel the delete, change the definition's status to **Visible** or **Verified**. To ingest the event again, remove its condition from the [event ingestion filter](https://app.posthog.com/event-ingestion?section=event-filtering).
 
 PostHog doesn't change the filter, and shows the reason, when:
 
