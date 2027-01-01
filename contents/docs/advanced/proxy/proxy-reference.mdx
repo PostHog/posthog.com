@@ -67,6 +67,26 @@ The JavaScript Web SDK can expose custom paths with `rewriteRequestPath`. Keep `
 
 Your proxy routes must match every rewritten path and restore the standard PostHog path. Preserve query parameters when you forward requests. Route rewritten `/array/*` and `/static/*` paths to the regional asset host. Route rewritten API and Feature Flags paths to the regional ingestion host. See [customize reverse proxy request paths](/docs/libraries/js/config#customize-reverse-proxy-request-paths) for an SDK example.
 
+#### Decode randomized request paths
+
+If you [configure the JavaScript SDK to use `obscurePath`](/docs/libraries/js/config#randomize-request-paths), decode each request **before** you choose the regional asset or ingestion host. Use the public proxy URL that the browser requested, even if a load balancer changes the host or terminates TLS.
+
+1. Remove the configured proxy prefix, such as `/ingest`, and the leading slash. Keep the query string separate. Only try to decode a single unpadded base64url segment.
+2. Decode the segment to bytes. The first 8 bytes are the nonce. The remaining 5 to 8,192 bytes contain the encoded pathname and a four-byte marker.
+3. Build the host string from the public URL's protocol, `//`, and hostname. For `https://e.yourdomain.com:8443/ingest`, use `https://e.yourdomain.com`. Exclude the port and path.
+4. For each 32-byte block, compute SHA-256 over the concatenation of the nonce, the UTF-8 bytes of the host string, and a single counter byte. Start the counter at zero and increment it for each block. XOR the block with the digest, using only as many digest bytes as the last block needs.
+5. Check that the result ends in four zero bytes. Remove those bytes and read the rest as a UTF-8 pathname. If the segment isn't valid base64url, falls outside the size limits, or lacks the marker, use your normal proxy routing rules for the original path.
+6. Validate the decoded path. Require a single leading slash and reject paths that resolve to a different origin. The marker doesn't authenticate the request. Only forward allowed paths to the [regional PostHog hosts](#requirements). Preserve the original query string, method, and body.
+
+For example, this request from `posthog-js` 1.469.0 should decode to the event endpoint. You can use it to test your proxy.
+
+```text
+https://e.yourdomain.com/LSMMa-m_I8XHSTsNHB_iaW2vZoU?v=1
+→ /i/v0/e/?v=1
+```
+
+Keep standard routes available for static assets, Conversations widget requests, and clients that send plain paths. The SDK also sends the original path if it exceeds 8,188 bytes or the browser lacks the required encoding APIs.
+
 ## Troubleshooting
 
 ### 401 Unauthorized
