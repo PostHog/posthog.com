@@ -29,6 +29,8 @@ posthog.init('<ph_project_token>', {
 })
 ```
 
+The `password` option also masks inputs whose `autocomplete` attribute contains `current-password`, `new-password`, or `one-time-code`, even when the input type is `text`. This does not apply to `select` elements.
+
 ### Mask or un-mask specific inputs
 
 You can control the masking more granularly by using `maskInputFn` to customize how the masking behaves. For example, you may want to only redact text that looks like an email address, or comes from inputs that aren't search boxes.
