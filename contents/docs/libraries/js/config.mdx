@@ -60,6 +60,29 @@ posthog.init('<ph_project_token>', {
 
 To send feature flag requests through a separate proxy, set [`flags_api_host`](/docs/libraries/js/1.x.x#property-flags_api_host). See [how to prevent feature flags from being blocked](/tutorials/flags-adblock-prevention).
 
+### Randomize request paths
+
+Starting with `posthog-js` 1.469.0, you can use `obscurePath` to replace paths like `/i/v0/e/` with a random-looking URL segment.
+
+PostHog's [managed reverse proxy](/docs/advanced/proxy/managed-reverse-proxy) decodes these paths for you. If you host your own proxy, [set up path decoding](/docs/advanced/proxy/proxy-reference#decode-randomized-request-paths) before enabling this option, or requests can return a 404.
+
+```js
+import posthog from 'posthog-js'
+import { obscurePath } from 'posthog-js/customizations'
+
+posthog.init('<ph_project_token>', {
+    api_host: 'https://e.yourdomain.com',
+    ui_host: 'https://us.posthog.com', // Use https://eu.posthog.com for EU projects
+    rewriteRequestPath: obscurePath,
+})
+```
+
+The SDK reuses the same path for each endpoint on a page so it can batch events. Paths change on reload. If your proxy runs under a prefix like `/ingest`, the SDK keeps that prefix. It also keeps query parameters and leaves Conversations widget paths unchanged.
+
+By default, `/static` and its subpaths keep their original URLs so browsers can cache scripts across page loads. To randomize them too, set `rewriteRequestPath: (url) => obscurePath(url, { obscureStatic: true })`.
+
+Path obfuscation doesn't protect sensitive data. Anyone who knows the public proxy URL can decode a path.
+
 <span id="html-snippet-and-script-versioning" />
 <span id="supported-pins" />
 <span id="change-the-snippet-version" />
