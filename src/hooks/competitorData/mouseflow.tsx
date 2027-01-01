@@ -6,7 +6,7 @@ export const mouseflow = {
     },
     products: {
         product_analytics: {
-            available: 'Funnels only',
+            available: 'Funnels and journey maps',
         },
         web_analytics: {
             available: false,
@@ -17,7 +17,7 @@ export const mouseflow = {
                 free_tier: '500/mo',
             },
             features: {
-                ai_summaries: true,
+                ai_summaries: 'Ask Mina AI on paid plans',
                 canvas_recording: false,
                 event_timeline: true,
             },
@@ -29,7 +29,7 @@ export const mouseflow = {
             },
             analysis: {
                 features: {
-                    console_logs: true,
+                    console_logs: 'JavaScript errors only',
                     network_monitor: false,
                 },
             },
@@ -37,12 +37,12 @@ export const mouseflow = {
         heatmaps: {
             available: true,
             features: {
-                rage_clicks: true,
+                rage_clicks: 'Friction heatmaps on Advanced and up',
                 scrollmaps: true,
             },
         },
         surveys: {
-            available: true,
+            available: 'Advanced and up',
             features: {
                 feedback_button: true,
             },

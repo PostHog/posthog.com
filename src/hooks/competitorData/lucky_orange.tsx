@@ -6,7 +6,7 @@ export const lucky_orange = {
     },
     products: {
         product_analytics: {
-            available: false,
+            available: 'Conversion funnels',
             features: {
                 ai_analysis: false,
             },
@@ -46,7 +46,7 @@ export const lucky_orange = {
         heatmaps: {
             available: true,
             features: {
-                rage_clicks: true,
+                rage_clicks: 'Not documented',
                 scrollmaps: true,
             },
         },

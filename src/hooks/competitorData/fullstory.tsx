@@ -121,11 +121,11 @@ export const fullstory = {
             available: true,
             beta: false,
             pricing: {
-                free_tier: true, // https://www.fullstory.com/FullstoryFree
+                free_tier: '30,000 sessions per month',
             },
             features: {
-                ai_summaries: 'Add-on',
-                canvas_recording: true,
+                ai_summaries: 'Advanced and Enterprise',
+                canvas_recording: 'Limited, paid plans only',
                 chat_with_recordings: false,
                 // https://help.fullstory.com/hc/en-us/articles/360020623854-Is-it-possible-to-rate-limit-or-sample-with-Fullstory
                 conditional_recording: false,
@@ -165,11 +165,11 @@ export const fullstory = {
             },
             analysis: {
                 features: {
-                    console_logs: true,
+                    console_logs: 'Paid plans only',
                     dead_taps: true,
                     dom_explorer: false,
                     heatmaps: true,
-                    network_monitor: true,
+                    network_monitor: 'Paid plans only',
                     performance_monitoring: true,
                     rage_clicks: true,
                     rage_taps: true,
@@ -180,7 +180,7 @@ export const fullstory = {
             available: false,
         },
         surveys: {
-            available: true,
+            available: 'Add-on',
             platforms: {
                 features: {
                     web: true,
@@ -210,7 +210,7 @@ export const fullstory = {
             },
         },
         error_tracking: {
-            available: false,
+            available: 'Replay errors and mobile crash reports',
             features: {
                 issue_management: false,
                 performance_monitoring: false,

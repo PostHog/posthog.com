@@ -23,8 +23,11 @@ export const uxcam = {
         },
         session_replay: {
             available: true,
+            pricing: {
+                free_tier: false,
+            },
             features: {
-                ai_summaries: false,
+                ai_summaries: 'Tara AI',
                 canvas_recording: false,
                 crash_reports: true,
                 conditional_reporting: true,
@@ -34,8 +37,8 @@ export const uxcam = {
             },
             analysis: {
                 features: {
-                    console_logs: true,
-                    network_monitor: false,
+                    console_logs: 'Mobile app logs',
+                    network_monitor: 'iOS SDK 3.7.9+ (opt-in)',
                 },
             },
             platform_support: {
@@ -65,7 +68,7 @@ export const uxcam = {
             features: {},
         },
         error_tracking: {
-            available: false,
+            available: 'Mobile crashes and freezes, web errors via SDK',
         },
     },
     platform: {
