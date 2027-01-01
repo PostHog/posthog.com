@@ -641,11 +641,15 @@ export const CodeBlock = ({
                                                     return (
                                                         <div
                                                             key={i}
-                                                            className={`${className} relative
-                                                        ${highlightLineNumbers.includes(i) ? 'bg-yellow/10' : ''}
-                                                        ${diffAddLineNumbers.includes(i) ? 'bg-green/10' : ''}
-                                                        ${diffRemoveLineNumbers.includes(i) ? 'bg-red/10' : ''}
-                                                        `}
+                                                            className={[
+                                                                className,
+                                                                'relative',
+                                                                highlightLineNumbers.includes(i) && 'bg-yellow/10',
+                                                                diffAddLineNumbers.includes(i) && 'bg-green/10',
+                                                                diffRemoveLineNumbers.includes(i) && 'bg-red/10',
+                                                            ]
+                                                                .filter(Boolean)
+                                                                .join(' ')}
                                                             {...props}
                                                         >
                                                             {line
@@ -661,29 +665,31 @@ export const CodeBlock = ({
                                                                         ...props
                                                                     } = getTokenProps({ token }) as any
                                                                     return (
-                                                                        <span className="relative" key={key}>
+                                                                        <React.Fragment key={key}>
                                                                             {firstContentIndex === key &&
                                                                                 tooltipContent && (
-                                                                                    <Tooltip
-                                                                                        content={() => (
-                                                                                            <div className="text-center max-w-[200px]">
-                                                                                                {tooltipContent.trim()}
-                                                                                            </div>
-                                                                                        )}
-                                                                                    >
-                                                                                        <span className="absolute -left-1 -translate-x-full top-1/2 -translate-y-1/2 flex h-3 w-3">
-                                                                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue/80 opacity-75"></span>
-                                                                                            <span className="relative inline-flex rounded-full h-3 w-3 bg-blue"></span>
-                                                                                        </span>
-                                                                                    </Tooltip>
+                                                                                    <span className="relative">
+                                                                                        <Tooltip
+                                                                                            content={() => (
+                                                                                                <div className="text-center max-w-[200px]">
+                                                                                                    {tooltipContent.trim()}
+                                                                                                </div>
+                                                                                            )}
+                                                                                        >
+                                                                                            <span className="absolute -left-1 -translate-x-full top-1/2 -translate-y-1/2 flex h-3 w-3">
+                                                                                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue/80 opacity-75"></span>
+                                                                                                <span className="relative inline-flex rounded-full h-3 w-3 bg-blue"></span>
+                                                                                            </span>
+                                                                                        </Tooltip>
+                                                                                    </span>
                                                                                 )}
                                                                             <span
-                                                                                className={`${className} text-shadow-none `}
+                                                                                className={`${className} text-shadow-none`}
                                                                                 {...props}
                                                                             >
                                                                                 {children}
                                                                             </span>
-                                                                        </span>
+                                                                        </React.Fragment>
                                                                     )
                                                                 })}
                                                         </div>

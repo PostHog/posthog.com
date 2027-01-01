@@ -741,6 +741,11 @@ code {
     user-select: all;
 }
 
+/* One short class, because a reference page repeats it thousands of times */
+.inline-code {
+    @apply text-red dark:text-yellow py-0.5 px-1 rounded-sm bg-red/10 dark:bg-yellow/10 border border-red/50 dark:border-yellow/50;
+}
+
 pre code {
     /* Restore normal word-level selection inside fenced code blocks, where user-select: all would be annoying */
     user-select: text;
