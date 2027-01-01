@@ -30,7 +30,7 @@ You can add custom properties to any LLM generation using the `posthogProperties
 <MultiLanguage>
 
 ```javascript file=JavaScript
-import { OpenAI } from '@posthog/ai'
+import { OpenAI } from '@posthog/ai/openai'
 import { PostHog } from 'posthog-node'
 
 const phClient = new PostHog(
@@ -45,7 +45,7 @@ const openai = new OpenAI({
 
 const response = await openai.responses.create({
   model: 'gpt-5',
-  messages: [{ role: 'user', content: 'Hello' }],
+  input: [{ role: 'user', content: 'Hello' }],
   posthogProperties: {
     customProperty: 'customValue',
     conversationId: 'conv_abc123',
@@ -71,7 +71,7 @@ client = OpenAI(
 
 response = client.responses.create(
     model="gpt-5",
-    messages=[{"role": "user", "content": "Hello"}],
+    input=[{"role": "user", "content": "Hello"}],
     posthog_properties={
         "custom_property": "custom_value",
         "conversation_id": "conv_abc123",
@@ -130,7 +130,7 @@ const getSubscriptionTier = (userId) => {
 
 const response = await openai.responses.create({
   model: 'gpt-5',
-  messages: messages,
+  input: messages,
   posthogDistinctId: userId,
   posthogProperties: {
     subscriptionTier: getSubscriptionTier(userId),
@@ -147,7 +147,7 @@ def get_subscription_tier(user_id):
 
 response = client.responses.create(
     model="gpt-5",
-    messages=messages,
+    input=messages,
     posthog_distinct_id=user_id,
     posthog_properties={
         "user_tier": get_subscription_tier(user_id),
@@ -241,7 +241,7 @@ const { text } = await generateText({
 ```python file=Python
 response = client.responses.create(
     model="gpt-5",
-    messages=messages,
+    input=messages,
     posthog_properties={
         "$ai_span_name": "Generate Product Description",
         "product_category": "electronics",

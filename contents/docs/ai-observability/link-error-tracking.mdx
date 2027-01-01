@@ -33,7 +33,7 @@ app.post('/api/chat', async (req, res) => {
   try {
     const response = await openai.responses.create({
       model: 'gpt-5',
-      messages: [{ role: 'user', content: message }],
+      input: [{ role: 'user', content: message }],
       posthogDistinctId: req.userId,
       posthogTraceId: traceId,  // Sets the trace ID for this LLM call
       posthogProperties: {
@@ -41,7 +41,7 @@ app.post('/api/chat', async (req, res) => {
       }
     })
     
-    res.json({ response: response.choices[0].message.content })
+    res.json({ response: response.output_text })
   } catch (error) {
     // Capture the exception with the same trace ID
     posthog.captureException(error, {
@@ -69,7 +69,7 @@ def chat():
     try:
         response = client.responses.create(
             model="gpt-5",
-            messages=[{"role": "user", "content": message}],
+            input=[{"role": "user", "content": message}],
             posthog_distinct_id=current_user.id,
             posthog_trace_id=trace_id,  # Sets the trace ID for this LLM call
             posthog_properties={
@@ -78,7 +78,7 @@ def chat():
         )
         
         return jsonify({
-            "response": response.choices[0].message.content
+            "response": response.output_text
         })
     except Exception as e:
         # Capture the exception with the same trace ID
@@ -109,12 +109,12 @@ You can also track errors that occur during prompt validation, response processi
 async function processLLMResponse(response, traceId) {
   try {
     // Validate response structure
-    if (!response.choices?.[0]?.message?.content) {
+    if (!response.output_text) {
       throw new Error('Invalid response structure from LLM')
     }
     
     // Process the response
-    const processedContent = await parseAndValidate(response.choices[0].message.content)
+    const processedContent = await parseAndValidate(response.output_text)
     
     return processedContent
   } catch (error) {
@@ -136,11 +136,11 @@ async function processLLMResponse(response, traceId) {
 def process_llm_response(response, trace_id):
     try:
         # Validate response structure
-        if not response.choices or not response.choices[0].message.content:
+        if not response.output_text:
             raise ValueError("Invalid response structure from LLM")
         
         # Process the response
-        processed_content = parse_and_validate(response.choices[0].message.content)
+        processed_content = parse_and_validate(response.output_text)
         
         return processed_content
     except Exception as e:

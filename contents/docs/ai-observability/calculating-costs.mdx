@@ -71,7 +71,7 @@ If you know your pricing per token, you can set the following [custom properties
 <MultiLanguage>
 
 ```javascript file=JavaScript
-import { OpenAI } from '@posthog/ai'
+import { OpenAI } from '@posthog/ai/openai'
 import { PostHog } from 'posthog-node'
 
 const phClient = new PostHog(
@@ -86,7 +86,7 @@ const openai = new OpenAI({
 
 const response = await openai.responses.create({
   model: 'my-custom-model',
-  messages: [{ role: 'user', content: 'Hello' }],
+  input: [{ role: 'user', content: 'Hello' }],
   posthogProperties: {
     $ai_input_token_price: 0.00000003,   // $0.03 per 1M tokens = $0.00000003 per token
     $ai_output_token_price: 0.00000006,  // $0.06 per 1M tokens = $0.00000006 per token
@@ -113,7 +113,7 @@ client = OpenAI(
 
 response = client.responses.create(
     model="my-custom-model",
-    messages=[{"role": "user", "content": "Hello"}],
+    input=[{"role": "user", "content": "Hello"}],
     posthog_properties={
         "$ai_input_token_price": 0.00000003,   # $0.03 per 1M tokens = $0.00000003 per token
         "$ai_output_token_price": 0.00000006,  # $0.06 per 1M tokens = $0.00000006 per token

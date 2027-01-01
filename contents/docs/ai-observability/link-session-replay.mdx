@@ -48,14 +48,14 @@ app.post('/api/chat', async (req, res) => {
 
   const response = await openai.responses.create({
     model: 'gpt-5',
-    messages: [{ role: 'user', content: req.body.message }],
+    input: [{ role: 'user', content: req.body.message }],
     posthogDistinctId: req.userId,
     posthogProperties: {
       $session_id: sessionId  // Links to session replay
     }
   })
 
-  res.json({ response: response.choices[0].message.content })
+  res.json({ response: response.output_text })
 })
 ```
 
@@ -66,7 +66,7 @@ def chat():
 
     response = client.responses.create(
         model="gpt-5",
-        messages=[{"role": "user", "content": request.json['message']}],
+        input=[{"role": "user", "content": request.json['message']}],
         posthog_distinct_id=current_user.id,
         posthog_properties={
             "$session_id": session_id  # Links to session replay
@@ -74,7 +74,7 @@ def chat():
     )
 
     return jsonify({
-        "response": response.choices[0].message.content
+        "response": response.output_text
     })
 ```
 
@@ -107,14 +107,14 @@ app.post('/api/chat', async (req, res) => {
 
   const response = await openai.responses.create({
     model: 'gpt-5',
-    messages: [{ role: 'user', content: message }],
+    input: [{ role: 'user', content: message }],
     posthogDistinctId: req.userId,
     posthogProperties: {
       $session_id: sessionId  // Links to session replay
     }
   })
 
-  res.json({ response: response.choices[0].message.content })
+  res.json({ response: response.output_text })
 })
 ```
 
@@ -127,7 +127,7 @@ def chat():
 
     response = client.responses.create(
         model="gpt-5",
-        messages=[{"role": "user", "content": data['message']}],
+        input=[{"role": "user", "content": data['message']}],
         posthog_distinct_id=current_user.id,
         posthog_properties={
             "$session_id": session_id  # Links to session replay
@@ -135,7 +135,7 @@ def chat():
     )
 
     return jsonify({
-        "response": response.choices[0].message.content
+        "response": response.output_text
     })
 ```
 
