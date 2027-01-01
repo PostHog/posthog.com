@@ -25,7 +25,9 @@ Credentials that can read the data you want to sync. PostHog only reads data, so
 
 Pull your App Store apps, versions, builds, reviews and sales reports.
 
-An **Account Holder** or **Admin** creates an API key under **Users and Access → Integrations → App Store Connect API** in App Store Connect. Set the key's access role there - it decides which tables sync. Copy the issuer ID and key ID from that page, then paste the contents of the `.p8` private key file you download. Apple only lets you download that file once, so keep a copy.
+An **Account Holder** or **Admin** creates an API key under **Users and Access → Integrations → App Store Connect API** in App Store Connect, on the **Team Keys** tab. Individual keys and In-App Purchase keys don't work here.
+
+Set the key's access role there - it decides which tables sync. Copy the issuer ID and key ID from that page, then paste the contents of the `.p8` private key file you download. Apple only lets you download that file once, so keep a copy.
 
 Sales and subscription reports also need your vendor number (App Store Connect → **Payments and Financial Reports**) and a key with the **Finance**, **Sales**, or **Admin** role. Leave it blank if you only want app, review and build data.
 
@@ -108,7 +110,7 @@ History depends on what Apple makes available for each report. Check Apple's [re
 
 ## Troubleshooting
 
-- If the connection fails with an authorization error, the private key (.p8 contents) is wrong, expired, or has been revoked. Create a new one, then reconnect the source.
+- If the connection fails with an authorization error, use a team key, not an individual or In-App Purchase key. If you already use a team key, the private key (.p8 contents) is wrong, expired, or has been revoked. Create a new one, then reconnect the source.
 - If a table syncs no rows, the credential may not have access to that data. Check its permissions, then reconnect the source.
 
 <TroubleshootingLink />
