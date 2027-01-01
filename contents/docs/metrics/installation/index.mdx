@@ -2,9 +2,9 @@
 title: Install metrics
 ---
 
-> **Note:** Metrics is in open alpha. Any team can turn it on — open [Metrics](https://app.posthog.com/metrics) and select **Enable metrics** in the onboarding view. Setup details, including the ingestion endpoint, may change before general availability.
+> **Note:** Metrics is in open alpha and available to every project with no opt-in – open [Metrics](https://app.posthog.com/metrics) to get started. Setup details, including the ingestion endpoint, may change before general availability.
 
-import SignalSdkSupport from '../../integrate/_snippets/signal-sdk-support.mdx'
+import SignalSdkSupport from "../../integrate/_snippets/signal-sdk-support.mdx";
 
 There are three ways to get metrics into PostHog:
 
@@ -20,14 +20,14 @@ Already capturing metrics with Prometheus, StatsD, or Datadog? You don't need to
 
 ## Platforms
 
-| Platform                                                  | Method                                                            |
-| --------------------------------------------------------- | ----------------------------------------------------------------- |
-| [JavaScript (web)](/docs/metrics/installation/javascript) | `posthog.metrics` API in [posthog-js](/docs/libraries/js)         |
-| [Node.js](/docs/metrics/installation/nodejs)              | `posthog.metrics` API in [posthog-node](/docs/libraries/node)     |
-| [Python](/docs/metrics/installation/python)               | `posthog.metrics` API in [posthog-python](/docs/libraries/python) |
-| [Other languages](/docs/metrics/installation/other)       | Any OpenTelemetry-compatible OTLP metrics exporter                |
+| Platform                                                  | Method                                                             |
+| --------------------------------------------------------- | ------------------------------------------------------------------ |
+| [JavaScript (web)](/docs/metrics/installation/javascript) | `posthog.metrics` API in [posthog-js](/docs/libraries/js)          |
+| [Node.js](/docs/metrics/installation/nodejs)              | `posthog.metrics` API in [posthog-node](/docs/libraries/node)      |
+| [Python](/docs/metrics/installation/python)               | `posthog.metrics` API in [posthog-python](/docs/libraries/python)  |
+| [Other languages](/docs/metrics/installation/other)       | Any OpenTelemetry-compatible OTLP metrics exporter                 |
 | [Docker](/docs/metrics/installation/docker)               | Metrics agent container that scrapes Prometheus `/metrics` targets |
-| [Kubernetes](/docs/metrics/installation/kubernetes)       | Helm chart that scrapes `prometheus.io/scrape` annotated pods     |
-| [Google Cloud](/docs/metrics/installation/google-cloud)   | Metrics agent that pulls Google Cloud Monitoring metrics          |
+| [Kubernetes](/docs/metrics/installation/kubernetes)       | Helm chart that scrapes `prometheus.io/scrape` annotated pods      |
+| [Google Cloud](/docs/metrics/installation/google-cloud)   | Metrics agent that pulls Google Cloud Monitoring metrics           |
 
 > **Note:** Metrics uses the OpenTelemetry Protocol (OTLP) standard. If your language isn't listed, check the [OpenTelemetry documentation](https://opentelemetry.io/docs/) for compatible libraries and see [other languages](/docs/metrics/installation/other).

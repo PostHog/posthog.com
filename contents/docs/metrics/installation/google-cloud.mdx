@@ -7,7 +7,7 @@ showStepsToc: true
 import { Steps, Step } from "components/Docs/Steps";
 import MetricsNextSteps from "./_snippets/metrics-next-steps.mdx";
 
-> **Note:** Metrics is in open alpha. Any team can turn it on — open [Metrics](https://app.posthog.com/metrics) and select **Enable metrics** in the onboarding view. Setup details, including the ingestion endpoint, may change before general availability.
+> **Note:** Metrics is in open alpha and available to every project with no opt-in – open [Metrics](https://app.posthog.com/metrics) to get started. Setup details, including the ingestion endpoint, may change before general availability.
 
 Google Cloud Monitoring can't push metrics anywhere by itself, so the PostHog metrics agent pulls from it: set a GCP project and a list of metric types, and the agent polls the Cloud Monitoring API and forwards everything to PostHog. One `docker run` or one `helm install`, no application changes.
 
@@ -95,14 +95,14 @@ then install with the annotation:
 ```yaml
 # values.yaml
 scrape:
-    annotationDiscovery: false
+  annotationDiscovery: false
 gcp:
-    projectId: <gcp_project_id>
-    metrics:
-        - compute.googleapis.com/instance/cpu/utilization
+  projectId: <gcp_project_id>
+  metrics:
+    - compute.googleapis.com/instance/cpu/utilization
 serviceAccount:
-    annotations:
-        iam.gke.io/gcp-service-account: agent@<gcp_project_id>.iam.gserviceaccount.com
+  annotations:
+    iam.gke.io/gcp-service-account: agent@<gcp_project_id>.iam.gserviceaccount.com
 ```
 
 ```bash
@@ -134,14 +134,14 @@ Set `GCP_SERVICE_NAME` (or `gcp.serviceName` in Helm) to change the `service_nam
 
 ## Configuration reference
 
-| Variable                         | Default                    | Description                                                              |
-| -------------------------------- | -------------------------- | ------------------------------------------------------------------------ |
-| `GCP_PROJECT_ID`                 | –                          | GCP project to pull from. Setting it enables the source                  |
-| `GCP_METRICS`                    | –                          | Comma-separated metric types to pull (this or filters, at least one)     |
-| `GCP_METRIC_FILTERS`             | –                          | **Semicolon**-separated metric descriptor filters                        |
-| `GCP_COLLECTION_INTERVAL`        | `60s`                      | How often to poll. Values under `60s` are rejected by the collector      |
-| `GCP_SERVICE_NAME`               | `google-cloud-monitoring`  | `service_name` on every pulled metric                                    |
-| `GOOGLE_APPLICATION_CREDENTIALS` | –                          | Path to a service account JSON key. Omit when using Workload Identity    |
+| Variable                         | Default                   | Description                                                           |
+| -------------------------------- | ------------------------- | --------------------------------------------------------------------- |
+| `GCP_PROJECT_ID`                 | –                         | GCP project to pull from. Setting it enables the source               |
+| `GCP_METRICS`                    | –                         | Comma-separated metric types to pull (this or filters, at least one)  |
+| `GCP_METRIC_FILTERS`             | –                         | **Semicolon**-separated metric descriptor filters                     |
+| `GCP_COLLECTION_INTERVAL`        | `60s`                     | How often to poll. Values under `60s` are rejected by the collector   |
+| `GCP_SERVICE_NAME`               | `google-cloud-monitoring` | `service_name` on every pulled metric                                 |
+| `GOOGLE_APPLICATION_CREDENTIALS` | –                         | Path to a service account JSON key. Omit when using Workload Identity |
 
 The Helm values mirror these under `gcp.`: `projectId`, `metrics`, `metricFilters`, `collectionInterval`, `serviceName`, `credentialsSecret.name`, `credentialsSecret.key`. For full control over the pull, mount a raw `metrics_list` at `/etc/posthog/gcp_metrics_list.yaml` (see the [agent README](https://github.com/PostHog/posthog/tree/master/products/metrics/agent)).
 

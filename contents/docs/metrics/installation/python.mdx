@@ -4,10 +4,10 @@ platformLogo: python
 showStepsToc: true
 ---
 
-import { Steps, Step } from 'components/Docs/Steps'
-import MetricsNextSteps from './_snippets/metrics-next-steps.mdx'
+import { Steps, Step } from "components/Docs/Steps";
+import MetricsNextSteps from "./_snippets/metrics-next-steps.mdx";
 
-> **Note:** Metrics is in open alpha. Any team can turn it on — open [Metrics](https://app.posthog.com/metrics) and select **Enable metrics** in the onboarding view. Setup details may change before general availability.
+> **Note:** Metrics is in open alpha and available to every project with no opt-in – open [Metrics](https://app.posthog.com/metrics) to get started. Setup details may change before general availability.
 
 The [posthog-python](/docs/libraries/python) SDK includes the `posthog.metrics` API, so you can record metrics with the same client you use for events and feature flags.
 
@@ -85,7 +85,7 @@ posthog.metrics.flush()
 3. Data points should appear within a minute of sending
 
 <CallToAction type="primary" to="https://app.posthog.com/metrics">
-View your metrics in PostHog
+  View your metrics in PostHog
 </CallToAction>
 
 </Step>
