@@ -496,6 +496,19 @@ var model = prompt.Config is { } config && config.TryGetProperty("model", out va
 
 In ASP.NET Core, register PostHog with `AddPostHog` and inject `IPostHogPrompts`.
 
+### Other languages
+
+If your backend has no PostHog SDK with prompt support, fetch prompts from the API over HTTP. This is the same request the SDKs make:
+
+```bash
+curl "https://us.posthog.com/api/environments/@current/llm_prompts/name/support-system-prompt/?token=<ph_project_token>&label=production" \
+    -H "Authorization: Bearer $POSTHOG_PERSONAL_API_KEY"
+```
+
+Pass `label` or `version` to choose a version, or leave both out to get the latest version. The JSON response includes `prompt`, `name`, `version`, and `config`, and `label` when you fetch by label.
+
+Without an SDK, your code does the work the SDK would do: replace each `{{variable}}` in `prompt`, cache responses, and keep a fallback for when the request fails.
+
 ### Fetching all prompts in one request
 
 If your app uses many prompts, fetch them all in one request instead of one request per prompt. Each fetched prompt is stored in the cache, so later `get()` calls are served from cache until the TTL expires:
@@ -624,6 +637,10 @@ Every SDK fetch of a prompt by name, including from .NET, captures a `$llm_promp
 Both views can show fetches of the selected version only, or of all versions of the prompt. Use this to check whether a version is still being fetched, for example before you move a label or archive the prompt.
 
 Bulk fetches with `get_all` / `getAll` capture one `$llm_prompt_fetched` event per request, with the prompt count and label instead of a prompt name. These fetches do not appear on any prompt's **Usage** tab, so if your app loads prompts in bulk, an empty usage view does not mean the prompt is unused.
+
+## Pricing
+
+Prompt management has no separate price. The `$llm_prompt_fetched` events that prompt fetches capture don't count toward your billed events.
 
 ## Limits
 
