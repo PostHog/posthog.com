@@ -323,24 +323,22 @@ Both methods return a callback with an array of surveys in this format:
 
 Display conditions often depend on feature flags. Targeting a survey at a set of users creates a flag behind the scenes, and linking a survey to a flag uses one directly. Flags are fetched after the page loads, so they are not available immediately.
 
-`getActiveMatchingSurveys` reports what the SDK knows at the moment you call it, and it calls your callback once. If you call it before flag values arrive, you can get an empty list for a user who does match, and you won't be called again when the flags land.
+`getActiveMatchingSurveys` reports what the SDK knows at the moment you call it, and it calls your callback at most once. If you call it before flag values arrive, you can get an empty list for a user who does match, and you won't be called again when the flags land. If the surveys script hasn't loaded yet, it doesn't call your callback at all. This can happen even inside `posthog.onFeatureFlags()`, because flags can arrive before the surveys script.
 
-Call it inside `posthog.onFeatureFlags()` to avoid this. That callback runs as soon as flag values are available, and runs right away if they already are. It also returns a function you can call to unsubscribe.
+Use `posthog.onActiveMatchingSurveysChanged()` to avoid this. It calls your callback with the active matching surveys once surveys have loaded, and again when the result changes, for example when flag values update. It returns a function you can call to unsubscribe. This method needs `posthog-js` 1.435.0 or later.
 
 ```js-web
-posthog.onFeatureFlags(() => {
-  posthog.getActiveMatchingSurveys((surveys) => {
-    // Flag values are available here, so display conditions are evaluated against them
-    const apiSurveys = surveys.filter((survey) => survey.type === 'api');
-  });
+const unsubscribe = posthog.onActiveMatchingSurveysChanged((surveys) => {
+  // Runs after surveys load and again when flag values or other conditions change the result
+  const apiSurveys = surveys.filter((survey) => survey.type === 'api');
 });
 ```
 
-This applies to `displaySurvey` with `ignoreConditions: false` too, since it checks the same feature flags. If none of your surveys use flag targeting or a linked flag, you can call `getActiveMatchingSurveys` directly.
+This applies to `displaySurvey` with `ignoreConditions: false` too, since it checks the same feature flags and also does nothing before the surveys script loads. Call it from the `onActiveMatchingSurveysChanged` callback.
 
 ### Example: a dynamic feedback form
 
-As an example, we can use `getActiveMatchingSurveys()` to make our Next.js feedback survey more dynamic:
+As an example, we can use `onActiveMatchingSurveysChanged()` to make our Next.js feedback survey more dynamic:
 
 ```js-web
 'use client'
@@ -352,14 +350,12 @@ export default function Feedback() {
   const posthog = usePostHog()
 
   useEffect(() => {
-    // Wait for feature flags so surveys targeted with a flag are evaluated against real values
-    return posthog.onFeatureFlags(() => {
-      posthog.getActiveMatchingSurveys((surveys) => {
-        const apiSurveys = surveys.filter((survey) => survey.type === 'api');
-        if (apiSurveys.length > 0) {
-          setSurvey(apiSurveys[0])
-        }
-      });
+    // Runs after surveys load and again when flag values change, so flag-targeted surveys are evaluated against real values
+    return posthog.onActiveMatchingSurveysChanged((surveys) => {
+      const apiSurveys = surveys.filter((survey) => survey.type === 'api');
+      if (apiSurveys.length > 0) {
+        setSurvey(apiSurveys[0])
+      }
     });
   }, [posthog]);
 
