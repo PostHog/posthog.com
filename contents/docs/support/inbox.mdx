@@ -135,6 +135,25 @@ The **Macros** menu lists your most-used macros first. When you type a query or 
 
 Assign a ticket to a user or a role from the **Assignee** dropdown in the sidebar. You can also auto-assign with [Workflows](/docs/support/workflows). Each ticket has one assignee. Add free-form tags to categorize and filter tickets, and snooze a ticket until a set time when you're waiting on something external.
 
+## Create or link issues
+
+Track the work behind a ticket in GitHub, GitLab, Linear, or Jira from the **Linked issues** panel in the ticket sidebar. To use it, connect the tracker in [project integrations](https://app.posthog.com/settings/project-integrations) first.
+
+To create an issue:
+
+1. Click **Create issue** and choose the integration.
+2. Choose where the issue goes: a repository for GitHub, a team for Linear, or a project for Jira. GitLab issues go to the project of the integration.
+3. Enter a title (a summary for Jira) and, optionally, a body or description.
+4. Click **Create issue**.
+
+The new issue gets a link back to the ticket. GitHub, GitLab, and Jira issues get the link at the end of the body or description, and Linear issues get it as an attachment. Customer messages are not copied into the issue.
+
+To link an issue that already exists, click **Link existing issue**, choose the integration, and search by title or ID. For GitHub, choose the repository first.
+
+Linked issues show on the ticket with their title and ID, and open in the tracker when you click them. A ticket can have up to 50 linked issues. Linking the same issue again does nothing. To remove a link, click the **X** next to the issue. This unlinks the issue from the ticket but doesn't change it in the tracker.
+
+You need edit access to the ticket to create, link, or unlink issues. To create or link an issue, you also need access to the integration.
+
 ## Delete a ticket
 
 Delete a ticket when it holds information that shouldn't stay in PostHog, such as sensitive details a customer shared by mistake. Open the ticket, click **Delete ticket** at the bottom of the sidebar, and confirm.
