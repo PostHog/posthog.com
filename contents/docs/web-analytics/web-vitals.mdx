@@ -146,6 +146,7 @@ You can provide a client side config to tune web vitals autocapture. These are s
 | `__web_vitals_max_value`<br/>default: 15 minutes                          | We observe very large values reported by the Chrome web vitals library. These outliers are likely not real, useful values, and we exclude them. You can set this to 0 in order to include all values                  |
 | `web_vitals_allowed_metrics`<br/>default: `['LCP', 'CLS', 'FCP', 'INP' ]` | By default all 4 metrics are captured. You can set this config to restrict which metrics are captured. e.g. `['CLS', 'FCP']` to only capture those two metrics. This does not override whether the capture is enabled |
 | `web_vitals_delayed_flush_ms`<br/>default: `5000`                         | We delay flushing web vitals metrics to reduce the number of events we send. This is the maximum time we will wait before sending the metrics.                                                                        |
+| `__preview_web_vitals_soft_navs`<br/>default: `false`                     | Set to `true` to measure web vitals separately for each client-side route change in a single-page app. This is a preview option. See [single-page apps](#single-page-apps-and-client-side-navigation).                |
 
 
 ## When and how are events captured?
@@ -156,6 +157,24 @@ Metrics are made available when the [web vitals library](https://github.com/Goog
 
 - FCP and LCP are relative to a page being rendered and are made available soon after loading a page. 
 - INP and CLS are measured across the lifecycle of a page and don't have a fixed time they become available.
+
+### Single-page apps and client-side navigation
+
+By default, the SDK measures web vitals against the initial page load (the hard navigation). A client-side route change in a single-page app does not start a new measurement. This means a slow route change does not show as a new FCP or LCP value.
+
+To measure each client-side route change separately, set `__preview_web_vitals_soft_navs` to `true`:
+
+```js
+posthog.init("<ph_project_token>", {
+    capture_performance: {
+        __preview_web_vitals_soft_navs: true,
+    },
+})
+```
+
+With this option, the SDK loads a different web vitals bundle and tells the web vitals library to report soft navigations. Each route change then starts a new measurement window. The SDK sends the metrics for each navigation in their own `$web_vitals` event, with `$current_url` set to the URL of that navigation.
+
+This is a preview option. It depends on soft navigation detection in the browser, which is experimental and not available in all browsers. When the browser does not detect soft navigations, metrics keep the default behavior.
 
 You can look at our Web vitals capturing code in [web-vitals/index.ts](https://github.com/PostHog/posthog-js/blob/main/packages/browser/src/extensions/web-vitals/index.ts).
 
