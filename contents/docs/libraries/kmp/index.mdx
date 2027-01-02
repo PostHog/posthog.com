@@ -293,10 +293,10 @@ val uuid = PostHog.captureAi(
 )
 ```
 
-`captureAi` returns the event's UUID once the event is queued. It returns `null` when the event isn't queued: the SDK isn't set up, is disabled or opted out, a `beforeSend` callback dropped the event, or the event is over `captureAiMaxEventBytes`. On JavaScript and Wasm, it sends nothing and returns `null`.
+`captureAi` returns the event's UUID once the event is queued. It returns `null` when the event isn't queued: the SDK isn't set up, is disabled or opted out, a `beforeSend` callback dropped the event, or the event is too large. On JavaScript and Wasm, it sends nothing and returns `null`.
 
 - **Separate queue.** AI events have their own on-disk queue, so large events don't push your other events out. It keeps up to `captureAiMaxQueueSize` events and at most 50 MiB. Past either limit, the oldest events are dropped.
-- **Size limit.** The SDK drops an AI event that's over 8 MiB plus 64 KiB once serialized. Everything you pass is sent as is. The SDK doesn't truncate or redact prompts, outputs, or media.
+- **Size limit.** AI events can be up to 12MB. On `posthog-kmp` 1.4.0 and later, an event over the limit is sent without its content properties, such as `$ai_input` and `$ai_output`, and is dropped only if it's still over the limit without them. Older versions drop an AI event over 8MB. Otherwise, the SDK doesn't truncate or redact prompts, outputs, or media. See [limits for AI events](/docs/ai-observability/large-events#limits).
 - **`capture` doesn't reroute AI events.** `capture` never sends `$ai_` events to the AI endpoint, so use `captureAi` for them. PostHog drops an event sent with `captureAi` whose name doesn't start with `$ai_`.
 - **Reverse proxies.** `captureAi` sends to `/i/v1/ai/events`. If `host` points to a [reverse proxy](/docs/advanced/proxy) or a self-hosted instance, it has to serve that path too, with the same headers and responses as `/i/v1/analytics/events`.
 
@@ -307,7 +307,7 @@ These `PostHogConfig` settings apply only to `captureAi`, and are ignored on Jav
 | `captureAiCompression` | `PostHogCompression.GZIP` | How `captureAi` request bodies are compressed. Other requests aren't affected. |
 | `captureAiMaxQueueSize` | `100` | Maximum number of AI events kept on disk before the oldest are dropped. The 50 MiB limit applies too. |
 | `captureAiTimeout` | `60` | Seconds an AI request can go without network activity before it times out. |
-| `captureAiMaxEventBytes` | `8454144` (8 MiB + 64 KiB) | Maximum size of a serialized AI event. You can only lower it: a larger value uses the default. |
+| `captureAiMaxEventBytes` | PostHog's limit | A lower size limit for AI events, in bytes. PostHog's limit still applies. |
 
 A value of `0` or less for a numeric setting uses its default.
 
@@ -823,7 +823,7 @@ Set these in the `PostHogConfig` block, such as `PostHogConfig("<ph_project_toke
 | `captureAiCompression` | `PostHogCompression?` | `null` (`GZIP`) | How [`captureAi`](#ai-events) request bodies are compressed (Android, iOS, macOS, and JVM). |
 | `captureAiMaxQueueSize` | `Int?` | `null` (`100`) | Maximum number of [`captureAi`](#ai-events) events kept in their own on-disk queue (Android, iOS, macOS, and JVM). |
 | `captureAiTimeout` | `Int?` | `null` (`60`) | Seconds a [`captureAi`](#ai-events) request can go without network activity before it times out (Android, iOS, macOS, and JVM). |
-| `captureAiMaxEventBytes` | `Int?` | `null` (8 MiB + 64 KiB) | Maximum size of a serialized [`captureAi`](#ai-events) event. Can only be lowered (Android, iOS, macOS, and JVM). |
+| `captureAiMaxEventBytes` | `Int?` | `null` (PostHog's limit) | A lower size limit for [`captureAi`](#ai-events) events, in bytes (Android, iOS, macOS, and JVM). |
 
 ### Error Tracking options
 
