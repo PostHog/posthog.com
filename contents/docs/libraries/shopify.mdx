@@ -28,6 +28,24 @@ This guide walks you through integrating PostHog into your Shopify store using a
 
 > To confirm PostHog is configured correctly, visit your store and then check if the events from your session appear in the [PostHog activity tab](https://us.posthog.com/events). This may take a few minutes.
 
+### Waiting for cookie consent
+
+If your store asks visitors for cookie consent, keep the snippet in `theme.liquid` and control capture with PostHog's opt in and opt out methods. Don't block the snippet until consent: PostHog then can't count the visitors who ignore the banner.
+
+1. Add `opt_out_capturing_by_default: true` to the `posthog.init` call in your snippet. PostHog captures no events until the visitor opts in.
+2. When the visitor accepts cookies in your store's cookie banner, call `posthog.opt_in_capturing()`.
+3. When the visitor declines or withdraws consent, call `posthog.opt_out_capturing()`.
+
+```js
+posthog.init("<ph_project_token>", {
+  api_host: "<ph_client_api_host>",
+  defaults: "<ph_posthog_js_defaults>",
+  opt_out_capturing_by_default: true,
+});
+```
+
+PostHog stores the choice in the visitor's browser, so you only call these methods when the choice changes. For more options, such as cookieless tracking for visitors who decline, see [using PostHog with a consent management platform](/docs/privacy/data-collection#using-posthog-with-a-consent-management-platform-cmp).
+
 ### Enabling heatmap
 
 The heatmap won't work on Shopify out of the box because Shopify has very strict CSP headers, particularly `frame-ancestors`.
