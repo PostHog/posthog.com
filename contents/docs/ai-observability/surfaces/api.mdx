@@ -31,7 +31,7 @@ The [query API](/docs/api/query) runs HogQL against your LLM events, so cost by 
 
 **Configure model access**
 
-Provider keys and their validation are managed through the API, as is the list of models available to your project. There's also a hosted LLM proxy that forwards completions to your configured provider, so the playground and evaluation runs have a model to call.
+Provider keys and their validation are managed through the API, as is the list of models available to your project. There's also a hosted LLM proxy that the [playground](/docs/experiments/playground) uses to call models. Without a provider key, the proxy only allows a curated list of models that PostHog pays for, and your organization must have a payment method on file. With a provider key, it allows the models that the key's provider lists.
 
 ## Authentication
 
@@ -45,6 +45,8 @@ curl -H "Authorization: Bearer $POSTHOG_PROJECT_SECRET_API_KEY" \
 You can also use a [personal API key](/docs/api/personal-api-keys) with your own project and resource access. Use one for dataset exports and other endpoints that require a user. Store either key on the server or in your CI secret store.
 
 Provider keys, the credentials PostHog uses to call your model provider, are write-only through the API. You can set and validate them.
+
+The hosted LLM proxy doesn't accept API keys, and there's no separate credential for it. It only accepts a logged-in PostHog session, so you use it through the playground in the app. Running a prompt needs editor access to the playground, and listing models needs viewer access. To call a model from your own code, call your provider directly and [capture the generation](/docs/ai-observability/installation).
 
 ## Related
 
