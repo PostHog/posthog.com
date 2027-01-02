@@ -28,37 +28,26 @@ For example, you can use the following query to identify potential unused or und
 
 ```sql
 WITH cleaned AS (
-    SELECT 
-      query,
+    SELECT
       -- Normalize SQL for easier parsing
       replaceRegexpAll(replaceRegexpAll(replaceRegexpAll(lowerUTF8(query), '--[^\\n]*', ' '), '/\\*[^*]*\\*+(?:[^/*][^*]*\\*+)*/', ' '), '\\s+', ' ') AS q
     FROM query_log
 ),
-tail AS (
-  SELECT 
-    query,
-    -- Take everything after the *last* " from "
-    arrayElement(splitByString(' from ', q),
-    length(splitByString(' from ', q))) AS after_from
+tables AS (
+  SELECT
+    -- Get every table that comes after FROM or JOIN, once per query
+    arrayJoin(arrayDistinct(extractAll(replaceRegexpAll(q, '[`"]', ''), '\\b(?:from|join) ([a-z_][a-z0-9_.]*)'))) AS table_name
   FROM cleaned
-),
-tokens AS (
-  SELECT 
-    query,
-    -- Extract the first token after FROM
-    trim(BOTH ' ' FROM replaceAll(replaceAll(arrayElement(splitByChar(',', arrayElement(splitByChar('(', arrayElement(splitByChar(' ', after_from), 1)), 1)), 1), '`',''), '"','')) AS tok
-  FROM tail
 )
-SELECT 
-  tok AS table_after_from,
+SELECT
+  table_name,
   count() AS hits
-FROM tokens
-WHERE tok != ''
-GROUP BY table_after_from
+FROM tables
+GROUP BY table_name
 ORDER BY hits ASC
 ```
 
-This query fetches your most queried tables by parsing the `FROM` clause from every query. It's a bit complex, we know.
+This query lists the tables you query, least queried first, by parsing the `FROM` and `JOIN` clauses from every query. It's a bit complex, we know.
 
 <ProductScreenshot
   imageLight="https://res.cloudinary.com/dmukukwp6/image/upload/w_1000,c_limit,q_auto,f_auto/Clean_Shot_2025_08_28_at_08_27_54_2x_be171663f4.png"
