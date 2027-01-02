@@ -13,7 +13,7 @@ Connecting your backend LLM events to frontend session replays provides complete
 ## Why link to session replay?
 
 By including session IDs in your LLM events, you can:
-- **See the full user journey**: Navigate from an LLM trace directly to the session replay to see user actions before, during, and after AI interactions
+- **See the full user journey**: Navigate from an LLM generation to its session replay to see user actions before, during, and after AI interactions
 - **Debug issues faster**: Quickly find and watch the exact session where problems occurred
 - **Understand user behavior**: See how users interact with AI features and what prompts they use
 - **Correlate performance**: Match slow AI responses with actual user experience impact
@@ -145,8 +145,8 @@ def chat():
 
 Once you've set up session linking, you can navigate from LLM generations to their corresponding session replays:
 
-1. In the [AI Observability dashboard](https://app.posthog.com/ai-observability), open the trace you're interested in and select the generation
-2. Click **View recording** to jump directly to the replay
+1. In [Activity](https://app.posthog.com/activity/events), find the `$ai_generation` event you're interested in and expand its row
+2. On the **Conversation** tab, click **View recording** to jump directly to the replay
 3. Watch the user's interaction with your AI features in context
 
 This linking helps you understand not just what your AI is doing, but how users are experiencing it in your application.
